@@ -685,12 +685,12 @@
       href: './models/sa3400d.html',
       status: 'inferred',
       searchText: 'synology sa3400d xeon d-1541 broadwell-de broadwellntbap x86_64 dual-controller ha active-passive ntb sas rxd1219sas minisas mini-sas hd pcie 3.0 x8 10gbe 1gbe 36-bay 12-bay',
-      soc: ['2× Xeon D-1541', 'x86_64 · 8C/16T / 控'],
-      pcie: { zh: ['24× 3.0 + 8× 2.0 / 控', '每控 1× x8 通用槽'], en: ['24× 3.0 + 8× 2.0 / ctrl', '1× x8 Open Slot / ctrl'] },
+      soc: { zh: ['2× Xeon D-1541', 'x86_64 · 8C/16T 每控制器'], en: ['2× Xeon D-1541', 'x86_64 · 8C/16T / ctrl'] },
+      pcie: { zh: ['24× PCIe 3.0 + 8× 2.0 每控制器', '1× x8 通用槽 每控制器'], en: ['24× PCIe 3.0 + 8× 2.0 / ctrl', '1× x8 Open Slot / ctrl'] },
       bays: { zh: ['12 内置', '24 扩展'], en: ['12 Internal', '24 Expansion'] },
       nvme: '—',
-      nic: { zh: ['1× 10GbE + 2× 1GbE / 控'], en: ['1× 10GbE + 2× 1GbE / ctrl'] },
-      exp: { zh: ['Mini-SAS HD / 控', 'RXD1219sas'], en: ['Mini-SAS HD / ctrl', 'RXD1219sas'] }
+      nic: { zh: ['1× 10GbE + 2× 1GbE 每控制器'], en: ['1× 10GbE + 2× 1GbE / ctrl'] },
+      exp: { zh: ['Mini-SAS HD 每控制器', 'RXD1219sas'], en: ['Mini-SAS HD / ctrl', 'RXD1219sas'] }
     },
     {
       id: 'ds420j',
@@ -825,7 +825,7 @@
       bays: { zh: ['12 内置', '24 扩展'], en: ['12 Internal', '24 Expansion'] },
       nvme: '—',
       nic: { zh: ['4× 1GbE'], en: ['4× 1GbE'] },
-      exp: { zh: ['2× InfiniBand 12Gbps', 'DX1211'], en: ['2× InfiniBand 12Gbps', 'DX1211'] }
+      exp: { zh: ['2× InfiniBand (专用)', 'DX1211'], en: ['2× InfiniBand (Proprietary)', 'DX1211'] }
     },
     {
       id: 'ds2422plus',
@@ -851,11 +851,11 @@
       status: 'inferred',
       searchText: 'synology ds3622xs+ ds3622xsplus xeon d-1531 broadwell-de broadwellnk x86_64 10gbe oob out-of-band pcie 3.0 x8 ecc e10m20-t1 m2d20 dx1222 minisas hd sff-8644 36-bay 12-bay',
       soc: ['Intel Xeon D-1531', 'x86_64 · 6C/12T'],
-      pcie: { zh: ['24× 3.0 + 8× 2.0', '16/32 已分配 (x8 通用槽)'], en: ['24× 3.0 + 8× 2.0', '16/32 Allocated (x8 Open Slot)'] },
+      pcie: { zh: ['24× PCIe 3.0 + 8× 2.0', '16/32 已分配 (x8 通用槽)'], en: ['24× PCIe 3.0 + 8× 2.0', '16/32 Allocated (x8 Open Slot)'] },
       bays: { zh: ['12 内置', '24 扩展'], en: ['12 Internal', '24 Expansion'] },
       nvme: '—',
-      nic: { zh: ['2× 10GbE + 2× 1GbE + 1× OOB'], en: ['2× 10GbE + 2× 1GbE + 1× OOB'] },
-      exp: { zh: ['2× MiniSAS HD', 'DX1222'], en: ['2× MiniSAS HD', 'DX1222'] }
+      nic: { zh: ['2× 10GbE + 2× 1GbE', '1× OOB'], en: ['2× 10GbE + 2× 1GbE', '1× OOB'] },
+      exp: { zh: ['2× Mini-SAS HD', 'DX1222'], en: ['2× Mini-SAS HD', 'DX1222'] }
     },
     {
       id: 'ds1520plus',
@@ -900,7 +900,7 @@
       bays: { zh: ['12 内置', '24 扩展'], en: ['12 Internal', '24 Expansion'] },
       nvme: '—',
       nic: { zh: ['4× 1GbE'], en: ['4× 1GbE'] },
-      exp: { zh: ['2× InfiniBand (SATAx4)', 'DX1215'], en: ['2× InfiniBand (SATAx4)', 'DX1215'] }
+      exp: { zh: ['2× InfiniBand (专用)', 'DX1215'], en: ['2× InfiniBand (Proprietary)', 'DX1215'] }
     },
     {
       id: 'ds725plus',
@@ -1199,7 +1199,7 @@
       pcie: { zh: ['16× PCIe 3.0', '16/16 已分配 (x4 通用槽)'], en: ['16× PCIe 3.0', '16/16 Allocated (x4 Open Slot)'] },
       bays: { zh: ['8 内置', '10 扩展'], en: ['8 Internal', '10 Expansion'] },
       nvme: '2× PCIe 3.0 x2',
-      nic: { zh: ['1× 10GbE + 2× 1GbE + 1× OOB'], en: ['1× 10GbE + 2× 1GbE + 1× OOB'] },
+      nic: { zh: ['1× 10GbE + 2× 1GbE', '1× OOB'], en: ['1× 10GbE + 2× 1GbE', '1× OOB'] },
       exp: { zh: ['2× eSATA 6Gbps', 'DX517'], en: ['2× eSATA 6Gbps', 'DX517'] }
     },
     {
@@ -1226,11 +1226,11 @@
       status: 'inferred',
       searchText: 'synology ds3018xs pentium d1508 broadwell-de broadwellnk x86_64 ecc pcie x8 10gbe i350 1gbe dx1215 infiniband e10m20-t1 m2d20 m2d18 m2d17 30-bay',
       soc: ['Intel Pentium D1508', 'x86_64 · 2C/4T'],
-      pcie: { zh: ['24× Gen3 + 8× Gen2', '16/32 已分配 (x8 通用槽)'], en: ['24× Gen3 + 8× Gen2', '16/32 Allocated (x8 Open Slot)'] },
+      pcie: { zh: ['24× PCIe 3.0 + 8× 2.0', '16/32 已分配 (x8 通用槽)'], en: ['24× PCIe 3.0 + 8× 2.0', '16/32 Allocated (x8 Open Slot)'] },
       bays: { zh: ['6 内置', '24 扩展'], en: ['6 Internal', '24 Expansion'] },
       nvme: '—',
       nic: { zh: ['4× 1GbE'], en: ['4× 1GbE'] },
-      exp: { zh: ['2× 扩展口 (InfiniBand)', 'DX1215'], en: ['2× Expansion (InfiniBand)', 'DX1215'] }
+      exp: { zh: ['2× InfiniBand (专用)', 'DX1215'], en: ['2× InfiniBand (Proprietary)', 'DX1215'] }
     },
     {
       id: 'ds2015xs',
@@ -1324,7 +1324,7 @@
       badgeVerified: '✓ Hardware Verified',
       badgeInferred: '◐ Teardown + Spec',
       empty: 'No matching models found. Try a different keyword or filter.',
-      cols: ['Model', 'SoC', 'PCIe', 'Bays', 'M.2 NVMe', 'Networking', 'Expansion', 'Status'],
+      cols: ['Model', 'SoC', 'PCIe', 'Bays', 'M.2 NVMe', 'Networking', 'Expansion', 'Data Source'],
       footer: '<a href="https://github.com/Einsfier/synology-hardware-topology" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#94a3b8;text-decoration:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Einsfier/synology-hardware-topology</a>'
     }
   };
@@ -1342,6 +1342,11 @@
   const uiFooter = document.getElementById('uiFooter');
   const btnZh = document.getElementById('btnZh');
   const btnEn = document.getElementById('btnEn');
+
+  // soc is a plain array by default; a { zh, en } object is allowed when wording is language-specific
+  function socOf(m) {
+    return Array.isArray(m.soc) ? m.soc : m.soc[currentLang];
+  }
 
   function renderLines(lines, isMono = false) {
     const cls = isMono ? ' mono' : '';
@@ -1432,7 +1437,7 @@
       if (activeFilter !== 'all' && m.status !== activeFilter) return false;
       if (activeLine !== 'all' && m.line !== activeLine) return false;
       if (!q) return true;
-      const hay = `${m.name} ${m.released || ''} ${m.line} ${m.soc.join(' ')} ${m.pcie[currentLang].join(' ')} ${m.bays[currentLang].join(' ')} ${m.nvme} ${m.nic[currentLang].join(' ')} ${m.exp[currentLang].join(' ')} ${m.searchText}`.toLowerCase();
+      const hay = `${m.name} ${m.released || ''} ${m.line} ${socOf(m).join(' ')} ${m.pcie[currentLang].join(' ')} ${m.bays[currentLang].join(' ')} ${m.nvme} ${m.nic[currentLang].join(' ')} ${m.exp[currentLang].join(' ')} ${m.searchText}`.toLowerCase();
       return hay.includes(q);
     }).sort((a, b) => (b.released || '').localeCompare(a.released || '') || a.name.localeCompare(b.name));
 
@@ -1453,7 +1458,7 @@
       return `
         <tr class="model-row" data-href="${m.href}">
           <td>${modelCell}</td>
-          <td>${renderLines(m.soc, true)}</td>
+          <td>${renderLines(socOf(m), true)}</td>
           <td>${renderLines(m.pcie[currentLang], true)}</td>
           <td>${renderLines(m.bays[currentLang])}</td>
           <td class="mono">${m.nvme}</td>

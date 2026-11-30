@@ -70,15 +70,15 @@ lrwxrwxrwx 1 root root 0 ... /sys/block/sata3 -> ../devices/pci0000:00/0000:00:0
   href: './models/ds1525plus.html',
   status: 'inferred',                    // 'verified' | 'inferred'
   searchText: 'synology ds1525+ ...',
-  soc: ['AMD V1500B', 'x86_64 · 4C/8T'], // [Model, Arch · Cores/Threads]
+  soc: ['AMD V1500B', 'x86_64 · 4C/8T'], // [Model, Arch · Cores/Threads]; dual-controller models use `{ zh, en }`: zh appends ` 每控制器` (no `/`, never bare `控`), en appends ` / ctrl` (same for pcie/nic/exp)
   pcie: {
-    zh: ['16× PCIe 3.0', '10/16 已分配 (x2 Mini 10G)'], // Allocatable PCIe lanes only; use ['—'] if none (no negative phrasing or repeated arch). Parenthetical slot note only if an open slot exists
+    zh: ['16× PCIe 3.0', '10/16 已分配 (x2 Mini 10G)'], // Allocatable PCIe lanes only; mixed generations as `24× PCIe 3.0 + 8× 2.0`; use ['—'] if none (no negative phrasing or repeated arch). Parenthetical slot note only if an open slot exists
     en: ['16× PCIe 3.0', '10/16 Allocated (x2 Mini 10G)']
   },
   bays: { zh: ['5 内置', '10 扩展'], en: ['5 Internal', '10 Expansion'] }, // 1-element array if internal-only; omit expansion unit names
   nvme: '2× PCIe 3.0 x2',                // Use '—' if no M.2 slots
-  nic: { zh: ['2× 2.5GbE', '10GbE 扩展槽'], en: ['2× 2.5GbE', '10GbE Slot'] }, // Combine all built-in/onboard ports on line 1 with "+" (incl. mixed speeds/OOB); line 2 is for optional add-on slots/cards only (1-element array if none)
-  exp: { zh: ['2× USB-C (专用)', 'DX525'], en: ['2× USB-C (Proprietary)', 'DX525'] } // Use ['—'] if unsupported; no parentheses on normal speeds (e.g., eSATA 6Gbps)
+  nic: { zh: ['2× 2.5GbE', '10GbE 扩展槽'], en: ['2× 2.5GbE', '10GbE Slot'] }, // Line 1 = all built-in data ports joined with "+" (incl. mixed speeds; never OOB); line 2 = OOB management port and/or optional add-on slots/cards, joined with "+" (1-element array if none)
+  exp: { zh: ['2× USB-C (专用)', 'DX525'], en: ['2× USB-C (Proprietary)', 'DX525'] } // [port, unit model]; port = `[N× ]<connector>[ <speed>]` or `[N× ]<connector> (专用)`: connector name (`InfiniBand`, `Mini-SAS HD`, `eSATA`), no generic wording (`Expansion`) or lane notes (`SATAx4`); speed only for single-link connectors, without parentheses (e.g., `eSATA 6Gbps`); multi-lane (`Mini-SAS HD`, `InfiniBand`) and `(专用)`/`(Proprietary)` ports omit it; append the tag only when a standard-named connector carries a Synology-only protocol (USB-C, InfiniBand); `['—']` if unsupported
 }
 ```
 

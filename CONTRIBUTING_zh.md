@@ -70,15 +70,15 @@ lrwxrwxrwx 1 root root 0 ... /sys/block/sata3 -> ../devices/pci0000:00/0000:00:0
   href: './models/ds1525plus.html',
   status: 'inferred',                    // 'verified'（实机核验）| 'inferred'（拆解推算）
   searchText: 'synology ds1525+ ...',
-  soc: ['AMD V1500B', 'x86_64 · 4C/8T'], // [处理器名称, 架构 · 核心规格]
+  soc: ['AMD V1500B', 'x86_64 · 4C/8T'], // [处理器名称, 架构 · 核心规格]；双控机型用 `{ zh, en }`：zh 末尾加 ` 每控制器`（不加 `/`，不要单写“控”），en 末尾加 ` / ctrl`（pcie/nic/exp 同理）
   pcie: {
-    zh: ['16× PCIe 3.0', '10/16 已分配 (x2 Mini 10G)'], // 仅填可分配 PCIe 通道；无外置 PCIe 统一填 ['—']（不写否定句、不重复架构）；有开放槽时末尾括号补充
+    zh: ['16× PCIe 3.0', '10/16 已分配 (x2 Mini 10G)'], // 仅填可分配 PCIe 通道；混合代际写 `24× PCIe 3.0 + 8× 2.0`；无外置 PCIe 统一填 ['—']（不写否定句、不重复架构）；有开放槽时末尾括号补充
     en: ['16× PCIe 3.0', '10/16 Allocated (x2 Mini 10G)']
   },
   bays: { zh: ['5 内置', '10 扩展'], en: ['5 Internal', '10 Expansion'] }, // 仅内置传单元素数组；不写扩展柜型号
   nvme: '2× PCIe 3.0 x2',                // 无 M.2 槽统一填 '—'
-  nic: { zh: ['2× 2.5GbE', '10GbE 扩展槽'], en: ['2× 2.5GbE', '10GbE Slot'] }, // 内置/自带网口统一用 + 合并在第一行（含异速口/OOB）；第二行仅填可选配件/扩展槽，无则传单元素数组
-  exp: { zh: ['2× USB-C (专用)', 'DX525'], en: ['2× USB-C (Proprietary)', 'DX525'] } // 不支持扩展柜统一填 ['—']；常规速率不加括号（如 eSATA 6Gbps）
+  nic: { zh: ['2× 2.5GbE', '10GbE 扩展槽'], en: ['2× 2.5GbE', '10GbE Slot'] }, // 第一行为内置数据网口，用 + 合并（含异速口，不含 OOB）；第二行填 OOB 管理口和/或可选配件/扩展槽，多项用 + 连接，无则传单元素数组
+  exp: { zh: ['2× USB-C (专用)', 'DX525'], en: ['2× USB-C (Proprietary)', 'DX525'] } // [接口, 扩展柜型号]；接口 = `[N× ]<接口类型>[ 速率]` 或 `[N× ]<接口类型> (专用)`：写接口名（`InfiniBand`、`Mini-SAS HD`、`eSATA`），不用泛称（`扩展口`），不加通道备注（`SATAx4`）；仅单链路接口写速率且不加括号（如 `eSATA 6Gbps`），多通道接口（`Mini-SAS HD`、`InfiniBand`）和带 `(专用)`/`(Proprietary)` 的接口不写速率；标记仅当以通用标准命名的接口承载 Synology 私有协议时加 `(专用)`/`(Proprietary)`（USB-C、InfiniBand）；不支持填 ['—']
 }
 ```
 
