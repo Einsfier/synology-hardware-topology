@@ -55,7 +55,7 @@ lrwxrwxrwx 1 root root 0 ... /sys/block/sata3 -> ../devices/pci0000:00/0000:00:0
   - Bilingual (`zh` / `en`) sharing `localStorage` key `syno_topo_lang`.
   - Pointer Events (`pointermove`, `pointerdown`, `pointerleave`) supporting desktop hover, click-to-pin, touchscreen tap-to-inspect, and viewport-clamped tooltips.
   - HiDPI PNG export that clears active highlights and renders `github.com/Einsfier/synology-hardware-topology` at bottom-right (`y = 1012`).
-  - Top `.nav-bar`: `← All Models` (`../index.html`) on the left, and only the current model's full name highlighted on the right (e.g., `Synology DS1522+`).
+  - Top `.nav-bar`: `← All Models` (`../index.html`) on the left; on the right, highlight only the current model's full name (e.g., `Synology DS1522+`) followed by a data-source badge matching the index page style (`Verified` / `Teardown + Spec`). Hovering or tapping opens an explanation popover (staying open when moving the cursor onto it) stating how the topology was generated; inferred models must list clickable reference summary links (without showing raw URLs; `target="_blank" rel="noopener noreferrer"`), with **official documentation always listed first** and clearly distinguished from community/third-party sources.
   - Minimal footer with the inline GitHub SVG icon + `Einsfier/synology-hardware-topology`.
   - Copy the inline Base64 SVG `<link rel="icon">` from `index.html` and include bilingual (EN + ZH) `<title>`, SEO/Open Graph/Twitter meta tags, and `<noscript>`.
 
@@ -77,7 +77,7 @@ lrwxrwxrwx 1 root root 0 ... /sys/block/sata3 -> ../devices/pci0000:00/0000:00:0
   },
   bays: { zh: ['5 内置', '10 扩展'], en: ['5 Internal', '10 Expansion'] }, // 1-element array if internal-only; omit expansion unit names
   nvme: '2× PCIe 3.0 x2',                // Use '—' if no M.2 slots
-  nic: { zh: ['2× 2.5GbE', '10GbE 扩展槽'], en: ['2× 2.5GbE', '10GbE Slot'] }, // 1-element array if single tier
+  nic: { zh: ['2× 2.5GbE', '10GbE 扩展槽'], en: ['2× 2.5GbE', '10GbE Slot'] }, // Combine all built-in/onboard ports on line 1 with "+" (incl. mixed speeds/OOB); line 2 is for optional add-on slots/cards only (1-element array if none)
   exp: { zh: ['2× USB-C (专用)', 'DX525'], en: ['2× USB-C (Proprietary)', 'DX525'] } // Use ['—'] if unsupported; no parentheses on normal speeds (e.g., eSATA 6Gbps)
 }
 ```

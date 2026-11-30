@@ -55,7 +55,7 @@ lrwxrwxrwx 1 root root 0 ... /sys/block/sata3 -> ../devices/pci0000:00/0000:00:0
   - 中英双语，共享 `localStorage` 键名 `syno_topo_lang`。
   - 使用 Pointer Events（`pointermove` / `pointerdown` / `pointerleave`）支持桌面悬停、点击锁定、触屏点击与 Tooltip 防溢出定位。
   - 高清 PNG 导出前清除高亮态，并在画布右下角（`y = 1012`）绘制 `github.com/Einsfier/synology-hardware-topology`。
-  - 顶部 `.nav-bar` 左侧为 `← 全部机型`（`../index.html`），右侧仅高亮当前完整型号名称（如 `Synology DS1522+`）。
+  - 顶部 `.nav-bar` 左侧为 `← 全部机型`（`../index.html`），右侧仅高亮当前完整型号名称（如 `Synology DS1522+`）并紧随与首页风格一致的数据来源 Badge（`实机核验` / `拆解推算`）：悬停或点击展开说明浮层（支持鼠标移入浮层保持展开），注明拓扑生成依据；拆解推算机型须在浮层内列出可点击的参考文献摘要链接（不平铺原始 URL，`target="_blank" rel="noopener noreferrer"` 在新窗口打开），且**官方文档须始终排在最上方**，明确区分官方信息与社区/第三方资料。
   - 页脚仅保留内联 GitHub SVG 图标 + `Einsfier/synology-hardware-topology`。
   - 复用 `index.html` 中的内联 Base64 SVG `<link rel="icon">`，补齐中英双语 `<title>`、SEO / Open Graph / Twitter Meta 与 `<noscript>`。
 
@@ -77,7 +77,7 @@ lrwxrwxrwx 1 root root 0 ... /sys/block/sata3 -> ../devices/pci0000:00/0000:00:0
   },
   bays: { zh: ['5 内置', '10 扩展'], en: ['5 Internal', '10 Expansion'] }, // 仅内置传单元素数组；不写扩展柜型号
   nvme: '2× PCIe 3.0 x2',                // 无 M.2 槽统一填 '—'
-  nic: { zh: ['2× 2.5GbE', '10GbE 扩展槽'], en: ['2× 2.5GbE', '10GbE Slot'] }, // 单类别传单元素数组
+  nic: { zh: ['2× 2.5GbE', '10GbE 扩展槽'], en: ['2× 2.5GbE', '10GbE Slot'] }, // 内置/自带网口统一用 + 合并在第一行（含异速口/OOB）；第二行仅填可选配件/扩展槽，无则传单元素数组
   exp: { zh: ['2× USB-C (专用)', 'DX525'], en: ['2× USB-C (Proprietary)', 'DX525'] } // 不支持扩展柜统一填 ['—']；常规速率不加括号（如 eSATA 6Gbps）
 }
 ```

@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
 <title>Synology DS425+ (Intel J4125) Hardware & PCIe/SATA Topology | 群晖 DS425+ 硬件拓扑图</title>
 <meta name="description" content="Interactive hardware topology diagram for Synology DS425+ (Intel Celeron J4125): 6 PCIe 2.0 lanes, UHD 600 iGPU, 1x 2.5GbE + 1x 1GbE, dual M.2 NVMe, 4 internal SATA bays without expansion unit support, and comparison with DS423+ and DS925+. 群晖 DS425+ 硬件互联与 4 盘位 PCIe/SATA 拓扑图。" />
-<meta name="keywords" content="Synology DS425+, Intel Celeron J4125, Gemini Lake, geminilake, UHD 600, 2.5GbE, RTL8125D, PCIe topology, SATA topology, M.2 NVMe, DS423+, DS925+, 群晖DS425+, 群晖硬件拓扑, J4125通道分配, 2.5G网口" />
+<meta name="keywords" content="Synology DS425+, Intel Celeron J4125, Gemini Lake, geminilakenk, geminilake, UHD 600, 2.5GbE, RTL8125D, PCIe topology, SATA topology, M.2 NVMe, DS423+, DS925+, 群晖DS425+, 群晖硬件拓扑, J4125通道分配, 2.5G网口" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Synology DS425+ Hardware & 4-Bay PCIe/SATA Topology | 群晖 DS425+ 硬件拓扑图" />
@@ -221,6 +221,99 @@
   }
   .seo-footer a { color: var(--accent); text-decoration: none; }
   .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(390px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
 </style>
 </head>
 <body>
@@ -231,6 +324,10 @@
   </div>
   <div class="nav-models">
     <span class="nav-link active" aria-current="page">Synology DS425+</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
   </div>
 </nav>
 
@@ -322,14 +419,14 @@
       footerHome: '返回 Synology Hardware Topology 首页',
       pageTitle: 'Synology DS425+ (Intel Celeron J4125) 硬件架构与 4 盘位拓扑图',
       toolbarTitle: 'Synology DS425+ 硬件互联与 4 盘位拓扑图（Intel J4125 + 2.5GbE/1GbE + 纯内置 4 盘位）',
-      toolbarSub: '数据来源：拆解推算（官方规格 + geminilake 平台架构，标记 * 项待实机 lspci / syno_slot_mapping / sysfs 核验）｜ 悬停或点击节点查看详情',
+      toolbarSub: '数据来源：拆解推算（官方规格 + geminilakenk 平台架构，标记 * 项待实机 lspci / syno_slot_mapping / sysfs 核验）｜ 悬停或点击节点查看详情',
       exportBtn: '导出高清 PNG',
       exportName: 'synology-ds425plus-4bay-topology-zh.png',
       canvasTitle: 'SYNOLOGY DS425+ 硬件架构与 4 盘位 PCIe / SATA 拓扑图',
       canvasSub: 'Intel Celeron J4125 (Gemini Lake Refresh · 4C/4T · UHD 600 核显 · 2.5GbE + 1GbE · 无扩展柜接口) ｜ 有效单向带宽按 PCIe 1.x/2.x (8b/10b) 计算',
-      socBanner: 'Intel Celeron J4125 SoC — geminilake 平台（6× 外置 PCIe 2.0 通道 + 片内原生 2× SATA / UHD 600 核显 / USB）',
+      socBanner: 'Intel Celeron J4125 SoC — geminilakenk 平台（6× 外置 PCIe 2.0 通道 + 片内原生 2× SATA / UHD 600 核显 / USB）',
       socSummary: '4C/4T @ 2.0–2.7 GHz ｜ 10W TDP ｜ 内存：2GB 板载 DDR4 + 1× SODIMM（官方 6GB / 社区 18GB）｜ PCIe 预算：x1×4 + x2* = 6 / 6 Lanes*',
-      socExtLabel: '外置 PCIe 2.0 直出通道（平台上限 6 Lanes，具体 Root Port 与外置 SATA 控制器位宽按 geminilake 架构推算*）',
+      socExtLabel: '外置 PCIe 2.0 直出通道（平台上限 6 Lanes，具体 Root Port 与外置 SATA 控制器位宽按 geminilakenk / Gemini Lake 架构推算*）',
       socIntLabel: 'SoC 片内集成总线（免外置 PCIe）',
       backplaneTitle: '内置 4 盘位硬盘背板（4× 3.5"/2.5" SATA III · 热插拔 · 官方标称顺序读/写 278 / 281 MB/s · 不支持扩展柜）',
       pins: {
@@ -355,7 +452,7 @@
       panel1Lines: [
         '• 官方规格已确认：Intel Celeron J4125 (4C/4T, UHD 600 核显)、2GB 板载 + 1× SODIMM (官 6GB)、4 内置盘位、无扩展口、双 M.2 2280 NVMe',
         '• 核心升级（相对 DS423+）：LAN 1 升级为板载 2.5GbE（配 1× 1GbE），官方顺序读/写 278 / 281 MB/s，突破单千兆 125 MB/s 上限',
-        '• 2025 系列特征：沿用 geminilake 平台保留硬件转码能力，纯内置 4 盘位无扩展柜支持，出厂沿用 2025 Plus 系列硬盘兼容列表策略',
+        '• 2025 系列特征：切换至 geminilakenk 平台（Linux 5.10 内核），保留 UHD 600 核显但默认不含硬解驱动（Plex/Emby/Jellyfin 转码需另装驱动），沿用 2025 Plus 硬盘兼容列表策略',
         '• * 待实机核验项：2.5GbE/1GbE 网卡芯片型号（推算 RTL8125D / RTL8111H）、外置 SATA 控制器与位宽及 4 盘位映射待 lspci / syno_slot_mapping / sysfs 核验'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
@@ -376,10 +473,10 @@
       cmpHeaders: ['对比维度', 'DS425+（本机）', 'DS423+（同源前代）', 'DS925+（同期高阶）'],
       cmpRows: [
         ['SoC / 核显', 'Intel J4125 · 4C/4T · UHD 600', 'Intel J4125 · 4C/4T · UHD 600', 'AMD V1500B · 4C/8T · 无核显'],
-        ['PCIe 通道', '6× PCIe 2.0（6/6 推算满配*）', '6× PCIe 2.0（6/6 推算满配*）', '16× PCIe 3.0（12/16 已分配）'],
+        ['PCIe 通道', '6× PCIe 2.0（6/6 推算满配*）', '6× PCIe 2.0（6/6 推算满配*）', '16× PCIe 3.0（8/16 已分配）'],
         ['内存配置', '2GB 板载 + 1× SODIMM（官 6G）', '2GB 板载 + 1× SODIMM（官 6G）', '2× ECC SODIMM（标配 4G / 32G）'],
         ['盘位 / 扩展', '4 内置 · 不支持扩展柜', '4 内置 · 不支持扩展柜', '4 内置 + 5 扩展（USB-C · DX525）'],
-        ['M.2 NVMe', '2× PCIe 2.0 x1*（缓存 / 存储池）', '2× PCIe 2.0 x1*（缓存 / 存储池）', '2× PCIe 3.0 x4（缓存 / 存储池）'],
+        ['M.2 NVMe', '2× PCIe 2.0 x1*（缓存 / 存储池）', '2× PCIe 2.0 x1*（缓存 / 存储池）', '2× PCIe 3.0 x2（缓存 / 存储池）'],
         ['网络接口', '1× 2.5GbE + 1× 1GbE（无万兆槽）', '2× 1GbE（无万兆槽）', '2× 2.5GbE（无万兆槽）'],
         ['适用取舍', '2.5GbE + 核显的纯 4 盘位家用机', '纯 4 盘位双千兆经典影音家用机', 'ECC 内存 + 双 2.5G + 扩展柜进阶机']
       ],
@@ -388,7 +485,7 @@
         soc: {
           title: 'Intel Celeron J4125 SoC (Gemini Lake Refresh)',
           meta: {
-            bdf: 'DSM 平台: geminilake ｜ 14nm Goldmont Plus ｜ 4C/4T (2.0–2.7 GHz) ｜ 10W TDP',
+            bdf: 'DSM 平台: geminilakenk (Linux 5.10) ｜ 14nm Goldmont Plus ｜ 4C/4T (2.0–2.7 GHz) ｜ 10W TDP',
             cap: '6× 外置 PCIe 2.0 Lanes + 2× 原生 SATA 6Gbps + Intel UHD 600 核显 (无 AVX)',
             sta: '内存 2GB 板载 + 1× SODIMM (官方 6GB / 社区常见 18GB) ｜ 推算通道：x1×4 + x2* = 6/6*',
             detail: '官方规格确认延续 J4125 SoC、内存布局与核显配置。片内原生仅 2 路 SATA 6Gbps，因此 4 个内置盘位需由原生 2 口 + 外置 PCIe SATA 控制器共同提供。'
@@ -460,8 +557,8 @@
           badge: '前1后1 USB-A + UHD 600',
           meta: {
             bdf: 'Intel UHD Graphics 600 (750 MHz) + xHCI USB 3.2 Gen 1 + Boot DOM', cap: '片内核显 + 前1后1 USB-A (5Gbps) + 双 92mm 风扇',
-            sta: '官方确认 UHD 600 核显与 2× USB 3.2 Gen 1 接口', driver: 'i915 / xhci_hcd',
-            detail: '相较无核显 AMD V1500B 平台的 DS925+，DS425+ 保留 Intel UHD 600 核显，适合 Plex / Jellyfin 等本地媒体服务硬件转码场景。'
+            sta: '官方确认 UHD 600 核显与 2× USB 3.2 Gen 1 接口', driver: 'xhci_hcd (i915 需另装)',
+            warn: '虽保留 Intel UHD 600 核显硬件，但 25 系列 geminilakenk 平台默认未内置核显转码驱动；Plex / Emby / Jellyfin 启用硬件转码需额外安装驱动（如社区 Transcode_for_x25）。'
           }
         },
         hdd_1: {
@@ -492,14 +589,14 @@
       footerHome: 'Back to Synology Hardware Topology',
       pageTitle: 'Synology DS425+ (Intel Celeron J4125) Hardware & 4-Bay PCIe/SATA Topology',
       toolbarTitle: 'Synology DS425+ Hardware Topology (Intel J4125 + 2.5GbE/1GbE + 4 Internal Bays)',
-      toolbarSub: 'Source: Teardown + Spec (official specs & geminilake architecture; * = inferred pending lspci / syno_slot_mapping / sysfs)  |  Hover or tap any node',
+      toolbarSub: 'Source: Teardown + Spec (official specs & geminilakenk architecture; * = inferred pending lspci / syno_slot_mapping / sysfs)  |  Hover or tap any node',
       exportBtn: 'Export PNG',
       exportName: 'synology-ds425plus-4bay-topology-en.png',
       canvasTitle: 'SYNOLOGY DS425+ HARDWARE & 4-BAY PCIe / SATA TOPOLOGY',
       canvasSub: 'Intel Celeron J4125 (Gemini Lake Refresh · 4C/4T · UHD 600 iGPU · 2.5GbE + 1GbE · No Expansion Unit)  |  Effective unidirectional BW (8b/10b for Gen1/2)',
-      socBanner: 'Intel Celeron J4125 SoC — geminilake Platform (6× External PCIe 2.0 Lanes + On-Die 2× Native SATA / UHD 600 iGPU / USB)',
+      socBanner: 'Intel Celeron J4125 SoC — geminilakenk Platform (6× External PCIe 2.0 Lanes + On-Die 2× Native SATA / UHD 600 iGPU / USB)',
       socSummary: '4C/4T @ 2.0–2.7 GHz | 10W TDP | RAM: 2GB Soldered DDR4 + 1× SODIMM (6GB official / 18GB community) | PCIe Budget: x1×4 + x2* = 6 / 6 Lanes*',
-      socExtLabel: 'External PCIe 2.0 Direct Lanes (6-Lane Platform Ceiling; Root Ports & Discrete SATA Width Inferred from geminilake*)',
+      socExtLabel: 'External PCIe 2.0 Direct Lanes (6-Lane Platform Ceiling; Root Ports & Discrete SATA Width Inferred from geminilakenk / Gemini Lake*)',
       socIntLabel: 'On-Die Integrated Bus (No External PCIe)',
       backplaneTitle: 'Internal 4-Bay Backplane (4× 3.5"/2.5" SATA III · Hot-Swap · Rated Seq Read/Write 278 / 281 MB/s · No Expansion Unit)',
       pins: {
@@ -525,7 +622,7 @@
       panel1Lines: [
         '• Official Spec Confirmed: Intel Celeron J4125 (4C/4T, UHD 600 iGPU), 2GB soldered + 1× SODIMM (6GB max), 4 internal bays, no expansion port, dual M.2 2280 NVMe',
         '• Key Upgrade Over DS423+: LAN 1 upgraded to onboard 2.5GbE (paired with 1× 1GbE); rated 278 / 281 MB/s sequential read/write breaks the 1GbE 125 MB/s cap',
-        '• 2025 Plus Characteristics: Retains geminilake iGPU in a fixed 4-bay chassis with no expansion unit support and 2025 Plus drive compatibility policy',
+        '• 2025 Plus Characteristics: Moves to geminilakenk (Linux 5.10); retains UHD 600 iGPU hardware but omits transcoding drivers by default (Plex/Emby/Jellyfin need extra drivers)',
         '• * Pending Live Verification: Exact 2.5GbE/1GbE NIC ICs (inferred RTL8125D / RTL8111H), discrete SATA IC/width & bay mapping await lspci / syno_slot_mapping / sysfs'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
@@ -546,10 +643,10 @@
       cmpHeaders: ['Attribute', 'DS425+ (This Model)', 'DS423+ (Predecessor)', 'DS925+ (Higher Tier)'],
       cmpRows: [
         ['SoC / iGPU', 'Intel J4125 · 4C/4T · UHD 600', 'Intel J4125 · 4C/4T · UHD 600', 'AMD V1500B · 4C/8T · Headless'],
-        ['PCIe Lanes', '6× PCIe 2.0 (6/6 Inferred*)', '6× PCIe 2.0 (6/6 Inferred*)', '16× PCIe 3.0 (12/16 Allocated)'],
+        ['PCIe Lanes', '6× PCIe 2.0 (6/6 Inferred*)', '6× PCIe 2.0 (6/6 Inferred*)', '16× PCIe 3.0 (8/16 Allocated)'],
         ['Memory', '2GB onboard + 1× SODIMM (6G)', '2GB onboard + 1× SODIMM (6G)', '2× ECC SODIMM (4GB std / 32GB)'],
         ['Bays / Exp', '4 Internal · Non-expandable', '4 Internal · Non-expandable', '4 Internal + 5 Exp (USB-C · DX525)'],
-        ['M.2 NVMe', '2× PCIe 2.0 x1* (Cache / Pool)', '2× PCIe 2.0 x1* (Cache / Pool)', '2× PCIe 3.0 x4 (Cache / Pool)'],
+        ['M.2 NVMe', '2× PCIe 2.0 x1* (Cache / Pool)', '2× PCIe 2.0 x1* (Cache / Pool)', '2× PCIe 3.0 x2 (Cache / Pool)'],
         ['Networking', '1× 2.5GbE + 1× 1GbE (No 10G)', '2× 1GbE (No 10GbE Slot)', '2× 2.5GbE (No 10GbE Slot)'],
         ['Trade-off', '2.5GbE + iGPU in fixed 4-bay', 'Dual 1GbE + iGPU fixed 4-bay', 'ECC + Dual 2.5G + DX525 exp']
       ],
@@ -558,7 +655,7 @@
         soc: {
           title: 'Intel Celeron J4125 SoC (Gemini Lake Refresh)',
           meta: {
-            bdf: 'DSM Platform: geminilake | 14nm Goldmont Plus | 4C/4T (2.0–2.7 GHz) | 10W TDP',
+            bdf: 'DSM Platform: geminilakenk (Linux 5.10) | 14nm Goldmont Plus | 4C/4T (2.0–2.7 GHz) | 10W TDP',
             cap: '6× External PCIe 2.0 Lanes + 2× Native SATA 6Gbps + Intel UHD 600 iGPU (No AVX)',
             sta: 'RAM: 2GB soldered + 1× SODIMM (6GB official / 18GB community) | Inferred: x1×4 + x2* = 6/6*',
             detail: 'Official specs confirm the J4125 SoC, memory layout, and iGPU. Because J4125 integrates only 2 native SATA 6Gbps ports, a discrete PCIe SATA controller drives the other 2 internal bays.'
@@ -630,8 +727,8 @@
           badge: '2× USB-A + UHD 600 iGPU',
           meta: {
             bdf: 'Intel UHD Graphics 600 (750 MHz) + xHCI USB 3.2 Gen 1 + Boot DOM', cap: 'Integrated iGPU + 1 Front / 1 Rear USB-A (5Gbps) + Dual 92mm Fans',
-            sta: 'Official specs confirm UHD 600 iGPU and 2× USB 3.2 Gen 1 ports', driver: 'i915 / xhci_hcd',
-            detail: 'Unlike the headless AMD V1500B DS925+, DS425+ retains the Intel UHD 600 iGPU for local media server hardware transcoding workloads such as Plex or Jellyfin.'
+            sta: 'Official specs confirm UHD 600 iGPU and 2× USB 3.2 Gen 1 ports', driver: 'xhci_hcd (i915 not preinstalled)',
+            warn: 'Although the Intel UHD 600 iGPU is present in silicon, DSM geminilakenk omits hardware transcoding drivers by default; Plex / Emby / Jellyfin require installing extra drivers (e.g., Transcode_for_x25).'
           }
         },
         hdd_1: {
@@ -1134,7 +1231,62 @@
     });
   }
 
+
+  const SOURCE_INFO = {"zh": {"badge": "拆解推算", "title": "数据来源：拆解推算", "desc": "依据群晖官方规格文档、平台/SoC 架构、公开拆解与社区硬件资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。", "refHeading": "参考资料（点击在新窗口打开）"}, "en": {"badge": "Teardown + Spec", "title": "Data Source: Teardown + Spec (Inferred)", "desc": "Compiled from official Synology specs, platform/SoC architecture, teardowns, and community hardware docs (* marks items pending live lspci, syno_slot_mapping & sysfs verification).", "refHeading": "References (opens in new tab)"}, "refs": [{"en": "Synology Official Docs — DS425+", "zh": "群晖官方文档与规格书 — DS425+", "url": "https://www.synology.com/en-global/support/download/DS425+#docs"}, {"en": "Synology Official KB — NAS CPU & Platform", "zh": "群晖官方 KB — NAS 处理器与平台架构", "url": "https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have"}, {"en": "Intel Official ARK — Celeron J4125 Specs", "zh": "Intel 官方 ARK — Celeron J4125 规格", "url": "https://www.intel.com/content/www/us/en/products/sku/197305/intel-celeron-processor-j4125-4m-cache-up-to-2-70-ghz/specifications.html"}, {"en": "Community Wiki (007revad) — Linux Kernel per Platform", "zh": "社区 Wiki (007revad) — 各平台 Linux 内核", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Linux-Kernel-in-each-platform-arch.md"}, {"en": "Community Wiki (007revad) — iGPU & Transcoding Notes", "zh": "社区 Wiki (007revad) — 核显与转码说明", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-with-a-GPU.md"}]};
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
   function syncToolbarUI() {
+    renderSourceBadge();
     const tr = t();
     document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
     document.title = tr.pageTitle;

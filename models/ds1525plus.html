@@ -221,6 +221,99 @@
   }
   .seo-footer a { color: var(--accent); text-decoration: none; }
   .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(390px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
 </style>
 </head>
 <body>
@@ -231,6 +324,10 @@
   </div>
   <div class="nav-models">
     <span class="nav-link active" aria-current="page">Synology DS1525+</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
   </div>
 </nav>
 
@@ -395,36 +492,36 @@
         },
         dev_10g: {
           bdf: '专用网络升级槽 (官方确认)', title: '10GbE Mini 扩展槽',
-          lines: ['PCIe Gen3 x2 专用接口', '适配 E10G22-T1-Mini', '芯片: AQC107 (atlantic)'],
+          lines: ['PCIe Gen3 x2 专用接口', '适配 E10G22-T1-Mini', '驱动: aqc107 / aqc113'],
           badge: '10GbE 满速 (~1.18 GB/s)',
           meta: {
             bdf: 'Dedicated Network Upgrade Slot (PCIe Gen3 x2)',
             cap: 'PCIe 3.0 x2 (~1.97 GB/s) · 官方规格确认',
-            sta: '选配 E10G22-T1-Mini (Aquantia AQC107, 10G RJ-45)',
-            driver: 'atlantic (选配模块)',
-            detail: 'DS1525+ 相对 DS925+ 的核心优势：保留万兆升级槽，官方实测顺序读/写最高 1,181 / 1,180 MB/s；仅支持群晖专用 Mini 模块，不支持标准全高/半高 PCIe 卡。'
+            sta: '选配 E10G22-T1-Mini (10G RJ-45)',
+            driver: 'atlantic (内置 aqc107 / aqc113 驱动与温控)',
+            detail: 'DS1525+ 相对 DS925+ 的核心优势：保留万兆升级槽，官方实测顺序读/写最高 1,181 / 1,180 MB/s；仅支持群晖专用 Mini 模块，DSM 内置 aqc107 与 aqc113 驱动及温控调速（第三方亦有 aqc113c 方案）。'
           }
         },
         dev_nvme1: {
           bdf: 'M.2 底部仓位 · 槽位 1', title: 'M.2 2280 NVMe #1',
-          lines: ['支持缓存 / NVMe 存储池', '平台推算: PCIe 3.0 x2', '免工具底部仓位'],
-          badge: '无 x1 瓶颈 (~1.8GB/s 级)',
+          lines: ['支持缓存 / NVMe 存储池', '规格: PCIe 3.0 x2', '免工具底部仓位'],
+          badge: 'PCIe 3.0 x2 (实测读 ~718MB/s)',
           meta: {
             bdf: 'M.2 2280 NVMe Slot #1 (官方规格确认槽位)',
-            cap: 'PCIe 3.0 x2 (~1.97 GB/s，社区资料标注；主板亦具备布线 x4 通道余量)',
-            sta: 'CPU 直出 PCIe 3.0 通道',
+            cap: 'PCIe 3.0 x2 (~1.97 GB/s 理论单向，社区 Wiki 资料)',
+            sta: 'CPU 直出通道（社区实测读取约 718 MB/s）',
             driver: 'nvme',
-            detail: '相比 DS1522+/DS923+ 的 PCIe 3.0 x1 限速，带宽至少翻倍；支持 SSD 读写缓存及原生 M.2 存储池（需待实机 lspci 确认最终协商宽度为 x2 或 x4）。'
+            detail: '相比 DS923+ 的 PCIe 3.0 x1 限速，通道宽度翻倍；支持 SSD 读写缓存及原生 M.2 存储池（待实机 lspci 确认精确 BDF）。'
           }
         },
         dev_nvme2: {
           bdf: 'M.2 底部仓位 · 槽位 2', title: 'M.2 2280 NVMe #2',
-          lines: ['支持缓存 / NVMe 存储池', '平台推算: PCIe 3.0 x2', '免工具底部仓位'],
-          badge: '无 x1 瓶颈 (~1.8GB/s 级)',
+          lines: ['支持缓存 / NVMe 存储池', '规格: PCIe 3.0 x2', '免工具底部仓位'],
+          badge: 'PCIe 3.0 x2 (实测读 ~718MB/s)',
           meta: {
             bdf: 'M.2 2280 NVMe Slot #2 (官方规格确认槽位)',
-            cap: 'PCIe 3.0 x2 (~1.97 GB/s，社区资料标注；主板亦具备布线 x4 通道余量)',
-            sta: 'CPU 直出 PCIe 3.0 通道',
+            cap: 'PCIe 3.0 x2 (~1.97 GB/s 理论单向，社区 Wiki 资料)',
+            sta: 'CPU 直出通道（社区实测读取约 718 MB/s）',
             driver: 'nvme',
             detail: '配合 E10G22-T1-Mini 万兆模块可轻松跑满 10GbE 读写，适合容器、虚拟机与热数据池。'
           }
@@ -627,36 +724,36 @@
         },
         dev_10g: {
           bdf: 'Network Upgrade Slot (Official)', title: '10GbE Mini Slot',
-          lines: ['Proprietary PCIe Gen3 x2', 'Fits E10G22-T1-Mini', 'IC: AQC107 (atlantic)'],
+          lines: ['Proprietary PCIe Gen3 x2', 'Fits E10G22-T1-Mini', 'Drivers: aqc107 / aqc113'],
           badge: 'Full 10GbE (~1.18 GB/s)',
           meta: {
             bdf: 'Dedicated Network Upgrade Slot (PCIe Gen3 x2)',
             cap: 'PCIe 3.0 x2 (~1.97 GB/s) · Official Spec',
-            sta: 'Optional E10G22-T1-Mini (Aquantia AQC107, 10G RJ-45)',
-            driver: 'atlantic (optional module)',
-            detail: 'Key advantage over DS925+: retains the 10GbE mini-slot for up to 1,181 / 1,180 MB/s sequential throughput. Accepts Synology mini modules only.'
+            sta: 'Optional E10G22-T1-Mini (10G RJ-45)',
+            driver: 'atlantic (built-in aqc107 / aqc113 + thermal ctrl)',
+            detail: 'Key advantage over DS925+: retains the 10GbE mini-slot for up to 1,181 / 1,180 MB/s sequential throughput. Accepts Synology mini modules only; DSM includes aqc107/aqc113 drivers and thermal control (3rd-party aqc113c cards exist).'
           }
         },
         dev_nvme1: {
           bdf: 'Bottom M.2 Bay · Slot 1', title: 'M.2 2280 NVMe #1',
-          lines: ['Cache / Storage Pool', 'Inferred: PCIe 3.0 x2', 'Tool-less Bottom Bay'],
-          badge: 'Uncapped vs x1 (~1.8 GB/s)',
+          lines: ['Cache / Storage Pool', 'Spec: PCIe 3.0 x2', 'Tool-less Bottom Bay'],
+          badge: 'PCIe 3.0 x2 (~718 MB/s Tested)',
           meta: {
             bdf: 'M.2 2280 NVMe Slot #1 (Official Slot)',
-            cap: 'PCIe 3.0 x2 (~1.97 GB/s per community specs; V1500B also has lane headroom for x4)',
-            sta: 'Direct CPU PCIe 3.0 Lanes',
+            cap: 'PCIe 3.0 x2 (~1.97 GB/s theoretical, per community Wiki)',
+            sta: 'Direct CPU Lanes (~718 MB/s community community read)',
             driver: 'nvme',
-            detail: 'At least 2× the bandwidth of DS1522+/DS923+\'s Gen3 x1 slots; supports both SSD cache and native NVMe storage pools (exact x2 vs x4 width pending raw lspci).'
+            detail: 'Widens DS923+\'s Gen3 x1 link to Gen3 x2; supports both SSD cache and native NVMe storage pools (exact BDF pending live lspci).'
           }
         },
         dev_nvme2: {
           bdf: 'Bottom M.2 Bay · Slot 2', title: 'M.2 2280 NVMe #2',
-          lines: ['Cache / Storage Pool', 'Inferred: PCIe 3.0 x2', 'Tool-less Bottom Bay'],
-          badge: 'Uncapped vs x1 (~1.8 GB/s)',
+          lines: ['Cache / Storage Pool', 'Spec: PCIe 3.0 x2', 'Tool-less Bottom Bay'],
+          badge: 'PCIe 3.0 x2 (~718 MB/s Tested)',
           meta: {
             bdf: 'M.2 2280 NVMe Slot #2 (Official Slot)',
-            cap: 'PCIe 3.0 x2 (~1.97 GB/s per community specs; V1500B also has lane headroom for x4)',
-            sta: 'Direct CPU PCIe 3.0 Lanes',
+            cap: 'PCIe 3.0 x2 (~1.97 GB/s theoretical, per community Wiki)',
+            sta: 'Direct CPU Lanes (~718 MB/s community community read)',
             driver: 'nvme',
             detail: 'Paired with E10G22-T1-Mini 10GbE, dual M.2 NVMe pools can fully saturate 10GbE for VMs, containers, and active scratch workloads.'
           }
@@ -1307,7 +1404,62 @@
     });
   }
 
+
+  const SOURCE_INFO = {"zh": {"badge": "拆解推算", "title": "数据来源：拆解推算", "desc": "依据群晖官方规格文档、平台/SoC 架构、公开拆解与社区硬件资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。", "refHeading": "参考资料（点击在新窗口打开）"}, "en": {"badge": "Teardown + Spec", "title": "Data Source: Teardown + Spec (Inferred)", "desc": "Compiled from official Synology specs, platform/SoC architecture, teardowns, and community hardware docs (* marks items pending live lspci, syno_slot_mapping & sysfs verification).", "refHeading": "References (opens in new tab)"}, "refs": [{"en": "Synology Official Docs — DS1525+", "zh": "群晖官方文档与规格书 — DS1525+", "url": "https://www.synology.com/en-global/support/download/DS1525+#docs"}, {"en": "Synology Official KB — NAS CPU & Platform", "zh": "群晖官方 KB — NAS 处理器与平台架构", "url": "https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have"}, {"en": "Community Wiki (007revad) — NVMe Speed & PCIe Width", "zh": "社区 Wiki (007revad) — NVMe 实测速率与通道宽", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/NVMe-speed.md"}, {"en": "Community Wiki (007revad) — PCIe Slot Summary", "zh": "社区 Wiki (007revad) — PCIe 扩展槽汇总", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-with-PCIe-slots.md"}, {"en": "Community Wiki (007revad) — E10G22-T1-Mini & Drivers", "zh": "社区 Wiki (007revad) — E10G22-T1-Mini 与驱动整理", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-that-support-E10G22%E2%80%90T1%E2%80%90Mini.md"}]};
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
   function syncToolbarUI() {
+    renderSourceBadge();
     const tr = t();
     document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
     document.title = tr.pageTitle;

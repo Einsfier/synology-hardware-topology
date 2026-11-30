@@ -221,6 +221,99 @@
   }
   .seo-footer a { color: var(--accent); text-decoration: none; }
   .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(390px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
 </style>
 </head>
 <body>
@@ -231,6 +324,10 @@
   </div>
   <div class="nav-models">
     <span class="nav-link active" aria-current="page">Synology DS925+</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
   </div>
 </nav>
 
@@ -329,15 +426,15 @@
       canvasTitle: 'SYNOLOGY DS925+ 硬件架构与 9 盘位扩展拓扑图',
       canvasSub: 'AMD Ryzen Embedded V1500B (4C/8T · 2.2GHz · 16× PCIe 3.0 Lanes) ｜ 取消万兆扩展槽，改双 2.5GbE + USB-C 专用扩展口 (DX525)',
       socBanner: 'AMD Ryzen Embedded V1500B SoC — V1000nk 平台（16× 外置 PCIe 3.0 通道 + 2× 片内虚拟总线）',
-      socSummary: '内存：2× DDR4 ECC SODIMM (标配4GB/最高32GB) ｜ 无核显 ｜ 主板 RDJ42L2 取消 PCIe 万兆扩展槽，仅使用约 12 / 16 条外置通道',
+      socSummary: '内存：2× DDR4 ECC SODIMM (标配4GB/最高32GB) ｜ 无核显 ｜ 主板 RDJ42L2 取消 PCIe 万兆扩展槽，仅使用约 8 / 16 条外置通道',
       socExtLabel: '外置 PCIe 3.0 直出通道（仅连线，无独立桥芯片；双 2.5GbE 无需 Switch 芯片直接直连）',
       socIntLabel: '片内 Infinity Fabric 虚拟总线',
       backplaneTitle: '内置 4 盘位硬盘背板（4× 3.5"/2.5" SATA III · 官方实测顺序读/写 522 / 565 MB/s）',
       dxTitle: '可扩展外置盘柜：Synology DX525（USB-C 物理接口专用扩展单元 · 5 盘位，总计 9 盘）',
       expPort: 'USB-C 扩展',
       pins: {
-        p_nvme1: 'PCIe 3.0 x4 (子卡)',
-        p_nvme2: 'PCIe 3.0 x4 (子卡)',
+        p_nvme1: 'PCIe 3.0 x2 (子卡)',
+        p_nvme2: 'PCIe 3.0 x2 (子卡)',
         p_lan1:  'PCIe 3.0 x1 直连',
         p_lan2:  'PCIe 3.0 x1 直连',
         p_sata:  'PCIe 3.0 x2 通道',
@@ -345,8 +442,8 @@
         p_busA:  '片内 Bus A (USB)'
       },
       linkSpecs: {
-        l_nvme1: { bw: '3.94 GB/s',  spec: 'PCIe 3.0 x4 · 8GT/s' },
-        l_nvme2: { bw: '3.94 GB/s',  spec: 'PCIe 3.0 x4 · 8GT/s' },
+        l_nvme1: { bw: '1.97 GB/s',  spec: 'PCIe 3.0 x2 · 8GT/s' },
+        l_nvme2: { bw: '1.97 GB/s',  spec: 'PCIe 3.0 x2 · 8GT/s' },
         l_lan1:  { bw: '500 MB/s',   spec: 'PCIe 2.1 x1 · 5GT/s' },
         l_lan2:  { bw: '500 MB/s',   spec: 'PCIe 2.1 x1 · 5GT/s' },
         l_sata:  { bw: '1.97 GB/s',  spec: 'PCIe 3.0 x2 · 8GT/s' },
@@ -365,7 +462,6 @@
       ],
       panel2Title: '链路图例与关键瓶颈分析',
       legend: [
-        'PCIe 3.0 x4 (~3.94 GB/s)',
         'PCIe 3.0 x2 (~1.97 GB/s)',
         'PCIe 2.1 x1 (500 MB/s)',
         'SATA III 6Gbps (600 MB/s)',
@@ -375,7 +471,7 @@
       notes: [
         { title: '1. 网络上限瓶颈 · 无 10GbE 扩展槽', text: '双 2.5GbE 聚合上限 ~5 Gbps (~625 MB/s)，无法发挥双 M.2 NVMe 全部吞吐。' },
         { title: '2. 强瓶颈 · DX525 外置 5 盘共享链路', text: 'USB-C 扩展口实为专用封装（社区观测为 eSATA+UART），5 盘并发受限于单路上行。' },
-        { title: '3. M.2 带宽解禁 · 不再受限于 Gen3 x1', text: 'V1500B 充裕的 16 通道让双 M.2 摆脱 DS923+ 的 x1 瓶颈，适合本地容器与虚拟化。' }
+        { title: '3. M.2 升级 PCIe 3.0 x2 · 高于 2.5GbE 上限', text: '理论单槽 ~1.97 GB/s（社区实测读约 670 MB/s），较 DS923+ 放宽至 x2，适合容器与虚拟化。' }
       ],
       ttKeys: { cap: '硬件规格', sta: '链路状态', driver: '驱动/芯片', note: '架构说明' },
       nodes: {
@@ -384,27 +480,27 @@
           meta: {
             bdf: 'Platform: V1000nk ｜ PCB: RDJ42L2',
             cap: '4C/8T @ 2.2GHz · 16W TDP · 16× PCIe 3.0 Lanes',
-            sta: '已分配约 12 Lanes（4+4+1+1+2），取消 10GbE 槽后仍有余量',
+            sta: '已分配约 8 Lanes（2+2+1+1+2），取消 10GbE 槽后仍有 8 条余量',
             detail: '相比 DS923+ 的 R1600 (2C/4T, 8 Lanes)，V1500B 多核算力与 PCIe 通道数均翻倍，无需 PCIe Switch 芯片即可直挂双 2.5GbE。'
           }
         },
         dev_nvme1: {
           bdf: 'M.2 子卡 · 槽位 1', title: 'M.2 2280 NVMe #1',
-          lines: ['支持缓存 / 存储池', '拆解确认: PCIe 3.0 x4', '免工具底部仓位'],
-          badge: '无 x1 瓶颈 (上限 ~3.5GB/s)',
+          lines: ['支持缓存 / 存储池', '规格: PCIe 3.0 x2', '免工具底部仓位'],
+          badge: 'PCIe 3.0 x2 (实测读 ~670MB/s)',
           meta: {
-            bdf: 'M.2 Daughterboard Slot #1', cap: 'PCIe 3.0 x4 (拆解标注; 部分资料称 x2)',
-            sta: 'CPU 直出通道 (~3.94 GB/s)', driver: 'nvme',
-            detail: '挂载于机身底部的独立子卡（与 USB-C 扩展口同板），彻底摆脱 DS923+ 的 PCIe 3.0 x1 限速。'
+            bdf: 'M.2 Daughterboard Slot #1', cap: 'PCIe 3.0 x2 (~1.97 GB/s 理论单向)',
+            sta: 'CPU 直出通道（社区实测读取约 670 MB/s）', driver: 'nvme',
+            detail: '挂载于机身底部的独立子卡（与 USB-C 扩展口同板），较 DS923+ 的 PCIe 3.0 x1 提升至 x2 通道。'
           }
         },
         dev_nvme2: {
           bdf: 'M.2 子卡 · 槽位 2', title: 'M.2 2280 NVMe #2',
-          lines: ['支持缓存 / 存储池', '拆解确认: PCIe 3.0 x4', '免工具底部仓位'],
-          badge: '无 x1 瓶颈 (上限 ~3.5GB/s)',
+          lines: ['支持缓存 / 存储池', '规格: PCIe 3.0 x2', '免工具底部仓位'],
+          badge: 'PCIe 3.0 x2 (实测读 ~670MB/s)',
           meta: {
-            bdf: 'M.2 Daughterboard Slot #2', cap: 'PCIe 3.0 x4 (拆解标注; 部分资料称 x2)',
-            sta: 'CPU 直出通道 (~3.94 GB/s)', driver: 'nvme',
+            bdf: 'M.2 Daughterboard Slot #2', cap: 'PCIe 3.0 x2 (~1.97 GB/s 理论单向)',
+            sta: 'CPU 直出通道（社区实测读取约 670 MB/s）', driver: 'nvme',
             detail: '双 M.2 可组成高速全闪存储池供 Docker / VMM 使用，但对外传输受限于双 2.5GbE 网络上限。'
           }
         },
@@ -508,15 +604,15 @@
       canvasTitle: 'SYNOLOGY DS925+ HARDWARE & 9-BAY EXPANSION TOPOLOGY',
       canvasSub: 'AMD Ryzen Embedded V1500B (4C/8T · 2.2GHz · 16× PCIe 3.0 Lanes)  |  No 10GbE Slot · Dual 2.5GbE + Proprietary USB-C Expansion (DX525)',
       socBanner: 'AMD Ryzen Embedded V1500B SoC — V1000nk Platform (16× External PCIe 3.0 Lanes + 2× On-Die Virtual x16 Links)',
-      socSummary: 'RAM: 2× DDR4 ECC SODIMM (4GB std / 32GB max) | Headless | RDJ42L2 drops 10GbE slot; ~12 / 16 external PCIe lanes used',
+      socSummary: 'RAM: 2× DDR4 ECC SODIMM (4GB std / 32GB max) | Headless | RDJ42L2 drops 10GbE slot; ~8 / 16 external PCIe lanes used',
       socExtLabel: 'External PCIe 3.0 Direct Lanes (No External Bridge; Dual 2.5GbE Direct-Attached Without Switch)',
       socIntLabel: 'On-Die Infinity Fabric Virtual Bus',
       backplaneTitle: 'Internal 4-Bay Backplane (4× 3.5"/2.5" SATA III · Rated Seq Read/Write 522 / 565 MB/s)',
       dxTitle: 'Expandable Enclosure: Synology DX525 (Proprietary USB-C 5-Bay Expansion Unit · 9 Bays Total)',
       expPort: 'USB-C Exp',
       pins: {
-        p_nvme1: 'PCIe 3.0 x4 (Card)',
-        p_nvme2: 'PCIe 3.0 x4 (Card)',
+        p_nvme1: 'PCIe 3.0 x2 (Card)',
+        p_nvme2: 'PCIe 3.0 x2 (Card)',
         p_lan1:  'PCIe 3.0 x1 Direct',
         p_lan2:  'PCIe 3.0 x1 Direct',
         p_sata:  'PCIe 3.0 x2 Link',
@@ -524,8 +620,8 @@
         p_busA:  'On-Die Bus A (USB)'
       },
       linkSpecs: {
-        l_nvme1: { bw: '3.94 GB/s',  spec: 'PCIe 3.0 x4 · 8GT/s' },
-        l_nvme2: { bw: '3.94 GB/s',  spec: 'PCIe 3.0 x4 · 8GT/s' },
+        l_nvme1: { bw: '1.97 GB/s',  spec: 'PCIe 3.0 x2 · 8GT/s' },
+        l_nvme2: { bw: '1.97 GB/s',  spec: 'PCIe 3.0 x2 · 8GT/s' },
         l_lan1:  { bw: '500 MB/s',   spec: 'PCIe 2.1 x1 · 5GT/s' },
         l_lan2:  { bw: '500 MB/s',   spec: 'PCIe 2.1 x1 · 5GT/s' },
         l_sata:  { bw: '1.97 GB/s',  spec: 'PCIe 3.0 x2 · 8GT/s' },
@@ -544,7 +640,6 @@
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
       legend: [
-        'PCIe 3.0 x4 (~3.94 GB/s)',
         'PCIe 3.0 x2 (~1.97 GB/s)',
         'PCIe 2.1 x1 (500 MB/s)',
         'SATA III 6Gbps (600 MB/s)',
@@ -554,7 +649,7 @@
       notes: [
         { title: '1. Network Ceiling · No 10GbE Upgrade Slot', text: 'Dual 2.5GbE tops out at ~5 Gbps (~625 MB/s), capping NVMe pool transfers.' },
         { title: '2. Severe · DX525 5-Bay Shared Expansion Link', text: 'Proprietary USB-C (observed as eSATA+UART) shares one uplink across 5 bays.' },
-        { title: '3. M.2 Uncorked · Freed From Gen3 x1 Limit', text: 'V1500B\'s 16 lanes give M.2 slots full bandwidth for local VMs & containers.' }
+        { title: '3. M.2 Upgraded to PCIe 3.0 x2 · Above 2.5GbE Cap', text: '~1.97 GB/s theoretical/slot (~670 MB/s community hdparm); widens DS923+ x1 for local VMs.' }
       ],
       ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Driver / IC', note: 'Notes' },
       nodes: {
@@ -563,27 +658,27 @@
           meta: {
             bdf: 'Platform: V1000nk  |  Motherboard: RDJ42L2',
             cap: '4C/8T @ 2.2GHz · 16W TDP · 16× PCIe 3.0 Lanes',
-            sta: '~12 / 16 external lanes allocated (4+4+1+1+2); 4 lanes unused',
+            sta: '~8 / 16 external lanes allocated (2+2+1+1+2); 8 lanes unused',
             detail: 'Doubles core count and PCIe lanes over DS923+\'s R1600 (2C/4T, 8 lanes), allowing direct-attached 2.5GbE NICs without a PCIe switch.'
           }
         },
         dev_nvme1: {
           bdf: 'M.2 Daughterboard · Slot 1', title: 'M.2 2280 NVMe #1',
-          lines: ['Cache / Storage Pool', 'Teardown: PCIe 3.0 x4', 'Tool-less Bottom Bay'],
-          badge: 'Uncapped (~3.5 GB/s Max)',
+          lines: ['Cache / Storage Pool', 'Spec: PCIe 3.0 x2', 'Tool-less Bottom Bay'],
+          badge: 'PCIe 3.0 x2 (~670 MB/s Tested)',
           meta: {
-            bdf: 'M.2 Daughterboard Slot #1', cap: 'PCIe 3.0 x4 (per teardown; some specs list x2)',
-            sta: 'Direct CPU Lanes (~3.94 GB/s)', driver: 'nvme',
-            detail: 'Mounted on a shared bottom daughterboard with the USB-C expansion port, eliminating DS923+\'s PCIe 3.0 x1 bottleneck.'
+            bdf: 'M.2 Daughterboard Slot #1', cap: 'PCIe 3.0 x2 (~1.97 GB/s theoretical)',
+            sta: 'Direct CPU Lanes (~670 MB/s community community read)', driver: 'nvme',
+            detail: 'Mounted on a shared bottom daughterboard with the USB-C expansion port, widening DS923+\'s PCIe 3.0 x1 link to x2.'
           }
         },
         dev_nvme2: {
           bdf: 'M.2 Daughterboard · Slot 2', title: 'M.2 2280 NVMe #2',
-          lines: ['Cache / Storage Pool', 'Teardown: PCIe 3.0 x4', 'Tool-less Bottom Bay'],
-          badge: 'Uncapped (~3.5 GB/s Max)',
+          lines: ['Cache / Storage Pool', 'Spec: PCIe 3.0 x2', 'Tool-less Bottom Bay'],
+          badge: 'PCIe 3.0 x2 (~670 MB/s Tested)',
           meta: {
-            bdf: 'M.2 Daughterboard Slot #2', cap: 'PCIe 3.0 x4 (per teardown; some specs list x2)',
-            sta: 'Direct CPU Lanes (~3.94 GB/s)', driver: 'nvme',
+            bdf: 'M.2 Daughterboard Slot #2', cap: 'PCIe 3.0 x2 (~1.97 GB/s theoretical)',
+            sta: 'Direct CPU Lanes (~670 MB/s community community read)', driver: 'nvme',
             detail: 'Ideal for local Docker/VMM storage pools; external SMB throughput remains bounded by dual 2.5GbE.'
           }
         },
@@ -661,8 +756,8 @@
   };
 
   const socPins = {
-    p_nvme1: { x: 135,  y: 186, color: COLORS.pcie3x4 },
-    p_nvme2: { x: 345,  y: 186, color: COLORS.pcie3x4 },
+    p_nvme1: { x: 135,  y: 186, color: COLORS.pcie3x2 },
+    p_nvme2: { x: 345,  y: 186, color: COLORS.pcie3x2 },
     p_lan1:  { x: 555,  y: 186, color: COLORS.pcie2x1 },
     p_lan2:  { x: 755,  y: 186, color: COLORS.pcie2x1 },
     p_sata:  { x: 1078, y: 186, color: COLORS.pcie3x2 },
@@ -672,8 +767,8 @@
 
   const nodes = [
     { id: 'soc',          x: 40,   y: 74,  w: 1600, h: 112, type: 'soc' },
-    { id: 'dev_nvme1',    x: 40,   y: 304, w: 190,  h: 140, type: 'chip', color: COLORS.pcie3x4, badgeLevel: 'ok' },
-    { id: 'dev_nvme2',    x: 250,  y: 304, w: 190,  h: 140, type: 'chip', color: COLORS.pcie3x4, badgeLevel: 'ok' },
+    { id: 'dev_nvme1',    x: 40,   y: 304, w: 190,  h: 140, type: 'chip', color: COLORS.pcie3x2, badgeLevel: 'ok' },
+    { id: 'dev_nvme2',    x: 250,  y: 304, w: 190,  h: 140, type: 'chip', color: COLORS.pcie3x2, badgeLevel: 'ok' },
     { id: 'dev_lan1',     x: 465,  y: 304, w: 180,  h: 140, type: 'chip', color: COLORS.pcie2x1, badgeLevel: 'warn' },
     { id: 'dev_lan2',     x: 665,  y: 304, w: 180,  h: 140, type: 'chip', color: COLORS.pcie2x1, badgeLevel: 'warn' },
     { id: 'dev_sata',     x: 960,  y: 304, w: 236,  h: 140, type: 'chip', color: COLORS.pcie3x2, badgeLevel: 'ok' },
@@ -692,8 +787,8 @@
   ];
 
   const links = [
-    { id: 'l_nvme1', specKey: 'l_nvme1', from: 'soc', pin: 'p_nvme1', to: 'dev_nvme1',    color: COLORS.pcie3x4,  width: 4.5 },
-    { id: 'l_nvme2', specKey: 'l_nvme2', from: 'soc', pin: 'p_nvme2', to: 'dev_nvme2',    color: COLORS.pcie3x4,  width: 4.5 },
+    { id: 'l_nvme1', specKey: 'l_nvme1', from: 'soc', pin: 'p_nvme1', to: 'dev_nvme1',    color: COLORS.pcie3x2,  width: 4 },
+    { id: 'l_nvme2', specKey: 'l_nvme2', from: 'soc', pin: 'p_nvme2', to: 'dev_nvme2',    color: COLORS.pcie3x2,  width: 4 },
     { id: 'l_lan1',  specKey: 'l_lan1',  from: 'soc', pin: 'p_lan1',  to: 'dev_lan1',     color: COLORS.pcie2x1,  width: 3 },
     { id: 'l_lan2',  specKey: 'l_lan2',  from: 'soc', pin: 'p_lan2',  to: 'dev_lan2',     color: COLORS.pcie2x1,  width: 3 },
     { id: 'l_sata',  specKey: 'l_sata',  from: 'soc', pin: 'p_sata',  to: 'dev_sata',     color: COLORS.pcie3x2,  width: 4 },
@@ -1103,12 +1198,11 @@
     ctx.fillText(tr.panel2Title, 56, 726, 464);
 
     const legendMeta = [
-      { color: COLORS.pcie3x4,  x: 56,  y: 754, maxW: 195 },
-      { color: COLORS.pcie3x2,  x: 288, y: 754, maxW: 205 },
-      { color: COLORS.pcie2x1,  x: 56,  y: 778, maxW: 195 },
-      { color: COLORS.sata,     x: 288, y: 778, maxW: 205 },
-      { color: COLORS.esata,    x: 56,  y: 802, maxW: 195 },
-      { color: COLORS.internal, x: 288, y: 802, maxW: 205, dashed: true }
+      { color: COLORS.pcie3x2,  x: 56,  y: 754, maxW: 195 },
+      { color: COLORS.pcie2x1,  x: 288, y: 754, maxW: 205 },
+      { color: COLORS.sata,     x: 56,  y: 778, maxW: 195 },
+      { color: COLORS.esata,    x: 288, y: 778, maxW: 205 },
+      { color: COLORS.internal, x: 56,  y: 802, maxW: 240, dashed: true }
     ];
 
     ctx.font = '600 11px "Segoe UI", "PingFang SC", sans-serif';
@@ -1146,7 +1240,62 @@
     });
   }
 
+
+  const SOURCE_INFO = {"zh": {"badge": "拆解推算", "title": "数据来源：拆解推算", "desc": "依据群晖官方规格文档、平台/SoC 架构、公开拆解与社区硬件资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。", "refHeading": "参考资料（点击在新窗口打开）"}, "en": {"badge": "Teardown + Spec", "title": "Data Source: Teardown + Spec (Inferred)", "desc": "Compiled from official Synology specs, platform/SoC architecture, teardowns, and community hardware docs (* marks items pending live lspci, syno_slot_mapping & sysfs verification).", "refHeading": "References (opens in new tab)"}, "refs": [{"en": "Synology Official Docs — DS925+", "zh": "群晖官方文档与规格书 — DS925+", "url": "https://www.synology.com/en-global/support/download/DS925+#docs"}, {"en": "Synology Official KB — NAS CPU & Platform", "zh": "群晖官方 KB — NAS 处理器与平台架构", "url": "https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have"}, {"en": "Community Wiki (007revad) — NVMe Speed & PCIe Width", "zh": "社区 Wiki (007revad) — NVMe 实测速率与通道宽", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/NVMe-speed.md"}, {"en": "Community Wiki (007revad) — CPU & Platform", "zh": "社区 Wiki (007revad) — CPU 与平台整理", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/CPU-information.md"}]};
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
   function syncToolbarUI() {
+    renderSourceBadge();
     const tr = t();
     document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
     document.title = tr.pageTitle;

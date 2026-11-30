@@ -221,6 +221,99 @@
   }
   .seo-footer a { color: var(--accent); text-decoration: none; }
   .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(390px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
 </style>
 </head>
 <body>
@@ -231,6 +324,10 @@
   </div>
   <div class="nav-models">
     <span class="nav-link active" aria-current="page">Synology DS723+</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
   </div>
 </nav>
 
@@ -329,14 +426,14 @@
       canvasTitle: 'SYNOLOGY DS723+ 硬件互联与 7 盘位扩展拓扑图',
       canvasSub: 'AMD Ryzen Embedded R1600 (Raven2) ｜ 2× 内置 3.5"/2.5" SATA + 5× 外置 DX517 = 7 盘位 ｜ 有效单向带宽按 PCIe 1.x/2.x (8b/10b)、3.0 (128b/130b) 计算',
       socBanner: 'AMD Ryzen Embedded R1600 SoC — r1000 平台（8× 外置 PCIe 3.0 通道 + 2× 片内虚拟总线）',
-      socSummary: '内存：2× DDR4 ECC SODIMM (标配2GB/最高32GB) ｜ 无核显 ｜ 2C/4T @ 2.6–3.1GHz (12–25W TDP) ｜ PCIe 通道预算：x4* + x1×4 = 8 / 8 Lanes*',
-      socExtLabel: '外置 PCIe 3.0 直出通道（同 r1000 平台拓扑推算，无独立桥芯片）',
+      socSummary: '内存：2× DDR4 ECC SODIMM (标配2GB/最高32GB) ｜ 无核显 ｜ 2C/4T @ 2.6–3.1GHz (12–25W TDP) ｜ PCIe 通道预算：x2(10GbE槽) + x1×4* = 6 / 8 Lanes*',
+      socExtLabel: '外置 PCIe 3.0 直出通道（据社区 Wiki 与 r1000 平台拓扑推算，无独立桥芯片）',
       socIntLabel: '片内 Infinity Fabric 虚拟总线',
       backplaneTitle: '内置 2 盘位硬盘背板（2× 3.5"/2.5" SATA III · 热插拔 · 推算由 FCH 原生直连*）',
       dxTitle: '可扩展外置盘柜：Synology DX517（eSATA 5 盘位扩展单元 · 与主机合计 7 盘位）',
       esataPort: 'eSATA 口',
       pins: {
-        p_10g:   'PCIe 3.0 x4* (10GbE槽)',
+        p_10g:   'PCIe 3.0 x2 (10GbE槽)',
         p_nvme1: 'PCIe 3.0 x1* (M.2 #1)',
         p_nvme2: 'PCIe 3.0 x1* (M.2 #2)',
         p_sw:    'PCIe 3.0 x1* (Switch)',
@@ -386,43 +483,43 @@
         soc: {
           title: 'AMD Ryzen Embedded R1600 SoC (Raven2, Family 17h)',
           meta: {
-            bdf: 'DSM 平台: r1000 ｜ 官方规格确认，通道分配按同平台推算',
+            bdf: 'DSM 平台: r1000 ｜ 官方规格 + 社区 Wiki 参考，部分通道按同平台推算',
             cap: '2C/4T @ 2.6–3.1GHz · 12–25W TDP · 8× PCIe 3.0 Lanes · 无核显',
-            sta: '内存 2× DDR4 ECC SODIMM (标配 2GB / 最高 32GB) ｜ 8 / 8 通道满配*',
-            detail: 'R1600 提供 8 条外置 PCIe 3.0 通道（同 r1000 平台组态为 x4 + x1×4）及 2 条片内虚拟总线；与 DS923+ 同芯但标配内存为 2GB。'
+            sta: '内存 2× DDR4 ECC SODIMM (标配 2GB / 最高 32GB) ｜ 6 / 8 通道已分配*',
+            detail: 'R1600 提供 8 条外置 PCIe 3.0 通道及 2 条片内虚拟总线；据社区 Wiki 整理 10GbE Mini 槽为 Gen3 x2、双 M.2 为 Gen3 x1（x2 + x1×4* = 6/8），标配内存 2GB。'
           }
         },
         dev_10g: {
-          bdf: '专用网络升级槽 (可选装)', title: 'Aquantia AQC107 (选配)',
-          lines: ['E10G22-T1-Mini 万兆模块', '官方标称: PCIe 3.0 x2 槽', '驱动: atlantic'],
-          badge: '协商 3.0 x2 (10G满速无瓶颈)',
+          bdf: '专用网络升级槽 (可选装)', title: '10GbE Mini 扩展槽 (选配)',
+          lines: ['E10G22-T1-Mini 万兆模块', '规格: PCIe 3.0 x2 槽', '驱动: aqc107 / aqc113'],
+          badge: 'PCIe 3.0 x2 (10G满速无瓶颈)',
           meta: {
-            bdf: '专用网络升级槽 (Root Port 推算 3.0 x4* / 槽位规格 3.0 x2)',
-            cap: '支持 Synology E10G22-T1-Mini (AQC107 最高 3.0 x2)',
-            sta: 'PCIe 3.0 x2 (8GT/s, ~1.97 GB/s)', driver: 'atlantic',
-            detail: '专用短槽仅兼容 Synology 网络升级模块，不可插标准 PCIe 卡；~1.97 GB/s 带宽足以跑满 10GbE 全双工（1.25 GB/s）。'
+            bdf: '专用网络升级槽 (PCIe Gen3 x2 槽)',
+            cap: 'Gen3 x2 专用槽 (~1.97 GB/s) ｜ 仅适配 E10G22-T1-Mini',
+            sta: 'PCIe 3.0 x2 (8GT/s, ~1.97 GB/s)', driver: 'atlantic (内置 aqc107 / aqc113 驱动与温控)',
+            detail: '专用短槽仅兼容 Synology E10G22-T1-Mini 模块，~1.97 GB/s 足以跑满 10GbE 全双工（1.25 GB/s）；DSM 内置 aqc107 与 aqc113 驱动及温控调速（第三方亦有 aqc113c 方案）。'
           }
         },
         dev_nvme1: {
           bdf: 'M.2 底部仓 · 槽位 1', title: 'M.2 2280 NVMe #1',
           lines: ['免工具底部仓位', '驱动: nvme', '支持缓存 / 存储池'],
-          badge: '⚠ 瓶颈: 仅分配 PCIe 3.0 x1*',
+          badge: '⚠ 瓶颈: 仅分配 PCIe 3.0 x1',
           meta: {
-            bdf: 'M.2 Bottom Bay Slot 1 (通道宽度按 r1000 平台与实测推算)',
-            cap: '槽位连线 PCIe 3.0 x1*',
-            sta: 'PCIe 3.0 x1 (8GT/s, ~985 MB/s)', driver: 'nvme',
-            warn: '受限于 R1600 外置 8 通道预算，M.2 槽位仅分配 1 条 PCIe 3.0 通道，单盘顺序读写实测上限约 900 MB/s。'
+            bdf: 'M.2 Bottom Bay Slot 1 (社区 Wiki 整理为 PCIe 3.0 x1)',
+            cap: '槽位连线 PCIe 3.0 x1 (~985 MB/s)',
+            sta: 'PCIe 3.0 x1 (8GT/s，社区实测读 ~730 MB/s)', driver: 'nvme',
+            warn: 'M.2 槽位仅分配 1 条 PCIe 3.0 通道，单盘顺序读写实测上限约 730–900 MB/s。'
           }
         },
         dev_nvme2: {
           bdf: 'M.2 底部仓 · 槽位 2', title: 'M.2 2280 NVMe #2',
           lines: ['免工具底部仓位', '驱动: nvme', '支持缓存 / 存储池'],
-          badge: '⚠ 瓶颈: 仅分配 PCIe 3.0 x1*',
+          badge: '⚠ 瓶颈: 仅分配 PCIe 3.0 x1',
           meta: {
-            bdf: 'M.2 Bottom Bay Slot 2 (通道宽度按 r1000 平台与实测推算)',
-            cap: '槽位连线 PCIe 3.0 x1*',
-            sta: 'PCIe 3.0 x1 (8GT/s, ~985 MB/s)', driver: 'nvme',
-            warn: '单槽上限 ~900 MB/s；双盘组 RAID 0 配合 E10G22-T1-Mini 万兆模块可有效发挥全闪吞吐。'
+            bdf: 'M.2 Bottom Bay Slot 2 (社区 Wiki 整理为 PCIe 3.0 x1)',
+            cap: '槽位连线 PCIe 3.0 x1 (~985 MB/s)',
+            sta: 'PCIe 3.0 x1 (8GT/s，社区实测读 ~730 MB/s)', driver: 'nvme',
+            warn: '单槽受限于 PCIe 3.0 x1；双盘组 RAID 0 配合 E10G22-T1-Mini 万兆模块可有效发挥全闪吞吐。'
           }
         },
         dev_sw: {
@@ -531,14 +628,14 @@
       canvasTitle: 'SYNOLOGY DS723+ HARDWARE & 7-BAY EXPANSION TOPOLOGY',
       canvasSub: 'AMD Ryzen Embedded R1600 (Raven2)  |  2× Internal 3.5"/2.5" SATA + 5× DX517 = 7 Bays  |  Effective unidirectional BW (8b/10b for Gen1/2; 128b/130b for Gen3)',
       socBanner: 'AMD Ryzen Embedded R1600 SoC — r1000 Platform (8× External PCIe 3.0 Lanes + 2× On-Die Virtual x16 Links)',
-      socSummary: 'RAM: 2× DDR4 ECC SODIMM (2GB std / 32GB max) | Headless | 2C/4T @ 2.6–3.1GHz (12–25W TDP) | PCIe Budget: x4* + x1×4 = 8 / 8 Lanes*',
-      socExtLabel: 'External PCIe 3.0 Direct Lanes (r1000 Platform-Inferred, No External Bridge)',
+      socSummary: 'RAM: 2× DDR4 ECC SODIMM (2GB std / 32GB max) | Headless | 2C/4T @ 2.6–3.1GHz (12–25W TDP) | PCIe Budget: x2(10GbE) + x1×4* = 6 / 8 Lanes*',
+      socExtLabel: 'External PCIe 3.0 Direct Lanes (Community Wiki & r1000 Platform-Inferred, No External Bridge)',
       socIntLabel: 'On-Die Infinity Fabric Virtual Bus',
       backplaneTitle: 'Internal 2-Bay Backplane (2× 3.5"/2.5" SATA III · Hot-Swap · Inferred Direct to FCH*)',
       dxTitle: 'Expandable Enclosure: Synology DX517 (eSATA 5-Bay Expansion Unit · 7 Bays Total)',
       esataPort: 'eSATA',
       pins: {
-        p_10g:   'PCIe 3.0 x4* (10GbE)',
+        p_10g:   'PCIe 3.0 x2 (10GbE)',
         p_nvme1: 'PCIe 3.0 x1* (M.2 #1)',
         p_nvme2: 'PCIe 3.0 x1* (M.2 #2)',
         p_sw:    'PCIe 3.0 x1* (Switch)',
@@ -588,43 +685,43 @@
         soc: {
           title: 'AMD Ryzen Embedded R1600 SoC (Raven2, Family 17h)',
           meta: {
-            bdf: 'DSM Platform: r1000  |  Official Specs + Platform-Inferred Lanes',
+            bdf: 'DSM Platform: r1000  |  Official Specs + Community Wiki',
             cap: '2C/4T @ 2.6–3.1GHz · 12–25W TDP · 8× PCIe 3.0 Lanes · Headless',
-            sta: 'RAM: 2× DDR4 ECC SODIMM (2GB std / 32GB max) | 8 / 8 Lanes*',
-            detail: 'Exposes 8 external PCIe 3.0 lanes (x4 + x1×4 on the r1000 platform) plus 2 on-die virtual x16 links; shares the same SoC as DS923+ with 2GB standard RAM.'
+            sta: 'RAM: 2× DDR4 ECC SODIMM (2GB std / 32GB max) | 6 / 8 Lanes Allocated*',
+            detail: 'Exposes 8 external PCIe 3.0 lanes plus 2 on-die virtual x16 links; per community Wiki, the 10GbE Mini slot is Gen3 x2 and dual M.2 slots are Gen3 x1 (x2 + x1×4* = 6/8), paired with 2GB standard RAM.'
           }
         },
         dev_10g: {
-          bdf: 'Dedicated 10GbE Slot (Optional)', title: 'Aquantia AQC107 (Opt.)',
-          lines: ['E10G22-T1-Mini 10GbE Card', 'Rated Slot: PCIe 3.0 x2', 'Driver: atlantic'],
+          bdf: 'Dedicated 10GbE Slot (Optional)', title: '10GbE Mini Slot (Opt.)',
+          lines: ['E10G22-T1-Mini 10GbE Card', 'Rated Slot: PCIe 3.0 x2', 'Drivers: aqc107 / aqc113'],
           badge: 'PCIe 3.0 x2 (Full 10G Speed)',
           meta: {
-            bdf: 'Dedicated Network Upgrade Slot (Root Port 3.0 x4* / Rated 3.0 x2)',
-            cap: 'Supports Synology E10G22-T1-Mini (AQC107 max 3.0 x2)',
-            sta: 'PCIe 3.0 x2 (8GT/s, ~1.97 GB/s)', driver: 'atlantic',
-            detail: 'Proprietary mini slot accepts only Synology network upgrade modules. ~1.97 GB/s easily saturates full-duplex 10GbE (1.25 GB/s).'
+            bdf: 'Dedicated Network Upgrade Slot (PCIe Gen3 x2 slot)',
+            cap: 'Gen3 x2 Slot (~1.97 GB/s) | E10G22-T1-Mini Only',
+            sta: 'PCIe 3.0 x2 (8GT/s, ~1.97 GB/s)', driver: 'atlantic (built-in aqc107 / aqc113 + thermal ctrl)',
+            detail: 'Proprietary mini slot accepts only Synology E10G22-T1-Mini modules; ~1.97 GB/s easily saturates full-duplex 10GbE (1.25 GB/s). DSM includes aqc107 and aqc113 drivers plus thermal/fan control (3rd-party aqc113c cards exist).'
           }
         },
         dev_nvme1: {
           bdf: 'M.2 Bottom Bay · Slot 1', title: 'M.2 2280 NVMe #1',
           lines: ['Tool-less Bottom Access', 'Driver: nvme', 'Cache / Storage Pool'],
-          badge: '⚠ Cap: PCIe 3.0 x1 Only*',
+          badge: '⚠ Cap: PCIe 3.0 x1 Only',
           meta: {
-            bdf: 'M.2 Bottom Bay Slot 1 (Inferred from r1000 & Benchmarks)',
-            cap: 'Slot Wired PCIe 3.0 x1*',
-            sta: 'PCIe 3.0 x1 (8GT/s, ~985 MB/s)', driver: 'nvme',
-            warn: 'Constrained by R1600\'s 8 external PCIe lanes, each M.2 slot gets 1× Gen3 lane (~900 MB/s real-world sequential cap).'
+            bdf: 'M.2 Bottom Bay Slot 1 (Community Wiki: PCIe 3.0 x1)',
+            cap: 'Slot Wired PCIe 3.0 x1 (~985 MB/s)',
+            sta: 'PCIe 3.0 x1 (8GT/s, ~730 MB/s community read)', driver: 'nvme',
+            warn: 'Each M.2 slot gets 1× Gen3 lane (~730–900 MB/s real-world sequential cap).'
           }
         },
         dev_nvme2: {
           bdf: 'M.2 Bottom Bay · Slot 2', title: 'M.2 2280 NVMe #2',
           lines: ['Tool-less Bottom Access', 'Driver: nvme', 'Cache / Storage Pool'],
-          badge: '⚠ Cap: PCIe 3.0 x1 Only*',
+          badge: '⚠ Cap: PCIe 3.0 x1 Only',
           meta: {
-            bdf: 'M.2 Bottom Bay Slot 2 (Inferred from r1000 & Benchmarks)',
-            cap: 'Slot Wired PCIe 3.0 x1*',
-            sta: 'PCIe 3.0 x1 (8GT/s, ~985 MB/s)', driver: 'nvme',
-            warn: 'Single-drive throughput tops out around ~900 MB/s; striping two NVMe drives in RAID 0 pairs well with the 10GbE upgrade.'
+            bdf: 'M.2 Bottom Bay Slot 2 (Community Wiki: PCIe 3.0 x1)',
+            cap: 'Slot Wired PCIe 3.0 x1 (~985 MB/s)',
+            sta: 'PCIe 3.0 x1 (8GT/s, ~730 MB/s community read)', driver: 'nvme',
+            warn: 'Single-drive throughput is capped by PCIe 3.0 x1; striping two NVMe drives in RAID 0 pairs well with the 10GbE upgrade.'
           }
         },
         dev_sw: {
@@ -1223,7 +1320,62 @@
     });
   }
 
+
+  const SOURCE_INFO = {"zh": {"badge": "拆解推算", "title": "数据来源：拆解推算", "desc": "依据群晖官方规格文档、平台/SoC 架构、公开拆解与社区硬件资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。", "refHeading": "参考资料（点击在新窗口打开）"}, "en": {"badge": "Teardown + Spec", "title": "Data Source: Teardown + Spec (Inferred)", "desc": "Compiled from official Synology specs, platform/SoC architecture, teardowns, and community hardware docs (* marks items pending live lspci, syno_slot_mapping & sysfs verification).", "refHeading": "References (opens in new tab)"}, "refs": [{"en": "Synology Official Docs — DS723+", "zh": "群晖官方文档与规格书 — DS723+", "url": "https://www.synology.com/en-global/support/download/DS723+#docs"}, {"en": "Synology Official KB — NAS CPU & Platform", "zh": "群晖官方 KB — NAS 处理器与平台架构", "url": "https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have"}, {"en": "Community Wiki (007revad) — NVMe Speed & PCIe Width", "zh": "社区 Wiki (007revad) — NVMe 实测速率与通道宽", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/NVMe-speed.md"}, {"en": "Community Wiki (007revad) — PCIe Slot Summary", "zh": "社区 Wiki (007revad) — PCIe 扩展槽汇总", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-with-PCIe-slots.md"}, {"en": "Community Wiki (007revad) — E10G22-T1-Mini & Drivers", "zh": "社区 Wiki (007revad) — E10G22-T1-Mini 与驱动整理", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-that-support-E10G22%E2%80%90T1%E2%80%90Mini.md"}]};
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
   function syncToolbarUI() {
+    renderSourceBadge();
     const tr = t();
     document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
     document.title = tr.pageTitle;
