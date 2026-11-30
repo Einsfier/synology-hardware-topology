@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
+<title>Synology RS820+ (Intel Atom C3538) Hardware &amp; PCIe/SATA Topology | 群晖 RS820+ 硬件拓扑图</title>
+<meta name="description" content="Interactive hardware topology diagram for Synology RS820+ (Intel Atom C3538 Denverton): 1U 4-bay rackmount NAS, 12 HSIO/PCIe 3.0 lanes, standard PCIe 3.0 x8 (x4 link) slot, quad 1GbE, 4 internal SATA bays, and RX418 eSATA expansion up to 8 bays. 群晖 RS820+ 1U 机架式 NAS 硬件互联与 8 盘位 PCIe/SATA 拓扑图。" />
+<meta name="keywords" content="Synology RS820+, Intel Atom C3538, denverton, 1U rackmount NAS, PCIe topology, SATA topology, PCIe x8 x4 slot, HSIO, RX418, eSATA, E10M20-T1, M2D20, M2D18, 8-bay, 群晖RS820+, 群晖硬件拓扑, 机架式NAS" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Synology RS820+ Hardware &amp; 8-Bay PCIe/SATA Topology | 群晖 RS820+ 硬件拓扑图" />
+<meta property="og:description" content="Interactive PCIe, SATA, standard PCIe 3.0 x8 (x4) slot, and RX418 eSATA topology diagram for Synology RS820+ (Intel Atom C3538). 群晖 RS820+ 交互式硬件互联与 8 盘位拓扑图。" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Synology RS820+ Hardware Topology | 群晖 RS820+ 硬件拓扑图" />
+<meta name="twitter:description" content="Interactive 8-bay PCIe/SATA/eSATA topology diagram for Synology RS820+ (Intel Atom C3538) | 群晖 RS820+ 硬件拓扑图。" />
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --panel: #111827;
+    --border: #24324d;
+    --text: #e6edf7;
+    --muted: #8fa3c4;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .nav-bar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .nav-left, .nav-models {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: #1b2840;
+  }
+  .nav-link.active {
+    color: #fff;
+    background: #1d4ed8;
+    border-color: #3b82f6;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-group h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #f8fafc;
+  }
+  .title-group p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #0d1526;
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-switch button.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .lang-switch button:not(.active):hover {
+    background: #1b2840;
+    color: #f8fafc;
+  }
+  button.action-btn {
+    background: #1b2840;
+    color: var(--text);
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.action-btn:hover {
+    background: #253859;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    background: #0b111e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: default;
+    touch-action: manipulation;
+  }
+  #tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    max-width: min(380px, calc(100% - 20px));
+    background: rgba(11, 17, 30, 0.97);
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    z-index: 20;
+  }
+  #tooltip .tt-title {
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+  #tooltip .tt-bdf {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #tooltip .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  #tooltip .tt-key { color: #94a3b8; white-space: nowrap; }
+  #tooltip .tt-val { color: #f8fafc; font-weight: 600; text-align: right; }
+  #tooltip .tt-warn { color: #fbbf24; margin-top: 6px; font-size: 11.5px; }
+  #tooltip .tt-crit { color: #f87171; margin-top: 6px; font-size: 11.5px; font-weight: 600; }
+  .seo-footer {
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 14px;
+    padding: 12px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .seo-footer a { color: var(--accent); text-decoration: none; }
+  .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(390px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar" aria-label="Breadcrumb">
+  <div class="nav-left">
+    <a class="nav-link" id="navHome" href="../index.html">← All Models</a>
+  </div>
+  <div class="nav-models">
+    <span class="nav-link active" aria-current="page">Synology RS820+</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="title-group">
+    <h1 id="uiTitle"></h1>
+    <p id="uiSubtitle"></p>
+  </div>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language Switcher">
+      <button id="btnZh" type="button">中文</button>
+      <button id="btnEn" type="button">EN</button>
+    </div>
+    <button id="btnExport" class="action-btn" type="button"></button>
+  </div>
+</div>
+
+<div class="canvas-wrap" id="wrap">
+  <canvas id="topoCanvas" role="img" aria-label="Synology RS820+ Hardware and 8-Bay PCIe/SATA Topology Diagram"></canvas>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<noscript>
+  <div class="seo-footer">JavaScript is required to render the interactive Synology RS820+ (Intel Atom C3538) 8-bay PCIe/SATA/eSATA topology diagram.</div>
+</noscript>
+
+<footer class="seo-footer">
+  <span id="uiFooter"></span>
+  <a id="footerHome" href="../index.html">Synology Hardware Topology</a>
+</footer>
+
+<script>
+(() => {
+  const LOGICAL_W = 1680;
+  const LOGICAL_H = 1025;
+
+  const canvas = document.getElementById('topoCanvas');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  const wrap = document.getElementById('wrap');
+  const uiTitle = document.getElementById('uiTitle');
+  const uiSubtitle = document.getElementById('uiSubtitle');
+  const btnExport = document.getElementById('btnExport');
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  const navHome = document.getElementById('navHome');
+  const uiFooter = document.getElementById('uiFooter');
+  const footerHome = document.getElementById('footerHome');
+
+  const COLORS = {
+    bg: '#0b111e',
+    grid: 'rgba(148, 163, 184, 0.045)',
+    socBg: '#101a2e',
+    nodeBg: '#131e33',
+    nodeBorder: '#293b5c',
+    nodeHover: '#38bdf8',
+    pcie3x4: '#38bdf8',   // Sky (Standard PCIe 3.0 x8/x4 Open Slot)
+    pcie2nic: '#a78bfa',  // Violet (Quad 1GbE Controller)
+    pcie2x1: '#f59e0b',   // Amber (eSATA Controller PCIe 2.0 x1*)
+    internal: '#34d399',  // Emerald (On-Die Native SATA / Peripherals)
+    sata: '#38bdf8',      // Sky (SATA III 6Gbps)
+    esata: '#fb7185',     // Rose (eSATA / RX418)
+    warnBg: 'rgba(245, 158, 11, 0.16)',
+    warnText: '#fbbf24',
+    critBg: 'rgba(239, 68, 68, 0.18)',
+    critText: '#f87171',
+    okBg: 'rgba(52, 211, 153, 0.14)',
+    okText: '#34d399',
+    textMain: '#f1f5f9',
+    textSub: '#94a3b8'
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('syno_topo_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh' : 'en';
+  }
+
+  let currentLang = detectInitialLang();
+  let hoveredNode = null;
+  let pinnedNode = null;
+
+  const I18N = {
+    zh: {
+      navHome: '← 全部机型',
+      footerHome: '返回 Synology Hardware Topology 首页',
+      pageTitle: 'Synology RS820+ (Intel Atom C3538) 硬件架构与 8 盘位 PCIe/SATA 拓扑图',
+      toolbarTitle: 'Synology RS820+ 硬件互联与 8 盘位拓扑图（1U 机架 4× 内置 SATA + 1× RX418 = 8 盘位）',
+      toolbarSub: '数据来源：拆解推算（官方确认 C3538 / PCIe 3.0 x8(x4) / 4× 1GbE / 无板载 M.2；网卡与 eSATA 控制器按 denverton 平台推算）｜ 悬停或点击节点查看详情',
+      exportBtn: '导出高清 PNG',
+      exportName: 'synology-rs820plus-8bay-topology-zh.png',
+      canvasTitle: 'SYNOLOGY RS820+ 硬件架构与 8 盘位扩展拓扑图',
+      canvasSub: 'Intel Atom C3538 (Denverton · 4C/4T · 2.1GHz · 12× HSIO/PCIe 3.0) ｜ 1U 机架式 (457.6mm) · PCIe 3.0 x8 (x4 电气) 通用槽 · 无板载 M.2 · 4× 1GbE · eSATA (RX418)',
+      socBanner: 'Intel Atom C3538 SoC — denverton 平台 / Linux 4.4（12× 灵活 HSIO 通道：可复用为 PCIe 3.0 / SATA 6Gbps / USB 3.0）',
+      socSummary: '内存：2GB DDR4 板载 + 1× SODIMM (最高 18GB · 不支持 ECC) ｜ 无核显 ｜ 无板载 M.2 ｜ HSIO 预算：x4(槽) + x2*(网卡) + x1*(eSATA) + 4×SATA* ≈ 11 / 12 Lanes',
+      socExtLabel: 'HSIO PCIe 3.0 / 2.0 通道（标准半高 PCIe 3.0 x8/x4 通用槽；其余通道推算分配给 4× 1GbE 与 eSATA*）',
+      socIntLabel: 'HSIO 原生 SATA 与片内外设总线',
+      backplaneTitle: '1U 内置 4 盘位热插拔背板（4× 3.5"/2.5" SATA III · 推算由 C3538 片内原生 AHCI SATA 直连）',
+      rxTitle: '扩展柜：Synology RX418（1U 短机身 · eSATA 6Gbps · 4 盘位 · 整机最高 8 盘位）',
+      expPort: 'eSATA',
+      pins: {
+        p_pcie:  'PCIe 3.0 x4 (通用槽)',
+        p_nic:   'PCIe 2.0 x2* (4× 1GbE)',
+        p_esata: 'PCIe 2.0 x1* (eSATA*)',
+        p_sata:  'HSIO 原生 SATA ×4*',
+        p_busA:  '片内外设 (USB/串口)'
+      },
+      linkSpecs: {
+        l_pcie:  { bw: '3.94 GB/s',  spec: 'PCIe 3.0 x4 · 8GT/s' },
+        l_nic:   { bw: '1.00 GB/s*', spec: 'PCIe 2.0 x2 · 5GT/s' },
+        l_esata: { bw: '500 MB/s*',  spec: 'PCIe 2.0 x1 · 5GT/s' },
+        l_sata:  { bw: '4× 600 MB/s', spec: 'HSIO 原生 AHCI' },
+        l_busA:  { bw: '片内直连',    spec: 'xHCI / UART / DOM' },
+        l_lan:   { bw: '125 MB/s',   spec: '1GbE 独立端口' },
+        l_hdd:   { bw: '600 MB/s',   spec: 'SATA 6G' },
+        l_exp:   { bw: '600 MB/s',   spec: 'eSATA 6G' },
+        l_ext:   { bw: '6Gbps',      spec: '4盘共享' }
+      },
+      panel1Title: 'RS820+ 架构核实与推算边界（数据来源：拆解推算 ｜ 4 内置 + 1× RX418 = 8 盘位）',
+      panel1Lines: [
+        '• 官方确认：Atom C3538 (4C/4T @ 2.1GHz)、2GB 板载 + 1× SODIMM (最高18GB)、PCIe 3.0 x8 (x4 电气) 槽、无内置 M.2、4× 1GbE、2× USB 3.2 Gen1、1× eSATA',
+        '• 平台推算：C3538 原生 AHCI* 直连内置 4 盘；独立支持 PM 的 eSATA 控制器* (如 88SE9170*) 接 RX418；四口 1GbE 控制器* (如 I350-AM4*) 经 PCIe 2.0 x2* 上行',
+        '• 实机核验：网卡/eSATA 控制器精确型号、HSIO/PCIe 链路宽度与盘位映射待实机运行 lspci、syno_slot_mapping 与 sysfs 输出核验'
+      ],
+      panel2Title: '链路图例与关键瓶颈分析',
+      legend: [
+        'PCIe 3.0 x4 · 通用扩展槽 (~3.94 GB/s)',
+        'PCIe 2.0 x2* · 4× 1GbE (~1.00 GB/s)',
+        'PCIe 2.0 x1* · eSATA 控制器 (~500 MB/s)',
+        'HSIO 原生 SATA / 片内总线 (直连)',
+        'SATA III 6Gbps · 内置 4 盘 (600 MB/s)',
+        'eSATA 6Gbps · RX418 4 盘共享 (600 MB/s)'
+      ],
+      notes: [
+        { title: '1. 强瓶颈 · RX418 4 盘共享单路 eSATA 6Gbps (且受 x1* 上行约束)', text: '端口倍增器将 RX418 4 盘并发总带宽限制在 ~500–600 MB/s (~125–150 MB/s/盘)，建议独立建池。' },
+        { title: '2. 扩展取舍 · 无板载 M.2 槽，依赖唯一 PCIe 3.0 x8 (x4) 槽', text: '3.94 GB/s 可插 10GbE 网卡或 M2D20/M2D18；若需万兆与 NVMe 缓存兼得，首选 E10M20-T1 多合一卡。' },
+        { title: '3. 存储与内存 · 内置 4 盘原生直连无瓶颈；注意内存非 ECC 上限', text: 'C3538 原生 4 路 SATA 直连内置盘位无总线争抢；单槽扩展至 18GB 虽兼容 ECC 条但平台不启用 ECC 纠错。' }
+      ],
+      ttKeys: { cap: '硬件规格', sta: '链路状态', driver: '驱动 / 芯片' },
+      nodes: {
+        soc: {
+          title: 'Intel Atom C3538 SoC (Denverton)',
+          meta: {
+            bdf: 'DSM Platform: denverton (Linux 4.4) ｜ 官方规格确认',
+            cap: '4C/4T @ 2.1GHz · 15W TDP · 12× HSIO (PCIe 3.0/SATA/USB3) · 无核显',
+            sta: '内存 2GB DDR4 板载 + 1× SODIMM (最高 18GB · 不开启 ECC) ｜ 推算约 11 / 12 HSIO',
+            detail: 'Intel 14nm Denverton 嵌入式处理器，具备 AES-NI 硬件加密与 12 条可静态复用的 HSIO 高速通道。RS820+ 将 4 条 PCIe 3.0 通道留作标准半高通用槽，取消板载 M.2 槽以适配 1U 机架布局。'
+          }
+        },
+        dev_pcie: {
+          bdf: '标准半高扩展槽 (官方确认)', title: 'PCIe 3.0 x8 (x4 电气)',
+          lines: ['1U 标准低矮挡板通用槽', '支持 10GbE 网卡 (E10G18/E10G21)', '支持 E10M20-T1 / M2D20 / M2D18'],
+          badge: '3.94 GB/s · 唯一高速扩展位',
+          meta: {
+            bdf: 'Standard Low-Profile PCIe 3.0 x8 Slot (x4 Electrical) — 官方规格确认',
+            cap: '物理 x8 插槽 ｜ 电气 PCIe 3.0 x4 (~3.94 GB/s)',
+            sta: '开放通用槽（官方支持 E10G18-T1/T2、E10G21-F2 等网卡及 E10M20-T1 / M2D20 / M2D18）',
+            driver: '随扩展卡驱动加载',
+            detail: '因 RS820+ 无内置 M.2 槽，该槽位承担全部万兆或 NVMe 扩展任务；官方支持 E10M20-T1（10GbE + 双 NVMe）、M2D20 与 M2D18，但官方固件中 PCIe M.2 扩展卡仅限用于 SSD 缓存。'
+          }
+        },
+        dev_nic: {
+          bdf: '主板板载四口网卡 (平台推算)', title: 'Intel I350-AM4* (4× 1GbE)',
+          lines: ['四口千兆控制器 (denverton 推算)', '驱动: igb* (待 lspci 确认)', '提供后置 4× 1GbE RJ-45'],
+          badge: '2.0 x2* (1.00 GB/s · 四千兆充足)',
+          meta: {
+            bdf: 'Onboard Quad 1GbE Controller (按 denverton 平台推算，精确型号与 BDF 待实机 lspci 核验)',
+            cap: 'PCIe 2.0 x2* (1.00 GB/s) ｜ 4× 独立 1GbE MAC/PHY',
+            sta: '推算单芯片四口方案（或 4 颗独立千兆控制器）；4× 1GbE 满载合计 500 MB/s，无上行瓶颈',
+            driver: 'igb (待实机 lspci 核验)',
+            detail: '官方确认板载 4× 1GbE RJ-45，支持 Link Aggregation (LACP) 与故障转移。具体为 I350-AM4 单芯片、独立 I210/I211 还是片内 X553 MAC+PHY 组合，待实机 lspci 输出确认。'
+          }
+        },
+        dev_esata: {
+          bdf: '独立 eSATA 控制器 (平台推算)', title: 'Marvell 88SE9170* (支持 PM)',
+          lines: ['支持 FIS 端口倍增 (推算)', '驱动: ahci', '专供后置 1× eSATA (RX418)'],
+          badge: '2.0 x1* (500 MB/s* · 供 RX418)',
+          meta: {
+            bdf: 'Discrete eSATA Controller with Port Multiplier Support (推算，待实机 lspci / sysfs 核验)',
+            cap: 'PCIe 2.0 x1* (~500 MB/s) · 1× 后置 eSATA 6Gbps',
+            sta: '推算采用支持 Port Multiplier 的独立控制器接入 RX418（具体芯片型号与链路速率待 lspci 核验）',
+            driver: 'ahci',
+            warn: '受限于 PCIe 2.0 x1* (~500 MB/s) 与单路 eSATA 6Gbps (~600 MB/s) 双重约束，RX418 4 盘并发吞吐上限较低。'
+          }
+        },
+        dev_sata: {
+          bdf: 'SoC 片内原生 AHCI (平台推算)', title: 'Intel C3538 原生 SATA',
+          lines: ['HSIO 原生 4× SATA 6Gbps*', '驱动: ahci', '直连 1U 内置盘位 1–4'],
+          badge: '原生直连 · 4 盘满速无瓶颈',
+          meta: {
+            bdf: 'On-Die Intel C3538 AHCI SATA Controller (HSIO 原生复用，盘位映射待 syno_slot_mapping / sysfs 核验)',
+            cap: '4× 原生 SATA III 6Gbps (独立 600 MB/s/口)',
+            sta: '推算直连内置盘位 1–4，无需外挂第三方 HBA，无共享总线争抢',
+            driver: 'ahci',
+            detail: 'Atom C3538 的 12 条 HSIO 原生支持 SATA 3.0 协议，推算直接分配 4 条通道承接 1U 机箱内 4 个热插拔盘位，即使全装 SATA SSD 亦无控制器上行瓶颈。'
+          }
+        },
+        dev_busA: {
+          bdf: 'SoC 片内外设群', title: 'SoC 片内外设与机箱',
+          lines: ['• 2× USB 3.2 Gen1 (后置)', '• 1× RS-232 Console 维护口', '• DSM 引导 DOM / AES-NI', '• 3× 40mm 风扇 · 150W 单电源'],
+          badge: '2× USB-A + Console + DOM',
+          meta: {
+            bdf: 'On-Die xHCI + UART + Boot DOM (官方规格确认)',
+            cap: '片内直连 (2× USB 3.2 Gen 1 · 5Gbps)',
+            sta: '2× 后置 USB 3.2 Gen 1 + 1× Console 串口 + 引导 DOM',
+            driver: 'xhci_hcd',
+            detail: '后置 2 个 USB 3.2 Gen 1 接口用于外接 UPS 或备份盘，附带机架维护 Console 串口与 3 颗 40×40×20mm 系统风扇；RS820+ 为单 150W 电源（双 150W 冗余电源款为 RS820RP+）。'
+          }
+        },
+        dev_lan1: {
+          bdf: '后置 RJ-45 (官方确认)', title: '1GbE · LAN 1',
+          lines: ['千兆以太网 (125 MB/s)', '支持 LACP / 故障转移'],
+          badge: '1GbE 满速无瓶颈',
+          meta: { bdf: 'Onboard 1GbE LAN 1 (精确控制器芯片与 BDF 待实机 lspci 确认)', cap: '1000BASE-T 全双工 (125 MB/s)', sta: '支持链路聚合 (LACP) / 故障转移', driver: 'igb* (待 lspci 核验)', detail: '官方确认板载 4× 1GbE RJ-45，单口千兆满速无任何总线瓶颈。' }
+        },
+        dev_lan2: {
+          bdf: '后置 RJ-45 (官方确认)', title: '1GbE · LAN 2',
+          lines: ['千兆以太网 (125 MB/s)', '支持 LACP / SMB 多通道'],
+          badge: '1GbE 满速无瓶颈',
+          meta: { bdf: 'Onboard 1GbE LAN 2 (精确控制器芯片与 BDF 待实机 lspci 确认)', cap: '1000BASE-T 全双工 (125 MB/s)', sta: '支持链路聚合 / SMB 多通道', driver: 'igb* (待 lspci 核验)', detail: '可与其余板载网口组建 4× 1GbE 链路聚合或 SMB 多通道。' }
+        },
+        dev_lan3: {
+          bdf: '后置 RJ-45 (官方确认)', title: '1GbE · LAN 3',
+          lines: ['千兆以太网 (125 MB/s)', '支持 LACP / 故障转移'],
+          badge: '1GbE 满速无瓶颈',
+          meta: { bdf: 'Onboard 1GbE LAN 3 (精确控制器芯片与 BDF 待实机 lspci 确认)', cap: '1000BASE-T 全双工 (125 MB/s)', sta: '支持链路聚合 / 故障转移', driver: 'igb* (待 lspci 核验)', detail: '如需更高网络吞吐，可在 PCIe 3.0 x8 (x4) 槽加装 10GbE 网卡或 E10M20-T1。' }
+        },
+        dev_lan4: {
+          bdf: '后置 RJ-45 (官方确认)', title: '1GbE · LAN 4',
+          lines: ['千兆以太网 (125 MB/s)', '支持 LACP / 故障转移'],
+          badge: '1GbE 满速无瓶颈',
+          meta: { bdf: 'Onboard 1GbE LAN 4 (精确控制器芯片与 BDF 待实机 lspci 确认)', cap: '1000BASE-T 全双工 (125 MB/s)', sta: '支持链路聚合 / 故障转移', driver: 'igb* (待 lspci 核验)', detail: '适合 VLAN 隔离、iSCSI 专用链路、虚拟机桥接或管理口分离。' }
+        },
+        hdd_1: { bay: '盘位 1', title: 'SATA 盘位 1', lines: ['3.5" / 2.5" 热插拔', 'SATA 6Gbps', '推算: 原生 SATA*'], meta: { bdf: 'Internal Bay 1 (推算直连 C3538 原生 SATA*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA III 6Gbps (独立 600 MB/s)', detail: '推算由 C3538 片内原生 AHCI SATA 直连，支持 3.5" SATA HDD 与 2.5" SATA SSD，无 PCIe 争抢。' } },
+        hdd_2: { bay: '盘位 2', title: 'SATA 盘位 2', lines: ['3.5" / 2.5" 热插拔', 'SATA 6Gbps', '推算: 原生 SATA*'], meta: { bdf: 'Internal Bay 2 (推算直连 C3538 原生 SATA*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA III 6Gbps (独立 600 MB/s)', detail: '推算由 C3538 片内原生 AHCI SATA 直连，适合组建 RAID 5 / RAID 10 / SHR。' } },
+        hdd_3: { bay: '盘位 3', title: 'SATA 盘位 3', lines: ['3.5" / 2.5" 热插拔', 'SATA 6Gbps', '推算: 原生 SATA*'], meta: { bdf: 'Internal Bay 3 (推算直连 C3538 原生 SATA*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA III 6Gbps (独立 600 MB/s)', detail: '推算由 C3538 片内原生 AHCI SATA 直连，4 盘内置全速并发无控制器瓶颈。' } },
+        hdd_4: { bay: '盘位 4', title: 'SATA 盘位 4', lines: ['3.5" / 2.5" 热插拔', 'SATA 6Gbps', '推算: 原生 SATA*'], meta: { bdf: 'Internal Bay 4 (推算直连 C3538 原生 SATA*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA III 6Gbps (独立 600 MB/s)', detail: '推算由 C3538 片内原生 AHCI SATA 直连，精确盘位映射待实机 sysfs 输出核验。' } },
+        dev_pm: {
+          bdf: 'RX418 内置端口倍增芯片 (Port Multiplier · 推算)', title: 'Marvell 88SM9705* (1转5 PM · 启用 4 路)',
+          lines: ['后置 eSATA (6Gbps) → 拆分 4 路 SATA 6Gbps 供 RX418 1U 4 盘位'],
+          badge: '⚠ 强瓶颈: 4 盘共享单路 eSATA 6Gbps (~500–600 MB/s)',
+          meta: {
+            bdf: 'Rear eSATA Port → Synology RX418 Port Multiplier (推算 Marvell 88SM9705*)',
+            cap: '上行 1× eSATA 6Gbps (~600 MB/s) ｜ 下行 4× SATA 6Gbps',
+            sta: 'FIS-based Port Multiplier 复用（RS820+ 仅支持连接 1 台 RX418）',
+            crit: 'RX418 的 4 块扩展盘共享单条 eSATA 6Gbps 线缆（有效上限 ~500–600 MB/s，全盘并发约 ~125–150 MB/s/盘）；强烈建议在 RX418 上建立独立存储池，避免跨机箱组 RAID。'
+          }
+        },
+        ext_1: { bay: 'RX418 · E1', title: '扩展盘 1', lines: ['3.5" / 2.5" SATA 6Gbps', '4 盘共享 600 MB/s'], meta: { bdf: 'RX418 Bay 1 (总第 5 盘)', sta: 'SATA 6Gbps (4盘共享 600MB/s)', detail: '经 RX418 端口倍增器接入，建议与主机内置 4 盘分开建池，用于冷数据归档或备份。' } },
+        ext_2: { bay: 'RX418 · E2', title: '扩展盘 2', lines: ['3.5" / 2.5" SATA 6Gbps', '4 盘共享 600 MB/s'], meta: { bdf: 'RX418 Bay 2 (总第 6 盘)', sta: 'SATA 6Gbps (4盘共享 600MB/s)', detail: '经 RX418 接入，与 E1 / E3 / E4 共享单路 eSATA 6Gbps 上行。' } },
+        ext_3: { bay: 'RX418 · E3', title: '扩展盘 3', lines: ['3.5" / 2.5" SATA 6Gbps', '4 盘共享 600 MB/s'], meta: { bdf: 'RX418 Bay 3 (总第 7 盘)', sta: 'SATA 6Gbps (4盘共享 600MB/s)', detail: '经 RX418 接入，与 E1 / E2 / E4 共享单路 eSATA 6Gbps 上行。' } },
+        ext_4: { bay: 'RX418 · E4', title: '扩展盘 4', lines: ['3.5" / 2.5" SATA 6Gbps', '4 盘共享 600 MB/s'], meta: { bdf: 'RX418 Bay 4 (总第 8 盘)', sta: 'SATA 6Gbps (4盘共享 600MB/s)', detail: '经 RX418 接入，整机最高扩展至 4 + 4 = 8 盘位。' } }
+      }
+    },
+
+    en: {
+      navHome: '← All Models',
+      footerHome: 'Back to Synology Hardware Topology',
+      pageTitle: 'Synology RS820+ (Intel Atom C3538) Hardware & 8-Bay PCIe/SATA Topology',
+      toolbarTitle: 'Synology RS820+ Hardware Topology (1U Rack 4× Internal SATA + 1× RX418 = 8 Bays)',
+      toolbarSub: 'Source: Teardown + Spec (Official C3538 / PCIe 3.0 x8(x4) / 4× 1GbE / no onboard M.2; NIC & eSATA topology platform-inferred)  |  Hover or tap to inspect',
+      exportBtn: 'Export PNG',
+      exportName: 'synology-rs820plus-8bay-topology-en.png',
+      canvasTitle: 'SYNOLOGY RS820+ HARDWARE & 8-BAY EXPANSION TOPOLOGY',
+      canvasSub: 'Intel Atom C3538 (Denverton · 4C/4T · 2.1GHz · 12× HSIO/PCIe 3.0)  |  1U Rack (457.6mm) · PCIe 3.0 x8 (x4 Link) Slot · No Onboard M.2 · 4× 1GbE · eSATA (RX418)',
+      socBanner: 'Intel Atom C3538 SoC — denverton Platform / Linux 4.4 (12× Flexible HSIO Lanes: PCIe 3.0 / SATA 6Gbps / USB 3.0)',
+      socSummary: 'RAM: 2GB DDR4 Onboard + 1× SODIMM (18GB max · Non-ECC) | Headless | No Onboard M.2 | HSIO Budget: x4(Slot) + x2*(NIC) + x1*(eSATA) + 4×SATA* ≈ 11 / 12 Lanes',
+      socExtLabel: 'HSIO PCIe 3.0 / 2.0 Lanes (Standard Low-Profile PCIe 3.0 x8/x4 Slot; Remaining Lanes Inferred for Quad 1GbE & eSATA*)',
+      socIntLabel: 'HSIO Native SATA & On-Die Peripherals',
+      backplaneTitle: '1U Internal 4-Bay Hot-Swap Backplane (4× 3.5"/2.5" SATA III · Inferred Direct to C3538 Native AHCI SATA)',
+      rxTitle: 'Expansion Unit: Synology RX418 (1U Short-Depth · eSATA 6Gbps · 4 Bays · Up to 8 Bays Total)',
+      expPort: 'eSATA',
+      pins: {
+        p_pcie:  'PCIe 3.0 x4 (Open)',
+        p_nic:   'PCIe 2.0 x2* (4× GbE)',
+        p_esata: 'PCIe 2.0 x1* (eSATA*)',
+        p_sata:  'HSIO Native SATA ×4*',
+        p_busA:  'On-Die (USB/Console)'
+      },
+      linkSpecs: {
+        l_pcie:  { bw: '3.94 GB/s',   spec: 'PCIe 3.0 x4 · 8GT/s' },
+        l_nic:   { bw: '1.00 GB/s*',  spec: 'PCIe 2.0 x2 · 5GT/s' },
+        l_esata: { bw: '500 MB/s*',   spec: 'PCIe 2.0 x1 · 5GT/s' },
+        l_sata:  { bw: '4× 600 MB/s', spec: 'HSIO Native AHCI' },
+        l_busA:  { bw: 'On-Die Bus',  spec: 'xHCI / UART / DOM' },
+        l_lan:   { bw: '125 MB/s',    spec: '1GbE Dedicated' },
+        l_hdd:   { bw: '600 MB/s',    spec: 'SATA 6G' },
+        l_exp:   { bw: '600 MB/s',    spec: 'eSATA 6G' },
+        l_ext:   { bw: '6Gbps',       spec: '4-Bay Shared' }
+      },
+      panel1Title: 'RS820+ Architecture & Provenance (Source: Teardown + Spec | 4 Internal + 1× RX418 = 8 Bays)',
+      panel1Lines: [
+        '• Official Specs: Atom C3538 (4C/4T @ 2.1GHz), 2GB onboard + 1× SODIMM (18GB max), PCIe 3.0 x8 (x4 link) slot, no onboard M.2, 4× 1GbE, 2× USB 3.2 Gen 1, 1× eSATA',
+        '• Platform-Inferred: Native C3538 AHCI* for 4 internal bays; discrete PM-capable eSATA controller* (e.g. 88SE9170*) for RX418; quad 1GbE controller* (e.g. I350-AM4*) on PCIe 2.0 x2*',
+        '• Live Calibration: Exact NIC/eSATA silicon, HSIO/PCIe link widths, and bay mapping pending live lspci, syno_slot_mapping, and sysfs output'
+      ],
+      panel2Title: 'Link Legend & Key Bottlenecks',
+      legend: [
+        'PCIe 3.0 x4 · Open Slot (~3.94 GB/s)',
+        'PCIe 2.0 x2* · Quad 1GbE (~1.00 GB/s)',
+        'PCIe 2.0 x1* · eSATA Ctrl (~500 MB/s)',
+        'HSIO Native SATA / On-Die Bus (Direct)',
+        'SATA III 6Gbps · 4 Internal (600 MB/s)',
+        'eSATA 6Gbps · RX418 Shared (600 MB/s)'
+      ],
+      notes: [
+        { title: '1. Severe · RX418 Shares One eSATA 6Gbps Link (and x1* Uplink)', text: 'Built-in port multiplier caps 4 drives at ~500–600 MB/s total (~125–150 MB/s/drive); use a separate pool.' },
+        { title: '2. Trade-off · No Onboard M.2; Single PCIe 3.0 x8 (x4) Slot', text: '3.94 GB/s fits 10GbE NICs or M2D20/M2D18; choose E10M20-T1 combo card for both 10GbE and dual NVMe cache.' },
+        { title: '3. Storage & RAM · Native 4-Bay Direct Path; Non-ECC Memory Limit', text: 'C3538 native SATA serves all 4 internal bays without bus contention; 18GB max RAM runs without ECC enabled.' }
+      ],
+      ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Driver / IC' },
+      nodes: {
+        soc: {
+          title: 'Intel Atom C3538 SoC (Denverton)',
+          meta: {
+            bdf: 'DSM Platform: denverton (Linux 4.4)  |  Official Spec Verified',
+            cap: '4C/4T @ 2.1GHz · 15W TDP · 12× HSIO (PCIe 3.0/SATA/USB3) · Headless',
+            sta: 'RAM: 2GB DDR4 Onboard + 1× SODIMM (18GB max · Non-ECC) | ~11 / 12 HSIO Allocated',
+            detail: '14nm Denverton embedded SoC with AES-NI hardware encryption and 12 statically configurable HSIO lanes. RS820+ dedicates 4 PCIe 3.0 lanes to a standard low-profile open slot and omits onboard M.2 slots for its 1U rack chassis.'
+          }
+        },
+        dev_pcie: {
+          bdf: 'Standard Low-Profile Slot (Official)', title: 'PCIe 3.0 x8 (x4 Link)',
+          lines: ['1U Standard Open Slot', 'Fits 10GbE NICs (E10G18/E10G21)', 'Fits E10M20-T1 / M2D20 / M2D18'],
+          badge: '3.94 GB/s · Sole High-Speed Slot',
+          meta: {
+            bdf: 'Standard Low-Profile PCIe 3.0 x8 Slot (x4 Electrical) — Official Spec',
+            cap: 'Physical x8 Slot | Electrical PCIe 3.0 x4 (~3.94 GB/s)',
+            sta: 'Open expansion slot (officially supports E10G18-T1/T2, E10G21-F2 NICs & E10M20-T1 / M2D20 / M2D18)',
+            driver: 'Loaded per add-in card',
+            detail: 'Since RS820+ lacks onboard M.2 slots, this ~3.94 GB/s slot handles all 10GbE or NVMe upgrades. Officially supports E10M20-T1 (10GbE + dual NVMe), M2D20, and M2D18; PCIe M.2 cards are officially limited to SSD cache.'
+          }
+        },
+        dev_nic: {
+          bdf: 'Onboard Quad 1GbE (Inferred)', title: 'Intel I350-AM4* (4× 1GbE)',
+          lines: ['Quad-Port GbE Ctrl (Inferred)', 'Driver: igb* (pending lspci)', 'Drives 4× Rear 1GbE RJ-45'],
+          badge: '2.0 x2* (1.00 GB/s · Quad GbE OK)',
+          meta: {
+            bdf: 'Onboard Quad 1GbE Controller (Denverton platform-inferred; exact silicon & BDF pending live lspci)',
+            cap: 'PCIe 2.0 x2* (1.00 GB/s) | 4× Independent 1GbE MAC/PHY',
+            sta: 'Inferred single-chip quad GbE (or 4× discrete GbE NICs); 4× 1GbE full-duplex needs 500 MB/s with ample headroom',
+            driver: 'igb (pending live lspci)',
+            detail: 'Official specs confirm 4× 1GbE RJ-45 with Link Aggregation (LACP) and failover. Whether implemented via I350-AM4, discrete I210/I211, or integrated X553 MAC+PHY awaits live lspci output.'
+          }
+        },
+        dev_esata: {
+          bdf: 'Discrete eSATA Ctrl (Inferred)', title: 'Marvell 88SE9170* (PM Capable)',
+          lines: ['FIS Port Multiplier (Inferred)', 'Driver: ahci', 'Dedicated Rear eSATA (RX418)'],
+          badge: '2.0 x1* (500 MB/s* · For RX418)',
+          meta: {
+            bdf: 'Discrete eSATA Controller with Port Multiplier Support (Inferred; pending lspci / sysfs)',
+            cap: 'PCIe 2.0 x1* (~500 MB/s) · 1× Rear eSATA 6Gbps',
+            sta: 'Inferred discrete PM-capable controller for RX418 (exact IC and PCIe width pending lspci)',
+            driver: 'ahci',
+            warn: 'Constrained by both PCIe 2.0 x1* (~500 MB/s) and the single eSATA 6Gbps (~600 MB/s) cable when all 4 RX418 drives run concurrently.'
+          }
+        },
+        dev_sata: {
+          bdf: 'SoC On-Die AHCI (Inferred)', title: 'Intel C3538 Native SATA',
+          lines: ['HSIO Native 4× SATA 6Gbps*', 'Driver: ahci', 'Direct to 1U Internal Bays 1–4'],
+          badge: 'Native Direct · No Bottleneck',
+          meta: {
+            bdf: 'On-Die Intel C3538 AHCI SATA Controller (HSIO native; exact bay mapping pending syno_slot_mapping / sysfs)',
+            cap: '4× Native SATA III 6Gbps (600 MB/s per port)',
+            sta: 'Inferred direct connection to Internal Bays 1–4 with zero third-party HBA contention',
+            driver: 'ahci',
+            detail: 'Atom C3538 natively supports SATA 3.0 across its 12 HSIO lanes, directly serving all 4 internal hot-swap bays without PCIe uplink contention even with 4 SATA SSDs.'
+          }
+        },
+        dev_busA: {
+          bdf: 'SoC On-Die Peripherals', title: 'On-Die Peripherals & Chassis',
+          lines: ['• 2× USB 3.2 Gen 1 (Rear)', '• 1× RS-232 Service Console', '• DSM Boot DOM / AES-NI', '• 3× 40mm Fans · 150W PSU'],
+          badge: '2× USB-A + Console + DOM',
+          meta: {
+            bdf: 'On-Die xHCI + UART + Boot DOM (Official Specs)',
+            cap: 'On-Die Direct (2× USB 3.2 Gen 1 · 5Gbps)',
+            sta: '2× Rear USB 3.2 Gen 1 + 1× Service Console Port + Boot DOM',
+            driver: 'xhci_hcd',
+            detail: 'Provides 2 rear USB 3.2 Gen 1 ports for UPS or external backups, a rack service console port, and three 40×40×20mm system fans. Single 150W PSU (redundant dual-PSU sibling is RS820RP+).'
+          }
+        },
+        dev_lan1: {
+          bdf: 'Rear RJ-45 (Official)', title: '1GbE · LAN 1',
+          lines: ['Gigabit Ethernet (125 MB/s)', 'LACP / Failover'],
+          badge: '1GbE Full Line Rate',
+          meta: { bdf: 'Onboard 1GbE LAN 1 (Exact controller IC & BDF pending live lspci)', cap: '1000BASE-T Full-Duplex (125 MB/s)', sta: 'Supports Link Aggregation (LACP) / Failover', driver: 'igb* (pending lspci)', detail: 'Official 4× 1GbE RJ-45 onboard with full line-rate headroom.' }
+        },
+        dev_lan2: {
+          bdf: 'Rear RJ-45 (Official)', title: '1GbE · LAN 2',
+          lines: ['Gigabit Ethernet (125 MB/s)', 'LACP / SMB Multichannel'],
+          badge: '1GbE Full Line Rate',
+          meta: { bdf: 'Onboard 1GbE LAN 2 (Exact controller IC & BDF pending live lspci)', cap: '1000BASE-T Full-Duplex (125 MB/s)', sta: 'Supports LACP / SMB Multichannel', driver: 'igb* (pending lspci)', detail: 'Supports 4× 1GbE Link Aggregation or SMB Multichannel.' }
+        },
+        dev_lan3: {
+          bdf: 'Rear RJ-45 (Official)', title: '1GbE · LAN 3',
+          lines: ['Gigabit Ethernet (125 MB/s)', 'LACP / Failover'],
+          badge: '1GbE Full Line Rate',
+          meta: { bdf: 'Onboard 1GbE LAN 3 (Exact controller IC & BDF pending live lspci)', cap: '1000BASE-T Full-Duplex (125 MB/s)', sta: 'Supports LACP / Failover', driver: 'igb* (pending lspci)', detail: 'For 10GbE workloads, install a 10GbE NIC or E10M20-T1 in the PCIe 3.0 x8 (x4) slot.' }
+        },
+        dev_lan4: {
+          bdf: 'Rear RJ-45 (Official)', title: '1GbE · LAN 4',
+          lines: ['Gigabit Ethernet (125 MB/s)', 'LACP / Failover'],
+          badge: '1GbE Full Line Rate',
+          meta: { bdf: 'Onboard 1GbE LAN 4 (Exact controller IC & BDF pending live lspci)', cap: '1000BASE-T Full-Duplex (125 MB/s)', sta: 'Supports LACP / Failover', driver: 'igb* (pending lspci)', detail: 'Well-suited for VLAN isolation, dedicated iSCSI paths, VM bridges, or management traffic.' }
+        },
+        hdd_1: { bay: 'Bay 1', title: 'SATA Bay 1', lines: ['3.5" / 2.5" Hot-Swap', 'SATA 6Gbps', 'Inf: Native SATA*'], meta: { bdf: 'Internal Bay 1 (Inferred C3538 Native SATA*; pending syno_slot_mapping / sysfs)', sta: 'SATA III 6Gbps (600 MB/s Dedicated)', detail: 'Inferred direct attachment to C3538 native AHCI SATA; supports 3.5" SATA HDD and 2.5" SATA SSD.' } },
+        hdd_2: { bay: 'Bay 2', title: 'SATA Bay 2', lines: ['3.5" / 2.5" Hot-Swap', 'SATA 6Gbps', 'Inf: Native SATA*'], meta: { bdf: 'Internal Bay 2 (Inferred C3538 Native SATA*; pending syno_slot_mapping / sysfs)', sta: 'SATA III 6Gbps (600 MB/s Dedicated)', detail: 'Inferred direct attachment to C3538 native AHCI SATA; suited for RAID 5, RAID 10, or SHR.' } },
+        hdd_3: { bay: 'Bay 3', title: 'SATA Bay 3', lines: ['3.5" / 2.5" Hot-Swap', 'SATA 6Gbps', 'Inf: Native SATA*'], meta: { bdf: 'Internal Bay 3 (Inferred C3538 Native SATA*; pending syno_slot_mapping / sysfs)', sta: 'SATA III 6Gbps (600 MB/s Dedicated)', detail: 'Inferred direct attachment to C3538 native AHCI SATA with zero PCIe bus contention.' } },
+        hdd_4: { bay: 'Bay 4', title: 'SATA Bay 4', lines: ['3.5" / 2.5" Hot-Swap', 'SATA 6Gbps', 'Inf: Native SATA*'], meta: { bdf: 'Internal Bay 4 (Inferred C3538 Native SATA*; pending syno_slot_mapping / sysfs)', sta: 'SATA III 6Gbps (600 MB/s Dedicated)', detail: 'Inferred direct attachment to C3538 native AHCI SATA; exact bay mapping pending live sysfs verification.' } },
+        dev_pm: {
+          bdf: 'RX418 Built-in SATA Port Multiplier (Inferred)', title: 'Marvell 88SM9705* (1-to-5 PM · 4 Active)',
+          lines: ['Splits Rear eSATA (6Gbps) into 4× SATA 6Gbps for 1U 4-Bay RX418'],
+          badge: '⚠ Severe: 4 Bays Share ~500–600 MB/s eSATA',
+          meta: {
+            bdf: 'Rear eSATA Port → Synology RX418 Port Multiplier (Inferred Marvell 88SM9705*)',
+            cap: 'Uplink 1× eSATA 6Gbps (~600 MB/s) | 4× Downstream SATA 6Gbps',
+            sta: 'FIS-based Port Multiplier (RS820+ supports up to 1× RX418)',
+            crit: 'All 4 drives in RX418 share a single eSATA 6Gbps cable (~500–600 MB/s total, ~125–150 MB/s/drive). Create an independent storage pool on RX418 rather than spanning RAID across enclosures.'
+          }
+        },
+        ext_1: { bay: 'RX418 · E1', title: 'Ext Bay 1', lines: ['3.5" / 2.5" SATA 6Gbps', '4-Bay Shared 600 MB/s'], meta: { bdf: 'RX418 Bay 1 (Drive #5)', sta: 'SATA 6Gbps (600 MB/s Shared)', detail: 'RX418 Bay 1 via port multiplier; best kept as an independent pool for backups or archives.' } },
+        ext_2: { bay: 'RX418 · E2', title: 'Ext Bay 2', lines: ['3.5" / 2.5" SATA 6Gbps', '4-Bay Shared 600 MB/s'], meta: { bdf: 'RX418 Bay 2 (Drive #6)', sta: 'SATA 6Gbps (600 MB/s Shared)', detail: 'RX418 Bay 2; shares the single eSATA 6Gbps uplink with E1, E3, and E4.' } },
+        ext_3: { bay: 'RX418 · E3', title: 'Ext Bay 3', lines: ['3.5" / 2.5" SATA 6Gbps', '4-Bay Shared 600 MB/s'], meta: { bdf: 'RX418 Bay 3 (Drive #7)', sta: 'SATA 6Gbps (600 MB/s Shared)', detail: 'RX418 Bay 3; shares the single eSATA 6Gbps uplink with E1, E2, and E4.' } },
+        ext_4: { bay: 'RX418 · E4', title: 'Ext Bay 4', lines: ['3.5" / 2.5" SATA 6Gbps', '4-Bay Shared 600 MB/s'], meta: { bdf: 'RX418 Bay 4 (Drive #8)', sta: 'SATA 6Gbps (600 MB/s Shared)', detail: 'RX418 Bay 4; brings total system capacity to 4 + 4 = 8 bays.' } }
+      }
+    }
+  };
+
+  const socPins = {
+    p_pcie:  { x: 185,  y: 176, color: COLORS.pcie3x4 },
+    p_nic:   { x: 485,  y: 176, color: COLORS.pcie2nic },
+    p_esata: { x: 785,  y: 176, color: COLORS.pcie2x1 },
+    p_sata:  { x: 1140, y: 176, color: COLORS.internal },
+    p_busA:  { x: 1495, y: 176, color: COLORS.internal }
+  };
+
+  const nodes = [
+    { id: 'soc',       x: 40,   y: 70,  w: 1600, h: 106, type: 'soc' },
+
+    // Row 1: Direct SoC devices & controllers (y=266..392)
+    { id: 'dev_pcie',  x: 40,   y: 266, w: 290,  h: 126, type: 'chip', color: COLORS.pcie3x4,  badgeLevel: 'ok' },
+    { id: 'dev_nic',   x: 355,  y: 266, w: 260,  h: 126, type: 'chip', color: COLORS.pcie2nic, badgeLevel: 'ok' },
+    { id: 'dev_esata', x: 640,  y: 266, w: 290,  h: 126, type: 'chip', color: COLORS.pcie2x1,  badgeLevel: 'warn' },
+    { id: 'dev_sata',  x: 985,  y: 266, w: 310,  h: 126, type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
+    { id: 'dev_busA',  x: 1350, y: 266, w: 290,  h: 140, type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
+
+    // Row 2 Left: Quad 1GbE RJ-45 ports (x=40..676, y=474..566)
+    { id: 'dev_lan1',  x: 40,   y: 474, w: 150,  h: 92,  type: 'chip', color: COLORS.pcie2nic, badgeLevel: 'ok' },
+    { id: 'dev_lan2',  x: 202,  y: 474, w: 150,  h: 92,  type: 'chip', color: COLORS.pcie2nic, badgeLevel: 'ok' },
+    { id: 'dev_lan3',  x: 364,  y: 474, w: 150,  h: 92,  type: 'chip', color: COLORS.pcie2nic, badgeLevel: 'ok' },
+    { id: 'dev_lan4',  x: 526,  y: 474, w: 150,  h: 92,  type: 'chip', color: COLORS.pcie2nic, badgeLevel: 'ok' },
+
+    // Row 2 Right: Internal 4-Bay SATA Backplane (x=820..1640, y=496..602)
+    { id: 'hdd_1',     x: 844,  y: 496, w: 180,  h: 106, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_2',     x: 1042, y: 496, w: 180,  h: 106, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_3',     x: 1240, y: 496, w: 180,  h: 106, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_4',     x: 1438, y: 496, w: 180,  h: 106, type: 'hdd',  color: COLORS.sata },
+
+    // Expansion Unit: Synology RX418 (1U 4-Bay, x=820..1640, y=696..988)
+    { id: 'dev_pm',    x: 964,  y: 738, w: 540,  h: 86,  type: 'chip', color: COLORS.esata, badgeLevel: 'crit' },
+    { id: 'ext_1',     x: 844,  y: 890, w: 180,  h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext_2',     x: 1042, y: 890, w: 180,  h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext_3',     x: 1240, y: 890, w: 180,  h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext_4',     x: 1438, y: 890, w: 180,  h: 82,  type: 'ext_hdd', color: COLORS.esata }
+  ];
+
+  const links = [
+    // SoC to Row 1
+    { id: 'l_pcie',  specKey: 'l_pcie',  from: 'soc', pin: 'p_pcie',  to: 'dev_pcie',  color: COLORS.pcie3x4,  width: 4.5 },
+    { id: 'l_nic',   specKey: 'l_nic',   from: 'soc', pin: 'p_nic',   to: 'dev_nic',   color: COLORS.pcie2nic, width: 3.5 },
+    { id: 'l_esata', specKey: 'l_esata', from: 'soc', pin: 'p_esata', to: 'dev_esata', color: COLORS.pcie2x1,  width: 3.2 },
+    { id: 'l_sata',  specKey: 'l_sata',  from: 'soc', pin: 'p_sata',  to: 'dev_sata',  color: COLORS.internal, width: 4.5, dashed: true },
+    { id: 'l_busA',  specKey: 'l_busA',  from: 'soc', pin: 'p_busA',  to: 'dev_busA',  color: COLORS.internal, width: 4.5, dashed: true },
+
+    // Quad 1GbE Controller to 4× RJ-45
+    { id: 'l_lan1', specKey: 'l_lan', from: 'dev_nic', to: 'dev_lan1', color: COLORS.pcie2nic, width: 2.3, mode: 'lan_fan', srcX: 485, midY: 420, pillY: 446 },
+    { id: 'l_lan2', specKey: 'l_lan', from: 'dev_nic', to: 'dev_lan2', color: COLORS.pcie2nic, width: 2.3, mode: 'lan_fan', srcX: 485, midY: 420, pillY: 446 },
+    { id: 'l_lan3', specKey: 'l_lan', from: 'dev_nic', to: 'dev_lan3', color: COLORS.pcie2nic, width: 2.3, mode: 'lan_fan', srcX: 485, midY: 420, pillY: 446 },
+    { id: 'l_lan4', specKey: 'l_lan', from: 'dev_nic', to: 'dev_lan4', color: COLORS.pcie2nic, width: 2.3, mode: 'lan_fan', srcX: 485, midY: 420, pillY: 446 },
+
+    // Internal 4 SATA drops from C3538 Native AHCI
+    { id: 'l_hdd1', specKey: 'l_hdd', from: 'dev_sata', to: 'hdd_1', color: COLORS.sata, width: 2.5, mode: 'sata_drop', srcX: 1040, midY: 434, pillY: 468 },
+    { id: 'l_hdd2', specKey: 'l_hdd', from: 'dev_sata', to: 'hdd_2', color: COLORS.sata, width: 2.5, mode: 'sata_drop', srcX: 1106, midY: 434, pillY: 468 },
+    { id: 'l_hdd3', specKey: 'l_hdd', from: 'dev_sata', to: 'hdd_3', color: COLORS.sata, width: 2.5, mode: 'sata_drop', srcX: 1174, midY: 434, pillY: 468 },
+    { id: 'l_hdd4', specKey: 'l_hdd', from: 'dev_sata', to: 'hdd_4', color: COLORS.sata, width: 2.5, mode: 'sata_drop', srcX: 1240, midY: 434, pillY: 468 },
+
+    // Single eSATA route through center corridor (x=748) to RX418
+    { id: 'l_exp', specKey: 'l_exp', from: 'dev_esata', to: 'dev_pm', color: COLORS.esata, width: 3.4, mode: 'exp_route', srcX: 748, exitY: 406, corridorX: 748, busY: 668, entryX: 876, pillX: 748, pillY: 560 },
+
+    // RX418 fanout (4 bays)
+    { id: 'l_ext1', specKey: 'l_ext', from: 'dev_pm', to: 'ext_1', color: COLORS.esata, width: 2.2, mode: 'pm_fan', midY: 842, pillY: 864 },
+    { id: 'l_ext2', specKey: 'l_ext', from: 'dev_pm', to: 'ext_2', color: COLORS.esata, width: 2.2, mode: 'pm_fan', midY: 842, pillY: 864 },
+    { id: 'l_ext3', specKey: 'l_ext', from: 'dev_pm', to: 'ext_3', color: COLORS.esata, width: 2.2, mode: 'pm_fan', midY: 842, pillY: 864 },
+    { id: 'l_ext4', specKey: 'l_ext', from: 'dev_pm', to: 'ext_4', color: COLORS.esata, width: 2.2, mode: 'pm_fan', midY: 842, pillY: 864 }
+  ];
+
+  function t() { return I18N[currentLang]; }
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  function getRelatedIds(nodeId) {
+    if (!nodeId || nodeId === 'soc') return null;
+    const set = new Set([nodeId]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (set.has(l.to) && !set.has(l.from)) { set.add(l.from); changed = true; }
+      }
+    }
+    const down = new Set([nodeId]);
+    changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (down.has(l.from) && !down.has(l.to)) { down.add(l.to); set.add(l.to); changed = true; }
+      }
+    }
+    return set;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawArrow(x, y, dir, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (dir === 'down') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y - 9); ctx.lineTo(x + 5, y - 9);
+    } else if (dir === 'right') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 9, y - 5); ctx.lineTo(x - 9, y + 5);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawGrid() {
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= LOGICAL_W; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGICAL_H); ctx.stroke();
+    }
+    for (let y = 0; y <= LOGICAL_H; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGICAL_W, y); ctx.stroke();
+    }
+  }
+
+  function drawHeader() {
+    const tr = t();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 20px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasTitle, 40, 34, 1600);
+
+    ctx.fillStyle = COLORS.textSub;
+    ctx.font = '12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasSub, 40, 54, 1600);
+  }
+
+  function drawEnclosures() {
+    const tr = t();
+    // Internal 4-bay backplane container (title placed below bays to avoid incoming SATA lines)
+    roundRect(820, 488, 820, 158, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.035)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 11px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.backplaneTitle, 836, 633, 788);
+
+    // RX418 container (aligned with backplane: x=820..1640, y=696..988)
+    roundRect(820, 696, 820, 292, 14);
+    ctx.save();
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.04)';
+    ctx.fill();
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = 'rgba(251, 113, 133, 0.5)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#fda4af';
+    ctx.font = '700 12px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.rxTitle, 944, 720, 680);
+  }
+
+  function drawPortMarkers() {
+    const tr = t();
+    const cx = 876;
+    roundRect(cx - 38, 686, 76, 20, 4);
+    ctx.fillStyle = '#2a121d';
+    ctx.fill();
+    ctx.strokeStyle = COLORS.esata;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.fillStyle = '#fda4af';
+    ctx.font = '700 10px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(tr.expPort, cx, 699.5, 68);
+    ctx.textAlign = 'left';
+  }
+
+  function drawSoCNode(isHover) {
+    const tr = t();
+    const s = getNode('soc');
+    roundRect(s.x, s.y, s.w, s.h, 14);
+    ctx.fillStyle = COLORS.socBg;
+    ctx.fill();
+    ctx.lineWidth = isHover ? 2.2 : 1.7;
+    ctx.strokeStyle = isHover ? COLORS.nodeHover : 'rgba(59, 130, 246, 0.65)';
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+    roundRect(s.x + 1, s.y + 1, s.w - 2, 28, 12);
+    ctx.fill();
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socBanner, s.x + 16, s.y + 19.5, s.w - 32);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.4px ui-monospace, Menlo, "PingFang SC", sans-serif';
+    ctx.fillText(tr.socSummary, s.x + 16, s.y + 49, s.w - 32);
+
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(960, s.y + 62);
+    ctx.lineTo(960, s.y + s.h - 4);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#60a5fa';
+    ctx.font = '600 10.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socExtLabel, s.x + 16, s.y + 71, 892);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText(tr.socIntLabel, 976, s.y + 71, 648);
+
+    ctx.textAlign = 'center';
+    for (const key in socPins) {
+      const p = socPins[key];
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 10px ui-monospace, Menlo, "PingFang SC", sans-serif';
+      ctx.fillText(tr.pins[key], p.x, p.y - 10, 210);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0b111e';
+      ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawSpeedPill(cx, cy, bw, spec, color, compact = false, customW = null) {
+    const w = customW || (compact ? 88 : 144);
+    const h = compact ? 26 : 32;
+    roundRect(cx - w / 2, cy - h / 2, w, h, 5);
+    ctx.fillStyle = '#0d1526';
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = compact ? '700 9.6px ui-monospace, Menlo, sans-serif' : '700 10.8px ui-monospace, Menlo, sans-serif';
+    ctx.fillText(bw, cx, cy - 1.5, w - 8);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = compact ? '8.8px "Segoe UI", "PingFang SC", sans-serif' : '9.6px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(spec, cx, cy + 9.5, w - 8);
+    ctx.textAlign = 'left';
+  }
+
+  function drawLinks(activeSet) {
+    const specs = t().linkSpecs;
+    for (const l of links) {
+      const sp = specs[l.specKey];
+      const isActive = !activeSet || (activeSet.has(l.from) && activeSet.has(l.to));
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.16;
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = (isActive && activeSet) ? l.width + 1.2 : l.width;
+      if (l.dashed) ctx.setLineDash([6, 4]);
+
+      const dst = getNode(l.to);
+
+      if (l.pin) {
+        const p = socPins[l.pin];
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + 4);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill((p.x + x2) / 2, (p.y + y2) / 2, sp.bw, sp.spec, l.color);
+      } else if (l.mode === 'lan_fan') {
+        const src = getNode(l.from);
+        const x1 = l.srcX;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1, l.midY);
+        ctx.lineTo(x2, l.midY);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, 92);
+      } else if (l.mode === 'sata_drop') {
+        const src = getNode(l.from);
+        const x1 = l.srcX;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        if (Math.abs(x1 - x2) > 1) {
+          ctx.lineTo(x1, l.midY); ctx.lineTo(x2, l.midY);
+        }
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, 92);
+      } else if (l.mode === 'exp_route') {
+        const src = getNode(l.from);
+        const sx = l.srcX;
+        const sy = src.y + src.h;
+        const ty = dst.y + dst.h / 2;
+        const tx = dst.x;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx, l.exitY);
+        ctx.lineTo(l.corridorX, l.exitY);
+        ctx.lineTo(l.corridorX, l.busY);
+        ctx.lineTo(l.entryX, l.busY);
+        ctx.lineTo(l.entryX, ty);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+        drawArrow(tx, ty, 'right', l.color);
+        drawSpeedPill(l.pillX, l.pillY, sp.bw, sp.spec, l.color, true, 92);
+      } else if (l.mode === 'pm_fan') {
+        const src = getNode(l.from);
+        const x1 = src.x + src.w / 2;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1); ctx.lineTo(x1, l.midY); ctx.lineTo(x2, l.midY); ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, 96);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawNodes(activeSet) {
+    const trNodes = t().nodes;
+    drawSoCNode(hoveredNode && hoveredNode.id === 'soc');
+
+    for (const n of nodes) {
+      if (n.type === 'soc') continue;
+      const nt = trNodes[n.id];
+      const isHover = hoveredNode && hoveredNode.id === n.id;
+      const isActive = !activeSet || activeSet.has(n.id);
+      const innerMaxW = n.w - 16;
+
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.25;
+
+      roundRect(n.x, n.y, n.w, n.h, 8);
+      ctx.fillStyle = (n.type === 'hdd' || n.type === 'ext_hdd') ? '#111b2e' : COLORS.nodeBg;
+      ctx.fill();
+
+      ctx.lineWidth = isHover ? 2.2 : 1.3;
+      ctx.strokeStyle = isHover ? COLORS.nodeHover : (n.color || COLORS.nodeBorder);
+      ctx.stroke();
+
+      ctx.fillStyle = n.color;
+      roundRect(n.x + 1, n.y + 1, n.w - 2, 4, 2);
+      ctx.fill();
+
+      if (n.type === 'chip') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 9.8px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bdf, n.x + 8, n.y + 19, innerMaxW);
+
+        ctx.fillStyle = COLORS.textMain;
+        ctx.font = '700 12.2px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 8, n.y + 36, innerMaxW);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '10.3px "Segoe UI", "PingFang SC", sans-serif';
+        const lineStep = n.h <= 96 ? 13.5 : 14.5;
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 8, n.y + 52 + idx * lineStep, innerMaxW);
+        });
+
+        if (nt.badge) {
+          const by = n.y + n.h - 22;
+          roundRect(n.x + 7, by, n.w - 14, 17, 4);
+          if (n.badgeLevel === 'crit') {
+            ctx.fillStyle = COLORS.critBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.critText;
+          } else if (n.badgeLevel === 'warn') {
+            ctx.fillStyle = COLORS.warnBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.warnText;
+          } else {
+            ctx.fillStyle = COLORS.okBg;
+            ctx.fill();
+            ctx.fillStyle = COLORS.okText;
+          }
+          ctx.font = '700 9.4px "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillText(nt.badge, n.x + 11, by + 11.8, n.w - 22);
+        }
+      } else if (n.type === 'hdd') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 9.8px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.bay, n.x + 10, n.y + 21, n.w - 20);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 12.2px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 41, n.w - 20);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 10, n.y + 59 + idx * 15, n.w - 20);
+        });
+      } else if (n.type === 'ext_hdd') {
+        ctx.fillStyle = '#fda4af';
+        ctx.font = '700 9.8px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bay, n.x + 10, n.y + 21, n.w - 20);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 12.2px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 41, n.w - 20);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 10, n.y + 58 + idx * 14, n.w - 20);
+        });
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawInfoPanels() {
+    const tr = t();
+    // Panel 1: Architecture Overview (x=40..676, y=576..672)
+    roundRect(40, 576, 636, 96, 10);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 11.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel1Title, 52, 595, 612);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '10.3px "Segoe UI", "PingFang SC", sans-serif';
+    tr.panel1Lines.forEach((txt, i) => {
+      ctx.fillText(txt, 52, 615 + i * 19, 612);
+    });
+
+    // Panel 2: Legend & Bottleneck Guide (x=40..676, y=696..988)
+    roundRect(40, 696, 636, 292, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel2Title, 56, 722, 604);
+
+    const legendMeta = [
+      { color: COLORS.pcie3x4,  x: 56,  y: 750, maxW: 256 },
+      { color: COLORS.pcie2nic, x: 356, y: 750, maxW: 272 },
+      { color: COLORS.pcie2x1,  x: 56,  y: 774, maxW: 256 },
+      { color: COLORS.internal, x: 356, y: 774, maxW: 272, dashed: true },
+      { color: COLORS.sata,     x: 56,  y: 798, maxW: 256 },
+      { color: COLORS.esata,    x: 356, y: 798, maxW: 272 }
+    ];
+
+    ctx.font = '600 10.8px "Segoe UI", "PingFang SC", sans-serif';
+    legendMeta.forEach((it, idx) => {
+      ctx.save();
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = 3.2;
+      if (it.dashed) ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(it.x, it.y - 4);
+      ctx.lineTo(it.x + 24, it.y - 4);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(tr.legend[idx], it.x + 32, it.y, it.maxW);
+    });
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(56, 818);
+    ctx.lineTo(660, 818);
+    ctx.stroke();
+
+    const noteColors = [COLORS.critText, COLORS.warnText, COLORS.okText];
+    let ny = 846;
+    tr.notes.forEach((nt, idx) => {
+      ctx.fillStyle = noteColors[idx];
+      ctx.font = '700 11.4px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.title, 56, ny, 604);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10.8px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.text, 56, ny + 18, 604);
+      ny += 46;
+    });
+  }
+
+  const SOURCE_INFO = {
+    zh: {
+      badge: '拆解推算',
+      title: '数据来源：拆解推算',
+      desc: '依据群晖官方规格文档、平台/SoC 架构与社区硬件资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      refHeading: '参考资料（点击在新窗口打开）'
+    },
+    en: {
+      badge: 'Teardown + Spec',
+      title: 'Data Source: Teardown + Spec (Inferred)',
+      desc: 'Compiled from official Synology specs, platform/SoC architecture, and community hardware docs (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      refHeading: 'References (opens in new tab)'
+    },
+    refs: [
+      {
+        en: 'Synology Official Docs — RS820+',
+        zh: '群晖官方文档与规格书 — RS820+',
+        url: 'https://www.synology.com/en-global/support/download/RS820+#docs'
+      },
+      {
+        en: 'Synology Official KB — NAS CPU & Platform',
+        zh: '群晖官方 KB — NAS 处理器与平台架构',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        en: 'Community Wiki (007revad) — PCIe Slot Summary',
+        zh: '社区 Wiki (007revad) — PCIe 扩展槽汇总',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-with-PCIe-slots.md'
+      },
+      {
+        en: 'Community Wiki (007revad) — PCIe M.2 Card Support',
+        zh: '社区 Wiki (007revad) — PCIe M.2 扩展卡支持整理',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-that-support-PCIe-M.2-cards.md'
+      },
+      {
+        en: 'Community Wiki (007revad) — eSATA Expansion Unit Support',
+        zh: '社区 Wiki (007revad) — eSATA 扩展柜兼容整理',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/eSATA-Expansion-Unit-Support.md'
+      }
+    ]
+  };
+
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
+  function syncToolbarUI() {
+    renderSourceBadge();
+    const tr = t();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = tr.pageTitle;
+    navHome.textContent = tr.navHome;
+    uiTitle.textContent = tr.toolbarTitle;
+    uiSubtitle.textContent = tr.toolbarSub;
+    btnExport.textContent = tr.exportBtn;
+    uiFooter.innerHTML = '<a href="https://github.com/Einsfier/synology-hardware-topology" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Einsfier/synology-hardware-topology</a>';
+    footerHome.textContent = tr.footerHome;
+    btnZh.classList.toggle('active', currentLang === 'zh');
+    btnEn.classList.toggle('active', currentLang === 'en');
+  }
+
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    drawGrid();
+    drawHeader();
+    drawEnclosures();
+    drawInfoPanels();
+
+    const activeNode = pinnedNode || hoveredNode;
+    const activeSet = activeNode ? getRelatedIds(activeNode.id) : null;
+    drawLinks(activeSet);
+    drawPortMarkers();
+    drawNodes(activeSet);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('github.com/Einsfier/synology-hardware-topology', LOGICAL_W - 40, LOGICAL_H - 13);
+    ctx.textAlign = 'left';
+  }
+
+  function setLang(lang) {
+    if (lang !== 'zh' && lang !== 'en') return;
+    currentLang = lang;
+    try { localStorage.setItem('syno_topo_lang', lang); } catch (_) {}
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    syncToolbarUI();
+    render();
+  }
+
+  function hitTest(mx, my) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h) return n;
+    }
+    return null;
+  }
+
+  function updateTooltip(node, clientX, clientY) {
+    if (!node) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const tr = t();
+    const nt = tr.nodes[node.id];
+    if (!nt || !nt.meta) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const m = nt.meta;
+    const k = tr.ttKeys;
+    let html = `<div class="tt-title">${nt.title}</div>`;
+    if (m.bdf) html += `<div class="tt-bdf">${m.bdf}</div>`;
+    if (m.cap) html += `<div class="tt-row"><span class="tt-key">${k.cap}</span><span class="tt-val">${m.cap}</span></div>`;
+    if (m.sta) html += `<div class="tt-row"><span class="tt-key">${k.sta}</span><span class="tt-val">${m.sta}</span></div>`;
+    if (m.driver) html += `<div class="tt-row"><span class="tt-key">${k.driver}</span><span class="tt-val">${m.driver}</span></div>`;
+    if (m.detail) html += `<div style="margin-top:6px;color:#cbd5e1;font-size:11.5px;">${m.detail}</div>`;
+    if (m.warn) html += `<div class="tt-warn">⚠ ${m.warn}</div>`;
+    if (m.crit) html += `<div class="tt-crit">⛔ ${m.crit}</div>`;
+
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+
+    const rect = wrap.getBoundingClientRect();
+    const ttW = tooltip.offsetWidth || 340;
+    const ttH = tooltip.offsetHeight || 180;
+    let left = clientX - rect.left + 16;
+    let top = clientY - rect.top + 16;
+    if (left + ttW + 10 > rect.width) left = clientX - rect.left - ttW - 16;
+    if (top + ttH + 10 > rect.height) top = clientY - rect.top - ttH - 16;
+    left = Math.max(8, Math.min(left, Math.max(8, rect.width - ttW - 8)));
+    top = Math.max(8, Math.min(top, Math.max(8, rect.height - ttH - 8)));
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function getLogicalCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      mx: (e.clientX - rect.left) * (LOGICAL_W / rect.width),
+      my: (e.clientY - rect.top) * (LOGICAL_H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    canvas.style.cursor = hit ? 'pointer' : 'default';
+    if (hit !== hoveredNode) {
+      hoveredNode = hit;
+      render();
+    }
+    updateTooltip(hit, e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    if (!hit) {
+      if (pinnedNode || hoveredNode) {
+        pinnedNode = null;
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+        render();
+      }
+      return;
+    }
+    if (pinnedNode && pinnedNode.id === hit.id) {
+      pinnedNode = null;
+      if (e.pointerType !== 'mouse') {
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+      }
+    } else {
+      pinnedNode = hit;
+      hoveredNode = hit;
+      updateTooltip(hit, e.clientX, e.clientY);
+    }
+    render();
+  });
+
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (pinnedNode && !wrap.contains(e.target)) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+      render();
+    }
+  });
+
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  btnExport.addEventListener('click', () => {
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+    const link = document.createElement('a');
+    link.download = t().exportName;
+    link.href = canvas.toDataURL('image/png', 1.0);
+    link.click();
+  });
+
+  window.addEventListener('resize', () => {
+    if (pinnedNode) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+    }
+    render();
+  });
+
+  syncToolbarUI();
+  render();
+})();
+</script>
+</body>
+</html>
