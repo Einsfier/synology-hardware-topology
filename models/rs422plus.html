@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
+<title>Synology RS422+ (AMD R1600) Hardware &amp; 4-Bay PCIe/SATA Topology | 群晖 RS422+ 硬件拓扑图</title>
+<meta name="description" content="Interactive hardware topology diagram for Synology RS422+ (AMD Ryzen Embedded R1600): 1U short-depth 4-bay rackmount NAS, 8 PCIe 3.0 lanes, 2GB soldered DDR4 ECC RAM, 10GbE E10G22-T1-Mini Gen3 x2 slot, dual 1GbE, and 4 internal SATA bays. 群晖 RS422+ 1U 浅机箱 4 盘位机架式 NAS 硬件互联与 PCIe/SATA 拓扑图。" />
+<meta name="keywords" content="Synology RS422+, AMD R1600, r1000, 1U rackmount NAS, short-depth NAS, PCIe topology, SATA topology, E10G22-T1-Mini, AQC107, AQC113, 2GB DDR4 ECC, 群晖RS422+, 群晖硬件拓扑, 机架式NAS, 万兆扩展" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Synology RS422+ Hardware &amp; 4-Bay PCIe/SATA Topology | 群晖 RS422+ 硬件拓扑图" />
+<meta property="og:description" content="Interactive PCIe, SATA, and 10GbE Mini slot topology diagram for Synology RS422+ (AMD R1600, 1U short-depth 4-bay rackmount NAS). 群晖 RS422+ 交互式硬件互联与 4 盘位拓扑图。" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Synology RS422+ Hardware Topology | 群晖 RS422+ 硬件拓扑图" />
+<meta name="twitter:description" content="Interactive 4-bay PCIe/SATA topology diagram for Synology RS422+ (AMD R1600) | 群晖 RS422+ 硬件拓扑图。" />
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --panel: #111827;
+    --border: #24324d;
+    --text: #e6edf7;
+    --muted: #8fa3c4;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .nav-bar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .nav-left, .nav-models {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: #1b2840;
+  }
+  .nav-link.active {
+    color: #fff;
+    background: #1d4ed8;
+    border-color: #3b82f6;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-group h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #f8fafc;
+  }
+  .title-group p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #0d1526;
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-switch button.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .lang-switch button:not(.active):hover {
+    background: #1b2840;
+    color: #f8fafc;
+  }
+  button.action-btn {
+    background: #1b2840;
+    color: var(--text);
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.action-btn:hover {
+    background: #253859;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    background: #0b111e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: default;
+    touch-action: manipulation;
+  }
+  #tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    max-width: min(380px, calc(100% - 20px));
+    background: rgba(11, 17, 30, 0.97);
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    z-index: 20;
+  }
+  #tooltip .tt-title {
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+  #tooltip .tt-bdf {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #tooltip .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  #tooltip .tt-key { color: #94a3b8; white-space: nowrap; }
+  #tooltip .tt-val { color: #f8fafc; font-weight: 600; text-align: right; }
+  #tooltip .tt-warn { color: #fbbf24; margin-top: 6px; font-size: 11.5px; }
+  #tooltip .tt-crit { color: #f87171; margin-top: 6px; font-size: 11.5px; font-weight: 600; }
+  .seo-footer {
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 14px;
+    padding: 12px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .seo-footer a { color: var(--accent); text-decoration: none; }
+  .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(390px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar" aria-label="Breadcrumb">
+  <div class="nav-left">
+    <a class="nav-link" id="navHome" href="../index.html">← All Models</a>
+  </div>
+  <div class="nav-models">
+    <span class="nav-link active" aria-current="page">Synology RS422+</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="title-group">
+    <h1 id="uiTitle"></h1>
+    <p id="uiSubtitle"></p>
+  </div>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language Switcher">
+      <button id="btnZh" type="button">中文</button>
+      <button id="btnEn" type="button">EN</button>
+    </div>
+    <button id="btnExport" class="action-btn" type="button"></button>
+  </div>
+</div>
+
+<div class="canvas-wrap" id="wrap">
+  <canvas id="topoCanvas" role="img" aria-label="Synology RS422+ Hardware and 4-Bay PCIe/SATA Topology Diagram"></canvas>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<noscript>
+  <div class="seo-footer">JavaScript is required to render the interactive Synology RS422+ (AMD Ryzen Embedded R1600) 1U 4-bay PCIe/SATA topology diagram.</div>
+</noscript>
+
+<footer class="seo-footer">
+  <span id="uiFooter"></span>
+  <a id="footerHome" href="../index.html">Synology Hardware Topology</a>
+</footer>
+
+<script>
+(() => {
+  const LOGICAL_W = 1680;
+  const LOGICAL_H = 1025;
+
+  const canvas = document.getElementById('topoCanvas');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  const wrap = document.getElementById('wrap');
+  const uiTitle = document.getElementById('uiTitle');
+  const uiSubtitle = document.getElementById('uiSubtitle');
+  const btnExport = document.getElementById('btnExport');
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  const navHome = document.getElementById('navHome');
+  const uiFooter = document.getElementById('uiFooter');
+  const footerHome = document.getElementById('footerHome');
+
+  const COLORS = {
+    bg: '#0b111e',
+    grid: 'rgba(148, 163, 184, 0.045)',
+    socBg: '#101a2e',
+    nodeBg: '#131e33',
+    nodeBorder: '#293b5c',
+    nodeHover: '#38bdf8',
+    pcie3x2: '#22d3ee',   // Cyan (10GbE Mini Gen3 x2 Slot)
+    pcie3x1: '#60a5fa',   // Blue (Discrete SATA Controller Gen3 x1*)
+    pcie1x1: '#a78bfa',   // Violet (Dual 1GbE Gen1.1 x1*)
+    internal: '#34d399',  // Emerald (On-Die Bus / FCH SATA)
+    sata: '#38bdf8',      // Sky (SATA III)
+    warnBg: 'rgba(245, 158, 11, 0.16)',
+    warnText: '#fbbf24',
+    critBg: 'rgba(239, 68, 68, 0.18)',
+    critText: '#f87171',
+    okBg: 'rgba(52, 211, 153, 0.14)',
+    okText: '#34d399',
+    textMain: '#f1f5f9',
+    textSub: '#94a3b8'
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('syno_topo_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh' : 'en';
+  }
+
+  let currentLang = detectInitialLang();
+  let hoveredNode = null;
+  let pinnedNode = null;
+
+  const I18N = {
+    zh: {
+      navHome: '← 全部机型',
+      footerHome: '返回 Synology Hardware Topology 首页',
+      pageTitle: 'Synology RS422+ (AMD R1600) 硬件架构与 4 盘位 PCIe/SATA 拓扑图',
+      toolbarTitle: 'Synology RS422+ 硬件互联与 4 盘位拓扑图（1U 浅机箱 4× 内置 SATA · 无 M.2 · 无扩展柜）',
+      toolbarSub: '数据来源：拆解推算（官方确认 R1600 / 2GB 板载 ECC / 10GbE Mini Gen3 x2 槽 / 2× 1GbE / 4 盘位；板载控制器与盘位映射按 r1000 平台推算*）｜ 悬停或点击节点查看详情',
+      exportBtn: '导出高清 PNG',
+      exportName: 'synology-rs422plus-4bay-topology-zh.png',
+      canvasTitle: 'SYNOLOGY RS422+ 硬件互联与 4 盘位拓扑图',
+      canvasSub: 'AMD Ryzen Embedded R1600 (Raven2 · 2C/4T · 2.6–3.1GHz · 8× PCIe 3.0) ｜ 1U 浅机箱 (327.5mm) · 2GB 板载 ECC (不可扩展) · 10GbE Mini 槽 · 有效带宽按 8b/10b 与 128b/130b 计算',
+      socBanner: 'AMD Ryzen Embedded R1600 SoC — r1000 平台（8× 外置 PCIe 3.0 通道 + 2× 片内虚拟总线 · Linux 4.4）',
+      socSummary: '内存：2GB DDR4 ECC 板载焊接 (不可扩展) ｜ 无核显 ｜ 无板载 M.2 ｜ PCIe 通道预算：x2(10GbE槽) + x1×2*(双千兆) + x1*(SATA) ≈ 5 / 8 Lanes*',
+      socExtLabel: '外置 PCIe 3.0 直出通道（无 M.2 与 eSATA，通道相对充裕；带 * 项待实机 lspci 确认）',
+      socIntLabel: '片内 Infinity Fabric 虚拟总线',
+      backplaneTitle: '1U 内置 4 盘位热插拔背板（4× 3.5"/2.5" SATA III · 不支持扩展柜 · 推算盘位 1–2 走外置 SATA*，盘位 3–4 走片内 FCH 直连*）',
+      pins: {
+        p_10g:  'PCIe 3.0 x2 (10GbE槽)',
+        p_lan1: 'PCIe 1.1 x1* (LAN 1)',
+        p_lan2: 'PCIe 1.1 x1* (LAN 2)',
+        p_sata: 'PCIe 3.0 x1* (SATA)',
+        p_fch:  '片内 Bus B (FCH)',
+        p_busA: '片内 Bus A (USB)'
+      },
+      linkSpecs: {
+        l_10g:  { bw: '1.97 GB/s',  spec: 'PCIe 3.0 x2 · 8GT/s' },
+        l_lan1: { bw: '250 MB/s*',  spec: 'PCIe 1.1 x1 · 2.5GT/s' },
+        l_lan2: { bw: '250 MB/s*',  spec: 'PCIe 1.1 x1 · 2.5GT/s' },
+        l_sata: { bw: '985 MB/s*',  spec: 'PCIe 3.0 x1 · 8GT/s' },
+        l_fch:  { bw: '15.75 GB/s', spec: '片内直连 · 3.0 x16' },
+        l_busA: { bw: '15.75 GB/s', spec: '片内直连 · 3.0 x16' },
+        l_hdd:  { bw: '600 MB/s',   spec: 'SATA 6G' }
+      },
+      panel1Title: 'RS422+ 架构核实与推算边界（1U 浅机箱 4 盘位 · 官方标称顺序读/写 601 / 516 MB/s）',
+      panel1Lines: [
+        '• 官方确认：AMD R1600 (2C/4T)、2GB DDR4 ECC 板载不可扩展、4× 内置 SATA、1× Gen3 x2 专用 10GbE 槽、2× 1GbE、1× USB 3.2 Gen1、100W 单电源',
+        '• 平台推算：无板载 M.2 与 eSATA，R1600 的 8 条外置 PCIe 通道富余；推算 FCH 原生直连 2 盘位 + 独立 SATA 控制器*承载 2 盘位，双 1GbE 各占独立链路*',
+        '• 实机核验：具体 SATA / 网卡芯片型号、PCIe 拓扑（是否含 Switch）与盘位映射待实机运行 lspci、syno_slot_mapping 与 sysfs 输出校准'
+      ],
+      panel2Title: '链路图例与关键限制分析',
+      legend: [
+        'PCIe 3.0 x2 · 10GbE Mini 槽 (~1.97 GB/s)',
+        'PCIe 3.0 x1* · 独立 SATA (~985 MB/s)',
+        'PCIe 1.1 x1* · 2× 1GbE (250 MB/s)',
+        'SATA III 6Gbps (600 MB/s)',
+        '片内虚拟总线 3.0 x16 (~15.75 GB/s)'
+      ],
+      notes: [
+        { title: '1. 核心限制 · 2GB DDR4 ECC 内存焊死不可扩展', text: '无空闲内存槽，不适合重度 Docker / 虚拟机 / 多并发转码，定位轻量级机架文件存储与边缘备份。' },
+        { title: '2. 扩展取舍 · 无板载 M.2 槽且不支持扩展柜', text: '受限于 1U 327.5mm 浅机箱布局，无法插 NVMe 缓存或外接 RX 盘柜；4 盘位容量上限固定。' },
+        { title: '3. 万兆升级 · 专用 Gen3 x2 槽仅适配 E10G22-T1-Mini', text: '~1.97 GB/s 足够跑满 10GbE 全双工；DSM 内置 aqc107 / aqc113 驱动与温控，4 盘机械阵列可突破千兆瓶颈。' }
+      ],
+      cmpTitle: '同代机型架构对比：RS422+ vs DS923+ vs RS1221+',
+      cmpHeaders: ['对比维度', 'RS422+ (当前)', 'DS923+ (同芯桌面)', 'RS1221+ (2U 机架)'],
+      cmpRows: [
+        ['处理器 / 平台', 'AMD R1600 (2C/4T · r1000)', 'AMD R1600 (2C/4T · r1000)', 'AMD V1500B (4C/8T · v1000)'],
+        ['机身与内置盘位', '1U 浅机箱 (327.5mm) · 4 盘', '桌面 4 盘位', '2U 浅机箱 (306.6mm) · 8 盘'],
+        ['内存配置', '2GB DDR4 ECC (板载不可扩)', '4GB ECC (2槽 · 最高32GB)', '4GB ECC (2槽 · 最高32GB)'],
+        ['板载 M.2 槽', '无 (—)', '2× M.2 NVMe (3.0 x1)', '无 (可经 PCIe 槽加装)'],
+        ['PCIe / 10GbE 槽', 'Gen3 x2 专用 (E10G22-T1-Mini)', 'Gen3 x2 专用 (E10G22-T1-Mini)', '标准 Gen3 x8 (x4 电气通用槽)'],
+        ['内置网口 / USB', '2× 1GbE · 1× USB 3.2 Gen1', '2× 1GbE · 2× USB 3.2 Gen1', '4× 1GbE · 2× USB 3.2 Gen1'],
+        ['扩展柜支持', '不支持 (—)', '1× eSATA (DX517 · 合计9盘)', '1× eSATA (RX418 · 合计12盘)']
+      ],
+      ttKeys: { cap: '硬件规格', sta: '链路状态', driver: '驱动 / 芯片' },
+      nodes: {
+        soc: {
+          title: 'AMD Ryzen Embedded R1600 SoC (Raven2, Family 17h)',
+          meta: {
+            bdf: 'DSM 平台: r1000 (Linux 4.4) ｜ 官方规格确认',
+            cap: '2C/4T @ 2.6–3.1GHz · 12–25W TDP · 8× PCIe 3.0 Lanes · 无核显',
+            sta: '内存 2GB DDR4 ECC 板载不可扩展 ｜ 推算已分配约 5 / 8 通道*',
+            detail: '与 DS723+/DS923+ 同属 r1000 平台，提供 8 条外置 PCIe 3.0 通道及 2 条片内虚拟总线；RS422+ 取消了 M.2 槽与内存扩展槽以压缩成本并适配 1U 浅机箱。'
+          }
+        },
+        dev_10g: {
+          bdf: '专用网络升级槽 (官方确认)', title: '10GbE Mini 扩展槽 (选配)',
+          lines: ['仅支持 E10G22-T1-Mini 模块', '规格: PCIe 3.0 x2 专用槽', '驱动: aqc107 / aqc113'],
+          badge: 'PCIe 3.0 x2 (10G满速无瓶颈)',
+          meta: {
+            bdf: 'Dedicated Network Upgrade Slot (PCIe Gen3 x2 — 官方与社区 Wiki 确认)',
+            cap: 'PCIe 3.0 x2 专用短槽 (~1.97 GB/s) ｜ 仅适配 E10G22-T1-Mini',
+            sta: 'PCIe 3.0 x2 (8GT/s, ~1.97 GB/s)',
+            driver: 'atlantic (DSM 内置 aqc107 / aqc113 驱动与温控)',
+            detail: '专用短槽仅兼容 Synology E10G22-T1-Mini 万兆电口模块，~1.97 GB/s 足以跑满 10GbE 全双工（1.25 GB/s）；DSM 内置 aqc107 与 aqc113 驱动及温控策略。'
+          }
+        },
+        dev_lan1: {
+          bdf: '主板板载 (推算*)', title: '1GbE 控制器* · LAN 1',
+          lines: ['千兆 RJ-45 (官方确认)', '支持 LACP / 故障转移', '芯片与总线待 lspci 确认*'],
+          badge: '1.1x1* (250MB/s 充足)',
+          meta: {
+            bdf: 'Onboard 1GbE LAN 1 (具体网卡芯片与是否经 Switch 待 lspci 核验)',
+            cap: 'PCIe 1.1 x1* (2.5GT/s, 250 MB/s)',
+            sta: '1GbE 全双工 125 MB/s · 支持 Link Aggregation 与故障转移',
+            driver: 'r8168 / igb (待 lspci 核验)',
+            detail: '官方确认板载双千兆 RJ-45；因 RS422+ 通道充裕，推算可直接分配独立 x1 链路（亦可能复用 r1000 家族 ASM1182e 方案，待实机 lspci 确认）。'
+          }
+        },
+        dev_lan2: {
+          bdf: '主板板载 (推算*)', title: '1GbE 控制器* · LAN 2',
+          lines: ['千兆 RJ-45 (官方确认)', '支持 LACP / SMB 多通道', '芯片与总线待 lspci 确认*'],
+          badge: '1.1x1* (250MB/s 充足)',
+          meta: {
+            bdf: 'Onboard 1GbE LAN 2 (具体网卡芯片与是否经 Switch 待 lspci 核验)',
+            cap: 'PCIe 1.1 x1* (2.5GT/s, 250 MB/s)',
+            sta: '1GbE 全双工 125 MB/s · 支持 Link Aggregation 与故障转移',
+            driver: 'r8168 / igb (待 lspci 核验)',
+            detail: '双千兆链路聚合可提供约 220 MB/s 并发吞吐；如需发挥 4 盘 RAID 601/516 MB/s 顺序读写能力，建议加装 E10G22-T1-Mini 万兆模块。'
+          }
+        },
+        dev_sata: {
+          bdf: '独立 PCIe SATA 控制器 (推算*)', title: '外置 SATA 控制器*',
+          lines: ['推算 2口 AHCI (如 JMB582 / ASM1061*)', '驱动: ahci', '推算承载内置盘位 1 / 2*'],
+          badge: '3.0 x1* (985MB/s · 2盘充裕)',
+          meta: {
+            bdf: 'Discrete PCIe SATA Controller (r1000 平台推算，待 lspci / sysfs 核验)',
+            cap: 'PCIe 3.0 x1* (~985 MB/s) · 2× SATA 6Gbps',
+            sta: '推算承载内置盘位 1–2 (2口)，无 eSATA 扩展负担',
+            driver: 'ahci',
+            detail: 'AMD R1600 片内仅集成 2 路原生 SATA，故 4 盘位机身需额外配置独立 PCIe SATA 控制器补足另 2 个盘位（具体芯片型号、链路宽度与盘位映射待实机 lspci 与 sysfs 确认）。'
+          }
+        },
+        dev_fch_sata: {
+          bdf: 'SoC 片内 Bus B (平台推算*)', title: 'AMD FCH 原生 SATA',
+          lines: ['SoC 集成 2口 AHCI 控制器', '驱动: ahci', '推算直连内置盘位 3 / 4*'],
+          badge: '片内直连 · 无总线瓶颈',
+          meta: {
+            bdf: 'SoC On-Die Bus B (r1000 原生 2× SATA 6Gbps，盘位待 sysfs 核验)',
+            cap: '片内虚拟 PCIe 3.0 x16 (15.75 GB/s)',
+            sta: '2× 原生 SATA 6Gbps (无外置 PCIe 争抢)',
+            driver: 'ahci',
+            detail: '沿用同平台 DS923+ 实测架构，R1600 片内原生集成 2 路 SATA 6Gbps，推算直连内置盘位 3–4（最终盘位对应关系待实机 syno_slot_mapping 与 sysfs 核验）。'
+          }
+        },
+        dev_busA: {
+          bdf: 'SoC 片内 Bus A', title: 'SoC 片内外设群',
+          lines: ['• 1× USB 3.2 Gen1 (后置)', '• Console 维护口 / DOM', '• AMD PSP 安全加密', '• 3×40mm风扇 · 100W电源'],
+          badge: '1× USB-A + DOM + 100W',
+          meta: {
+            bdf: 'SoC On-Die Bus A (xHCI + Boot DOM — 官方规格确认)',
+            cap: '片内虚拟 PCIe 3.0 x16 (15.75 GB/s)',
+            sta: '1× 后置 USB 3.2 Gen 1 (5Gbps) + Console (仅出厂维护) + DOM 引导',
+            driver: 'xhci_hcd',
+            detail: '1U 浅机箱（44 × 478 × 327.5 mm，4.38 kg）内置 100W 单电源与 3 颗 40mm 系统风扇，后置 1 个 USB 3.2 Gen 1 接口供 UPS 或外置备份使用。'
+          }
+        },
+        hdd_1: {
+          bay: '盘位 1 · SATA 1*', title: 'SATA 盘位 1',
+          lines: ['3.5" / 2.5" 热插拔', 'SATA III 6Gbps', '推算: 外置SATA*'],
+          meta: { bdf: 'Internal Bay 1 (推算经外置 SATA 控制器*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA III 6Gbps (热插拔)', detail: '推算挂载于板载独立 PCIe SATA 控制器，与盘位 2 共享上行，双盘机械硬盘或 SATA SSD 并发性能充足。' }
+        },
+        hdd_2: {
+          bay: '盘位 2 · SATA 2*', title: 'SATA 盘位 2',
+          lines: ['3.5" / 2.5" 热插拔', 'SATA III 6Gbps', '推算: 外置SATA*'],
+          meta: { bdf: 'Internal Bay 2 (推算经外置 SATA 控制器*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA III 6Gbps (热插拔)', detail: '推算挂载于板载独立 PCIe SATA 控制器，不支持外接扩展柜（整机上限 4 盘位）。' }
+        },
+        hdd_3: {
+          bay: '盘位 3 · SATA 3*', title: 'SATA 盘位 3',
+          lines: ['3.5" / 2.5" 热插拔', 'SATA III 6Gbps', '推算: FCH 直连*'],
+          meta: { bdf: 'Internal Bay 3 (推算直连 AMD FCH 原生 SATA*，待 sysfs 核验)', sta: 'SATA III 6Gbps (热插拔)', detail: '推算由 R1600 片内原生 FCH SATA 控制器直连，无外置 PCIe 总线争抢。' }
+        },
+        hdd_4: {
+          bay: '盘位 4 · SATA 4*', title: 'SATA 盘位 4',
+          lines: ['3.5" / 2.5" 热插拔', 'SATA III 6Gbps', '推算: FCH 直连*'],
+          meta: { bdf: 'Internal Bay 4 (推算直连 AMD FCH 原生 SATA*，待 sysfs 核验)', sta: 'SATA III 6Gbps (热插拔)', detail: '推算由 R1600 片内原生 FCH SATA 控制器直连；4 盘 RAID 配合 10GbE Mini 槽可达官方标称 601 / 516 MB/s 读写。' }
+        }
+      }
+    },
+
+    en: {
+      navHome: '← All Models',
+      footerHome: 'Back to Synology Hardware Topology',
+      pageTitle: 'Synology RS422+ (AMD R1600) Hardware & 4-Bay PCIe/SATA Topology',
+      toolbarTitle: 'Synology RS422+ Hardware Topology (1U Short-Depth 4× Internal SATA · No M.2 · No Expansion)',
+      toolbarSub: 'Source: Teardown + Spec (Official R1600 / 2GB soldered ECC / 10GbE Mini Gen3 x2 slot / 2× 1GbE / 4 bays; onboard ICs & bay map r1000-inferred*)  |  Hover or tap to inspect',
+      exportBtn: 'Export PNG',
+      exportName: 'synology-rs422plus-4bay-topology-en.png',
+      canvasTitle: 'SYNOLOGY RS422+ HARDWARE & 4-BAY TOPOLOGY',
+      canvasSub: 'AMD Ryzen Embedded R1600 (Raven2 · 2C/4T · 2.6–3.1GHz · 8× PCIe 3.0)  |  1U Short-Depth (327.5mm) · 2GB Soldered ECC · 10GbE Mini Slot · Effective BW (8b/10b & 128b/130b)',
+      socBanner: 'AMD Ryzen Embedded R1600 SoC — r1000 Platform (8× External PCIe 3.0 Lanes + 2× On-Die Virtual x16 Links · Linux 4.4)',
+      socSummary: 'RAM: 2GB DDR4 ECC Soldered (Non-Expandable) | Headless | No Onboard M.2 | PCIe Budget: x2(10GbE) + x1×2*(Dual GbE) + x1*(SATA) ≈ 5 / 8 Lanes*',
+      socExtLabel: 'External PCIe 3.0 Direct Lanes (No M.2 or eSATA, Ample Lane Headroom; * Pending Live lspci)',
+      socIntLabel: 'On-Die Infinity Fabric Virtual Bus',
+      backplaneTitle: '1U Internal 4-Bay Hot-Swap Backplane (4× 3.5"/2.5" SATA III · No Expansion Unit · Inferred: Bays 1–2 via Discrete SATA*, Bays 3–4 via FCH*)',
+      pins: {
+        p_10g:  'PCIe 3.0 x2 (10GbE)',
+        p_lan1: 'PCIe 1.1 x1* (LAN 1)',
+        p_lan2: 'PCIe 1.1 x1* (LAN 2)',
+        p_sata: 'PCIe 3.0 x1* (SATA)',
+        p_fch:  'On-Die Bus B (FCH)',
+        p_busA: 'On-Die Bus A (USB)'
+      },
+      linkSpecs: {
+        l_10g:  { bw: '1.97 GB/s',  spec: 'PCIe 3.0 x2 · 8GT/s' },
+        l_lan1: { bw: '250 MB/s*',  spec: 'PCIe 1.1 x1 · 2.5GT/s' },
+        l_lan2: { bw: '250 MB/s*',  spec: 'PCIe 1.1 x1 · 2.5GT/s' },
+        l_sata: { bw: '985 MB/s*',  spec: 'PCIe 3.0 x1 · 8GT/s' },
+        l_fch:  { bw: '15.75 GB/s', spec: 'On-Die · 3.0 x16' },
+        l_busA: { bw: '15.75 GB/s', spec: 'On-Die · 3.0 x16' },
+        l_hdd:  { bw: '600 MB/s',   spec: 'SATA 6G' }
+      },
+      panel1Title: 'RS422+ Architecture & Provenance (1U Short-Depth 4-Bay | Rated Sequential Read/Write: 601 / 516 MB/s)',
+      panel1Lines: [
+        '• Official Specs: AMD R1600 (2C/4T), 2GB soldered DDR4 ECC (non-expandable), 4× SATA bays, 1× Gen3 x2 10GbE Mini slot, 2× 1GbE, 1× USB 3.2 Gen 1, 100W PSU',
+        '• Platform-Inferred: Without M.2 or eSATA, R1600\'s 8 lanes have ample headroom — inferred 2 bays on FCH + 2 bays on discrete SATA*, dual 1GbE on separate links*',
+        '• Live Calibration: Exact SATA/NIC silicon, PCIe topology (direct vs switch), and bay mapping pending live lspci, syno_slot_mapping, and sysfs output'
+      ],
+      panel2Title: 'Link Legend & Key Constraints',
+      legend: [
+        'PCIe 3.0 x2 · 10GbE Mini Slot (~1.97 GB/s)',
+        'PCIe 3.0 x1* · Discrete SATA (~985 MB/s)',
+        'PCIe 1.1 x1* · 2× 1GbE (250 MB/s)',
+        'SATA III 6Gbps (600 MB/s)',
+        'On-Die Virtual Bus 3.0 x16 (~15.75 GB/s)'
+      ],
+      notes: [
+        { title: '1. Core Limit · 2GB Soldered DDR4 ECC (Non-Expandable)', text: 'No open DIMM slot; unsuitable for heavy Docker/VMs — designed for lightweight rack file storage and edge backup.' },
+        { title: '2. Compact Trade-offs · No M.2 Slots & No Expansion Unit', text: 'The 1U 327.5mm short-depth chassis omits M.2 NVMe cache slots and eSATA expansion; fixed at 4 internal bays.' },
+        { title: '3. 10GbE Upgrade · Proprietary Gen3 x2 Slot (E10G22-T1-Mini Only)', text: '~1.97 GB/s easily saturates full-duplex 10GbE; DSM includes built-in aqc107 / aqc113 drivers and thermal control.' }
+      ],
+      cmpTitle: 'Sibling Model Comparison: RS422+ vs DS923+ vs RS1221+',
+      cmpHeaders: ['Feature', 'RS422+ (Current)', 'DS923+ (Desktop)', 'RS1221+ (2U Rack)'],
+      cmpRows: [
+        ['SoC / Platform', 'AMD R1600 (2C/4T · r1000)', 'AMD R1600 (2C/4T · r1000)', 'AMD V1500B (4C/8T · v1000)'],
+        ['Chassis & Bays', '1U Short-Depth (327.5mm) · 4-Bay', 'Desktop 4-Bay', '2U Short-Depth (306.6mm) · 8-Bay'],
+        ['System Memory', '2GB DDR4 ECC (Soldered, Fixed)', '4GB ECC (2 Slots · 32GB Max)', '4GB ECC (2 Slots · 32GB Max)'],
+        ['Onboard M.2', 'None (—)', '2× M.2 NVMe (3.0 x1)', 'None (Add via PCIe Slot)'],
+        ['PCIe / 10GbE Slot', 'Gen3 x2 Mini (E10G22-T1-Mini)', 'Gen3 x2 Mini (E10G22-T1-Mini)', 'Standard Gen3 x8 (x4 Link)'],
+        ['Onboard NIC / USB', '2× 1GbE · 1× USB 3.2 Gen 1', '2× 1GbE · 2× USB 3.2 Gen 1', '4× 1GbE · 2× USB 3.2 Gen 1'],
+        ['Expansion Support', 'None (—)', '1× eSATA (DX517 · 9 Bays Max)', '1× eSATA (RX418 · 12 Bays Max)']
+      ],
+      ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Driver / IC' },
+      nodes: {
+        soc: {
+          title: 'AMD Ryzen Embedded R1600 SoC (Raven2, Family 17h)',
+          meta: {
+            bdf: 'DSM Platform: r1000 (Linux 4.4)  |  Official Spec Verified',
+            cap: '2C/4T @ 2.6–3.1GHz · 12–25W TDP · 8× PCIe 3.0 Lanes · Headless',
+            sta: 'RAM: 2GB DDR4 ECC Soldered (Non-Expandable) | ~5 / 8 Lanes Inferred*',
+            detail: 'Shares the r1000 platform with DS723+/DS923+ (8 external PCIe 3.0 lanes + 2 on-die virtual x16 links), omitting M.2 and SODIMM slots to fit a compact, cost-effective 1U short-depth chassis.'
+          }
+        },
+        dev_10g: {
+          bdf: 'Dedicated 10GbE Slot (Official)', title: '10GbE Mini Slot (Opt.)',
+          lines: ['E10G22-T1-Mini Only', 'Spec: PCIe 3.0 x2 Slot', 'Drivers: aqc107 / aqc113'],
+          badge: 'PCIe 3.0 x2 (Full 10G Speed)',
+          meta: {
+            bdf: 'Dedicated Network Upgrade Slot (PCIe Gen3 x2 — Official & Community Wiki)',
+            cap: 'Gen3 x2 Proprietary Slot (~1.97 GB/s) | E10G22-T1-Mini Only',
+            sta: 'PCIe 3.0 x2 (8GT/s, ~1.97 GB/s)',
+            driver: 'atlantic (built-in aqc107 / aqc113 drivers + thermal ctrl)',
+            detail: 'Proprietary short slot accepts only Synology E10G22-T1-Mini modules; ~1.97 GB/s saturates full-duplex 10GbE (1.25 GB/s). DSM includes built-in aqc107 and aqc113 drivers plus fan/thermal control.'
+          }
+        },
+        dev_lan1: {
+          bdf: 'Onboard (Inferred*)', title: '1GbE NIC* · LAN 1',
+          lines: ['1GbE RJ-45 (Official)', 'LACP / Failover Support', 'IC & Bus Pending lspci*'],
+          badge: '1.1x1* (250 MB/s · OK)',
+          meta: {
+            bdf: 'Onboard 1GbE LAN 1 (Exact NIC IC & direct vs switch pending live lspci)',
+            cap: 'PCIe 1.1 x1* (2.5GT/s, 250 MB/s)',
+            sta: '1GbE full-duplex 125 MB/s · Link Aggregation & Failover',
+            driver: 'r8168 / igb (pending lspci)',
+            detail: 'Official dual 1GbE RJ-45 onboard. With ample R1600 lane headroom, each NIC is inferred on its own x1 link (may alternatively share an ASM1182e switch as on DS923+; pending live lspci).'
+          }
+        },
+        dev_lan2: {
+          bdf: 'Onboard (Inferred*)', title: '1GbE NIC* · LAN 2',
+          lines: ['1GbE RJ-45 (Official)', 'LACP / SMB Multichannel', 'IC & Bus Pending lspci*'],
+          badge: '1.1x1* (250 MB/s · OK)',
+          meta: {
+            bdf: 'Onboard 1GbE LAN 2 (Exact NIC IC & direct vs switch pending live lspci)',
+            cap: 'PCIe 1.1 x1* (2.5GT/s, 250 MB/s)',
+            sta: '1GbE full-duplex 125 MB/s · Link Aggregation & Failover',
+            driver: 'r8168 / igb (pending lspci)',
+            detail: 'Dual 1GbE LACP delivers ~220 MB/s aggregate throughput; install E10G22-T1-Mini to unlock the 4-bay array\'s rated 601 / 516 MB/s sequential performance.'
+          }
+        },
+        dev_sata: {
+          bdf: 'Discrete PCIe SATA Ctrl (Inferred*)', title: 'Discrete SATA Ctrl*',
+          lines: ['Inf. 2-Port AHCI (JMB582/ASM1061*)', 'Driver: ahci', 'Inferred: Internal Bays 1 & 2*'],
+          badge: '3.0 x1* (985 MB/s · Ample)',
+          meta: {
+            bdf: 'Discrete PCIe SATA Controller (r1000-inferred; pending live lspci / sysfs)',
+            cap: 'PCIe 3.0 x1* (~985 MB/s) · 2× SATA 6Gbps',
+            sta: 'Inferred to serve Internal Bays 1–2 (2 ports), no eSATA overhead',
+            driver: 'ahci',
+            detail: 'R1600 provides 2 native on-die SATA ports, so a discrete PCIe SATA controller handles the remaining 2 bays (exact controller IC, link width, and bay assignment pending live lspci & sysfs).'
+          }
+        },
+        dev_fch_sata: {
+          bdf: 'SoC On-Die Bus B (Inferred*)', title: 'AMD FCH Native SATA',
+          lines: ['On-Die 2-Port AHCI', 'Driver: ahci', 'Inferred: Direct to Bays 3 & 4*'],
+          badge: 'On-Die Direct · No Bottleneck',
+          meta: {
+            bdf: 'SoC On-Die Bus B (r1000 Native 2× SATA 6Gbps; bay map pending sysfs)',
+            cap: 'On-Die Virtual PCIe 3.0 x16 (15.75 GB/s)',
+            sta: '2× Native SATA 6Gbps (No External PCIe Contention)',
+            driver: 'ahci',
+            detail: 'Following sibling DS923+ verified architecture, R1600\'s 2 native on-die SATA 6Gbps ports are inferred to wire directly to Bays 3–4 (exact mapping pending live syno_slot_mapping & sysfs).'
+          }
+        },
+        dev_busA: {
+          bdf: 'SoC On-Die Bus A', title: 'SoC On-Die Peripherals',
+          lines: ['• 1× USB 3.2 Gen 1 (Rear)', '• Service Console / DOM', '• AMD PSP Crypto', '• 3×40mm Fans · 100W PSU'],
+          badge: '1× USB-A + DOM + 100W',
+          meta: {
+            bdf: 'SoC On-Die Bus A (xHCI + Boot DOM — Official Specs)',
+            cap: 'On-Die Virtual PCIe 3.0 x16 (15.75 GB/s)',
+            sta: '1× Rear USB 3.2 Gen 1 (5Gbps) + Console (Mfg Only) + Boot DOM',
+            driver: 'xhci_hcd',
+            detail: '1U short-depth chassis (44 × 478 × 327.5 mm, 4.38 kg) with a single 100W internal PSU, triple 40mm system fans, and 1 rear USB 3.2 Gen 1 port for UPS or external backup.'
+          }
+        },
+        hdd_1: {
+          bay: 'Bay 1 · SATA 1*', title: 'SATA Bay 1',
+          lines: ['3.5" / 2.5" Hot-Swap', 'SATA III 6Gbps', 'Inf: Discrete SATA*'],
+          meta: { bdf: 'Internal Bay 1 (Inferred via discrete SATA ctrl*; pending syno_slot_mapping / sysfs)', sta: 'SATA III 6Gbps (Hot-Swap)', detail: 'Inferred on the onboard discrete PCIe SATA controller, sharing uplink headroom with Bay 2.' }
+        },
+        hdd_2: {
+          bay: 'Bay 2 · SATA 2*', title: 'SATA Bay 2',
+          lines: ['3.5" / 2.5" Hot-Swap', 'SATA III 6Gbps', 'Inf: Discrete SATA*'],
+          meta: { bdf: 'Internal Bay 2 (Inferred via discrete SATA ctrl*; pending syno_slot_mapping / sysfs)', sta: 'SATA III 6Gbps (Hot-Swap)', detail: 'Inferred on the onboard discrete PCIe SATA controller; RS422+ does not support expansion units (4 bays max).' }
+        },
+        hdd_3: {
+          bay: 'Bay 3 · SATA 3*', title: 'SATA Bay 3',
+          lines: ['3.5" / 2.5" Hot-Swap', 'SATA III 6Gbps', 'Inf: FCH Direct*'],
+          meta: { bdf: 'Internal Bay 3 (Inferred direct to AMD FCH SATA*; pending sysfs)', sta: 'SATA III 6Gbps (Hot-Swap)', detail: 'Inferred direct attachment to R1600 on-die FCH SATA controller with zero external PCIe contention.' }
+        },
+        hdd_4: {
+          bay: 'Bay 4 · SATA 4*', title: 'SATA Bay 4',
+          lines: ['3.5" / 2.5" Hot-Swap', 'SATA III 6Gbps', 'Inf: FCH Direct*'],
+          meta: { bdf: 'Internal Bay 4 (Inferred direct to AMD FCH SATA*; pending sysfs)', sta: 'SATA III 6Gbps (Hot-Swap)', detail: 'Inferred direct attachment to R1600 on-die FCH SATA; paired with 10GbE Mini slot, rated up to 601 / 516 MB/s sequential read/write.' }
+        }
+      }
+    }
+  };
+
+  const socPins = {
+    p_10g:  { x: 166,  y: 186, color: COLORS.pcie3x2 },
+    p_lan1: { x: 420,  y: 186, color: COLORS.pcie1x1 },
+    p_lan2: { x: 674,  y: 186, color: COLORS.pcie1x1 },
+    p_sata: { x: 995,  y: 186, color: COLORS.pcie3x1 },
+    p_fch:  { x: 1315, y: 186, color: COLORS.internal },
+    p_busA: { x: 1548, y: 186, color: COLORS.internal }
+  };
+
+  const nodes = [
+    { id: 'soc',          x: 40,   y: 74,  w: 1600, h: 112, type: 'soc' },
+    { id: 'dev_10g',      x: 40,   y: 304, w: 252,  h: 148, type: 'chip', color: COLORS.pcie3x2,  badgeLevel: 'ok' },
+    { id: 'dev_lan1',     x: 312,  y: 304, w: 216,  h: 148, type: 'chip', color: COLORS.pcie1x1,  badgeLevel: 'ok' },
+    { id: 'dev_lan2',     x: 566,  y: 304, w: 216,  h: 148, type: 'chip', color: COLORS.pcie1x1,  badgeLevel: 'ok' },
+    { id: 'dev_sata',     x: 840,  y: 304, w: 310,  h: 148, type: 'chip', color: COLORS.pcie3x1,  badgeLevel: 'ok' },
+    { id: 'dev_fch_sata', x: 1190, y: 304, w: 250,  h: 148, type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
+    { id: 'dev_busA',     x: 1456, y: 304, w: 184,  h: 148, type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
+    { id: 'hdd_1',        x: 922,  y: 552, w: 162,  h: 112, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_2',        x: 1100, y: 552, w: 162,  h: 112, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_3',        x: 1278, y: 552, w: 162,  h: 112, type: 'hdd',  color: COLORS.internal },
+    { id: 'hdd_4',        x: 1456, y: 552, w: 162,  h: 112, type: 'hdd',  color: COLORS.internal }
+  ];
+
+  const links = [
+    { id: 'l_10g',  specKey: 'l_10g',  from: 'soc', pin: 'p_10g',  to: 'dev_10g',      color: COLORS.pcie3x2,  width: 4 },
+    { id: 'l_lan1', specKey: 'l_lan1', from: 'soc', pin: 'p_lan1', to: 'dev_lan1',     color: COLORS.pcie1x1,  width: 2.8 },
+    { id: 'l_lan2', specKey: 'l_lan2', from: 'soc', pin: 'p_lan2', to: 'dev_lan2',     color: COLORS.pcie1x1,  width: 2.8 },
+    { id: 'l_sata', specKey: 'l_sata', from: 'soc', pin: 'p_sata', to: 'dev_sata',     color: COLORS.pcie3x1,  width: 3.2 },
+    { id: 'l_fch',  specKey: 'l_fch',  from: 'soc', pin: 'p_fch',  to: 'dev_fch_sata', color: COLORS.internal, width: 4.5, dashed: true },
+    { id: 'l_busA', specKey: 'l_busA', from: 'soc', pin: 'p_busA', to: 'dev_busA',     color: COLORS.internal, width: 4.5, dashed: true },
+    { id: 'l_hdd1', specKey: 'l_hdd',  from: 'dev_sata',     to: 'hdd_1', color: COLORS.sata,     width: 2.5, mode: 'sata_drop', srcX: 950,  midY: 480, pillY: 514 },
+    { id: 'l_hdd2', specKey: 'l_hdd',  from: 'dev_sata',     to: 'hdd_2', color: COLORS.sata,     width: 2.5, mode: 'sata_drop', srcX: 1060, midY: 480, pillY: 514 },
+    { id: 'l_hdd3', specKey: 'l_hdd',  from: 'dev_fch_sata', to: 'hdd_3', color: COLORS.internal, width: 2.5, mode: 'sata_drop', srcX: 1280, midY: 480, pillY: 514 },
+    { id: 'l_hdd4', specKey: 'l_hdd',  from: 'dev_fch_sata', to: 'hdd_4', color: COLORS.internal, width: 2.5, mode: 'sata_drop', srcX: 1380, midY: 480, pillY: 514 }
+  ];
+
+  function t() { return I18N[currentLang]; }
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  function getRelatedIds(nodeId) {
+    if (!nodeId || nodeId === 'soc') return null;
+    const set = new Set([nodeId]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (set.has(l.to) && !set.has(l.from)) { set.add(l.from); changed = true; }
+      }
+    }
+    const down = new Set([nodeId]);
+    changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (down.has(l.from) && !down.has(l.to)) { down.add(l.to); set.add(l.to); changed = true; }
+      }
+    }
+    return set;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawArrow(x, y, dir, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (dir === 'down') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y - 9); ctx.lineTo(x + 5, y - 9);
+    } else if (dir === 'right') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 9, y - 5); ctx.lineTo(x - 9, y + 5);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawGrid() {
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= LOGICAL_W; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGICAL_H); ctx.stroke();
+    }
+    for (let y = 0; y <= LOGICAL_H; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGICAL_W, y); ctx.stroke();
+    }
+  }
+
+  function drawHeader() {
+    const tr = t();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 20px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasTitle, 40, 36, 1600);
+
+    ctx.fillStyle = COLORS.textSub;
+    ctx.font = '12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasSub, 40, 56, 1600);
+  }
+
+  function drawEnclosures() {
+    const tr = t();
+    roundRect(904, 540, 736, 156, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.035)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 11.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.backplaneTitle, 922, 684, 700);
+  }
+
+  function drawSoCNode(isHover) {
+    const tr = t();
+    const s = getNode('soc');
+    roundRect(s.x, s.y, s.w, s.h, 14);
+    ctx.fillStyle = COLORS.socBg;
+    ctx.fill();
+    ctx.lineWidth = isHover ? 2.2 : 1.7;
+    ctx.strokeStyle = isHover ? COLORS.nodeHover : 'rgba(59, 130, 246, 0.65)';
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+    roundRect(s.x + 1, s.y + 1, s.w - 2, 30, 12);
+    ctx.fill();
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socBanner, s.x + 16, s.y + 21, s.w - 32);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.5px ui-monospace, Menlo, "PingFang SC", sans-serif';
+    ctx.fillText(tr.socSummary, s.x + 16, s.y + 52, s.w - 32);
+
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(1168, s.y + 66);
+    ctx.lineTo(1168, s.y + s.h - 4);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#60a5fa';
+    ctx.font = '600 10.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socExtLabel, s.x + 16, s.y + 74, 1100);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText(tr.socIntLabel, 1185, s.y + 74, 435);
+
+    ctx.textAlign = 'center';
+    for (const key in socPins) {
+      const p = socPins[key];
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 10.5px ui-monospace, Menlo, "PingFang SC", sans-serif';
+      ctx.fillText(tr.pins[key], p.x, p.y - 10, 175);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0b111e';
+      ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawSpeedPill(cx, cy, bw, spec, color, compact = false, customW = null) {
+    const w = customW || (compact ? 96 : 144);
+    const h = compact ? 28 : 34;
+    roundRect(cx - w / 2, cy - h / 2, w, h, 5);
+    ctx.fillStyle = '#0d1526';
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = compact ? '700 10px ui-monospace, Menlo, sans-serif' : '700 11px ui-monospace, Menlo, sans-serif';
+    ctx.fillText(bw, cx, cy - 1.5, w - 8);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = compact ? '9.5px "Segoe UI", "PingFang SC", sans-serif' : '10px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(spec, cx, cy + 10.5, w - 8);
+    ctx.textAlign = 'left';
+  }
+
+  function drawLinks(activeSet) {
+    const specs = t().linkSpecs;
+    for (const l of links) {
+      const sp = specs[l.specKey];
+      const isActive = !activeSet || (activeSet.has(l.from) && activeSet.has(l.to));
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.16;
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = (isActive && activeSet) ? l.width + 1.2 : l.width;
+      if (l.dashed) ctx.setLineDash([6, 4]);
+
+      const dst = getNode(l.to);
+
+      if (l.pin) {
+        const p = socPins[l.pin];
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + 4);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill((p.x + x2) / 2, (p.y + y2) / 2, sp.bw, sp.spec, l.color);
+      } else if (l.mode === 'sata_drop') {
+        const src = getNode(l.from);
+        const x1 = l.srcX;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        if (Math.abs(x1 - x2) > 1) {
+          ctx.lineTo(x1, l.midY); ctx.lineTo(x2, l.midY);
+        }
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, 96);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawNodes(activeSet) {
+    const trNodes = t().nodes;
+    drawSoCNode(hoveredNode && hoveredNode.id === 'soc');
+
+    for (const n of nodes) {
+      if (n.type === 'soc') continue;
+      const nt = trNodes[n.id];
+      const isHover = hoveredNode && hoveredNode.id === n.id;
+      const isActive = !activeSet || activeSet.has(n.id);
+      const innerMaxW = n.w - 20;
+
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.25;
+
+      roundRect(n.x, n.y, n.w, n.h, 8);
+      ctx.fillStyle = n.type === 'hdd' ? '#111b2e' : COLORS.nodeBg;
+      ctx.fill();
+
+      ctx.lineWidth = isHover ? 2.2 : 1.3;
+      ctx.strokeStyle = isHover ? COLORS.nodeHover : (n.color || COLORS.nodeBorder);
+      ctx.stroke();
+
+      ctx.fillStyle = n.color;
+      roundRect(n.x + 1, n.y + 1, n.w - 2, 4, 2);
+      ctx.fill();
+
+      if (n.type === 'chip') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 10.5px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bdf, n.x + 10, n.y + 20, innerMaxW);
+
+        ctx.fillStyle = COLORS.textMain;
+        ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 39, innerMaxW);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '10.8px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 10, n.y + 57 + idx * 15, innerMaxW);
+        });
+
+        if (nt.badge) {
+          const by = n.y + n.h - 26;
+          roundRect(n.x + 8, by, n.w - 16, 19, 4);
+          if (n.badgeLevel === 'crit') {
+            ctx.fillStyle = COLORS.critBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.critText;
+          } else if (n.badgeLevel === 'warn') {
+            ctx.fillStyle = COLORS.warnBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.warnText;
+          } else {
+            ctx.fillStyle = COLORS.okBg;
+            ctx.fill();
+            ctx.fillStyle = COLORS.okText;
+          }
+          ctx.font = '700 10px "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillText(nt.badge, n.x + 13, by + 13, n.w - 26);
+        }
+      } else if (n.type === 'hdd') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 10px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.bay, n.x + 10, n.y + 21, innerMaxW);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 13.5px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 41, innerMaxW);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10.5px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 10, n.y + 60 + idx * 16, innerMaxW);
+        });
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawInfoPanels() {
+    const tr = t();
+
+    // Panel 1: Provenance & Architecture Highlights (Left Middle)
+    roundRect(40, 540, 840, 156, 10);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel1Title, 56, 566, 808);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.2px "Segoe UI", "PingFang SC", sans-serif';
+    tr.panel1Lines.forEach((txt, i) => {
+      ctx.fillText(txt, 56, 594 + i * 26, 808);
+    });
+
+    // Panel 2: Link Legend & Key Constraints (Bottom Left)
+    roundRect(40, 720, 560, 272, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel2Title, 56, 746, 528);
+
+    const legendMeta = [
+      { color: COLORS.pcie3x2,  x: 56,  y: 774, maxW: 225 },
+      { color: COLORS.pcie3x1,  x: 316, y: 774, maxW: 235 },
+      { color: COLORS.pcie1x1,  x: 56,  y: 798, maxW: 225 },
+      { color: COLORS.sata,     x: 316, y: 798, maxW: 235 },
+      { color: COLORS.internal, x: 56,  y: 822, maxW: 320, dashed: true }
+    ];
+
+    ctx.font = '600 11px "Segoe UI", "PingFang SC", sans-serif';
+    legendMeta.forEach((it, idx) => {
+      ctx.save();
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = 3.2;
+      if (it.dashed) ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(it.x, it.y - 4);
+      ctx.lineTo(it.x + 24, it.y - 4);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(tr.legend[idx], it.x + 32, it.y, it.maxW);
+    });
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(56, 838);
+    ctx.lineTo(584, 838);
+    ctx.stroke();
+
+    const noteColors = [COLORS.critText, COLORS.warnText, COLORS.okText];
+    let ny = 860;
+    tr.notes.forEach((nt, idx) => {
+      ctx.fillStyle = noteColors[idx];
+      ctx.font = '700 11.2px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.title, 56, ny, 528);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10.8px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.text, 56, ny + 17, 528);
+      ny += 45;
+    });
+
+    // Panel 3: Comparison Table — RS422+ vs DS923+ vs RS1221+ (Bottom Right)
+    const tx = 624;
+    const ty = 720;
+    const tw = 1016;
+    const th = 272;
+
+    roundRect(tx, ty, tw, th, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.cmpTitle, tx + 16, ty + 26, tw - 32);
+
+    const colX = [tx + 16, tx + 132, tx + 428, tx + 724];
+    const colW = [108, 286, 286, 276];
+    const headerY = ty + 40;
+    const rowH = 29;
+
+    roundRect(tx + 12, headerY, tw - 24, 24, 5);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.10)';
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.055)';
+    ctx.fillRect(colX[1] - 6, headerY, colW[1] + 10, 24 + tr.cmpRows.length * rowH);
+
+    ctx.font = '700 11px "Segoe UI", "PingFang SC", sans-serif';
+    tr.cmpHeaders.forEach((h, ci) => {
+      ctx.fillStyle = ci === 1 ? '#38bdf8' : '#cbd5e1';
+      ctx.fillText(h, colX[ci], headerY + 16, colW[ci]);
+    });
+
+    tr.cmpRows.forEach((row, ri) => {
+      const ry = headerY + 24 + ri * rowH;
+      if (ri % 2 === 1) {
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.035)';
+        ctx.fillRect(tx + 12, ry, tw - 24, rowH);
+      }
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.10)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(tx + 12, ry);
+      ctx.lineTo(tx + tw - 12, ry);
+      ctx.stroke();
+
+      row.forEach((cell, ci) => {
+        if (ci === 0) {
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '700 10.8px "Segoe UI", "PingFang SC", sans-serif';
+        } else if (ci === 1) {
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = '600 10.8px "Segoe UI", "PingFang SC", sans-serif';
+        } else {
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '10.8px "Segoe UI", "PingFang SC", sans-serif';
+        }
+        ctx.fillText(cell, colX[ci], ry + 19, colW[ci]);
+      });
+    });
+  }
+
+  const SOURCE_INFO = {
+    zh: {
+      badge: '拆解推算',
+      title: '数据来源：拆解推算',
+      desc: '依据群晖官方规格文档、r1000 平台/SoC 架构与社区硬件资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      refHeading: '参考资料（点击在新窗口打开）'
+    },
+    en: {
+      badge: 'Teardown + Spec',
+      title: 'Data Source: Teardown + Spec (Inferred)',
+      desc: 'Compiled from official Synology specs, r1000 platform/SoC architecture, and community hardware docs (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      refHeading: 'References (opens in new tab)'
+    },
+    refs: [
+      {
+        en: 'Synology Official Docs — RS422+',
+        zh: '群晖官方文档与规格书 — RS422+',
+        url: 'https://www.synology.com/en-global/support/download/RS422+#docs'
+      },
+      {
+        en: 'Synology Official KB — NAS CPU & Platform',
+        zh: '群晖官方 KB — NAS 处理器与平台架构',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        en: 'Community Wiki (007revad) — PCIe Slot Summary',
+        zh: '社区 Wiki (007revad) — PCIe 扩展槽汇总',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-with-PCIe-slots.md'
+      },
+      {
+        en: 'Community Wiki (007revad) — E10G22-T1-Mini & Drivers',
+        zh: '社区 Wiki (007revad) — E10G22-T1-Mini 与驱动整理',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-that-support-E10G22%E2%80%90T1%E2%80%90Mini.md'
+      }
+    ]
+  };
+
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
+  function syncToolbarUI() {
+    renderSourceBadge();
+    const tr = t();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = tr.pageTitle;
+    navHome.textContent = tr.navHome;
+    uiTitle.textContent = tr.toolbarTitle;
+    uiSubtitle.textContent = tr.toolbarSub;
+    btnExport.textContent = tr.exportBtn;
+    uiFooter.innerHTML = '<a href="https://github.com/Einsfier/synology-hardware-topology" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Einsfier/synology-hardware-topology</a>';
+    footerHome.textContent = tr.footerHome;
+    btnZh.classList.toggle('active', currentLang === 'zh');
+    btnEn.classList.toggle('active', currentLang === 'en');
+  }
+
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    drawGrid();
+    drawHeader();
+    drawEnclosures();
+    drawInfoPanels();
+
+    const activeNode = pinnedNode || hoveredNode;
+    const activeSet = activeNode ? getRelatedIds(activeNode.id) : null;
+    drawLinks(activeSet);
+    drawNodes(activeSet);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('github.com/Einsfier/synology-hardware-topology', LOGICAL_W - 40, LOGICAL_H - 13);
+    ctx.textAlign = 'left';
+  }
+
+  function setLang(lang) {
+    if (lang !== 'zh' && lang !== 'en') return;
+    currentLang = lang;
+    try { localStorage.setItem('syno_topo_lang', lang); } catch (_) {}
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    syncToolbarUI();
+    render();
+  }
+
+  function hitTest(mx, my) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h) return n;
+    }
+    return null;
+  }
+
+  function updateTooltip(node, clientX, clientY) {
+    if (!node) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const tr = t();
+    const nt = tr.nodes[node.id];
+    if (!nt || !nt.meta) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const m = nt.meta;
+    const k = tr.ttKeys;
+    let html = `<div class="tt-title">${nt.title}</div>`;
+    if (m.bdf) html += `<div class="tt-bdf">${m.bdf}</div>`;
+    if (m.cap) html += `<div class="tt-row"><span class="tt-key">${k.cap}</span><span class="tt-val">${m.cap}</span></div>`;
+    if (m.sta) html += `<div class="tt-row"><span class="tt-key">${k.sta}</span><span class="tt-val">${m.sta}</span></div>`;
+    if (m.driver) html += `<div class="tt-row"><span class="tt-key">${k.driver}</span><span class="tt-val">${m.driver}</span></div>`;
+    if (m.detail) html += `<div style="margin-top:6px;color:#cbd5e1;font-size:11.5px;">${m.detail}</div>`;
+    if (m.warn) html += `<div class="tt-warn">⚠ ${m.warn}</div>`;
+    if (m.crit) html += `<div class="tt-crit">⛔ ${m.crit}</div>`;
+
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+
+    const rect = wrap.getBoundingClientRect();
+    const ttW = tooltip.offsetWidth || 340;
+    const ttH = tooltip.offsetHeight || 180;
+    let left = clientX - rect.left + 16;
+    let top = clientY - rect.top + 16;
+    if (left + ttW + 10 > rect.width) left = clientX - rect.left - ttW - 16;
+    if (top + ttH + 10 > rect.height) top = clientY - rect.top - ttH - 16;
+    left = Math.max(8, Math.min(left, Math.max(8, rect.width - ttW - 8)));
+    top = Math.max(8, Math.min(top, Math.max(8, rect.height - ttH - 8)));
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function getLogicalCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      mx: (e.clientX - rect.left) * (LOGICAL_W / rect.width),
+      my: (e.clientY - rect.top) * (LOGICAL_H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    canvas.style.cursor = hit ? 'pointer' : 'default';
+    if (hit !== hoveredNode) {
+      hoveredNode = hit;
+      render();
+    }
+    updateTooltip(hit, e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    if (!hit) {
+      if (pinnedNode || hoveredNode) {
+        pinnedNode = null;
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+        render();
+      }
+      return;
+    }
+    if (pinnedNode && pinnedNode.id === hit.id) {
+      pinnedNode = null;
+      if (e.pointerType !== 'mouse') {
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+      }
+    } else {
+      pinnedNode = hit;
+      hoveredNode = hit;
+      updateTooltip(hit, e.clientX, e.clientY);
+    }
+    render();
+  });
+
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (pinnedNode && !wrap.contains(e.target)) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+      render();
+    }
+  });
+
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  btnExport.addEventListener('click', () => {
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+    const link = document.createElement('a');
+    link.download = t().exportName;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+
+  window.addEventListener('resize', render);
+  syncToolbarUI();
+  render();
+})();
+</script>
+</body>
+</html>
