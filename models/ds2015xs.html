@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
+<title>Synology DS2015xs (Annapurna Labs AL-514) Hardware &amp; 20-Bay SATA/10GbE Topology | 群晖 DS2015xs 硬件拓扑图</title>
+<meta name="description" content="Interactive hardware topology diagram for Synology DS2015xs (DS xs series, Annapurna Labs Alpine AL-514 ARMv7 Cortex-A15 4C/4T): 4GB/8GB DDR3, onboard dual 10GbE SFP+ &amp; dual 1GbE RJ-45, 8 internal SATA III bays, and DX1215 12-bay expansion up to 20 bays. 群晖 DS2015xs 硬件互联与 20 盘位双万兆 SFP+ 拓扑图。" />
+<meta name="keywords" content="Synology DS2015xs, Annapurna Labs AL-514, Alpine, ARMv7, Cortex-A15, 10GbE SFP+, DX1215, InfiniBand expansion, 20-bay NAS, SATA topology, 群晖DS2015xs, 群晖硬件拓扑, 万兆SFP+, 20盘位扩展" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Synology DS2015xs Hardware &amp; 20-Bay SATA/10GbE Topology | 群晖 DS2015xs 硬件拓扑图" />
+<meta property="og:description" content="Interactive ARMv7 Alpine AL-514 SoC, dual 10GbE SFP+, 8-bay SATA, and DX1215 expansion topology diagram for Synology DS2015xs. 群晖 DS2015xs 交互式硬件互联与 20 盘位拓扑图。" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Synology DS2015xs Hardware Topology | 群晖 DS2015xs 硬件拓扑图" />
+<meta name="twitter:description" content="Interactive 20-bay SATA &amp; dual 10GbE SFP+ hardware topology diagram for Synology DS2015xs (Annapurna Labs AL-514) | 群晖 DS2015xs 硬件拓扑图。" />
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --panel: #111827;
+    --border: #24324d;
+    --text: #e6edf7;
+    --muted: #8fa3c4;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .nav-bar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .nav-left, .nav-models {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: #1b2840;
+  }
+  .nav-link.active {
+    color: #fff;
+    background: #1d4ed8;
+    border-color: #3b82f6;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-group h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #f8fafc;
+  }
+  .title-group p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #0d1526;
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-switch button.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .lang-switch button:not(.active):hover {
+    background: #1b2840;
+    color: #f8fafc;
+  }
+  button.action-btn {
+    background: #1b2840;
+    color: var(--text);
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.action-btn:hover {
+    background: #253859;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    background: #0b111e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: default;
+    touch-action: manipulation;
+  }
+  #tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    max-width: min(380px, calc(100% - 20px));
+    background: rgba(11, 17, 30, 0.97);
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    z-index: 20;
+  }
+  #tooltip .tt-title {
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+  #tooltip .tt-bdf {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #tooltip .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  #tooltip .tt-key { color: #94a3b8; white-space: nowrap; }
+  #tooltip .tt-val { color: #f8fafc; font-weight: 600; text-align: right; }
+  #tooltip .tt-warn { color: #fbbf24; margin-top: 6px; font-size: 11.5px; }
+  #tooltip .tt-crit { color: #f87171; margin-top: 6px; font-size: 11.5px; font-weight: 600; }
+  .seo-footer {
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 14px;
+    padding: 12px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .seo-footer a { color: var(--accent); text-decoration: none; }
+  .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(390px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar" aria-label="Breadcrumb">
+  <div class="nav-left">
+    <a class="nav-link" id="navHome" href="../index.html">← All Models</a>
+  </div>
+  <div class="nav-models">
+    <span class="nav-link active" aria-current="page">Synology DS2015xs</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="title-group">
+    <h1 id="uiTitle"></h1>
+    <p id="uiSubtitle"></p>
+  </div>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language Switcher">
+      <button id="btnZh" type="button">中文</button>
+      <button id="btnEn" type="button">EN</button>
+    </div>
+    <button id="btnExport" class="action-btn" type="button"></button>
+  </div>
+</div>
+
+<div class="canvas-wrap" id="wrap">
+  <canvas id="topoCanvas" role="img" aria-label="Synology DS2015xs Hardware and 20-Bay SATA/10GbE Topology Diagram"></canvas>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<noscript>
+  <div class="seo-footer">JavaScript is required to render the interactive Synology DS2015xs (Annapurna Labs Alpine AL-514 ARMv7) 20-bay SATA and dual 10GbE SFP+ hardware topology diagram.</div>
+</noscript>
+
+<footer class="seo-footer">
+  <span id="uiFooter"></span>
+  <a id="footerHome" href="../index.html">Synology Hardware Topology</a>
+</footer>
+
+<script>
+(() => {
+  const LOGICAL_W = 1680;
+  const LOGICAL_H = 1025;
+
+  const canvas = document.getElementById('topoCanvas');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  const wrap = document.getElementById('wrap');
+  const uiTitle = document.getElementById('uiTitle');
+  const uiSubtitle = document.getElementById('uiSubtitle');
+  const btnExport = document.getElementById('btnExport');
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  const navHome = document.getElementById('navHome');
+  const uiFooter = document.getElementById('uiFooter');
+  const footerHome = document.getElementById('footerHome');
+
+  const COLORS = {
+    bg: '#0b111e',
+    grid: 'rgba(148, 163, 184, 0.045)',
+    socBg: '#101a2e',
+    nodeBg: '#131e33',
+    nodeBorder: '#293b5c',
+    nodeHover: '#38bdf8',
+    sfp10g: '#22d3ee',    // Cyan (On-Die Dual 10GbE SFP+ SerDes)
+    gbe: '#a78bfa',       // Violet (Dual 1GbE RJ-45)
+    sataA: '#38bdf8',     // Sky (SATA Controller Group A / Bays 1-4)
+    sataB: '#60a5fa',     // Blue (SATA Controller Group B / Bays 5-8)
+    exp: '#fb7185',       // Rose (InfiniBand Expansion Port / DX1215)
+    internal: '#34d399',  // Emerald (SoC On-Die Peripherals / Platform Bus)
+    warnBg: 'rgba(245, 158, 11, 0.16)',
+    warnText: '#fbbf24',
+    critBg: 'rgba(239, 68, 68, 0.18)',
+    critText: '#f87171',
+    okBg: 'rgba(52, 211, 153, 0.14)',
+    okText: '#34d399',
+    textMain: '#f1f5f9',
+    textSub: '#94a3b8'
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('syno_topo_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh' : 'en';
+  }
+
+  let currentLang = detectInitialLang();
+  let hoveredNode = null;
+  let pinnedNode = null;
+
+  const I18N = {
+    zh: {
+      navHome: '← 全部机型',
+      footerHome: '返回 Synology Hardware Topology 首页',
+      pageTitle: 'Synology DS2015xs (Annapurna Labs AL-514) 硬件架构与 20 盘位双万兆拓扑图',
+      toolbarTitle: 'Synology DS2015xs 硬件互联与 20 盘位拓扑图（DS xs · Alpine AL-514 + 双 10GbE SFP+ + DX1215）',
+      toolbarSub: '依据 Synology 官方规格与 Alpine AL-514 平台架构绘制（* 为平台推算项，待实机 lspci / syno_slot_mapping / sysfs 核验）｜ 悬停或点击节点查看详情',
+      exportBtn: '导出高清 PNG',
+      exportName: 'synology-ds2015xs-20bay-topology-zh.png',
+      canvasTitle: 'SYNOLOGY DS2015XS 硬件架构与 20 盘位双万兆拓扑图（DS XS 系列）',
+      canvasSub: 'Annapurna Labs Alpine AL-514 (ARMv7 Cortex-A15 · 4C/4T @ 1.7GHz · alpine / Linux 3.10-bsp) ｜ 4GB/8GB DDR3 · 双 10GbE SFP+ + 双 1GbE · 8 内置 + DX1215 扩至 20 盘',
+      socBanner: 'Annapurna Labs Alpine AL-514 SoC — alpine 平台（ARMv7 32-bit Cortex-A15 4C/4T @ 1.7GHz · 片内集成双 10GbE MAC 与高速 SerDes/PCIe 织网）',
+      socSummary: '内存：4GB DDR3 标配 / 2× SODIMM 最高 8GB ｜ 硬件加密 + RAID 5/6 校验卸载引擎 ｜ 无核显 ｜ 无 M.2 NVMe / 无开放 PCIe 槽（全板载固定分配）',
+      socLeftLabel: '板载存储控制总线（8× 内置 SATA III 控制器分组为平台推算*）',
+      socMidLabel: '片内原生双 10GbE SFP+ 与双千兆网络子系统',
+      socRightLabel: '扩展柜接口与片内外设',
+      backplaneTitle: '内置 8 盘位热插拔硬盘背板（8× 3.5"/2.5" SATA III 6Gbps · 盘位控制器分组为平台推算*，待实机 sysfs 核验）',
+      dxTitle: '外置扩展柜：Synology DX1215（专用 InfiniBand 扩展口 · 12 盘位 · 总计扩至 20 盘）',
+      pins: {
+        p_sata1: 'SATA 控制器 A*',
+        p_sata2: 'SATA 控制器 B*',
+        p_sfp:   '片内 10GbE SerDes',
+        p_gbe:   '片内/板载 GbE*',
+        p_exp:   '专用扩展总线*',
+        p_io:    '片内集成外设'
+      },
+      linkSpecs: {
+        l_sata1: { bw: '片内/PCIe*', spec: '4× SATA 6Gbps*' },
+        l_sata2: { bw: '片内/PCIe*', spec: '4× SATA 6Gbps*' },
+        l_sfp:   { bw: '20 Gbps',    spec: '2× 10GbE SerDes' },
+        l_gbe:   { bw: '2 Gbps',     spec: '2× 1GbE MAC/PHY*' },
+        l_exp:   { bw: '专用高速链路', spec: 'InfiniBand 扩展*' },
+        l_io:    { bw: '片内直连',    spec: 'USB3 / 加密 / PWM' },
+        l_hdd:   { bw: '600 MB/s',   spec: 'SATA 6Gbps' },
+        l_dx:    { bw: 'InfiniBand', spec: 'DX1215 专用线缆' }
+      },
+      panel1Title: 'DS2015xs 硬件架构特征与数据溯源（官方确认 vs ARM 平台推算）',
+      panel1Lines: [
+        '• 官方规格确认：Annapurna Labs Alpine AL-514 (ARMv7 4C/4T @ 1.7GHz, alpine / Linux 3.10-bsp)、4GB DDR3 (2 槽最高 8GB)、无核显',
+        '• 网络与性能确认：板载 2× 10GbE SFP+ + 2× 1GbE RJ-45（支持链路聚合与故障转移，官方 RAID 5 顺序读取 > 1,930 MB/s）',
+        '• 存储与扩展确认：8× 内置热插拔 3.5"/2.5" SATA III 盘位 + 1× 专用扩展口（支持 1 台 DX1215 12 盘扩展柜，最高 20 盘位）',
+        '• 扩展边界确认：无内置 M.2 NVMe 槽、无开放 PCIe 扩展槽；配备 2× 后置 USB 3.0、双 120mm 风扇、内置 250W 电源与被动 CPU 散热',
+        '• * 平台推算说明：AL-514 为早期高集成 ARM 企业级 SoC，8 内置盘与 DX1215 的具体 SATA/PCIe 控制器归属待实机 lspci / syno_slot_mapping / sysfs 核验'
+      ],
+      panel2Title: '链路图例与关键架构/瓶颈分析',
+      legend: [
+        '片内 10GbE SerDes · 双 SFP+ (20 Gbps)',
+        '板载双千兆 · 2× 1GbE RJ-45 (2 Gbps)',
+        '内置 SATA III 组 A* (盘位 1–4 · 6Gbps)',
+        '内置 SATA III 组 B* (盘位 5–8 · 6Gbps)',
+        '专用 InfiniBand 扩展链路 (DX1215 · 12 盘)',
+        'SoC 片内集成总线 (USB 3.0 / 加密 / PWM)'
+      ],
+      notes: [
+        { title: '1. 核心亮点 · SoC 原生双 10GbE SFP+ 与硬件 RAID 5/6 卸载', text: '无需外插 PCIe 网卡即自带双万兆 SFP+，聚合读取突破 1,930 MB/s；片内校验卸载弥补了 ARM Cortex-A15 单核算力短板。' },
+        { title: '2. 平台代际限制 · ARMv7 32 位架构 + Linux 3.10-bsp + 8GB 内存上限', text: '受限于 32 位 ARMv7 平台与老旧 3.10 内核，不支持 Docker / VMM 与现代 64 位套件，且无 M.2 NVMe 缓存槽。' },
+        { title: '3. 跨机箱扩展建议 · DX1215 12 盘扩展宜独立建池', text: '虽采用高带宽专用 InfiniBand 扩展线缆，仍建议将 DX1215 与主机 8 盘分开建立独立存储池，降低线缆或电源异常风险。' }
+      ],
+      ttKeys: { cap: '硬件规格', sta: '链路/角色', driver: '总线/驱动' },
+      nodes: {
+        soc: {
+          title: 'Annapurna Labs Alpine AL-514 SoC (ARMv7 Cortex-A15)',
+          meta: {
+            bdf: 'DSM 平台: alpine (Linux 3.10-bsp) ｜ 官方规格确认 + 平台架构推算',
+            cap: 'ARMv7 32-bit 4C/4T @ 1.7GHz · 硬件加密 + RAID 5/6 校验卸载 · 无核显',
+            sta: '内存 4GB DDR3 标配 (2× SODIMM 最高 8GB) ｜ 无开放 PCIe 槽 / 无 M.2 槽',
+            detail: '面向入门级企业 xs 系列的低功耗高集成 ARM SoC，片内原生集成双 10GbE MAC、高速 SerDes/PCIe 互联与存储校验引擎，采用被动散热块设计。'
+          }
+        },
+        dev_sata1: {
+          bdf: '板载/片内 SATA 组 A (推算*)', title: '内部 SATA 控制器组 A*',
+          lines: ['4× SATA III 6Gbps (推算*)', '承载内置盘位 1–4*', '片内 AHCI / PCIe 桥接*'],
+          badge: '推算归属 · 待 sysfs 核验',
+          meta: {
+            bdf: 'Internal SATA Controller Group A (具体控制器 IC 与 BDF 待实机 lspci / sysfs 核验)',
+            cap: '4× SATA III 6Gbps (单盘 600 MB/s) ｜ 推算由片内/板载 AHCI 控制器承载*',
+            sta: '负责内置热插拔盘位 1–4（具体控制器拆分方式待实机确认）',
+            driver: 'ahci / ahci_platform (推算*)',
+            detail: 'DS2015xs 官方确认具备 8 个内置热插拔 SATA III 盘位；AL-514 平台通常由片内/板载 SATA 控制器（或搭配 Marvell PCIe-to-SATA 桥接）提供多路 SATA，精确映射待实机核验。'
+          }
+        },
+        dev_sata2: {
+          bdf: '板载/片内 SATA 组 B (推算*)', title: '内部 SATA 控制器组 B*',
+          lines: ['4× SATA III 6Gbps (推算*)', '承载内置盘位 5–8*', '片内 AHCI / PCIe 桥接*'],
+          badge: '推算归属 · 待 sysfs 核验',
+          meta: {
+            bdf: 'Internal SATA Controller Group B (具体控制器 IC 与 BDF 待实机 lspci / sysfs 核验)',
+            cap: '4× SATA III 6Gbps (单盘 600 MB/s) ｜ 推算由片内/板载 AHCI 控制器承载*',
+            sta: '负责内置热插拔盘位 5–8（具体控制器拆分方式待实机确认）',
+            driver: 'ahci / ahci_platform (推算*)',
+            detail: '与控制器组 A 共同承载 8 个内置 SATA III 盘位，支持 3.5" 机械盘与 2.5" SATA SSD（可作为 SATA SSD 读写缓存）。'
+          }
+        },
+        dev_sfp: {
+          bdf: '主板板载 · 双万兆光纤 (官方确认)', title: '板载 2× 10GbE SFP+',
+          lines: ['后置 2× 10GbE SFP+ 光口', 'AL-514 片内原生 10G MAC', '支持 LACP / 故障转移'],
+          badge: '原生双万兆 · >1,930 MB/s',
+          meta: {
+            bdf: 'Onboard Dual 10GbE SFP+ (Annapurna Labs AL-514 Integrated 10G MAC)',
+            cap: '2× 10GbE SFP+ (总计 20 Gbps 全双工) ｜ 片内高速 SerDes 直连',
+            sta: '内置无需外插 PCIe 网卡；官方 RAID 5 聚合顺序读 > 1,930 MB/s',
+            driver: 'al_eth (Alpine Ethernet)',
+            detail: 'DS2015xs 标志性硬件特性：由 AL-514 片内直接集成双万兆以太网 MAC 驱动两个 SFP+ 笼口，支持 DAC 铜缆或万兆光模块，零外置 PCIe 槽占用。'
+          }
+        },
+        dev_gbe: {
+          bdf: '主板板载 · 双千兆电口 (官方确认)', title: '板载 2× 1GbE RJ-45',
+          lines: ['后置 2× 1GbE RJ-45 网口', '支持 LACP / 故障转移', '适合管理口 / 常规接入'],
+          badge: '双千兆 · 独立于双 SFP+',
+          meta: {
+            bdf: 'Onboard Dual 1GbE RJ-45 (具体 PHY/控制器归属待实机 lspci / sysfs 核验)',
+            cap: '2× 1GbE RJ-45 (每口 125 MB/s 全双工)',
+            sta: '与双 10GbE SFP+ 合计提供 4 个板载网口',
+            driver: 'al_eth / GbE PHY (推算*)',
+            detail: '除双万兆 SFP+ 外额外提供 2 个标准千兆电口，可用于管理网络隔离、故障转移或低速备份链路。'
+          }
+        },
+        dev_exp: {
+          bdf: '后置面板 · 1× 扩展口 (官方确认)', title: '扩展柜接口 (InfiniBand)',
+          lines: ['1× 专用 InfiniBand 扩展口', '直连 1 台 Synology DX1215', '高带宽多通道存储互联*'],
+          badge: '支持 DX1215 (+12 盘)',
+          meta: {
+            bdf: 'Rear Proprietary Expansion Port (InfiniBand-style SFF-8470, 官方确认支持 DX1215)',
+            cap: '高带宽多通道专用扩展线缆（非传统单路 eSATA）',
+            sta: '支持连接 1 台 12 盘位 Synology DX1215 扩展柜（总盘位 8 + 12 = 20）',
+            driver: 'ahci / 扩展控制器 (推算*)',
+            warn: '扩展口底层控制器型号与通道分配待实机 lspci / sysfs 核验；跨机箱组建单一 RAID 阵列风险较高，建议在 DX1215 上建立独立存储池。'
+          }
+        },
+        dev_io: {
+          bdf: '片内外设与整机供电散热', title: 'USB 3.0 / 加密 / 散热电源',
+          lines: ['• 2× 后置 USB 3.0 (5Gbps)', '• 硬件加密 & RAID 校验卸载', '• 双 120mm 风扇 PWM 调速', '• 内置 250W PSU (被动 CPU)'],
+          badge: '~47–51W 存取 / ~22W 休眠',
+          meta: {
+            bdf: 'AL-514 On-Die xHCI + Crypto/RAID Engine + System Thermal/PSU',
+            cap: '2× USB 3.0 (后置) · 250W 内置电源 · 双 120mm 风扇',
+            sta: '运行功耗约 47–51W (存取) / ~22W (休眠)；CPU 采用被动散热块',
+            driver: 'xhci_hcd / al_crypto',
+            detail: '后置配备 2 个 USB 3.0 接口用于外置备份或 UPS 通信；低功耗 ARM 架构仅需被动散热片配合双 120mm 机箱风扇即可稳定散热。'
+          }
+        },
+        hdd_1: { bay: '内置盘位 1*', title: 'SATA 盘位 1', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 A*'], meta: { bdf: 'Internal Bay 1 (推算归属 SATA 控制器组 A*)', sta: 'SATA III 6Gbps (热插拔)', detail: '官方确认 8 盘位热插拔 SATA III；具体盘位与控制器对应关系待实机 syno_slot_mapping / sysfs 核验。' } },
+        hdd_2: { bay: '内置盘位 2*', title: 'SATA 盘位 2', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 A*'], meta: { bdf: 'Internal Bay 2 (推算归属 SATA 控制器组 A*)', sta: 'SATA III 6Gbps (热插拔)', detail: '支持 3.5" SATA HDD 与 2.5" SATA SSD（因无 M.2 槽，SSD 缓存需占用 SATA 盘位）。' } },
+        hdd_3: { bay: '内置盘位 3*', title: 'SATA 盘位 3', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 A*'], meta: { bdf: 'Internal Bay 3 (推算归属 SATA 控制器组 A*)', sta: 'SATA III 6Gbps (热插拔)', detail: '配合 AL-514 硬件 RAID 5/6 校验卸载引擎，适合组建多盘高冗余阵列。' } },
+        hdd_4: { bay: '内置盘位 4*', title: 'SATA 盘位 4', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 A*'], meta: { bdf: 'Internal Bay 4 (推算归属 SATA 控制器组 A*)', sta: 'SATA III 6Gbps (热插拔)', detail: '具体控制器映射待实机 /sys/block/sata* 核验。' } },
+        hdd_5: { bay: '内置盘位 5*', title: 'SATA 盘位 5', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 B*'], meta: { bdf: 'Internal Bay 5 (推算归属 SATA 控制器组 B*)', sta: 'SATA III 6Gbps (热插拔)', detail: '官方确认 8 盘位热插拔 SATA III；具体盘位与控制器对应关系待实机 syno_slot_mapping / sysfs 核验。' } },
+        hdd_6: { bay: '内置盘位 6*', title: 'SATA 盘位 6', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 B*'], meta: { bdf: 'Internal Bay 6 (推算归属 SATA 控制器组 B*)', sta: 'SATA III 6Gbps (热插拔)', detail: '支持 3.5" SATA HDD 与 2.5" SATA SSD。' } },
+        hdd_7: { bay: '内置盘位 7*', title: 'SATA 盘位 7', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 B*'], meta: { bdf: 'Internal Bay 7 (推算归属 SATA 控制器组 B*)', sta: 'SATA III 6Gbps (热插拔)', detail: '8 盘内置可与双 10GbE SFP+ 配合实现高吞吐文件共享。' } },
+        hdd_8: { bay: '内置盘位 8*', title: 'SATA 盘位 8', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 B*'], meta: { bdf: 'Internal Bay 8 (推算归属 SATA 控制器组 B*)', sta: 'SATA III 6Gbps (热插拔)', detail: '内置第 8 盘位；如需继续扩容可经后置扩展口外接 1 台 DX1215。' } },
+        dev_dx_ctrl: {
+          bdf: 'DX1215 内置扩展背板 (官方支持)', title: 'Synology DX1215 12 盘扩展背板',
+          lines: ['经专用 InfiniBand 线缆接入主机 · 独立电源与双 120mm 散热'],
+          badge: '⚠ 建议在 DX1215 内部建立独立存储池',
+          meta: {
+            bdf: 'Synology DX1215 12-Bay Expansion Unit (官方确认兼容)',
+            cap: '12× 3.5"/2.5" 热插拔 SATA III 盘位 ｜ 专用高带宽扩展线缆',
+            sta: '与主机 8 盘合并最高支持 20 盘位（支持随主机联动开关机）',
+            warn: '尽管专用扩展线缆带宽高于单路 eSATA，但仍强烈建议将 DX1215 单独建立存储池，避免扩展线缆松动或独立供电波动导致跨机箱阵列降级。'
+          }
+        },
+        dx_grp1: {
+          bay: 'DX1215 · E1–E4', title: '扩展盘 1–4',
+          lines: ['4× SATA 6Gbps', '总第 9–12 盘'],
+          meta: { bdf: 'DX1215 Bays 1–4 (Drives #9–#12)', sta: 'SATA III 6Gbps · 热插拔', detail: 'DX1215 扩展柜第 1–4 盘位，适合冷数据归档或独立业务卷。' }
+        },
+        dx_grp2: {
+          bay: 'DX1215 · E5–E8', title: '扩展盘 5–8',
+          lines: ['4× SATA 6Gbps', '总第 13–16 盘'],
+          meta: { bdf: 'DX1215 Bays 5–8 (Drives #13–#16)', sta: 'SATA III 6Gbps · 热插拔', detail: 'DX1215 扩展柜第 5–8 盘位，与同柜其余盘位共享扩展背板互联。' }
+        },
+        dx_grp3: {
+          bay: 'DX1215 · E9–E12', title: '扩展盘 9–12',
+          lines: ['4× SATA 6Gbps', '总第 17–20 盘'],
+          meta: { bdf: 'DX1215 Bays 9–12 (Drives #17–#20)', sta: 'SATA III 6Gbps · 热插拔', detail: 'DX1215 扩展柜第 9–12 盘位，全系统合计最高扩展至 8 + 12 = 20 盘位。' }
+        }
+      }
+    },
+
+    en: {
+      navHome: '← All Models',
+      footerHome: 'Back to Synology Hardware Topology',
+      pageTitle: 'Synology DS2015xs (Annapurna Labs AL-514) Hardware & 20-Bay SATA/10GbE Topology',
+      toolbarTitle: 'Synology DS2015xs Hardware Topology (DS xs · Alpine AL-514 + Dual 10GbE SFP+ + DX1215)',
+      toolbarSub: 'Compiled from official Synology specs & Alpine AL-514 architecture (* = platform-inferred; awaiting lspci / syno_slot_mapping / sysfs)  |  Hover or tap to inspect',
+      exportBtn: 'Export PNG',
+      exportName: 'synology-ds2015xs-20bay-topology-en.png',
+      canvasTitle: 'SYNOLOGY DS2015XS HARDWARE & 20-BAY DUAL 10GBE TOPOLOGY (DS XS SERIES)',
+      canvasSub: 'Annapurna Labs Alpine AL-514 (ARMv7 Cortex-A15 · 4C/4T @ 1.7GHz · alpine / Linux 3.10-bsp)  |  4GB/8GB DDR3 · 2× 10GbE SFP+ + 2× 1GbE · 8 Internal + DX1215 = 20 Bays',
+      socBanner: 'Annapurna Labs Alpine AL-514 SoC — alpine Platform (ARMv7 32-bit Cortex-A15 4C/4T @ 1.7GHz · Integrated Dual 10GbE MAC & SerDes/PCIe Fabric)',
+      socSummary: 'RAM: 4GB DDR3 Std / 2× SODIMM (8GB Max) | HW Crypto + RAID 5/6 Parity Offload | Headless | No M.2 NVMe / No Open PCIe Slot (Fixed Onboard Allocation)',
+      socLeftLabel: 'Onboard Storage Bus (8× Internal SATA III Controller Split Inferred*)',
+      socMidLabel: 'On-Die Dual 10GbE SFP+ & Dual 1GbE Network Subsystem',
+      socRightLabel: 'Expansion & On-Die I/O',
+      backplaneTitle: 'Internal 8-Bay Hot-Swap Backplane (8× 3.5"/2.5" SATA III 6Gbps · Controller Split Inferred*, Pending Live sysfs Verification)',
+      dxTitle: 'Expansion Unit: Synology DX1215 (Proprietary InfiniBand Port · 12 Bays · Scales to 20 Bays)',
+      pins: {
+        p_sata1: 'SATA Ctrl A*',
+        p_sata2: 'SATA Ctrl B*',
+        p_sfp:   'On-Die 10GbE SerDes',
+        p_gbe:   'On-Die/Board GbE*',
+        p_exp:   'Expansion Bus*',
+        p_io:    'On-Die Peripherals'
+      },
+      linkSpecs: {
+        l_sata1: { bw: 'On-Die/PCIe*', spec: '4× SATA 6Gbps*' },
+        l_sata2: { bw: 'On-Die/PCIe*', spec: '4× SATA 6Gbps*' },
+        l_sfp:   { bw: '20 Gbps',      spec: '2× 10GbE SerDes' },
+        l_gbe:   { bw: '2 Gbps',       spec: '2× 1GbE MAC/PHY*' },
+        l_exp:   { bw: 'High-BW Link', spec: 'InfiniBand Exp.*' },
+        l_io:    { bw: 'On-Die Bus',   spec: 'USB3 / Crypto / PWM' },
+        l_hdd:   { bw: '600 MB/s',     spec: 'SATA 6Gbps' },
+        l_dx:    { bw: 'InfiniBand',   spec: 'DX1215 Cable' }
+      },
+      panel1Title: 'DS2015xs Architecture Highlights & Provenance (Official Spec vs ARM Platform Inferred)',
+      panel1Lines: [
+        '• Confirmed Official Specs: Annapurna Labs Alpine AL-514 (ARMv7 4C/4T @ 1.7GHz, alpine / Linux 3.10-bsp), 4GB DDR3 (2 slots, 8GB max), headless',
+        '• Confirmed Networking: Built-in 2× 10GbE SFP+ + 2× 1GbE RJ-45 (LACP / failover, rated > 1,930 MB/s sequential read in RAID 5)',
+        '• Confirmed Storage & Expansion: 8× internal hot-swap 3.5"/2.5" SATA III bays + 1× proprietary expansion port (1× DX1215, up to 20 bays)',
+        '• Confirmed Chassis & Limits: No M.2 NVMe slots, no open PCIe expansion slot; 2× rear USB 3.0, dual 120mm fans, internal 250W PSU, passive CPU heatsink',
+        '• * Platform-Inferred Items: Exact SATA/PCIe controller split across the 8 internal bays and DX1215 port awaits live lspci / syno_slot_mapping / sysfs dump'
+      ],
+      panel2Title: 'Link Legend & Key Architecture / Bottleneck Analysis',
+      legend: [
+        'On-Die 10GbE SerDes · Dual SFP+ (20 Gbps)',
+        'Onboard Dual GbE · 2× 1GbE RJ-45 (2 Gbps)',
+        'Internal SATA III Group A* (Bays 1–4 · 6Gbps)',
+        'Internal SATA III Group B* (Bays 5–8 · 6Gbps)',
+        'Proprietary InfiniBand Link (DX1215 · 12 Bays)',
+        'SoC On-Die Bus (USB 3.0 / Crypto / PWM)'
+      ],
+      notes: [
+        { title: '1. Standout · Native Dual 10GbE SFP+ & HW RAID 5/6 Offload', text: 'Dual 10GbE SFP+ built right into the AL-514 SoC delivers >1,930 MB/s seq read without an add-in NIC; parity offload eases ARM CPU load.' },
+        { title: '2. Platform Ceiling · 32-bit ARMv7 + Linux 3.10-bsp + 8GB RAM Cap', text: '32-bit ARMv7 and legacy 3.10 kernel exclude Docker, VMM, and modern 64-bit packages; no M.2 NVMe cache slots are available.' },
+        { title: '3. Expansion Best Practice · Keep DX1215 as a Separate Pool', text: 'Even with the high-bandwidth proprietary InfiniBand cable, keep the 12-bay DX1215 in its own storage pool rather than spanning RAID.' }
+      ],
+      ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Bus / Driver' },
+      nodes: {
+        soc: {
+          title: 'Annapurna Labs Alpine AL-514 SoC (ARMv7 Cortex-A15)',
+          meta: {
+            bdf: 'DSM Platform: alpine (Linux 3.10-bsp)  |  Official Spec + Platform Inferred',
+            cap: 'ARMv7 32-bit 4C/4T @ 1.7GHz · HW Crypto + RAID 5/6 Parity Offload · Headless',
+            sta: 'RAM: 4GB DDR3 Std (2× SODIMM, 8GB Max) | No Open PCIe Slot / No M.2 Slot',
+            detail: 'Early high-integration ARM SoC for entry-level xs business NAS units, combining native dual 10GbE MACs, high-speed SerDes/PCIe fabric, and RAID parity offload under a passive heatsink.'
+          }
+        },
+        dev_sata1: {
+          bdf: 'Onboard/On-Die SATA A (Inferred*)', title: 'Internal SATA Ctrl Group A*',
+          lines: ['4× SATA III 6Gbps (Inf.*)', 'Serves Internal Bays 1–4*', 'On-Die AHCI / PCIe Bridge*'],
+          badge: 'Inferred · Pending sysfs',
+          meta: {
+            bdf: 'Internal SATA Controller Group A (Exact IC & BDF pending live lspci / sysfs)',
+            cap: '4× SATA III 6Gbps (600 MB/s/bay) | Inferred on-die/onboard AHCI*',
+            sta: 'Serves internal hot-swap Bays 1–4 (exact split pending live verification)',
+            driver: 'ahci / ahci_platform (Inferred*)',
+            detail: 'DS2015xs provides 8 confirmed internal hot-swap SATA III bays; Alpine AL-514 designs pair native/onboard SATA controllers (or Marvell PCIe SATA bridges) for multi-bay storage. Exact mapping awaits live dump.'
+          }
+        },
+        dev_sata2: {
+          bdf: 'Onboard/On-Die SATA B (Inferred*)', title: 'Internal SATA Ctrl Group B*',
+          lines: ['4× SATA III 6Gbps (Inf.*)', 'Serves Internal Bays 5–8*', 'On-Die AHCI / PCIe Bridge*'],
+          badge: 'Inferred · Pending sysfs',
+          meta: {
+            bdf: 'Internal SATA Controller Group B (Exact IC & BDF pending live lspci / sysfs)',
+            cap: '4× SATA III 6Gbps (600 MB/s/bay) | Inferred on-die/onboard AHCI*',
+            sta: 'Serves internal hot-swap Bays 5–8 (exact split pending live verification)',
+            driver: 'ahci / ahci_platform (Inferred*)',
+            detail: 'Combines with Group A to drive all 8 internal SATA III bays, supporting 3.5" HDDs and 2.5" SATA SSDs (including SATA SSD read/write cache).'
+          }
+        },
+        dev_sfp: {
+          bdf: 'Onboard · Dual 10GbE SFP+ (Official)', title: 'Onboard 2× 10GbE SFP+',
+          lines: ['Rear 2× 10GbE SFP+ Cages', 'AL-514 Native 10G MACs', 'LACP / Failover Support'],
+          badge: 'Native 10GbE · >1,930 MB/s',
+          meta: {
+            bdf: 'Onboard Dual 10GbE SFP+ (Annapurna Labs AL-514 Integrated 10G MAC)',
+            cap: '2× 10GbE SFP+ (20 Gbps full-duplex total) | On-Die SerDes Direct',
+            sta: 'Built-in without add-in PCIe NIC; rated > 1,930 MB/s RAID 5 seq read',
+            driver: 'al_eth (Alpine Ethernet)',
+            detail: 'Signature feature of DS2015xs: dual 10GbE MACs integrated directly inside the AL-514 SoC driving two SFP+ cages for DAC cables or optical transceivers.'
+          }
+        },
+        dev_gbe: {
+          bdf: 'Onboard · Dual 1GbE RJ-45 (Official)', title: 'Onboard 2× 1GbE RJ-45',
+          lines: ['Rear 2× 1GbE RJ-45 Ports', 'LACP / Failover Support', 'Mgmt / Standard LAN Link'],
+          badge: 'Dual GbE · Separate from SFP+',
+          meta: {
+            bdf: 'Onboard Dual 1GbE RJ-45 (Exact PHY/controller wiring pending live lspci / sysfs)',
+            cap: '2× 1GbE RJ-45 (125 MB/s full-duplex per port)',
+            sta: 'Pairs with dual 10GbE SFP+ for 4 total built-in network ports',
+            driver: 'al_eth / GbE PHY (Inferred*)',
+            detail: 'Provides two standard Gigabit Ethernet RJ-45 ports alongside the dual 10GbE SFP+ cages for management isolation, failover, or backup traffic.'
+          }
+        },
+        dev_exp: {
+          bdf: 'Rear Panel · 1× Exp. Port (Official)', title: 'Expansion Port (InfiniBand)',
+          lines: ['1× Proprietary InfiniBand', 'Direct to 1× Synology DX1215', 'Multi-Lane Storage Link*'],
+          badge: 'Supports DX1215 (+12 Bays)',
+          meta: {
+            bdf: 'Rear Proprietary Expansion Port (InfiniBand-style SFF-8470, Official DX1215 Support)',
+            cap: 'High-bandwidth multi-lane proprietary expansion cable (not single-lane eSATA)',
+            sta: 'Connects 1× 12-bay Synology DX1215 expansion unit (8 + 12 = 20 bays total)',
+            driver: 'ahci / expansion ctrl (Inferred*)',
+            warn: 'Underlying expansion controller IC and lane mapping await live lspci / sysfs verification. Create an independent storage pool on DX1215 rather than spanning RAID across enclosures.'
+          }
+        },
+        dev_io: {
+          bdf: 'On-Die I/O, Thermal & Power', title: 'USB 3.0 / Crypto / Thermal',
+          lines: ['• 2× Rear USB 3.0 (5Gbps)', '• HW Crypto & RAID Offload', '• Dual 120mm PWM Fans', '• 250W PSU (Passive CPU)'],
+          badge: '~47–51W Access / ~22W Idle',
+          meta: {
+            bdf: 'AL-514 On-Die xHCI + Crypto/RAID Engine + System Thermal/PSU',
+            cap: '2× Rear USB 3.0 · Internal 250W PSU · Dual 120mm Fans',
+            sta: 'Typical ~47–51W access / ~22W HDD hibernation; passive CPU heatsink',
+            driver: 'xhci_hcd / al_crypto',
+            detail: 'Rear panel includes two USB 3.0 ports for external backups or UPS control; low-power ARM SoC runs passively cooled under dual 120mm chassis fans.'
+          }
+        },
+        hdd_1: { bay: 'Bay 1*', title: 'SATA Bay 1', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp A*'], meta: { bdf: 'Internal Bay 1 (Inferred SATA Controller Group A*)', sta: 'SATA III 6Gbps (Hot-Swap)', detail: 'Confirmed 8-bay hot-swap SATA III; exact bay-to-controller mapping pending syno_slot_mapping / sysfs.' } },
+        hdd_2: { bay: 'Bay 2*', title: 'SATA Bay 2', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp A*'], meta: { bdf: 'Internal Bay 2 (Inferred SATA Controller Group A*)', sta: 'SATA III 6Gbps (Hot-Swap)', detail: 'Supports 3.5" SATA HDD and 2.5" SATA SSD (SSD cache uses SATA bays since no M.2 slots exist).' } },
+        hdd_3: { bay: 'Bay 3*', title: 'SATA Bay 3', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp A*'], meta: { bdf: 'Internal Bay 3 (Inferred SATA Controller Group A*)', sta: 'SATA III 6Gbps (Hot-Swap)', detail: 'Benefits from AL-514 hardware RAID 5/6 parity offload engine for multi-drive arrays.' } },
+        hdd_4: { bay: 'Bay 4*', title: 'SATA Bay 4', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp A*'], meta: { bdf: 'Internal Bay 4 (Inferred SATA Controller Group A*)', sta: 'SATA III 6Gbps (Hot-Swap)', detail: 'Exact controller assignment awaits live /sys/block/sata* verification.' } },
+        hdd_5: { bay: 'Bay 5*', title: 'SATA Bay 5', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp B*'], meta: { bdf: 'Internal Bay 5 (Inferred SATA Controller Group B*)', sta: 'SATA III 6Gbps (Hot-Swap)', detail: 'Confirmed 8-bay hot-swap SATA III; exact bay-to-controller mapping pending syno_slot_mapping / sysfs.' } },
+        hdd_6: { bay: 'Bay 6*', title: 'SATA Bay 6', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp B*'], meta: { bdf: 'Internal Bay 6 (Inferred SATA Controller Group B*)', sta: 'SATA III 6Gbps (Hot-Swap)', detail: 'Supports 3.5" SATA HDD and 2.5" SATA SSD.' } },
+        hdd_7: { bay: 'Bay 7*', title: 'SATA Bay 7', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp B*'], meta: { bdf: 'Internal Bay 7 (Inferred SATA Controller Group B*)', sta: 'SATA III 6Gbps (Hot-Swap)', detail: '8 internal bays pair with onboard dual 10GbE SFP+ for high-throughput file serving.' } },
+        hdd_8: { bay: 'Bay 8*', title: 'SATA Bay 8', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp B*'], meta: { bdf: 'Internal Bay 8 (Inferred SATA Controller Group B*)', sta: 'SATA III 6Gbps (Hot-Swap)', detail: '8th internal bay; expand further via the rear expansion port with 1× DX1215.' } },
+        dev_dx_ctrl: {
+          bdf: 'DX1215 Expansion Backplane (Official)', title: 'Synology DX1215 12-Bay Backplane',
+          lines: ['Dedicated InfiniBand Cable · Independent PSU & Dual 120mm Cooling'],
+          badge: '⚠ Recommend Independent Storage Pool on DX1215',
+          meta: {
+            bdf: 'Synology DX1215 12-Bay Expansion Unit (Official Compatibility)',
+            cap: '12× 3.5"/2.5" Hot-Swap SATA III Bays | Proprietary High-BW Cable',
+            sta: 'Scales DS2015xs from 8 to 20 total bays with synchronized power control',
+            warn: 'Even with higher bandwidth than single-lane eSATA, keep DX1215 as an independent storage pool to isolate cable or enclosure power faults from the main unit.'
+          }
+        },
+        dx_grp1: {
+          bay: 'DX1215 · E1–E4', title: 'Ext Bays 1–4',
+          lines: ['4× SATA 6Gbps', 'Drives #9–#12'],
+          meta: { bdf: 'DX1215 Bays 1–4 (Drives #9–#12)', sta: 'SATA III 6Gbps · Hot-Swap', detail: 'First 4 bays in DX1215 expansion unit, ideal for archival or isolated storage pools.' }
+        },
+        dx_grp2: {
+          bay: 'DX1215 · E5–E8', title: 'Ext Bays 5–8',
+          lines: ['4× SATA 6Gbps', 'Drives #13–#16'],
+          meta: { bdf: 'DX1215 Bays 5–8 (Drives #13–#16)', sta: 'SATA III 6Gbps · Hot-Swap', detail: 'Middle 4 bays in DX1215 expansion unit sharing the expansion backplane interconnect.' }
+        },
+        dx_grp3: {
+          bay: 'DX1215 · E9–E12', title: 'Ext Bays 9–12',
+          lines: ['4× SATA 6Gbps', 'Drives #17–#20'],
+          meta: { bdf: 'DX1215 Bays 9–12 (Drives #17–#20)', sta: 'SATA III 6Gbps · Hot-Swap', detail: 'Final 4 bays in DX1215, bringing maximum system capacity to 8 + 12 = 20 bays.' }
+        }
+      }
+    }
+  };
+
+  const socPins = {
+    p_sata1: { x: 178,  y: 190, color: COLORS.sataA },
+    p_sata2: { x: 474,  y: 190, color: COLORS.sataB },
+    p_sfp:   { x: 756,  y: 190, color: COLORS.sfp10g },
+    p_gbe:   { x: 1014, y: 190, color: COLORS.gbe },
+    p_exp:   { x: 1270, y: 190, color: COLORS.exp },
+    p_io:    { x: 1526, y: 190, color: COLORS.internal }
+  };
+
+  const nodes = [
+    { id: 'soc',         x: 40,   y: 74,  w: 1600, h: 116, type: 'soc' },
+
+    // Row 1: Direct SoC controllers & interfaces (y=286..424)
+    { id: 'dev_sata1',   x: 40,   y: 286, w: 276,  h: 138, type: 'chip', color: COLORS.sataA,    badgeLevel: 'warn' },
+    { id: 'dev_sata2',   x: 336,  y: 286, w: 276,  h: 138, type: 'chip', color: COLORS.sataB,    badgeLevel: 'warn' },
+    { id: 'dev_sfp',     x: 632,  y: 286, w: 248,  h: 138, type: 'chip', color: COLORS.sfp10g,   badgeLevel: 'ok' },
+    { id: 'dev_gbe',     x: 900,  y: 286, w: 228,  h: 138, type: 'chip', color: COLORS.gbe,      badgeLevel: 'ok' },
+    { id: 'dev_exp',     x: 1148, y: 286, w: 244,  h: 138, type: 'chip', color: COLORS.exp,      badgeLevel: 'ok' },
+    { id: 'dev_io',      x: 1412, y: 286, w: 228,  h: 138, type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
+
+    // Row 2 Left: Internal 8-Bay SATA Backplane (x=40..1080, y=502..690)
+    { id: 'hdd_1',       x: 53,   y: 524, w: 118,  h: 122, type: 'hdd',  color: COLORS.sataA },
+    { id: 'hdd_2',       x: 181,  y: 524, w: 118,  h: 122, type: 'hdd',  color: COLORS.sataA },
+    { id: 'hdd_3',       x: 309,  y: 524, w: 118,  h: 122, type: 'hdd',  color: COLORS.sataA },
+    { id: 'hdd_4',       x: 437,  y: 524, w: 118,  h: 122, type: 'hdd',  color: COLORS.sataA },
+    { id: 'hdd_5',       x: 565,  y: 524, w: 118,  h: 122, type: 'hdd',  color: COLORS.sataB },
+    { id: 'hdd_6',       x: 693,  y: 524, w: 118,  h: 122, type: 'hdd',  color: COLORS.sataB },
+    { id: 'hdd_7',       x: 821,  y: 524, w: 118,  h: 122, type: 'hdd',  color: COLORS.sataB },
+    { id: 'hdd_8',       x: 949,  y: 524, w: 118,  h: 122, type: 'hdd',  color: COLORS.sataB },
+
+    // Row 2 Right: Synology DX1215 12-Bay Expansion Unit (x=1104..1640, y=502..690)
+    { id: 'dev_dx_ctrl', x: 1120, y: 516, w: 504,  h: 72,  type: 'dx_ctrl', color: COLORS.exp, badgeLevel: 'warn' },
+    { id: 'dx_grp1',     x: 1120, y: 604, w: 160,  h: 62,  type: 'ext_hdd', color: COLORS.exp },
+    { id: 'dx_grp2',     x: 1292, y: 604, w: 160,  h: 62,  type: 'ext_hdd', color: COLORS.exp },
+    { id: 'dx_grp3',     x: 1464, y: 604, w: 160,  h: 62,  type: 'ext_hdd', color: COLORS.exp }
+  ];
+
+  const links = [
+    // SoC to Row 1
+    { id: 'l_sata1', specKey: 'l_sata1', from: 'soc', pin: 'p_sata1', to: 'dev_sata1', color: COLORS.sataA,    width: 3.6 },
+    { id: 'l_sata2', specKey: 'l_sata2', from: 'soc', pin: 'p_sata2', to: 'dev_sata2', color: COLORS.sataB,    width: 3.6 },
+    { id: 'l_sfp',   specKey: 'l_sfp',   from: 'soc', pin: 'p_sfp',   to: 'dev_sfp',   color: COLORS.sfp10g,   width: 4.4, dashed: true },
+    { id: 'l_gbe',   specKey: 'l_gbe',   from: 'soc', pin: 'p_gbe',   to: 'dev_gbe',   color: COLORS.gbe,      width: 3.2, dashed: true },
+    { id: 'l_exp',   specKey: 'l_exp',   from: 'soc', pin: 'p_exp',   to: 'dev_exp',   color: COLORS.exp,      width: 4.0 },
+    { id: 'l_io',    specKey: 'l_io',    from: 'soc', pin: 'p_io',    to: 'dev_io',    color: COLORS.internal, width: 3.8, dashed: true },
+
+    // SATA Group A -> Bays 1..4 (x <= 496)
+    { id: 'l_hdd1', specKey: 'l_hdd', from: 'dev_sata1', to: 'hdd_1', color: COLORS.sataA, width: 2.4, mode: 'sata_drop', srcX: 112, midY: 448, pillY: 482, pillW: 96 },
+    { id: 'l_hdd2', specKey: 'l_hdd', from: 'dev_sata1', to: 'hdd_2', color: COLORS.sataA, width: 2.4, mode: 'sata_drop', srcX: 168, midY: 448, pillY: 482, pillW: 96 },
+    { id: 'l_hdd3', specKey: 'l_hdd', from: 'dev_sata1', to: 'hdd_3', color: COLORS.sataA, width: 2.4, mode: 'sata_drop', srcX: 224, midY: 448, pillY: 482, pillW: 96 },
+    { id: 'l_hdd4', specKey: 'l_hdd', from: 'dev_sata1', to: 'hdd_4', color: COLORS.sataA, width: 2.4, mode: 'sata_drop', srcX: 280, midY: 448, pillY: 482, pillW: 96 },
+
+    // SATA Group B -> Bays 5..8 (x >= 520, zero crossing with Group A)
+    { id: 'l_hdd5', specKey: 'l_hdd', from: 'dev_sata2', to: 'hdd_5', color: COLORS.sataB, width: 2.4, mode: 'sata_drop', srcX: 520, midY: 448, pillY: 482, pillW: 96 },
+    { id: 'l_hdd6', specKey: 'l_hdd', from: 'dev_sata2', to: 'hdd_6', color: COLORS.sataB, width: 2.4, mode: 'sata_drop', srcX: 546, midY: 448, pillY: 482, pillW: 96 },
+    { id: 'l_hdd7', specKey: 'l_hdd', from: 'dev_sata2', to: 'hdd_7', color: COLORS.sataB, width: 2.4, mode: 'sata_drop', srcX: 572, midY: 448, pillY: 482, pillW: 96 },
+    { id: 'l_hdd8', specKey: 'l_hdd', from: 'dev_sata2', to: 'hdd_8', color: COLORS.sataB, width: 2.4, mode: 'sata_drop', srcX: 598, midY: 448, pillY: 482, pillW: 96 },
+
+    // Expansion Port -> DX1215
+    { id: 'l_dx_main', specKey: 'l_dx', from: 'dev_exp', to: 'dev_dx_ctrl', color: COLORS.exp, width: 3.8, mode: 'sata_drop', srcX: 1270, midY: 454, pillY: 472, pillW: 146 },
+
+    // DX1215 Backplane -> 12-Bay Groups
+    { id: 'l_dx_g1', from: 'dev_dx_ctrl', to: 'dx_grp1', color: COLORS.exp, width: 2.2, mode: 'dx_drop' },
+    { id: 'l_dx_g2', from: 'dev_dx_ctrl', to: 'dx_grp2', color: COLORS.exp, width: 2.2, mode: 'dx_drop' },
+    { id: 'l_dx_g3', from: 'dev_dx_ctrl', to: 'dx_grp3', color: COLORS.exp, width: 2.2, mode: 'dx_drop' }
+  ];
+
+  function t() { return I18N[currentLang]; }
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  function getRelatedIds(nodeId) {
+    if (!nodeId || nodeId === 'soc') return null;
+    const set = new Set([nodeId]);
+    let changed = true;
+    const up = new Set([nodeId]);
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (up.has(l.to) && !up.has(l.from)) { up.add(l.from); set.add(l.from); changed = true; }
+      }
+    }
+    changed = true;
+    const down = new Set([nodeId]);
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (down.has(l.from) && !down.has(l.to)) { down.add(l.to); set.add(l.to); changed = true; }
+      }
+    }
+    return set;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawArrow(x, y, dir, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (dir === 'down') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y - 9); ctx.lineTo(x + 5, y - 9);
+    } else if (dir === 'right') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 9, y - 5); ctx.lineTo(x - 9, y + 5);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawGrid() {
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= LOGICAL_W; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGICAL_H); ctx.stroke();
+    }
+    for (let y = 0; y <= LOGICAL_H; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGICAL_W, y); ctx.stroke();
+    }
+  }
+
+  function drawHeader() {
+    const tr = t();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 20px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasTitle, 40, 36, 1600);
+
+    ctx.fillStyle = COLORS.textSub;
+    ctx.font = '12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasSub, 40, 56, 1600);
+  }
+
+  function drawEnclosures() {
+    const tr = t();
+
+    // Internal 8-Bay Backplane
+    roundRect(40, 502, 1040, 188, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.035)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.44)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 12px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.backplaneTitle, 54, 678, 1012);
+
+    // External DX1215 12-Bay Expansion Unit
+    roundRect(1104, 502, 536, 188, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.04)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(251, 113, 133, 0.52)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#fda4af';
+    ctx.font = '700 11.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.dxTitle, 1120, 681, 504);
+  }
+
+  function drawSoCNode(isHover) {
+    const tr = t();
+    const s = getNode('soc');
+    roundRect(s.x, s.y, s.w, s.h, 14);
+    ctx.fillStyle = COLORS.socBg;
+    ctx.fill();
+    ctx.lineWidth = isHover ? 2.2 : 1.7;
+    ctx.strokeStyle = isHover ? COLORS.nodeHover : 'rgba(59, 130, 246, 0.65)';
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+    roundRect(s.x + 1, s.y + 1, s.w - 2, 30, 12);
+    ctx.fill();
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socBanner, s.x + 16, s.y + 21, s.w - 32);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.5px ui-monospace, Menlo, "PingFang SC", sans-serif';
+    ctx.fillText(tr.socSummary, s.x + 16, s.y + 53, s.w - 32);
+
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(622, s.y + 66);
+    ctx.lineTo(622, s.y + s.h - 4);
+    ctx.moveTo(1138, s.y + 66);
+    ctx.lineTo(1138, s.y + s.h - 4);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.font = '600 10.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillText(tr.socLeftLabel, s.x + 16, s.y + 76, 560);
+    ctx.fillStyle = '#22d3ee';
+    ctx.fillText(tr.socMidLabel, 636, s.y + 76, 488);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText(tr.socRightLabel, 1152, s.y + 76, 470);
+
+    ctx.textAlign = 'center';
+    for (const key in socPins) {
+      const p = socPins[key];
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 10.5px ui-monospace, Menlo, "PingFang SC", sans-serif';
+      ctx.fillText(tr.pins[key], p.x, p.y - 11, 210);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0b111e';
+      ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawSpeedPill(cx, cy, bw, spec, color, compact = false, customW = null) {
+    const w = customW || (compact ? 98 : 148);
+    const h = compact ? 27 : 34;
+    roundRect(cx - w / 2, cy - h / 2, w, h, 5);
+    ctx.fillStyle = '#0d1526';
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = compact ? '700 9.5px ui-monospace, Menlo, sans-serif' : '700 11px ui-monospace, Menlo, sans-serif';
+    ctx.fillText(bw, cx, cy - 1.5, w - 8);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = compact ? '9px "Segoe UI", "PingFang SC", sans-serif' : '10px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(spec, cx, cy + 10.5, w - 8);
+    ctx.textAlign = 'left';
+  }
+
+  function drawLinks(activeSet) {
+    const specs = t().linkSpecs;
+    for (const l of links) {
+      const sp = l.specKey ? specs[l.specKey] : null;
+      const isActive = !activeSet || (activeSet.has(l.from) && activeSet.has(l.to));
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.16;
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = (isActive && activeSet) ? l.width + 1.2 : l.width;
+      if (l.dashed) ctx.setLineDash([6, 4]);
+
+      const dst = getNode(l.to);
+
+      if (l.pin) {
+        const p = socPins[l.pin];
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + 4);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        if (sp) drawSpeedPill((p.x + x2) / 2, (p.y + y2) / 2, sp.bw, sp.spec, l.color);
+      } else if (l.mode === 'sata_drop') {
+        const src = getNode(l.from);
+        const x1 = l.srcX;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        if (Math.abs(x1 - x2) > 1) {
+          ctx.lineTo(x1, l.midY);
+          ctx.lineTo(x2, l.midY);
+        }
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        if (sp) drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, l.pillW || 98);
+      } else if (l.mode === 'dx_drop') {
+        const src = getNode(l.from);
+        const x2 = dst.x + dst.w / 2;
+        const y1 = src.y + src.h;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x2, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawNodes(activeSet) {
+    const trNodes = t().nodes;
+    drawSoCNode(hoveredNode && hoveredNode.id === 'soc');
+
+    for (const n of nodes) {
+      if (n.type === 'soc') continue;
+      const nt = trNodes[n.id];
+      const isHover = hoveredNode && hoveredNode.id === n.id;
+      const isActive = !activeSet || activeSet.has(n.id);
+      const innerMaxW = n.w - 20;
+
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.25;
+
+      roundRect(n.x, n.y, n.w, n.h, 8);
+      ctx.fillStyle = (n.type === 'hdd' || n.type === 'ext_hdd') ? '#111b2e' : COLORS.nodeBg;
+      ctx.fill();
+
+      ctx.lineWidth = isHover ? 2.2 : 1.3;
+      ctx.strokeStyle = isHover ? COLORS.nodeHover : (n.color || COLORS.nodeBorder);
+      ctx.stroke();
+
+      ctx.fillStyle = n.color;
+      roundRect(n.x + 1, n.y + 1, n.w - 2, 4, 2);
+      ctx.fill();
+
+      if (n.type === 'chip') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 10px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bdf, n.x + 10, n.y + 20, innerMaxW);
+
+        ctx.fillStyle = COLORS.textMain;
+        ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 38, innerMaxW);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '10.8px "Segoe UI", "PingFang SC", sans-serif';
+        const lineGap = nt.lines.length >= 4 ? 14.5 : 16;
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 10, n.y + 56 + idx * lineGap, innerMaxW);
+        });
+
+        if (nt.badge) {
+          const by = n.y + n.h - 25;
+          roundRect(n.x + 8, by, n.w - 16, 18, 4);
+          if (n.badgeLevel === 'crit') {
+            ctx.fillStyle = COLORS.critBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.critText;
+          } else if (n.badgeLevel === 'warn') {
+            ctx.fillStyle = COLORS.warnBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.warnText;
+          } else {
+            ctx.fillStyle = COLORS.okBg;
+            ctx.fill();
+            ctx.fillStyle = COLORS.okText;
+          }
+          ctx.font = '700 9.8px "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillText(nt.badge, n.x + 13, by + 12.5, n.w - 26);
+        }
+      } else if (n.type === 'dx_ctrl') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 10px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bdf, n.x + 10, n.y + 18, innerMaxW);
+
+        ctx.fillStyle = COLORS.textMain;
+        ctx.font = '700 12.5px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 34, 248);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '10.5px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.lines[0], n.x + 10, n.y + 50, innerMaxW);
+
+        if (nt.badge) {
+          const bw = 228;
+          const bx = n.x + n.w - bw - 10;
+          const by = n.y + 10;
+          roundRect(bx, by, bw, 20, 4);
+          ctx.fillStyle = COLORS.warnBg;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = COLORS.warnText;
+          ctx.font = '700 9.8px "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillText(nt.badge, bx + 8, by + 13.5, bw - 16);
+        }
+      } else if (n.type === 'hdd') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 10px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.bay, n.x + 10, n.y + 22, innerMaxW);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 42, innerMaxW);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10.5px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 10, n.y + 62 + idx * 17, innerMaxW);
+        });
+      } else if (n.type === 'ext_hdd') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 9.8px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bay, n.x + 10, n.y + 18, innerMaxW);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 12.5px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 35, innerMaxW);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.lines.join(' · '), n.x + 10, n.y + 52, innerMaxW);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawInfoPanels() {
+    const tr = t();
+
+    // Bottom Left Panel 1: Architecture & Provenance
+    roundRect(40, 716, 780, 272, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel1Title, 56, 744, 748);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.5px "Segoe UI", "PingFang SC", sans-serif';
+    tr.panel1Lines.forEach((txt, i) => {
+      ctx.fillText(txt, 56, 776 + i * 39, 748);
+    });
+
+    // Bottom Right Panel 2: Legend & Bottlenecks
+    roundRect(840, 716, 800, 272, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel2Title, 856, 744, 768);
+
+    const legendMeta = [
+      { color: COLORS.sfp10g,   x: 856,  y: 770, maxW: 344, dashed: true },
+      { color: COLORS.gbe,      x: 1244, y: 770, maxW: 348, dashed: true },
+      { color: COLORS.sataA,    x: 856,  y: 792, maxW: 344 },
+      { color: COLORS.sataB,    x: 1244, y: 792, maxW: 348 },
+      { color: COLORS.exp,      x: 856,  y: 814, maxW: 344 },
+      { color: COLORS.internal, x: 1244, y: 814, maxW: 348, dashed: true }
+    ];
+
+    ctx.font = '600 11px "Segoe UI", "PingFang SC", sans-serif';
+    legendMeta.forEach((it, idx) => {
+      ctx.save();
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = 3.2;
+      if (it.dashed) ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(it.x, it.y - 4);
+      ctx.lineTo(it.x + 24, it.y - 4);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(tr.legend[idx], it.x + 32, it.y, it.maxW);
+    });
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(856, 830);
+    ctx.lineTo(1624, 830);
+    ctx.stroke();
+
+    const noteColors = [COLORS.okText, COLORS.warnText, COLORS.warnText];
+    let ny = 854;
+    tr.notes.forEach((nt, idx) => {
+      ctx.fillStyle = noteColors[idx];
+      ctx.font = '700 11.5px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.title, 856, ny, 768);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.text, 856, ny + 17, 768);
+      ny += 45;
+    });
+  }
+
+  const SOURCE_INFO = {
+    zh: {
+      badge: '拆解推算',
+      title: '数据来源：拆解推算',
+      desc: '依据群晖官方规格文档与 Annapurna Labs Alpine AL-514 平台架构推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      refHeading: '参考资料（点击在新窗口打开）'
+    },
+    en: {
+      badge: 'Teardown + Spec',
+      title: 'Data Source: Teardown + Spec (Inferred)',
+      desc: 'Compiled from official Synology specs and Annapurna Labs Alpine AL-514 platform architecture (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      refHeading: 'References (opens in new tab)'
+    },
+    refs: [
+      {
+        en: 'Synology Official Docs — DS2015xs',
+        zh: '群晖官方文档与规格书 — DS2015xs',
+        url: 'https://www.synology.com/en-global/support/download/DS2015xs#docs'
+      },
+      {
+        en: 'Synology Official KB — NAS CPU & Platform',
+        zh: '群晖官方 KB — NAS 处理器与平台架构',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        en: 'Community Wiki (007revad) — CPU & Platform',
+        zh: '社区 Wiki (007revad) — CPU 与平台整理',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/CPU-information.md'
+      },
+      {
+        en: 'Community Wiki (007revad) — Linux Kernel by Platform',
+        zh: '社区 Wiki (007revad) — 各平台 Linux 内核版本',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Linux-Kernel-in-each-platform-arch.md'
+      }
+    ]
+  };
+
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
+  function syncToolbarUI() {
+    renderSourceBadge();
+    const tr = t();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = tr.pageTitle;
+    navHome.textContent = tr.navHome;
+    uiTitle.textContent = tr.toolbarTitle;
+    uiSubtitle.textContent = tr.toolbarSub;
+    btnExport.textContent = tr.exportBtn;
+    uiFooter.innerHTML = '<a href="https://github.com/Einsfier/synology-hardware-topology" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Einsfier/synology-hardware-topology</a>';
+    footerHome.textContent = tr.footerHome;
+    btnZh.classList.toggle('active', currentLang === 'zh');
+    btnEn.classList.toggle('active', currentLang === 'en');
+  }
+
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    drawGrid();
+    drawHeader();
+    drawEnclosures();
+    drawInfoPanels();
+
+    const activeNode = pinnedNode || hoveredNode;
+    const activeSet = activeNode ? getRelatedIds(activeNode.id) : null;
+    drawLinks(activeSet);
+    drawNodes(activeSet);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('github.com/Einsfier/synology-hardware-topology', LOGICAL_W - 40, LOGICAL_H - 13);
+    ctx.textAlign = 'left';
+  }
+
+  function setLang(lang) {
+    if (lang !== 'zh' && lang !== 'en') return;
+    currentLang = lang;
+    try { localStorage.setItem('syno_topo_lang', lang); } catch (_) {}
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    syncToolbarUI();
+    render();
+  }
+
+  function hitTest(mx, my) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h) return n;
+    }
+    return null;
+  }
+
+  function updateTooltip(node, clientX, clientY) {
+    if (!node) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const tr = t();
+    const nt = tr.nodes[node.id];
+    if (!nt || !nt.meta) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const m = nt.meta;
+    const k = tr.ttKeys;
+    let html = `<div class="tt-title">${nt.title}</div>`;
+    if (m.bdf) html += `<div class="tt-bdf">${m.bdf}</div>`;
+    if (m.cap) html += `<div class="tt-row"><span class="tt-key">${k.cap}</span><span class="tt-val">${m.cap}</span></div>`;
+    if (m.sta) html += `<div class="tt-row"><span class="tt-key">${k.sta}</span><span class="tt-val">${m.sta}</span></div>`;
+    if (m.driver) html += `<div class="tt-row"><span class="tt-key">${k.driver}</span><span class="tt-val">${m.driver}</span></div>`;
+    if (m.detail) html += `<div style="margin-top:6px;color:#cbd5e1;font-size:11.5px;">${m.detail}</div>`;
+    if (m.warn) html += `<div class="tt-warn">⚠ ${m.warn}</div>`;
+    if (m.crit) html += `<div class="tt-crit">⛔ ${m.crit}</div>`;
+
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+
+    const rect = wrap.getBoundingClientRect();
+    const ttW = tooltip.offsetWidth || 350;
+    const ttH = tooltip.offsetHeight || 180;
+    let left = clientX - rect.left + 16;
+    let top = clientY - rect.top + 16;
+    if (left + ttW + 10 > rect.width) left = clientX - rect.left - ttW - 16;
+    if (top + ttH + 10 > rect.height) top = clientY - rect.top - ttH - 16;
+    left = Math.max(8, Math.min(left, Math.max(8, rect.width - ttW - 8)));
+    top = Math.max(8, Math.min(top, Math.max(8, rect.height - ttH - 8)));
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function getLogicalCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      mx: (e.clientX - rect.left) * (LOGICAL_W / rect.width),
+      my: (e.clientY - rect.top) * (LOGICAL_H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    canvas.style.cursor = hit ? 'pointer' : 'default';
+    if (hit !== hoveredNode) {
+      hoveredNode = hit;
+      render();
+    }
+    updateTooltip(hit, e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    if (!hit) {
+      if (pinnedNode || hoveredNode) {
+        pinnedNode = null;
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+        render();
+      }
+      return;
+    }
+    if (pinnedNode && pinnedNode.id === hit.id) {
+      pinnedNode = null;
+      if (e.pointerType !== 'mouse') {
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+      }
+    } else {
+      pinnedNode = hit;
+      hoveredNode = hit;
+      updateTooltip(hit, e.clientX, e.clientY);
+    }
+    render();
+  });
+
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (pinnedNode && !wrap.contains(e.target)) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+      render();
+    }
+  });
+
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  btnExport.addEventListener('click', () => {
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+    const link = document.createElement('a');
+    link.download = t().exportName;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+
+  window.addEventListener('resize', render);
+  syncToolbarUI();
+  render();
+})();
+</script>
+</body>
+</html>
