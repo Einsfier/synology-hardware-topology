@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
+<title>Synology SA3400D (2× Intel Xeon D-1541) Dual-Controller HA &amp; SAS Topology | 群晖 SA3400D 双控制器硬件拓扑图</title>
+<meta name="description" content="Interactive hardware topology diagram for Synology SA3400D (Dual Intel Xeon D-1541, Broadwell-DE, broadwellntbap): 2U Active-Passive dual-controller HA NAS with PCIe NTB interconnect, 12 dual-port SAS bays, 2× RXD1219sas expansion up to 36 bays, per-controller PCIe 3.0 x8 (x8 link) slot, 1× 10GbE + 2× 1GbE. 群晖 SA3400D 双控制器高可用与 36 盘位 SAS 硬件拓扑图。" />
+<meta name="keywords" content="Synology SA3400D, Intel Xeon D-1541, Broadwell-DE, broadwellntbap, dual controller, Active-Passive HA, NTB, Non-Transparent Bridge, PCIe 3.0 x8, dual-port SAS, 12Gb SAS, RXD1219sas, Mini-SAS HD, 10GbE, 36-bay, ECC DDR4, 群晖SA3400D, 双控制器, 高可用, 非透明桥, 双端口SAS" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Synology SA3400D Dual-Controller HA &amp; 36-Bay SAS Topology | 群晖 SA3400D 双控制器硬件拓扑图" />
+<meta property="og:description" content="Interactive PCIe, NTB interconnect, dual-port SAS backplane, and RXD1219sas cascading topology diagram for Synology SA3400D (2× Xeon D-1541). 群晖 SA3400D 交互式双控制器高可用硬件拓扑图。" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Synology SA3400D Hardware Topology | 群晖 SA3400D 硬件拓扑图" />
+<meta name="twitter:description" content="Interactive dual-controller HA, PCIe NTB, and 36-bay dual-port SAS topology diagram for Synology SA3400D (2× Intel Xeon D-1541) | 群晖 SA3400D 双控制器硬件拓扑图。" />
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --panel: #111827;
+    --border: #24324d;
+    --text: #e6edf7;
+    --muted: #8fa3c4;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .nav-bar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .nav-left, .nav-models {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: #1b2840;
+  }
+  .nav-link.active {
+    color: #fff;
+    background: #1d4ed8;
+    border-color: #3b82f6;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-group h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #f8fafc;
+  }
+  .title-group p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #0d1526;
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-switch button.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .lang-switch button:not(.active):hover {
+    background: #1b2840;
+    color: #f8fafc;
+  }
+  button.action-btn {
+    background: #1b2840;
+    color: var(--text);
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.action-btn:hover {
+    background: #253859;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    background: #0b111e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: default;
+    touch-action: manipulation;
+  }
+  #tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    max-width: min(390px, calc(100% - 20px));
+    background: rgba(11, 17, 30, 0.97);
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    z-index: 20;
+  }
+  #tooltip .tt-title {
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+  #tooltip .tt-bdf {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #tooltip .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  #tooltip .tt-key { color: #94a3b8; white-space: nowrap; }
+  #tooltip .tt-val { color: #f8fafc; font-weight: 600; text-align: right; }
+  #tooltip .tt-warn { color: #fbbf24; margin-top: 6px; font-size: 11.5px; }
+  #tooltip .tt-crit { color: #f87171; margin-top: 6px; font-size: 11.5px; font-weight: 600; }
+  .seo-footer {
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 14px;
+    padding: 12px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .seo-footer a { color: var(--accent); text-decoration: none; }
+  .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(390px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar" aria-label="Breadcrumb">
+  <div class="nav-left">
+    <a class="nav-link" id="navHome" href="../index.html">← All Models</a>
+  </div>
+  <div class="nav-models">
+    <span class="nav-link active" aria-current="page">Synology SA3400D</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="title-group">
+    <h1 id="uiTitle"></h1>
+    <p id="uiSubtitle"></p>
+  </div>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language Switcher">
+      <button id="btnZh" type="button">中文</button>
+      <button id="btnEn" type="button">EN</button>
+    </div>
+    <button id="btnExport" class="action-btn" type="button"></button>
+  </div>
+</div>
+
+<div class="canvas-wrap" id="wrap">
+  <canvas id="topoCanvas" role="img" aria-label="Synology SA3400D Dual-Controller HA and 36-Bay SAS Hardware Topology Diagram"></canvas>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<noscript>
+  <div class="seo-footer">JavaScript is required to render the interactive Synology SA3400D (2× Intel Xeon D-1541) dual-controller HA, PCIe NTB, and 36-bay SAS hardware topology diagram.</div>
+</noscript>
+
+<footer class="seo-footer">
+  <span id="uiFooter"></span>
+  <a id="footerHome" href="../index.html">Synology Hardware Topology</a>
+</footer>
+
+<script>
+(() => {
+  const LOGICAL_W = 1680;
+  const LOGICAL_H = 1025;
+
+  const canvas = document.getElementById('topoCanvas');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  const wrap = document.getElementById('wrap');
+  const uiTitle = document.getElementById('uiTitle');
+  const uiSubtitle = document.getElementById('uiSubtitle');
+  const btnExport = document.getElementById('btnExport');
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  const navHome = document.getElementById('navHome');
+  const uiFooter = document.getElementById('uiFooter');
+  const footerHome = document.getElementById('footerHome');
+
+  const COLORS = {
+    bg: '#0b111e',
+    grid: 'rgba(148, 163, 184, 0.045)',
+    socBg: '#101a2e',
+    nodeBg: '#131e33',
+    nodeBorder: '#293b5c',
+    nodeHover: '#38bdf8',
+    pcie3x8: '#38bdf8',   // Sky (Standard PCIe 3.0 x8 Full Electrical Open Slot)
+    ntb: '#f472b6',       // Pink (PCIe Non-Transparent Bridge Dual-Controller Interconnect)
+    sas: '#60a5fa',       // Blue (12Gb/s Dual-Port SAS HBA & Backplane Paths)
+    sasB: '#2dd4bf',      // Teal (Controller B Standby SAS Path)
+    nic10g: '#f59e0b',    // Amber (On-Die 10GbE MAC + External PHY)
+    pcie2gbe: '#a78bfa',  // Violet (Dual 1GbE RJ-45)
+    internal: '#34d399',  // Emerald (On-Die DOM / Console / Chassis Mgmt)
+    exp: '#fb7185',       // Rose (Mini-SAS HD / RXD1219sas Cascading)
+    warnBg: 'rgba(245, 158, 11, 0.16)',
+    warnText: '#fbbf24',
+    critBg: 'rgba(239, 68, 68, 0.18)',
+    critText: '#f87171',
+    okBg: 'rgba(52, 211, 153, 0.14)',
+    okText: '#34d399',
+    textMain: '#f1f5f9',
+    textSub: '#94a3b8'
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('syno_topo_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh' : 'en';
+  }
+
+  let currentLang = detectInitialLang();
+  let hoveredNode = null;
+  let pinnedNode = null;
+
+  const I18N = {
+    zh: {
+      navHome: '← 全部机型',
+      footerHome: '返回 Synology Hardware Topology 首页',
+      pageTitle: 'Synology SA3400D (2× Intel Xeon D-1541) 双控制器高可用与 36 盘位 SAS 硬件拓扑图',
+      toolbarTitle: 'Synology SA3400D 双控制器高可用硬件拓扑图（Active-Passive HA · 12× 双端口 SAS + 2× RXD1219sas = 36 盘位）',
+      toolbarSub: '数据来源：拆解推算（官方确认双控 Xeon D-1541 / NTB 互联 / 每控 PCIe 3.0 x8 + 10GbE + 2×1GbE + Mini-SAS HD / 无 M.2、无 USB、无 OOB；SAS HBA 与 NTB 通道宽度待实机核验）｜ 悬停或点击节点查看详情',
+      exportBtn: '导出高清 PNG',
+      exportName: 'synology-sa3400d-dual-controller-topology-zh.png',
+      canvasTitle: 'SYNOLOGY SA3400D 双控制器高可用与 36 盘位 SAS 硬件拓扑图',
+      canvasSub: '2× Intel Xeon D-1541 (Broadwell-DE · 8C/16T · 2.1–2.7GHz · 45W TDP · broadwellntbap / Linux 4.4) ｜ Active-Passive HA · PCIe NTB · 每控 PCIe 3.0 x8 (x8 电气) · 12+24 双端口 SAS',
+      socABanner: 'Controller A (Active 主控) — Intel Xeon D-1541 SoC (8C/16T · 2.1–2.7GHz)',
+      socASummary: '4× DDR4 ECC UDIMM (8GB标配/最高64GB) ｜ 无核显 ｜ broadwellntbap · 24× Gen3 + 8× Gen2',
+      socBBanner: 'Controller B (Passive 备控) — Intel Xeon D-1541 SoC (8C/16T · 2.1–2.7GHz)',
+      socBSummary: '4× DDR4 ECC UDIMM (8GB标配/最高64GB) ｜ 对称热备节点 ｜ 24× Gen3 + 8× Gen2',
+      backplaneTitle: '共享 2U 12 盘位双端口 SAS 背板（12× 3.5"/2.5" 双端口 SAS HDD/SSD · Controller A/B 双路径冗余接入 · 不支持 SATA 盘）',
+      rxdContainerTitle: '双控冗余扩展柜级联（2× Synology RXD1219sas · 24× 双端口 SAS 盘位 · 整机最高 36 盘）',
+      portPathA: 'SAS Path A (Active)',
+      portPathB: 'SAS Path B (Passive)',
+      portExpA: 'Mini-SAS HD (Ctrl A)',
+      portExpB: 'Mini-SAS HD (Ctrl B)',
+      pins: {
+        a_pcie: 'Gen3 x8 槽',
+        a_gbe:  'Gen2 2×x1*',
+        a_10g:  '片内 10GbE',
+        a_io:   'DOM / 串口',
+        a_sas:  'Gen3 x8* SAS',
+        b_sas:  'Gen3 x8* SAS',
+        b_io:   'DOM / 串口',
+        b_10g:  '片内 10GbE',
+        b_gbe:  'Gen2 2×x1*',
+        b_pcie: 'Gen3 x8 槽'
+      },
+      linkSpecs: {
+        l_pcie:  { bw: '7.88 GB/s',  spec: 'PCIe 3.0 x8' },
+        l_gbe:   { bw: '1.00 GB/s*', spec: 'Gen2 2×x1*' },
+        l_10g:   { bw: '10GbE',      spec: '片内 MAC+PHY' },
+        l_io:    { bw: '片内直连',    spec: 'DOM / 串口' },
+        l_sas:   { bw: '7.88 GB/s*', spec: 'PCIe 3.0 x8*' },
+        l_pathA: { bw: '4×12Gbps*',  spec: 'SAS Path A' },
+        l_pathB: { bw: '4×12Gbps*',  spec: 'SAS Path B' },
+        l_expA:  { bw: '4×12Gbps',   spec: 'Mini-SAS A' },
+        l_expB:  { bw: '4×12Gbps',   spec: 'Mini-SAS B' },
+        l_cascA: { bw: '4×12Gbps',   spec: '级联 Path A' },
+        l_cascB: { bw: '4×12Gbps',   spec: '级联 Path B' }
+      },
+      panel1Title: 'SA3400D 架构核实与推算边界（数据来源：拆解推算）',
+      panel1Lines: [
+        '• 官方确认：2U 双控 Active-Passive HA，每控 Xeon D-1541 (8C/16T)、8GB ECC (4槽最高64GB)、PCIe 3.0 x8 (x8 电气) 槽',
+        '• 官方端口：每控 1× 10GbE RJ-45 + 2× 1GbE RJ-45 + 1× Mini-SAS HD + 1× Console；无内置 M.2、无 USB、无独立 OOB 口',
+        '• 存储架构：12 个双端口 SAS 盘位（不支持 SATA 盘），经双路 Mini-SAS HD 菊花链支持 2× RXD1219sas 扩展至 36 盘位',
+        '• 平台推算：双控间通过 Xeon D 原生 PCIe NTB 非透明桥*互联；每控 SAS HBA 芯片与通道分配（推算约 22–26 / 32 Lanes*）',
+        '• 待核验项：精确 SAS HBA / 千兆芯片型号、NTB 链路宽度与盘位映射待实机运行 lspci、syno_slot_mapping 与 sysfs 核验'
+      ],
+      panel2Title: '链路图例与关键架构分析',
+      legend: [
+        'PCIe 3.0 x8 · 满血通用槽 (~7.88 GB/s)',
+        'PCIe NTB · 双控非透明桥互联*',
+        '12Gb/s SAS · Path A (Active 主路径)',
+        '12Gb/s SAS · Path B (Passive 备路径)',
+        '片内 10GbE / PCIe 2.0 2× 1GbE',
+        'Mini-SAS HD · RXD1219sas 双控级联'
+      ],
+      notes: [
+        { title: '1. 单机箱硬件级高可用 · Active-Passive 双控 + PCIe NTB', text: '双独立 Xeon D-1541 节点共享背板与双 500W 电源，NTB 实时同步状态与缓存，支持分钟级自动故障切换。' },
+        { title: '2. 全链路双路径 SAS · 仅支持双端口 SAS 驱动器', text: '内置 12 盘与 2× RXD1219sas 均通过双端口 SAS 同时接入双控；不支持单端口 SATA 硬盘，无板载 M.2 与 USB。' },
+        { title: '3. 满血网络扩展 · 每控 PCIe 3.0 x8 (x8 电气) 通用槽', text: '每控标配 1× 10GbE + 2× 1GbE，开放 x8 槽支持 10/25GbE 与 Fibre Channel 卡（HA 部署须双控对称安装）。' }
+      ],
+      ttKeys: { cap: '硬件规格', sta: '链路 / 角色', driver: '驱动 / 芯片' },
+      nodes: {
+        soc_a: {
+          title: 'Controller A (Active 主控) — Intel Xeon D-1541',
+          meta: {
+            bdf: 'DSM Platform: broadwellntbap (Linux 4.4) ｜ 官方规格确认',
+            cap: '8C/16T @ 2.1–2.7GHz · 45W TDP · 24× PCIe 3.0 + 8× PCIe 2.0 · 无核显',
+            sta: '4× DDR4 ECC UDIMM (标配 8GB / 最高 64GB) ｜ 推算已用约 22–26 / 32 Lanes*',
+            detail: 'Active 主控制器节点，正常运行期间接管 DSM 服务、存储池 I/O 与客户端网络流量，并通过 PCIe NTB 实时向 Controller B 同步心跳与元数据/缓存。'
+          }
+        },
+        soc_b: {
+          title: 'Controller B (Passive 备控) — Intel Xeon D-1541',
+          meta: {
+            bdf: 'DSM Platform: broadwellntbap (Linux 4.4) ｜ 官方规格确认',
+            cap: '8C/16T @ 2.1–2.7GHz · 45W TDP · 24× PCIe 3.0 + 8× PCIe 2.0 · 无核显',
+            sta: '4× DDR4 ECC UDIMM (标配 8GB / 最高 64GB) ｜ 与主控完全对称的热备节点',
+            detail: 'Passive 备控制器节点，硬件与 Controller A 完全对称。当主控发生硬件故障或维护下线时，自动通过双端口 SAS Path B 接管全部存储池并恢复服务。'
+          }
+        },
+        node_ntb: {
+          bdf: '双控高速互联 (官方确认 NTB)', title: 'PCIe NTB 非透明桥',
+          lines: ['Active ↔ Passive', '心跳与缓存同步', '分钟级故障切换'],
+          badge: 'Gen3 x4/x8* · 机箱中板直连',
+          meta: {
+            bdf: 'Intel Xeon D Native PCIe Non-Transparent Bridge (NTB) — 官方确认架构，宽度推算',
+            cap: '推算 PCIe 3.0 x4 或 x8* (~3.94–7.88 GB/s 单向) 经中板直连双控 Root Complex',
+            sta: '隔离两颗 CPU 地址空间的同时提供低延迟点对点内存窗口、门铃中断与心跳通道',
+            driver: 'ntb_hw_intel / ntb_transport (待实机 lspci 核验)',
+            detail: 'SA3400D 平台代号 broadwellntbap 中的 "ntbap" 即指 Non-Transparent Bridge Active-Passive。相比外部网线心跳，片内直连 NTB 具备更低延迟与更高可靠性。'
+          }
+        },
+        dev_pcie_a: {
+          bdf: 'Ctrl A 扩展槽 (官方+社区确认)', title: 'PCIe 3.0 x8 (A)',
+          lines: ['物理 x8 · 满血 x8 电气', '支持 10/25GbE / FC 卡', '须与 Ctrl B 对称配置'],
+          badge: '7.88 GB/s · 满血 x8',
+          meta: {
+            bdf: 'Controller A — PCIe 3.0 x8 Slot (x8 Electrical Link) — 官方规格 & 社区 Wiki 确认',
+            cap: '物理 x8 插槽 ｜ 电气 PCIe 3.0 x8 (~7.88 GB/s 单向有效带宽)',
+            sta: '支持 Synology 10GbE / 25GbE 网卡及 Fibre Channel 卡（不支持 M.2 转接卡）',
+            driver: '随扩展卡驱动加载',
+            detail: '高可用双控模式下，Controller A 与 Controller B 的 PCIe 扩展卡与内存容量须保持对称一致，确保故障切换后网络与吞吐能力不降级。'
+          }
+        },
+        dev_pcie_b: {
+          bdf: 'Ctrl B 扩展槽 (官方+社区确认)', title: 'PCIe 3.0 x8 (B)',
+          lines: ['物理 x8 · 满血 x8 电气', '支持 10/25GbE / FC 卡', '须与 Ctrl A 对称配置'],
+          badge: '7.88 GB/s · 满血 x8',
+          meta: {
+            bdf: 'Controller B — PCIe 3.0 x8 Slot (x8 Electrical Link) — 官方规格 & 社区 Wiki 确认',
+            cap: '物理 x8 插槽 ｜ 电气 PCIe 3.0 x8 (~7.88 GB/s 单向有效带宽)',
+            sta: '与 Controller A 对称配置同款 10GbE / 25GbE / FC 扩展卡',
+            driver: '随扩展卡驱动加载',
+            detail: '备控节点在接管业务后立即通过此槽位网卡恢复高速业务接入，确保故障切换过程无缝衔接。'
+          }
+        },
+        dev_gbe_a: {
+          bdf: 'Ctrl A 双千兆 (推算)', title: '2× 1GbE (A)*',
+          lines: ['2× 1GbE RJ-45', '推算: Intel I210*', '无独立 OOB 口'],
+          badge: '2× 1GbE · 管理/数据',
+          meta: {
+            bdf: 'Controller A — Onboard Dual 1GbE RJ-45 (官方确认 2× 1GbE；芯片推算)',
+            cap: '推算 PCIe 2.0 2× x1* ｜ 2× 1GbE RJ-45 (支持 LACP / 故障转移)',
+            sta: 'SA3400D 无独立 OOB 带外管理口，管理与高可用监控均走带内网口',
+            driver: 'igb (精确芯片与 BDF 待实机 lspci 核验)',
+            detail: '可用于带内管理、VLAN 隔离或辅助业务网络；精确网卡芯片型号待实机 lspci 输出核验。'
+          }
+        },
+        dev_gbe_b: {
+          bdf: 'Ctrl B 双千兆 (推算)', title: '2× 1GbE (B)*',
+          lines: ['2× 1GbE RJ-45', '推算: Intel I210*', '无独立 OOB 口'],
+          badge: '2× 1GbE · 管理/数据',
+          meta: {
+            bdf: 'Controller B — Onboard Dual 1GbE RJ-45 (官方确认 2× 1GbE；芯片推算)',
+            cap: '推算 PCIe 2.0 2× x1* ｜ 2× 1GbE RJ-45 (支持 LACP / 故障转移)',
+            sta: '与 Controller A 对应网口接入同一交换机架构以保障故障切换连通性',
+            driver: 'igb (精确芯片与 BDF 待实机 lspci 核验)',
+            detail: '备控节点提供与主控完全一致的 2× 1GbE RJ-45 物理接口。'
+          }
+        },
+        dev_10g_a: {
+          bdf: 'Ctrl A 万兆 (官方确认)', title: '1× 10GbE (A)',
+          lines: ['1× 10GBASE-T 电口', 'Xeon D 片内 MAC', '支持多速率自适应'],
+          badge: '10GbE · 1.25 GB/s',
+          meta: {
+            bdf: 'Controller A — Onboard 1× 10GbE RJ-45 (Broadwell-DE 片内 10GbE MAC + 外置 PHY)',
+            cap: '1× 10GbE RJ-45 (10GBASE-T) · 依托 Xeon D-1541 片内集成万兆 MAC',
+            sta: '不占用开放 PCIe 3.0 x8 槽位，开箱即提供万兆主机接入',
+            driver: 'ixgbe (精确 BDF 待实机 lspci 核验)',
+            detail: '每控制器原生标配 1 个 10GbE RJ-45 电口，满足开箱万兆 SMB / iSCSI / NFS 吞吐需求。'
+          }
+        },
+        dev_10g_b: {
+          bdf: 'Ctrl B 万兆 (官方确认)', title: '1× 10GbE (B)',
+          lines: ['1× 10GBASE-T 电口', 'Xeon D 片内 MAC', '支持多速率自适应'],
+          badge: '10GbE · 1.25 GB/s',
+          meta: {
+            bdf: 'Controller B — Onboard 1× 10GbE RJ-45 (Broadwell-DE 片内 10GbE MAC + 外置 PHY)',
+            cap: '1× 10GbE RJ-45 (10GBASE-T) · 依托 Xeon D-1541 片内集成万兆 MAC',
+            sta: '与 Controller A 10GbE 口配对接入核心交换机，故障切换时自动接管虚拟 IP',
+            driver: 'ixgbe (精确 BDF 待实机 lspci 核验)',
+            detail: '备控节点提供对称的原生 10GbE RJ-45 接口。'
+          }
+        },
+        dev_io_a: {
+          bdf: 'Ctrl A 片内外设', title: 'DOM / 串口 (A)',
+          lines: ['DSM 引导 DOM', '1× Console 串口', '无 USB / 无 M.2'],
+          badge: '无 USB · 仅维护串口',
+          meta: {
+            bdf: 'Controller A — Boot DOM + Factory Console Port (官方规格确认)',
+            cap: '片内直连 · 独立引导 DOM 闪存 + 1× 后置维护 Console 口',
+            sta: '官方规格确认 SA3400D 不配备任何 USB 接口，也不配备内置 M.2 插槽',
+            driver: '片内集成控制器',
+            detail: '作为纯企业级双控存储阵列，SA3400D 取消了面向消费级的 USB 与板载 M.2 接口，引导固件独立存放在每控制器的 DOM 闪存中。'
+          }
+        },
+        dev_io_b: {
+          bdf: 'Ctrl B 片内外设', title: 'DOM / 串口 (B)',
+          lines: ['DSM 引导 DOM', '1× Console 串口', '无 USB / 无 M.2'],
+          badge: '无 USB · 仅维护串口',
+          meta: {
+            bdf: 'Controller B — Boot DOM + Factory Console Port (官方规格确认)',
+            cap: '片内直连 · 独立引导 DOM 闪存 + 1× 后置维护 Console 口',
+            sta: '官方规格确认无 USB 接口、无内置 M.2 插槽；Console 口仅限出厂/维护使用',
+            driver: '片内集成控制器',
+            detail: '备控节点拥有独立的引导 DOM，确保单控固件或硬件异常不影响另一控制器启动与接管。'
+          }
+        },
+        dev_sas_a: {
+          bdf: 'Ctrl A 存储引擎 (推算)', title: '12Gb/s SAS HBA (A)*',
+          lines: ['推算: Broadcom SAS3008*', '内接背板 SAS Path A', '外接 1× Mini-SAS HD'],
+          badge: 'PCIe 3.0 x8* · Domain A',
+          meta: {
+            bdf: 'Controller A — 12Gb/s SAS HBA Controller (平台推算；精确芯片待 lspci 核验)',
+            cap: '推算 PCIe 3.0 x8* (~7.88 GB/s) · 8× 12Gb/s SAS 通道（4 路内接背板 + 4 路外置 Mini-SAS HD）',
+            sta: '负责驱动本机 12 盘位背板 Path A，并经后置 Mini-SAS HD (SFF-8644) 延伸至 RXD1219sas #1/#2',
+            driver: 'mpt3sas (精确芯片型号与 BDF 待实机 lspci 核验)',
+            warn: 'SAS HBA 具体芯片型号（如 SAS3008 / SAS3408）及内部 Expander 拓扑待实机运行 lspci、syno_slot_mapping 与 sysfs 核验。'
+          }
+        },
+        dev_sas_b: {
+          bdf: 'Ctrl B 存储引擎 (推算)', title: '12Gb/s SAS HBA (B)*',
+          lines: ['推算: Broadcom SAS3008*', '内接背板 SAS Path B', '外接 1× Mini-SAS HD'],
+          badge: 'PCIe 3.0 x8* · Domain B',
+          meta: {
+            bdf: 'Controller B — 12Gb/s SAS HBA Controller (平台推算；精确芯片待 lspci 核验)',
+            cap: '推算 PCIe 3.0 x8* (~7.88 GB/s) · 8× 12Gb/s SAS 通道（4 路内接背板 + 4 路外置 Mini-SAS HD）',
+            sta: '负责驱动本机 12 盘位背板 Path B，并经后置 Mini-SAS HD (SFF-8644) 冗余连接 RXD1219sas #1/#2',
+            driver: 'mpt3sas (精确芯片型号与 BDF 待实机 lspci 核验)',
+            warn: 'SAS HBA 具体芯片型号及内部 Expander 拓扑待实机运行 lspci、syno_slot_mapping 与 sysfs 核验。'
+          }
+        },
+        dev_psu: {
+          bdf: '共享机箱冗余供电 (官方确认)', title: '2× 500W 冗余电源',
+          lines: ['双热插拔 500W PSU', '共享 2U 机箱中板与风扇'],
+          badge: '1+1 供电冗余 · 热插拔',
+          meta: {
+            bdf: 'Shared Chassis Redundant Power & Cooling — 官方规格确认',
+            cap: '2× 500W 80 PLUS 冗余热插拔电源模块 ｜ 双控制器共享中板供电与散热风道',
+            sta: '单电源故障或拔出维护时，整机双控制器与 12 块 SAS 硬盘继续不间断运行',
+            driver: '中板电源管理 MCU',
+            detail: '2U 机箱采用全模块化热插拔设计：双控制器、双电源与 12 个 SAS 硬盘托架均支持在线热更换。'
+          }
+        },
+        dev_rxd1: {
+          bdf: '扩展柜 #1 · 2U 12 盘位双端口 SAS（直连主控 Mini-SAS HD）',
+          title: 'Synology RXD1219sas #1（双扩展模块 Module A + Module B）',
+          lines: ['12× 3.5"/2.5" 双端口 SAS (总第 13–24 盘) ｜ 双路 4× 12Gb/s Mini-SAS HD 冗余接入'],
+          badge: '双路径 SAS 冗余接入 · 支持双路 SAS-OUT 菊花链级联至 #2',
+          meta: {
+            bdf: 'Expansion Unit #1: Synology RXD1219sas (官方规格确认支持 2 台，扩至 36 盘)',
+            cap: '双扩展模块 (A/B) 各 1× Mini-SAS HD IN (4× 12Gb/s SAS) + 1× Mini-SAS HD OUT',
+            sta: 'Module A 接 Controller A，Module B 接 Controller B，提供与主控一致的双路径故障切换能力',
+            driver: 'SAS Expander (双域冗余)',
+            detail: 'RXD1219sas 专为双控 SAS 主机设计，内置双扩展模块与双 500W 冗余电源，确保单控制器或单根扩展线故障时扩展盘位不离线。'
+          }
+        },
+        dev_rxd2: {
+          bdf: '扩展柜 #2 · 2U 12 盘位双端口 SAS（经 #1 双路菊花链级联）',
+          title: 'Synology RXD1219sas #2（双扩展模块 Module A + Module B）',
+          lines: ['12× 3.5"/2.5" 双端口 SAS (总第 25–36 盘) ｜ 整机最高扩展至 12 + 24 = 36 盘位'],
+          badge: '双控冗余全链路覆盖 · 与 #1 共享单控 4× 12Gb/s SAS 上行带宽',
+          meta: {
+            bdf: 'Expansion Unit #2: Synology RXD1219sas (Daisy-Chained via Unit #1)',
+            cap: '经 RXD1219sas #1 的双路 SAS-OUT 级联接入（每路 4× 12Gb/s SAS）',
+            sta: 'SA3400D 最高支持级联 2 台 RXD1219sas，系统总容量达 36 盘位',
+            driver: 'SAS Expander (双域冗余级联)',
+            warn: '两台 RXD1219sas（共 24 盘）共享单控制器 4× 12Gb/s SAS 上行通道（理论 ~4.8 GB/s），高负载场景建议按机箱划分存储池。'
+          }
+        }
+      }
+    },
+
+    en: {
+      navHome: '← All Models',
+      footerHome: 'Back to Synology Hardware Topology',
+      pageTitle: 'Synology SA3400D (2× Intel Xeon D-1541) Dual-Controller HA & 36-Bay SAS Topology',
+      toolbarTitle: 'Synology SA3400D Dual-Controller HA Hardware Topology (Active-Passive · 12× Dual-Port SAS + 2× RXD1219sas = 36 Bays)',
+      toolbarSub: 'Source: Teardown + Spec (Official dual Xeon D-1541 / NTB interconnect / per-ctrl PCIe 3.0 x8 + 10GbE + 2×1GbE + Mini-SAS HD / no M.2, USB, or OOB; SAS HBA & NTB width pending live check)  |  Hover or tap to inspect',
+      exportBtn: 'Export PNG',
+      exportName: 'synology-sa3400d-dual-controller-topology-en.png',
+      canvasTitle: 'SYNOLOGY SA3400D DUAL-CONTROLLER HA & 36-BAY SAS TOPOLOGY',
+      canvasSub: '2× Intel Xeon D-1541 (Broadwell-DE · 8C/16T · 2.1–2.7GHz · 45W TDP · broadwellntbap / Linux 4.4)  |  Active-Passive HA · PCIe NTB · Per-Ctrl PCIe 3.0 x8 (x8 Link) · 12+24 Dual-Port SAS',
+      socABanner: 'Controller A (Active) — Intel Xeon D-1541 SoC (8C/16T · 2.1–2.7GHz)',
+      socASummary: '4× DDR4 ECC UDIMM (8GB std / 64GB max) | Headless | broadwellntbap · 24× Gen3 + 8× Gen2',
+      socBBanner: 'Controller B (Passive) — Intel Xeon D-1541 SoC (8C/16T · 2.1–2.7GHz)',
+      socBSummary: '4× DDR4 ECC UDIMM (8GB std / 64GB max) | Symmetric Standby | 24× Gen3 + 8× Gen2',
+      backplaneTitle: 'Shared 2U 12-Bay Dual-Port SAS Backplane (12× 3.5"/2.5" Dual-Port SAS HDD/SSD · Controller A/B Redundant Paths · No SATA Drive Support)',
+      rxdContainerTitle: 'Dual-Controller Redundant Expansion Cascade (2× Synology RXD1219sas · 24× Dual-Port SAS Bays · 36 Bays Max)',
+      portPathA: 'SAS Path A (Active)',
+      portPathB: 'SAS Path B (Passive)',
+      portExpA: 'Mini-SAS HD (Ctrl A)',
+      portExpB: 'Mini-SAS HD (Ctrl B)',
+      pins: {
+        a_pcie: 'Gen3 x8 Slot',
+        a_gbe:  'Gen2 2×x1*',
+        a_10g:  'On-Die 10GbE',
+        a_io:   'DOM / Console',
+        a_sas:  'Gen3 x8* SAS',
+        b_sas:  'Gen3 x8* SAS',
+        b_io:   'DOM / Console',
+        b_10g:  'On-Die 10GbE',
+        b_gbe:  'Gen2 2×x1*',
+        b_pcie: 'Gen3 x8 Slot'
+      },
+      linkSpecs: {
+        l_pcie:  { bw: '7.88 GB/s',  spec: 'PCIe 3.0 x8' },
+        l_gbe:   { bw: '1.00 GB/s*', spec: 'Gen2 2×x1*' },
+        l_10g:   { bw: '10GbE',      spec: 'On-Die MAC+PHY' },
+        l_io:    { bw: 'On-Die',     spec: 'DOM / Console' },
+        l_sas:   { bw: '7.88 GB/s*', spec: 'PCIe 3.0 x8*' },
+        l_pathA: { bw: '4×12Gbps*',  spec: 'SAS Path A' },
+        l_pathB: { bw: '4×12Gbps*',  spec: 'SAS Path B' },
+        l_expA:  { bw: '4×12Gbps',   spec: 'Mini-SAS A' },
+        l_expB:  { bw: '4×12Gbps',   spec: 'Mini-SAS B' },
+        l_cascA: { bw: '4×12Gbps',   spec: 'Cascade Path A' },
+        l_cascB: { bw: '4×12Gbps',   spec: 'Cascade Path B' }
+      },
+      panel1Title: 'SA3400D Architecture & Provenance (Source: Teardown + Spec)',
+      panel1Lines: [
+        '• Official Specs: 2U Active-Passive dual-controller HA; per ctrl: Xeon D-1541 (8C/16T), 8GB ECC (4 slots, 64GB max), PCIe 3.0 x8 (x8 link) slot',
+        '• Official Ports: Per ctrl: 1× 10GbE RJ-45 + 2× 1GbE RJ-45 + 1× Mini-SAS HD + 1× Console; no onboard M.2, no USB, no dedicated OOB port',
+        '• Storage Design: 12× dual-port SAS bays (no SATA drive support); dual Mini-SAS HD daisy-chain supports 2× RXD1219sas up to 36 bays',
+        '• Platform-Inferred: Dual controllers linked via Xeon D native PCIe NTB*; per-ctrl SAS HBA & lane allocation (~22–26 / 32 Lanes* inferred)',
+        '• Live Calibration: Exact SAS HBA / GbE silicon, NTB link width, and bay mapping pending live lspci, syno_slot_mapping, and sysfs output'
+      ],
+      panel2Title: 'Link Legend & Key Architecture Notes',
+      legend: [
+        'PCIe 3.0 x8 · Full Open Slot (~7.88 GB/s)',
+        'PCIe NTB · Dual-Controller Interconnect*',
+        '12Gb/s SAS · Path A (Active Primary)',
+        '12Gb/s SAS · Path B (Passive Standby)',
+        'On-Die 10GbE / PCIe 2.0 2× 1GbE',
+        'Mini-SAS HD · RXD1219sas Redundant Cascade'
+      ],
+      notes: [
+        { title: '1. Single-Chassis Hardware HA · Active-Passive + PCIe NTB', text: 'Two independent Xeon D-1541 nodes share backplane & dual 500W PSUs; NTB syncs state/cache for minute-level failover.' },
+        { title: '2. Full Dual-Path SAS · Dual-Port SAS Drives Only', text: 'All 12 internal bays and 2× RXD1219sas connect to both controllers via dual-port SAS; no SATA drives, M.2, or USB.' },
+        { title: '3. Full-Speed NIC Expansion · Per-Ctrl PCIe 3.0 x8 (x8 Link)', text: 'Built-in 1× 10GbE + 2× 1GbE per controller; open x8 slot fits 10/25GbE or FC cards (must match symmetrically across both nodes).' }
+      ],
+      ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Driver / IC' },
+      nodes: {
+        soc_a: {
+          title: 'Controller A (Active) — Intel Xeon D-1541',
+          meta: {
+            bdf: 'DSM Platform: broadwellntbap (Linux 4.4)  |  Official Spec Verified',
+            cap: '8C/16T @ 2.1–2.7GHz · 45W TDP · 24× PCIe 3.0 + 8× PCIe 2.0 · Headless',
+            sta: '4× DDR4 ECC UDIMM (8GB std / 64GB max) | ~22–26 / 32 Lanes Inferred Allocated*',
+            detail: 'Primary Active controller handling DSM services, storage I/O, and client traffic while continuously synchronizing heartbeat, metadata, and cache to Controller B over PCIe NTB.'
+          }
+        },
+        soc_b: {
+          title: 'Controller B (Passive) — Intel Xeon D-1541',
+          meta: {
+            bdf: 'DSM Platform: broadwellntbap (Linux 4.4)  |  Official Spec Verified',
+            cap: '8C/16T @ 2.1–2.7GHz · 45W TDP · 24× PCIe 3.0 + 8× PCIe 2.0 · Headless',
+            sta: '4× DDR4 ECC UDIMM (8GB std / 64GB max) | Symmetric Hot-Standby Node',
+            detail: 'Hardware-identical Passive standby node. Upon Controller A failure or maintenance, Controller B automatically claims all storage pools via dual-port SAS Path B.'
+          }
+        },
+        node_ntb: {
+          bdf: 'Dual-Ctrl Interconnect (Official NTB)', title: 'PCIe NTB Bridge',
+          lines: ['Active ↔ Passive', 'Heartbeat & Cache Sync', 'Minute-Level Failover'],
+          badge: 'Gen3 x4/x8* · Midplane Direct',
+          meta: {
+            bdf: 'Intel Xeon D Native PCIe Non-Transparent Bridge (NTB) — Architecture Official, Width Inferred',
+            cap: 'Inferred PCIe 3.0 x4 or x8* (~3.94–7.88 GB/s unidirectional) across midplane between Root Complexes',
+            sta: 'Isolates CPU address domains while providing low-latency peer memory windows, doorbells, and HA heartbeat',
+            driver: 'ntb_hw_intel / ntb_transport (pending live lspci)',
+            detail: 'The "ntbap" suffix in DSM platform broadwellntbap stands for Non-Transparent Bridge Active-Passive, enabling fast internal HA failover without external heartbeat cables.'
+          }
+        },
+        dev_pcie_a: {
+          bdf: 'Ctrl A Open Slot (Official + Wiki)', title: 'PCIe 3.0 x8 (A)',
+          lines: ['Physical x8 · Full x8 Link', '10/25GbE / FC Cards', 'Match Ctrl B Symmetrically'],
+          badge: '7.88 GB/s · Full x8 Link',
+          meta: {
+            bdf: 'Controller A — PCIe 3.0 x8 Slot (x8 Electrical Link) — Official Spec & Community Wiki',
+            cap: 'Physical x8 Slot | Electrical PCIe 3.0 x8 (~7.88 GB/s unidirectional)',
+            sta: 'Supports Synology 10GbE / 25GbE NICs and Fibre Channel cards (no M.2 adapter support)',
+            driver: 'Loaded per add-in card',
+            detail: 'Both controllers must carry matching RAM and PCIe NIC configurations to maintain consistent throughput after an HA failover.'
+          }
+        },
+        dev_pcie_b: {
+          bdf: 'Ctrl B Open Slot (Official + Wiki)', title: 'PCIe 3.0 x8 (B)',
+          lines: ['Physical x8 · Full x8 Link', '10/25GbE / FC Cards', 'Match Ctrl A Symmetrically'],
+          badge: '7.88 GB/s · Full x8 Link',
+          meta: {
+            bdf: 'Controller B — PCIe 3.0 x8 Slot (x8 Electrical Link) — Official Spec & Community Wiki',
+            cap: 'Physical x8 Slot | Electrical PCIe 3.0 x8 (~7.88 GB/s unidirectional)',
+            sta: 'Mirrors Controller A with an identical 10GbE / 25GbE / FC expansion card',
+            driver: 'Loaded per add-in card',
+            detail: 'Immediately resumes high-speed client networking when Controller B transitions to Active during failover.'
+          }
+        },
+        dev_gbe_a: {
+          bdf: 'Ctrl A Dual GbE (Inferred)', title: '2× 1GbE (A)*',
+          lines: ['2× 1GbE RJ-45', 'Inf.: Intel I210*', 'No Dedicated OOB'],
+          badge: '2× 1GbE · Mgmt / Data',
+          meta: {
+            bdf: 'Controller A — Onboard Dual 1GbE RJ-45 (2× 1GbE official; IC inferred)',
+            cap: 'Inferred PCIe 2.0 2× x1* | 2× 1GbE RJ-45 (LACP / Failover)',
+            sta: 'SA3400D has no dedicated OOB port; system management and HA monitoring run in-band',
+            driver: 'igb (exact IC & BDF pending live lspci)',
+            detail: 'Used for in-band management, VLAN separation, or secondary data access; exact NIC silicon pending live lspci.'
+          }
+        },
+        dev_gbe_b: {
+          bdf: 'Ctrl B Dual GbE (Inferred)', title: '2× 1GbE (B)*',
+          lines: ['2× 1GbE RJ-45', 'Inf.: Intel I210*', 'No Dedicated OOB'],
+          badge: '2× 1GbE · Mgmt / Data',
+          meta: {
+            bdf: 'Controller B — Onboard Dual 1GbE RJ-45 (2× 1GbE official; IC inferred)',
+            cap: 'Inferred PCIe 2.0 2× x1* | 2× 1GbE RJ-45 (LACP / Failover)',
+            sta: 'Mirrors Controller A cabling into redundant switch ports for seamless failover',
+            driver: 'igb (exact IC & BDF pending live lspci)',
+            detail: 'Provides symmetric 2× 1GbE RJ-45 ports on the standby controller module.'
+          }
+        },
+        dev_10g_a: {
+          bdf: 'Ctrl A 10GbE (Official)', title: '1× 10GbE (A)',
+          lines: ['1× 10GBASE-T Port', 'Xeon D On-Die MAC', 'Multi-Gig Auto-Neg'],
+          badge: '10GbE · 1.25 GB/s',
+          meta: {
+            bdf: 'Controller A — Onboard 1× 10GbE RJ-45 (Broadwell-DE Integrated 10GbE MAC + PHY)',
+            cap: '1× 10GbE RJ-45 (10GBASE-T) · Powered by Xeon D-1541 integrated 10GbE MAC',
+            sta: 'Preserves the full PCIe 3.0 x8 open slot while providing built-in 10GbE host access',
+            driver: 'ixgbe (exact BDF pending live lspci)',
+            detail: 'Each controller ships with one native 10GbE RJ-45 port for high-speed SMB, NFS, or iSCSI workloads out of the box.'
+          }
+        },
+        dev_10g_b: {
+          bdf: 'Ctrl B 10GbE (Official)', title: '1× 10GbE (B)',
+          lines: ['1× 10GBASE-T Port', 'Xeon D On-Die MAC', 'Multi-Gig Auto-Neg'],
+          badge: '10GbE · 1.25 GB/s',
+          meta: {
+            bdf: 'Controller B — Onboard 1× 10GbE RJ-45 (Broadwell-DE Integrated 10GbE MAC + PHY)',
+            cap: '1× 10GbE RJ-45 (10GBASE-T) · Powered by Xeon D-1541 integrated 10GbE MAC',
+            sta: 'Paired with Controller A 10GbE port to automatically assume cluster virtual IPs on failover',
+            driver: 'ixgbe (exact BDF pending live lspci)',
+            detail: 'Symmetric native 10GbE RJ-45 interface on Controller B.'
+          }
+        },
+        dev_io_a: {
+          bdf: 'Ctrl A On-Die IO', title: 'DOM / Console (A)',
+          lines: ['DSM Boot DOM', '1× Console Port', 'No USB / No M.2'],
+          badge: 'No USB · Service Console',
+          meta: {
+            bdf: 'Controller A — Boot DOM + Factory Console Port (Official Specs)',
+            cap: 'On-Die Direct · Dedicated Boot DOM Flash + 1× Rear Console Port',
+            sta: 'Official specs confirm zero USB ports and no onboard M.2 slots on SA3400D',
+            driver: 'Integrated Platform Controllers',
+            detail: 'As a pure enterprise dual-controller storage appliance, SA3400D omits consumer USB and M.2 interfaces; each node boots from its own dedicated DOM.'
+          }
+        },
+        dev_io_b: {
+          bdf: 'Ctrl B On-Die IO', title: 'DOM / Console (B)',
+          lines: ['DSM Boot DOM', '1× Console Port', 'No USB / No M.2'],
+          badge: 'No USB · Service Console',
+          meta: {
+            bdf: 'Controller B — Boot DOM + Factory Console Port (Official Specs)',
+            cap: 'On-Die Direct · Dedicated Boot DOM Flash + 1× Rear Console Port',
+            sta: 'No USB ports and no onboard M.2 slots; Console port is reserved for factory/service use',
+            driver: 'Integrated Platform Controllers',
+            detail: 'Independent boot DOM isolates Controller B firmware from Controller A failures.'
+          }
+        },
+        dev_sas_a: {
+          bdf: 'Ctrl A Storage HBA (Inferred)', title: '12Gb/s SAS HBA (A)*',
+          lines: ['Inf.: Broadcom SAS3008*', 'Internal SAS Path A', 'Rear 1× Mini-SAS HD'],
+          badge: 'PCIe 3.0 x8* · Domain A',
+          meta: {
+            bdf: 'Controller A — 12Gb/s SAS HBA Controller (Platform-inferred; exact IC pending lspci)',
+            cap: 'Inferred PCIe 3.0 x8* (~7.88 GB/s) · 8× 12Gb/s SAS lanes (4× internal backplane + 4× rear Mini-SAS HD)',
+            sta: 'Drives internal 12-bay backplane Path A and external Mini-SAS HD (SFF-8644) to RXD1219sas #1/#2',
+            driver: 'mpt3sas (exact silicon & BDF pending live lspci)',
+            warn: 'Exact SAS HBA silicon (e.g., SAS3008 / SAS3408) and internal expander layout pending live lspci, syno_slot_mapping, and sysfs verification.'
+          }
+        },
+        dev_sas_b: {
+          bdf: 'Ctrl B Storage HBA (Inferred)', title: '12Gb/s SAS HBA (B)*',
+          lines: ['Inf.: Broadcom SAS3008*', 'Internal SAS Path B', 'Rear 1× Mini-SAS HD'],
+          badge: 'PCIe 3.0 x8* · Domain B',
+          meta: {
+            bdf: 'Controller B — 12Gb/s SAS HBA Controller (Platform-inferred; exact IC pending lspci)',
+            cap: 'Inferred PCIe 3.0 x8* (~7.88 GB/s) · 8× 12Gb/s SAS lanes (4× internal backplane + 4× rear Mini-SAS HD)',
+            sta: 'Drives internal 12-bay backplane Path B and redundant Mini-SAS HD (SFF-8644) to RXD1219sas #1/#2',
+            driver: 'mpt3sas (exact silicon & BDF pending live lspci)',
+            warn: 'Exact SAS HBA silicon and internal expander layout pending live lspci, syno_slot_mapping, and sysfs verification.'
+          }
+        },
+        dev_psu: {
+          bdf: 'Shared Chassis Power (Official)', title: '2× 500W Redundant PSU',
+          lines: ['Dual Hot-Swap 500W PSU', 'Shared 2U Midplane & Fans'],
+          badge: '1+1 Redundant · Hot-Swap',
+          meta: {
+            bdf: 'Shared Chassis Redundant Power & Cooling — Official Spec',
+            cap: '2× 500W 80 PLUS Hot-Swappable PSUs | Shared 2U Midplane Power & Cooling',
+            sta: 'Sustains both controllers and all 12 SAS drives continuously during single-PSU failure or swap',
+            driver: 'Midplane Power Mgmt MCU',
+            detail: 'Modular 2U rackmount enclosure allowing online hot-replacement of controllers, PSUs, and SAS drives.'
+          }
+        },
+        dev_rxd1: {
+          bdf: 'Expansion #1 · 2U 12-Bay Dual-Port SAS (Direct to Host Mini-SAS HD)',
+          title: 'Synology RXD1219sas #1 (Dual Expansion Modules A + B)',
+          lines: ['12× 3.5"/2.5" Dual-Port SAS (Drives #13–#24) | Dual 4× 12Gb/s Mini-SAS HD Redundant Uplinks'],
+          badge: 'Dual-Path SAS Redundancy · Dual SAS-OUT Daisy-Chain to Unit #2',
+          meta: {
+            bdf: 'Expansion Unit #1: Synology RXD1219sas (Official support up to 2 units / 36 bays)',
+            cap: 'Dual Expansion Modules (A/B), each with 1× Mini-SAS HD IN (4× 12Gb/s) + 1× Mini-SAS HD OUT',
+            sta: 'Module A connects to Controller A and Module B to Controller B for full dual-path failover',
+            driver: 'Dual-Domain SAS Expander',
+            detail: 'Purpose-built dual-controller expansion enclosure with dual expansion modules and dual 500W PSUs so expansion drives survive single-controller or cable faults.'
+          }
+        },
+        dev_rxd2: {
+          bdf: 'Expansion #2 · 2U 12-Bay Dual-Port SAS (Daisy-Chained via Unit #1)',
+          title: 'Synology RXD1219sas #2 (Dual Expansion Modules A + B)',
+          lines: ['12× 3.5"/2.5" Dual-Port SAS (Drives #25–#36) | Scales Total System to 12 + 24 = 36 Bays'],
+          badge: 'Full Dual-Controller Path · Shares Per-Ctrl 4× 12Gb/s Uplink with #1',
+          meta: {
+            bdf: 'Expansion Unit #2: Synology RXD1219sas (Daisy-Chained via Unit #1)',
+            cap: 'Cascaded via RXD1219sas #1 dual SAS-OUT ports (4× 12Gb/s SAS per controller path)',
+            sta: 'SA3400D supports up to 2 cascaded RXD1219sas units for 36 bays total',
+            driver: 'Dual-Domain SAS Expander Cascade',
+            warn: 'Both RXD1219sas units (24 drives) share a single 4× 12Gb/s SAS host uplink per controller (~4.8 GB/s theoretical); isolate pools per enclosure for heavy workloads.'
+          }
+        }
+      }
+    }
+  };
+
+  // Populate 12 internal dual-port SAS bays for both zh and en
+  for (let i = 1; i <= 12; i++) {
+    I18N.zh.nodes['sas_' + i] = {
+      bay: `盘位 ${i}`,
+      title: `SAS ${i}`,
+      lines: ['3.5"/2.5" 双端口', '12Gb/s SAS', 'Path A + B'],
+      meta: {
+        bdf: `Internal Bay ${i} (共享双端口 SAS 背板 · 精确映射待实机 sysfs 核验)`,
+        cap: '双端口 12Gb/s SAS HDD / SAS SSD（不支持单端口 SATA 硬盘）',
+        sta: 'Port A 接入 Controller A (Active) · Port B 接入 Controller B (Passive)',
+        detail: '双端口 SAS 驱动器允许双控制器同时保持链路就绪，主控异常时备控通过 Path B 直接接管，实现分钟级高可用切换。'
+      }
+    };
+    I18N.en.nodes['sas_' + i] = {
+      bay: `Bay ${i}`,
+      title: `SAS ${i}`,
+      lines: ['3.5"/2.5" Dual-Port', '12Gb/s SAS', 'Path A + B'],
+      meta: {
+        bdf: `Internal Bay ${i} (Shared Dual-Port SAS Backplane · exact map pending live sysfs)`,
+        cap: 'Dual-Port 12Gb/s SAS HDD / SAS SSD (SATA drives not supported)',
+        sta: 'Port A wired to Controller A (Active) · Port B wired to Controller B (Passive)',
+        detail: 'Dual-port SAS drives maintain redundant links to both controllers so Controller B can take over via Path B within minutes upon failover.'
+      }
+    };
+  }
+
+  const socPins = {
+    // Controller A (x=40..740, bottom y=180)
+    a_pcie: { x: 113,  y: 180, color: COLORS.pcie3x8,  soc: 'soc_a' },
+    a_gbe:  { x: 255,  y: 180, color: COLORS.pcie2gbe, soc: 'soc_a' },
+    a_10g:  { x: 386,  y: 180, color: COLORS.nic10g,   soc: 'soc_a' },
+    a_io:   { x: 515,  y: 180, color: COLORS.internal, soc: 'soc_a' },
+    a_sas:  { x: 659,  y: 180, color: COLORS.sas,      soc: 'soc_a' },
+
+    // Controller B (x=940..1640, bottom y=180)
+    b_sas:  { x: 1021, y: 180, color: COLORS.sasB,     soc: 'soc_b' },
+    b_io:   { x: 1165, y: 180, color: COLORS.internal, soc: 'soc_b' },
+    b_10g:  { x: 1294, y: 180, color: COLORS.nic10g,   soc: 'soc_b' },
+    b_gbe:  { x: 1425, y: 180, color: COLORS.pcie2gbe, soc: 'soc_b' },
+    b_pcie: { x: 1567, y: 180, color: COLORS.pcie3x8,  soc: 'soc_b' }
+  };
+
+  const nodes = [
+    // Row 0: Dual Controller SoCs + Central PCIe NTB Bridge (y=70..180)
+    { id: 'soc_a',      x: 40,   y: 70,  w: 700, h: 110, type: 'soc', side: 'A', color: COLORS.sas },
+    { id: 'node_ntb',   x: 764,  y: 78,  w: 152, h: 94,  type: 'chip', color: COLORS.ntb, badgeLevel: 'ok' },
+    { id: 'soc_b',      x: 940,  y: 70,  w: 700, h: 110, type: 'soc', side: 'B', color: COLORS.sasB },
+
+    // Row 1: Controller A Subsystems (y=248..366)
+    { id: 'dev_pcie_a', x: 40,   y: 248, w: 146, h: 118, type: 'chip', color: COLORS.pcie3x8,  badgeLevel: 'ok' },
+    { id: 'dev_gbe_a',  x: 196,  y: 248, w: 118, h: 118, type: 'chip', color: COLORS.pcie2gbe, badgeLevel: 'ok' },
+    { id: 'dev_10g_a',  x: 324,  y: 248, w: 124, h: 118, type: 'chip', color: COLORS.nic10g,   badgeLevel: 'ok' },
+    { id: 'dev_io_a',   x: 458,  y: 248, w: 114, h: 118, type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
+    { id: 'dev_sas_a',  x: 582,  y: 248, w: 154, h: 118, type: 'chip', color: COLORS.sas,      badgeLevel: 'ok' },
+
+    // Row 1 Center: Shared Chassis Redundant PSU (x=758..922)
+    { id: 'dev_psu',    x: 758,  y: 266, w: 164, h: 86,  type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
+
+    // Row 1: Controller B Subsystems (Mirrored, y=248..366)
+    { id: 'dev_sas_b',  x: 944,  y: 248, w: 154, h: 118, type: 'chip', color: COLORS.sasB,     badgeLevel: 'ok' },
+    { id: 'dev_io_b',   x: 1108, y: 248, w: 114, h: 118, type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
+    { id: 'dev_10g_b',  x: 1232, y: 248, w: 124, h: 118, type: 'chip', color: COLORS.nic10g,   badgeLevel: 'ok' },
+    { id: 'dev_gbe_b',  x: 1366, y: 248, w: 118, h: 118, type: 'chip', color: COLORS.pcie2gbe, badgeLevel: 'ok' },
+    { id: 'dev_pcie_b', x: 1494, y: 248, w: 146, h: 118, type: 'chip', color: COLORS.pcie3x8,  badgeLevel: 'ok' },
+
+    // Row 2 Left: Shared 12-Bay Dual-Port SAS Backplane (2 rows x 6 bays, x=58..905, y=486..682)
+    ...Array.from({ length: 12 }, (_, idx) => {
+      const col = idx % 6;
+      const row = Math.floor(idx / 6);
+      return {
+        id: 'sas_' + (idx + 1),
+        x: 58 + col * 143,
+        y: 486 + row * 104,
+        w: 132,
+        h: 92,
+        type: 'hdd',
+        color: COLORS.sas
+      };
+    }),
+
+    // Row 2 Right: Cascaded Expansion Units (2x RXD1219sas, x=968..1620)
+    { id: 'dev_rxd1',   x: 968,  y: 486, w: 652, h: 84,  type: 'chip', color: COLORS.exp, badgeLevel: 'ok' },
+    { id: 'dev_rxd2',   x: 968,  y: 608, w: 652, h: 84,  type: 'chip', color: COLORS.exp, badgeLevel: 'warn' }
+  ];
+
+  // Virtual anchor IDs for backplane hover propagation
+  const INTERNAL_BAY_IDS = Array.from({ length: 12 }, (_, i) => 'sas_' + (i + 1));
+
+  const links = [
+    // NTB Bidirectional Interconnect (Controller A <-> NTB <-> Controller B)
+    { id: 'l_ntb_a', from: 'soc_a', to: 'node_ntb', color: COLORS.ntb, width: 4.5, mode: 'ntb_left' },
+    { id: 'l_ntb_b', from: 'soc_b', to: 'node_ntb', color: COLORS.ntb, width: 4.5, mode: 'ntb_right' },
+
+    // Controller A SoC to Row 1
+    { id: 'l_a_pcie', specKey: 'l_pcie', from: 'soc_a', pin: 'a_pcie', to: 'dev_pcie_a', color: COLORS.pcie3x8,  width: 4.6 },
+    { id: 'l_a_gbe',  specKey: 'l_gbe',  from: 'soc_a', pin: 'a_gbe',  to: 'dev_gbe_a',  color: COLORS.pcie2gbe, width: 3.2 },
+    { id: 'l_a_10g',  specKey: 'l_10g',  from: 'soc_a', pin: 'a_10g',  to: 'dev_10g_a',  color: COLORS.nic10g,   width: 4.0, dashed: true },
+    { id: 'l_a_io',   specKey: 'l_io',   from: 'soc_a', pin: 'a_io',   to: 'dev_io_a',   color: COLORS.internal, width: 3.0, dashed: true },
+    { id: 'l_a_sas',  specKey: 'l_sas',  from: 'soc_a', pin: 'a_sas',  to: 'dev_sas_a',  color: COLORS.sas,      width: 4.6 },
+
+    // Controller B SoC to Row 1
+    { id: 'l_b_sas',  specKey: 'l_sas',  from: 'soc_b', pin: 'b_sas',  to: 'dev_sas_b',  color: COLORS.sasB,     width: 4.6 },
+    { id: 'l_b_io',   specKey: 'l_io',   from: 'soc_b', pin: 'b_io',   to: 'dev_io_b',   color: COLORS.internal, width: 3.0, dashed: true },
+    { id: 'l_b_10g',  specKey: 'l_10g',  from: 'soc_b', pin: 'b_10g',  to: 'dev_10g_b',  color: COLORS.nic10g,   width: 4.0, dashed: true },
+    { id: 'l_b_gbe',  specKey: 'l_gbe',  from: 'soc_b', pin: 'b_gbe',  to: 'dev_gbe_b',  color: COLORS.pcie2gbe, width: 3.2 },
+    { id: 'l_b_pcie', specKey: 'l_pcie', from: 'soc_b', pin: 'b_pcie', to: 'dev_pcie_b', color: COLORS.pcie3x8,  width: 4.6 },
+
+    // Dual-Path SAS HBA to Shared 12-Bay Dual-Port SAS Backplane
+    { id: 'l_path_a', specKey: 'l_pathA', from: 'dev_sas_a', toGroup: 'backplane', color: COLORS.sas,  width: 3.8, mode: 'bp_direct', srcX: 616, dstX: 616, dstY: 460, pillX: 616, pillY: 412 },
+    { id: 'l_path_b', specKey: 'l_pathB', from: 'dev_sas_b', toGroup: 'backplane', color: COLORS.sasB, width: 3.8, mode: 'bp_ortho',  srcX: 976, midY: 404, dstX: 760, dstY: 460, pillX: 760, pillY: 430 },
+
+    // Dual-Path Mini-SAS HD to RXD1219sas #1
+    { id: 'l_exp_a',  specKey: 'l_expA',  from: 'dev_sas_a', to: 'dev_rxd1', color: COLORS.exp,  width: 3.6, mode: 'exp_route', srcX: 702,  midY: 384, dstX: 1176, dstY: 486, pillX: 1176, pillY: 422 },
+    { id: 'l_exp_b',  specKey: 'l_expB',  from: 'dev_sas_b', to: 'dev_rxd1', color: COLORS.exp,  width: 3.6, mode: 'exp_route', srcX: 1062, midY: 414, dstX: 1384, dstY: 486, pillX: 1384, pillY: 434 },
+
+    // Dual-Path Daisy-Chain Cascade: RXD1219sas #1 -> RXD1219sas #2
+    { id: 'l_casc_a', specKey: 'l_cascA', from: 'dev_rxd1', to: 'dev_rxd2', color: COLORS.exp, width: 3.2, mode: 'cascade', x: 1176 },
+    { id: 'l_casc_b', specKey: 'l_cascB', from: 'dev_rxd1', to: 'dev_rxd2', color: COLORS.exp, width: 3.2, mode: 'cascade', x: 1384 }
+  ];
+
+  function t() { return I18N[currentLang]; }
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  function getRelatedIds(nodeId) {
+    if (!nodeId) return null;
+    if (nodeId === 'soc_a') {
+      return new Set(['soc_a', 'node_ntb', 'soc_b', 'dev_pcie_a', 'dev_gbe_a', 'dev_10g_a', 'dev_io_a', 'dev_sas_a', 'dev_rxd1', 'dev_rxd2', ...INTERNAL_BAY_IDS]);
+    }
+    if (nodeId === 'soc_b') {
+      return new Set(['soc_b', 'node_ntb', 'soc_a', 'dev_pcie_b', 'dev_gbe_b', 'dev_10g_b', 'dev_io_b', 'dev_sas_b', 'dev_rxd1', 'dev_rxd2', ...INTERNAL_BAY_IDS]);
+    }
+    if (nodeId === 'node_ntb') {
+      return new Set(['soc_a', 'node_ntb', 'soc_b']);
+    }
+    if (nodeId === 'dev_psu') {
+      return new Set(['dev_psu', 'soc_a', 'soc_b']);
+    }
+    if (INTERNAL_BAY_IDS.includes(nodeId)) {
+      return new Set([nodeId, 'dev_sas_a', 'dev_sas_b', 'soc_a', 'soc_b']);
+    }
+    const set = new Set([nodeId]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (l.to && set.has(l.to) && !set.has(l.from)) { set.add(l.from); changed = true; }
+      }
+    }
+    const down = new Set([nodeId]);
+    changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (l.to && down.has(l.from) && !down.has(l.to)) { down.add(l.to); set.add(l.to); changed = true; }
+        if (l.toGroup === 'backplane' && down.has(l.from)) {
+          INTERNAL_BAY_IDS.forEach(bid => set.add(bid));
+        }
+      }
+    }
+    return set;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawArrow(x, y, dir, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (dir === 'down') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y - 9); ctx.lineTo(x + 5, y - 9);
+    } else if (dir === 'right') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 9, y - 5); ctx.lineTo(x - 9, y + 5);
+    } else if (dir === 'left') {
+      ctx.moveTo(x, y); ctx.lineTo(x + 9, y - 5); ctx.lineTo(x + 9, y + 5);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawGrid() {
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= LOGICAL_W; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGICAL_H); ctx.stroke();
+    }
+    for (let y = 0; y <= LOGICAL_H; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGICAL_W, y); ctx.stroke();
+    }
+  }
+
+  function drawHeader() {
+    const tr = t();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 20px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasTitle, 40, 34, 1600);
+
+    ctx.fillStyle = COLORS.textSub;
+    ctx.font = '12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasSub, 40, 54, 1600);
+  }
+
+  function drawEnclosures() {
+    const tr = t();
+    // Shared 12-Bay Dual-Port SAS Backplane container (x=40..924, y=460..716)
+    roundRect(40, 460, 884, 256, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(96, 165, 250, 0.04)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(96, 165, 250, 0.45)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = '700 11px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.backplaneTitle, 58, 703, 848);
+
+    // Dual-Controller Expansion Cascade container (x=948..1640, y=460..716)
+    roundRect(948, 460, 692, 256, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.04)';
+    ctx.fill();
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = 'rgba(251, 113, 133, 0.5)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#fda4af';
+    ctx.font = '700 11px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.rxdContainerTitle, 968, 706, 652);
+  }
+
+  function drawPortMarkers() {
+    const tr = t();
+    const markers = [
+      { cx: 616,  y: 460, w: 120, label: tr.portPathA, bg: '#0f1f38', stroke: COLORS.sas,  text: '#93c5fd' },
+      { cx: 760,  y: 460, w: 124, label: tr.portPathB, bg: '#0d2626', stroke: COLORS.sasB, text: '#5eead4' },
+      { cx: 1176, y: 460, w: 126, label: tr.portExpA,  bg: '#2a121d', stroke: COLORS.exp,  text: '#fda4af' },
+      { cx: 1384, y: 460, w: 126, label: tr.portExpB,  bg: '#2a121d', stroke: COLORS.exp,  text: '#fda4af' }
+    ];
+    for (const m of markers) {
+      roundRect(m.cx - m.w / 2, m.y - 10, m.w, 20, 4);
+      ctx.fillStyle = m.bg;
+      ctx.fill();
+      ctx.strokeStyle = m.stroke;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = m.text;
+      ctx.font = '700 9.4px ui-monospace, Menlo, "PingFang SC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(m.label, m.cx, m.y + 3.5, m.w - 8);
+      ctx.textAlign = 'left';
+    }
+  }
+
+  function drawSoCNode(s, isHover, isActive) {
+    const tr = t();
+    const isA = s.side === 'A';
+    ctx.save();
+    ctx.globalAlpha = isActive ? 1 : 0.28;
+
+    roundRect(s.x, s.y, s.w, s.h, 14);
+    ctx.fillStyle = COLORS.socBg;
+    ctx.fill();
+    ctx.lineWidth = isHover ? 2.2 : 1.7;
+    ctx.strokeStyle = isHover ? COLORS.nodeHover : (isA ? 'rgba(96, 165, 250, 0.72)' : 'rgba(45, 212, 191, 0.72)');
+    ctx.stroke();
+
+    ctx.fillStyle = isA ? 'rgba(59, 130, 246, 0.18)' : 'rgba(20, 184, 166, 0.16)';
+    roundRect(s.x + 1, s.y + 1, s.w - 2, 28, 12);
+    ctx.fill();
+
+    ctx.fillStyle = isA ? '#93c5fd' : '#5eead4';
+    ctx.font = '700 12.8px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(isA ? tr.socABanner : tr.socBBanner, s.x + 14, s.y + 19.5, s.w - 28);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11px ui-monospace, Menlo, "PingFang SC", sans-serif';
+    ctx.fillText(isA ? tr.socASummary : tr.socBSummary, s.x + 14, s.y + 49, s.w - 28);
+
+    ctx.textAlign = 'center';
+    for (const key in socPins) {
+      const p = socPins[key];
+      if (p.soc !== s.id) continue;
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 9.6px ui-monospace, Menlo, "PingFang SC", sans-serif';
+      ctx.fillText(tr.pins[key], p.x, p.y - 11, 118);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0b111e';
+      ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+    ctx.restore();
+  }
+
+  function drawSpeedPill(cx, cy, bw, spec, color, compact = false, customW = null) {
+    const w = customW || (compact ? 92 : 108);
+    const h = compact ? 24 : 30;
+    roundRect(cx - w / 2, cy - h / 2, w, h, 5);
+    ctx.fillStyle = '#0d1526';
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = compact ? '700 9.1px ui-monospace, Menlo, sans-serif' : '700 10.1px ui-monospace, Menlo, sans-serif';
+    ctx.fillText(bw, cx, cy - 1.5, w - 8);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = compact ? '8.4px "Segoe UI", "PingFang SC", sans-serif' : '9.1px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(spec, cx, cy + 8.8, w - 8);
+    ctx.textAlign = 'left';
+  }
+
+  function drawLinks(activeSet) {
+    const specs = t().linkSpecs;
+    for (const l of links) {
+      let isActive = true;
+      if (activeSet) {
+        if (l.toGroup === 'backplane') {
+          isActive = activeSet.has(l.from) && INTERNAL_BAY_IDS.some(id => activeSet.has(id));
+        } else {
+          isActive = activeSet.has(l.from) && activeSet.has(l.to);
+        }
+      }
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.16;
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = (isActive && activeSet) ? l.width + 1.2 : l.width;
+      if (l.dashed) ctx.setLineDash([6, 4]);
+
+      if (l.mode === 'ntb_left') {
+        const y = 125;
+        ctx.beginPath(); ctx.moveTo(740, y); ctx.lineTo(764, y); ctx.stroke();
+        drawArrow(740, y, 'left', l.color);
+        drawArrow(764, y, 'right', l.color);
+      } else if (l.mode === 'ntb_right') {
+        const y = 125;
+        ctx.beginPath(); ctx.moveTo(916, y); ctx.lineTo(940, y); ctx.stroke();
+        drawArrow(916, y, 'left', l.color);
+        drawArrow(940, y, 'right', l.color);
+      } else if (l.pin) {
+        const p = socPins[l.pin];
+        const dst = getNode(l.to);
+        const sp = specs[l.specKey];
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y + 4); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill((p.x + x2) / 2, (p.y + y2) / 2, sp.bw, sp.spec, l.color, false, 102);
+      } else if (l.mode === 'bp_direct') {
+        const src = getNode(l.from);
+        const sp = specs[l.specKey];
+        ctx.beginPath(); ctx.moveTo(l.srcX, src.y + src.h); ctx.lineTo(l.dstX, l.dstY); ctx.stroke();
+        drawArrow(l.dstX, l.dstY - 10, 'down', l.color);
+        drawSpeedPill(l.pillX, l.pillY, sp.bw, sp.spec, l.color, true, 96);
+      } else if (l.mode === 'bp_ortho') {
+        const src = getNode(l.from);
+        const sp = specs[l.specKey];
+        ctx.beginPath();
+        ctx.moveTo(l.srcX, src.y + src.h);
+        ctx.lineTo(l.srcX, l.midY);
+        ctx.lineTo(l.dstX, l.midY);
+        ctx.lineTo(l.dstX, l.dstY);
+        ctx.stroke();
+        drawArrow(l.dstX, l.dstY - 10, 'down', l.color);
+        drawSpeedPill(l.pillX, l.pillY, sp.bw, sp.spec, l.color, true, 96);
+      } else if (l.mode === 'exp_route') {
+        const src = getNode(l.from);
+        const sp = specs[l.specKey];
+        ctx.beginPath();
+        ctx.moveTo(l.srcX, src.y + src.h);
+        ctx.lineTo(l.srcX, l.midY);
+        ctx.lineTo(l.dstX, l.midY);
+        ctx.lineTo(l.dstX, l.dstY);
+        ctx.stroke();
+        drawArrow(l.dstX, l.dstY, 'down', l.color);
+        drawSpeedPill(l.pillX, l.pillY, sp.bw, sp.spec, l.color, true, 102);
+      } else if (l.mode === 'cascade') {
+        const src = getNode(l.from);
+        const dst = getNode(l.to);
+        const sp = specs[l.specKey];
+        ctx.beginPath();
+        ctx.moveTo(l.x, src.y + src.h);
+        ctx.lineTo(l.x, dst.y);
+        ctx.stroke();
+        drawArrow(l.x, dst.y, 'down', l.color);
+        drawSpeedPill(l.x, (src.y + src.h + dst.y) / 2, sp.bw, sp.spec, l.color, true, 102);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawNodes(activeSet) {
+    const trNodes = t().nodes;
+    for (const n of nodes) {
+      const isHover = hoveredNode && hoveredNode.id === n.id;
+      const isActive = !activeSet || activeSet.has(n.id);
+      if (n.type === 'soc') {
+        drawSoCNode(n, isHover, isActive);
+        continue;
+      }
+
+      const nt = trNodes[n.id];
+      const innerMaxW = n.w - 14;
+
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.25;
+
+      roundRect(n.x, n.y, n.w, n.h, 8);
+      ctx.fillStyle = (n.type === 'hdd') ? '#111b2e' : COLORS.nodeBg;
+      ctx.fill();
+
+      ctx.lineWidth = isHover ? 2.2 : 1.3;
+      ctx.strokeStyle = isHover ? COLORS.nodeHover : (n.color || COLORS.nodeBorder);
+      ctx.stroke();
+
+      ctx.fillStyle = n.color;
+      roundRect(n.x + 1, n.y + 1, n.w - 2, 4, 2);
+      ctx.fill();
+
+      if (n.type === 'chip') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 9.1px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bdf, n.x + 8, n.y + 18.5, innerMaxW);
+
+        ctx.fillStyle = COLORS.textMain;
+        ctx.font = '700 11.8px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 8, n.y + 35, innerMaxW);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '9.9px "Segoe UI", "PingFang SC", sans-serif';
+        const lineStep = n.h <= 96 ? 12.8 : 14.2;
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 8, n.y + 50 + idx * lineStep, innerMaxW);
+        });
+
+        if (nt.badge) {
+          const by = n.y + n.h - 21;
+          roundRect(n.x + 7, by, n.w - 14, 16, 4);
+          if (n.badgeLevel === 'crit') {
+            ctx.fillStyle = COLORS.critBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.critText;
+          } else if (n.badgeLevel === 'warn') {
+            ctx.fillStyle = COLORS.warnBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.warnText;
+          } else {
+            ctx.fillStyle = COLORS.okBg;
+            ctx.fill();
+            ctx.fillStyle = COLORS.okText;
+          }
+          ctx.font = '700 8.9px "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillText(nt.badge, n.x + 11, by + 11.4, n.w - 22);
+        }
+      } else if (n.type === 'hdd') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 9.4px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.bay, n.x + 8, n.y + 19, innerMaxW);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 12px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 8, n.y + 37, innerMaxW);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '9.4px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 8, n.y + 53 + idx * 14, innerMaxW);
+        });
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawInfoPanels() {
+    const tr = t();
+    // Panel 1: Architecture Overview & Provenance (x=40..780, y=736..992)
+    roundRect(40, 736, 740, 256, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel1Title, 58, 764, 704);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11px "Segoe UI", "PingFang SC", sans-serif';
+    tr.panel1Lines.forEach((txt, i) => {
+      ctx.fillText(txt, 58, 796 + i * 38, 704);
+    });
+
+    // Panel 2: Legend & Key Architecture Notes (x=800..1640, y=736..992)
+    roundRect(800, 736, 840, 256, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel2Title, 818, 764, 804);
+
+    const legendMeta = [
+      { color: COLORS.pcie3x8, x: 818,  y: 792, maxW: 235 },
+      { color: COLORS.ntb,     x: 1094, y: 792, maxW: 235 },
+      { color: COLORS.sas,     x: 1368, y: 792, maxW: 235 },
+      { color: COLORS.sasB,    x: 818,  y: 816, maxW: 235 },
+      { color: COLORS.nic10g,  x: 1094, y: 816, maxW: 235, dashed: true },
+      { color: COLORS.exp,     x: 1368, y: 816, maxW: 235 }
+    ];
+
+    ctx.font = '600 10.4px "Segoe UI", "PingFang SC", sans-serif';
+    legendMeta.forEach((it, idx) => {
+      ctx.save();
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = 3.2;
+      if (it.dashed) ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(it.x, it.y - 4);
+      ctx.lineTo(it.x + 22, it.y - 4);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(tr.legend[idx], it.x + 29, it.y, it.maxW);
+    });
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(818, 834);
+    ctx.lineTo(1622, 834);
+    ctx.stroke();
+
+    const noteColors = [COLORS.okText, COLORS.warnText, '#38bdf8'];
+    let ny = 860;
+    tr.notes.forEach((nt, idx) => {
+      ctx.fillStyle = noteColors[idx];
+      ctx.font = '700 11.4px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.title, 818, ny, 804);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10.6px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.text, 818, ny + 18, 804);
+      ny += 45;
+    });
+  }
+
+  const SOURCE_INFO = {
+    zh: {
+      badge: '拆解推算',
+      title: '数据来源：拆解推算',
+      desc: '依据群晖官方规格文档、平台/SoC 架构与社区硬件资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      refHeading: '参考资料（点击在新窗口打开）'
+    },
+    en: {
+      badge: 'Teardown + Spec',
+      title: 'Data Source: Teardown + Spec (Inferred)',
+      desc: 'Compiled from official Synology specs, platform/SoC architecture, and community hardware docs (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      refHeading: 'References (opens in new tab)'
+    },
+    refs: [
+      {
+        en: 'Synology Official Docs — SA3400D',
+        zh: '群晖官方文档与规格书 — SA3400D',
+        url: 'https://www.synology.com/en-global/support/download/SA3400D#docs'
+      },
+      {
+        en: 'Synology Official KB — NAS CPU & Platform',
+        zh: '群晖官方 KB — NAS 处理器与平台架构',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        en: 'Community Wiki (007revad) — CPU & Platform Information',
+        zh: '社区 Wiki (007revad) — 处理器与平台汇总',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/CPU-information.md'
+      },
+      {
+        en: 'Community Wiki (007revad) — PCIe Slot Summary',
+        zh: '社区 Wiki (007revad) — PCIe 扩展槽汇总',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-with-PCIe-slots.md'
+      },
+      {
+        en: 'Community Wiki (007revad) — Expansion Unit Support',
+        zh: '社区 Wiki (007revad) — 扩展柜支持整理',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-that-support-Expansion-Units.md'
+      }
+    ]
+  };
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
+  function syncToolbarUI() {
+    renderSourceBadge();
+    const tr = t();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = tr.pageTitle;
+    navHome.textContent = tr.navHome;
+    uiTitle.textContent = tr.toolbarTitle;
+    uiSubtitle.textContent = tr.toolbarSub;
+    btnExport.textContent = tr.exportBtn;
+    uiFooter.innerHTML = '<a href="https://github.com/Einsfier/synology-hardware-topology" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Einsfier/synology-hardware-topology</a>';
+    footerHome.textContent = tr.footerHome;
+    btnZh.classList.toggle('active', currentLang === 'zh');
+    btnEn.classList.toggle('active', currentLang === 'en');
+  }
+
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    drawGrid();
+    drawHeader();
+    drawEnclosures();
+    drawInfoPanels();
+
+    const activeNode = pinnedNode || hoveredNode;
+    const activeSet = activeNode ? getRelatedIds(activeNode.id) : null;
+    drawLinks(activeSet);
+    drawPortMarkers();
+    drawNodes(activeSet);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('github.com/Einsfier/synology-hardware-topology', LOGICAL_W - 40, LOGICAL_H - 13);
+    ctx.textAlign = 'left';
+  }
+
+  function setLang(lang) {
+    if (lang !== 'zh' && lang !== 'en') return;
+    currentLang = lang;
+    try { localStorage.setItem('syno_topo_lang', lang); } catch (_) {}
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    syncToolbarUI();
+    render();
+  }
+
+  function hitTest(mx, my) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h) return n;
+    }
+    return null;
+  }
+
+  function updateTooltip(node, clientX, clientY) {
+    if (!node) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const tr = t();
+    const nt = tr.nodes[node.id];
+    if (!nt || !nt.meta) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const m = nt.meta;
+    const k = tr.ttKeys;
+    let html = `<div class="tt-title">${nt.title}</div>`;
+    if (m.bdf) html += `<div class="tt-bdf">${m.bdf}</div>`;
+    if (m.cap) html += `<div class="tt-row"><span class="tt-key">${k.cap}</span><span class="tt-val">${m.cap}</span></div>`;
+    if (m.sta) html += `<div class="tt-row"><span class="tt-key">${k.sta}</span><span class="tt-val">${m.sta}</span></div>`;
+    if (m.driver) html += `<div class="tt-row"><span class="tt-key">${k.driver}</span><span class="tt-val">${m.driver}</span></div>`;
+    if (m.detail) html += `<div style="margin-top:6px;color:#cbd5e1;font-size:11.5px;">${m.detail}</div>`;
+    if (m.warn) html += `<div class="tt-warn">! ${m.warn}</div>`;
+    if (m.crit) html += `<div class="tt-crit">! ${m.crit}</div>`;
+
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+
+    const rect = wrap.getBoundingClientRect();
+    const ttW = tooltip.offsetWidth || 340;
+    const ttH = tooltip.offsetHeight || 180;
+    let left = clientX - rect.left + 16;
+    let top = clientY - rect.top + 16;
+    if (left + ttW + 10 > rect.width) left = clientX - rect.left - ttW - 16;
+    if (top + ttH + 10 > rect.height) top = clientY - rect.top - ttH - 16;
+    left = Math.max(8, Math.min(left, Math.max(8, rect.width - ttW - 8)));
+    top = Math.max(8, Math.min(top, Math.max(8, rect.height - ttH - 8)));
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function getLogicalCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      mx: (e.clientX - rect.left) * (LOGICAL_W / rect.width),
+      my: (e.clientY - rect.top) * (LOGICAL_H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    canvas.style.cursor = hit ? 'pointer' : 'default';
+    if (hit !== hoveredNode) {
+      hoveredNode = hit;
+      render();
+    }
+    updateTooltip(hit, e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    if (!hit) {
+      if (pinnedNode || hoveredNode) {
+        pinnedNode = null;
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+        render();
+      }
+      return;
+    }
+    if (pinnedNode && pinnedNode.id === hit.id) {
+      pinnedNode = null;
+      if (e.pointerType !== 'mouse') {
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+      }
+    } else {
+      pinnedNode = hit;
+      hoveredNode = hit;
+      updateTooltip(hit, e.clientX, e.clientY);
+    }
+    render();
+  });
+
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (pinnedNode && !wrap.contains(e.target)) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+      render();
+    }
+  });
+
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  btnExport.addEventListener('click', () => {
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+    const link = document.createElement('a');
+    link.download = t().exportName;
+    link.href = canvas.toDataURL('image/png', 1.0);
+    link.click();
+  });
+
+  window.addEventListener('resize', () => {
+    if (pinnedNode) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+    }
+    render();
+  });
+
+  syncToolbarUI();
+  render();
+})();
+</script>
+</body>
+</html>
