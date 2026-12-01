@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
+<title>Synology DS416play (Intel Celeron N3060) Hardware &amp; 4-Bay PCIe/SATA Topology | 群晖 DS416play 硬件拓扑图</title>
+<meta name="description" content="Interactive hardware topology diagram for Synology DS416play (Intel Celeron N3060 Braswell): 4 PCIe 2.0 lanes (4/4 allocated), dual 1GbE, EtronTech EJ168A rear USB 3.0, Marvell 88SE9215 SATA, native 2-port SATA, 4 internal bays without eSATA or M.2 NVMe, and HD 400 4K iGPU. 群晖 DS416play 硬件互联与 4 盘位 PCIe/SATA 拓扑图。" />
+<meta name="keywords" content="Synology DS416play, Intel Celeron N3060, Braswell, braswell, HD 400, Marvell 88SE9215, EtronTech EJ168A, Intel I211-AT, PCIe topology, SATA topology, 4-bay NAS, no eSATA, no M.2 NVMe, DS916+, DS418play, 群晖DS416play, 群晖硬件拓扑, N3060通道分配, 4K硬解" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Synology DS416play Hardware &amp; 4-Bay PCIe/SATA Topology | 群晖 DS416play 硬件拓扑图" />
+<meta property="og:description" content="Interactive PCIe and SATA topology diagram for Synology DS416play (Intel Celeron N3060, HD 400 iGPU, Marvell 88SE9215, EtronTech EJ168A, 4 internal bays, dual 1GbE). 群晖 DS416play 交互式硬件互联与 4 盘位 PCIe/SATA 拓扑图。" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Synology DS416play Hardware Topology | 群晖 DS416play 硬件拓扑图" />
+<meta name="twitter:description" content="Interactive PCIe/SATA interconnect diagram for Synology DS416play (Intel N3060) with DS916+ &amp; DS418play comparison | 群晖 DS416play 硬件拓扑图。" />
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --panel: #111827;
+    --border: #24324d;
+    --text: #e6edf7;
+    --muted: #8fa3c4;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .nav-bar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .nav-left, .nav-models {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: #1b2840;
+  }
+  .nav-link.active {
+    color: #fff;
+    background: #1d4ed8;
+    border-color: #3b82f6;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-group h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #f8fafc;
+  }
+  .title-group p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #0d1526;
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-switch button.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .lang-switch button:not(.active):hover {
+    background: #1b2840;
+    color: #f8fafc;
+  }
+  button.action-btn {
+    background: #1b2840;
+    color: var(--text);
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.action-btn:hover {
+    background: #253859;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    background: #0b111e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: default;
+    touch-action: manipulation;
+  }
+  #tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    max-width: min(375px, calc(100% - 20px));
+    background: rgba(11, 17, 30, 0.97);
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    z-index: 20;
+  }
+  #tooltip .tt-title {
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+  #tooltip .tt-bdf {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #tooltip .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  #tooltip .tt-key { color: #94a3b8; white-space: nowrap; }
+  #tooltip .tt-val { color: #f8fafc; font-weight: 600; text-align: right; }
+  #tooltip .tt-warn { color: #fbbf24; margin-top: 6px; font-size: 11.5px; }
+  #tooltip .tt-crit { color: #f87171; margin-top: 6px; font-size: 11.5px; font-weight: 600; }
+  .seo-footer {
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 14px;
+    padding: 12px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .seo-footer a { color: var(--accent); text-decoration: none; }
+  .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(390px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar" aria-label="Breadcrumb">
+  <div class="nav-left">
+    <a class="nav-link" id="navHome" href="../index.html">← All Models</a>
+  </div>
+  <div class="nav-models">
+    <span class="nav-link active" aria-current="page">Synology DS416play</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="title-group">
+    <h1 id="uiTitle"></h1>
+    <p id="uiSubtitle"></p>
+  </div>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language Switcher">
+      <button id="btnZh" type="button">中文</button>
+      <button id="btnEn" type="button">EN</button>
+    </div>
+    <button id="btnExport" class="action-btn" type="button"></button>
+  </div>
+</div>
+
+<div class="canvas-wrap" id="wrap">
+  <canvas id="topoCanvas" role="img" aria-label="Synology DS416play Hardware and 4-Bay PCIe/SATA Topology Diagram"></canvas>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<noscript>
+  <div class="seo-footer">JavaScript is required to render the interactive Synology DS416play (Intel Celeron N3060) 4-bay PCIe/SATA hardware topology diagram.</div>
+</noscript>
+
+<footer class="seo-footer">
+  <span id="uiFooter"></span>
+  <a id="footerHome" href="../index.html">Synology Hardware Topology</a>
+</footer>
+
+<script>
+(() => {
+  const LOGICAL_W = 1680;
+  const LOGICAL_H = 1025;
+
+  const canvas = document.getElementById('topoCanvas');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  const wrap = document.getElementById('wrap');
+  const uiTitle = document.getElementById('uiTitle');
+  const uiSubtitle = document.getElementById('uiSubtitle');
+  const btnExport = document.getElementById('btnExport');
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  const navHome = document.getElementById('navHome');
+  const uiFooter = document.getElementById('uiFooter');
+  const footerHome = document.getElementById('footerHome');
+
+  const COLORS = {
+    bg: '#0b111e',
+    grid: 'rgba(148, 163, 184, 0.045)',
+    socBg: '#101a2e',
+    nodeBg: '#131e33',
+    nodeBorder: '#293b5c',
+    nodeHover: '#38bdf8',
+    pcie1x1: '#a78bfa',      // Violet (1GbE NIC PCIe 2.1 x1)
+    pcie2x1_usb: '#f59e0b',  // Amber (EtronTech EJ168A PCIe 2.0 x1)
+    pcie2x1_sata: '#22d3ee', // Cyan (Marvell 88SE9215 PCIe 2.0 x1)
+    internal: '#34d399',     // Emerald (On-Die SoC Bus)
+    sata: '#38bdf8',         // Sky (SATA III)
+    warnBg: 'rgba(245, 158, 11, 0.16)',
+    warnText: '#fbbf24',
+    critBg: 'rgba(239, 68, 68, 0.18)',
+    critText: '#f87171',
+    okBg: 'rgba(52, 211, 153, 0.14)',
+    okText: '#34d399',
+    textMain: '#f1f5f9',
+    textSub: '#94a3b8'
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('syno_topo_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh' : 'en';
+  }
+
+  let currentLang = detectInitialLang();
+  let hoveredNode = null;
+  let pinnedNode = null;
+
+  const I18N = {
+    zh: {
+      navHome: '← 全部机型',
+      footerHome: '返回 Synology Hardware Topology 首页',
+      pageTitle: 'Synology DS416play (Intel Celeron N3060) 硬件架构与 4 盘位拓扑图',
+      toolbarTitle: 'Synology DS416play 硬件互联与 4 盘位拓扑图（Intel N3060 + 双 1GbE + EJ168A + 88SE9215）',
+      toolbarSub: '数据来源：拆解推算（官方规格、Chiphell 拆解评测、Intel ARK 与 braswell 平台架构，* 为平台推算项）｜ 悬停或点击节点查看详情',
+      exportBtn: '导出高清 PNG',
+      exportName: 'synology-ds416play-4bay-topology-zh.png',
+      canvasTitle: 'SYNOLOGY DS416play 硬件架构与 4 盘位 PCIe / SATA 拓扑图',
+      canvasSub: 'Intel Celeron N3060 (Braswell · 2C/2T · 4× PCIe 2.0 Lanes · HD 400 核显) ｜ 2016-06 发布 · 无 eSATA 与 M.2 槽 ｜ 有效带宽按 PCIe 1.x/2.x (8b/10b) 计算',
+      socBanner: 'Intel Celeron N3060 SoC — braswell 平台（4× 外置 PCIe 2.0 通道 + 片内原生 2口 SATA / HD 400 核显 / 前置 USB 3.0）',
+      socSummary: '内存：1× DDR3L-1600 SO-DIMM（标配 1GB · 官标不可扩 / 社区实测 8GB）｜ 6W TDP ｜ PCIe 预算：x1×2 (LAN) + x1 (EJ168A) + x1 (88SE9215) = 4 / 4 Lanes 已占满',
+      socExtLabel: '外置 PCIe 2.0 直出通道（4 / 4 Lanes 全部分配，无空闲通道；无 M.2 NVMe、eSATA 与万兆扩展槽）',
+      socIntLabel: 'SoC 片内集成总线（免外置 PCIe · 直连双盘 / 前置 USB3 / 核显）',
+      backplaneTitle: '内置 4 盘位硬盘背板（4× 3.5"/2.5" SATA III · 热插拔 · 支持 Btrfs · 推算 2 盘走 88SE9215，2 盘走 SoC 原生 SATA*）',
+      pins: {
+        p_lan1: 'PCIe 2.0 x1 直连*',
+        p_lan2: 'PCIe 2.0 x1 直连*',
+        p_usb:  'PCIe 2.0 x1 通道',
+        p_sata: 'PCIe 2.0 x1 通道',
+        p_pch:  '片内原生 2口 SATA',
+        p_soc:  '片内集成外设'
+      },
+      linkSpecs: {
+        l_lan1:  { bw: '250 MB/s',   spec: 'PCIe 2.1 x1* · 2.5GT/s' },
+        l_lan2:  { bw: '250 MB/s',   spec: 'PCIe 2.1 x1* · 2.5GT/s' },
+        l_usb:   { bw: '500 MB/s',   spec: 'PCIe 2.0 x1 · 5GT/s' },
+        l_sata:  { bw: '500 MB/s',   spec: 'PCIe 2.0 x1 · 5GT/s' },
+        l_pch:   { bw: '片内直连',    spec: '2× 原生 SATA 6Gbps' },
+        l_soc:   { bw: '片内直连',    spec: 'HD 400 / 前置 USB3' },
+        l_hdd_m: { bw: '600 MB/s',   spec: '88SE9215 · 6Gbps*' },
+        l_hdd_n: { bw: '600 MB/s',   spec: '原生 SATA 6Gbps*' }
+      },
+      panel1Title: 'DS416play 硬件核实依据与数据溯源（拆解确认 vs 平台推算）',
+      panel1Lines: [
+        '• 拆解与社区实测确认芯片：Intel Celeron N3060 (HD 400 核显 · AES-NI)、Marvell 88SE9215 4口 SATA、EtronTech EJ168A (后 2× USB 3.0)、子卡引导 DOM',
+        '• 单槽内存与转码定位：1× DDR3L-1600 SO-DIMM 槽（标配 1GB，官标不可扩且须拆壳更换；社区拆机实测最高 8GB）；支持 4K H.264/HEVC 硬解与 Btrfs',
+        '• 4/4 PCIe 2.0 满配：双千兆 (2× x1*) + EJ168A (x1) + 88SE9215 (x1) 占满全部 4 条通道；相比同代 DS916+ 取消背部 eSATA（不支持扩展柜）',
+        '• * 待核验项说明：双千兆网卡芯片型号与 BDF、88SE9215 与 N3060 原生 SATA 在 4 盘位间的精确映射，待实机 lspci、syno_slot_mapping 与 sysfs 核验'
+      ],
+      panel2Title: '链路图例与关键瓶颈分析',
+      legend: [
+        'PCIe 2.1 x1* · 1GbE (250 MB/s)',
+        'PCIe 2.0 x1 · USB 3.0 (500 MB/s)',
+        'PCIe 2.0 x1 · 88SE9215 (500 MB/s)',
+        'SATA III 6Gbps (600 MB/s)',
+        'SoC 片内集成总线'
+      ],
+      notes: [
+        { title: '1. 网络上限 · 仅双 1GbE（无万兆槽 · Etron USB 兼容提示）', text: '双千兆官测 RAID 5 读 225.68 / 写 186.67 MB/s；外接 2.5GbE USB 网卡建议优先插前置 SoC 原生口。' },
+        { title: '2. 固定 4 盘位 & 1GB 内存 · 无 eSATA 与 M.2 缓存槽', text: '不支持 DX513/DX517 扩展柜；1GB 标配内存运行 DSM 7 / Btrfs 较吃紧，社区常拆机升至 8GB。' },
+        { title: '3. 88SE9215 PCIe 2.0 x1 上行 (500 MB/s)', text: '无 eSATA 分流后仅服务内置盘位*，双机械盘并发足用，双 SATA SSD 并发会撞 500 MB/s 上限。' }
+      ],
+      cmpTitle: '同代与后继机型核心规格对比：DS416play vs DS916+ vs DS418play',
+      cmpHeaders: ['对比维度', 'DS416play（本机 · 2016-06）', 'DS916+（同代高阶 · 2016-05）', 'DS418play（后继机型 · 2017-09）'],
+      cmpRows: [
+        ['SoC / 核显', 'Intel N3060 · 2C/2T · HD 400', 'Intel N3710 · 4C/4T · HD 405', 'Intel J3355 · 2C/2T · HD 500'],
+        ['PCIe 通道', '4× PCIe 2.0（4/4 已分配）', '4× PCIe 2.0（4/4 已分配）', '6× PCIe 2.0（3/6 已分配* · 3 空闲）'],
+        ['内存配置', '1× DDR3L SODIMM（1G / 社区 8G）', '1× DDR3L SODIMM（2G/8G · 官 8G）', '2× DDR3L SODIMM（2G / 官 6G）'],
+        ['盘位 / 扩展', '4 内置 · 无 eSATA（不可扩展）', '4 内置 + 5 扩展（eSATA · DX513/517）', '4 内置 · 无 eSATA（不可扩展）'],
+        ['M.2 NVMe', '无（仅能占 2.5" SATA 盘位建缓存）', '无（仅能占 2.5" SATA 盘位建缓存）', '无（仅能占 2.5" SATA 盘位建缓存）'],
+        ['网络 / USB', '2× 1GbE · 3× USB 3.0 (前1 + 后2)', '2× 1GbE · 3× USB 3.0 (前1 + 后2)', '2× 1GbE · 2× USB 3.0 (前1后1原生)'],
+        ['定位取舍', '入门 4 盘 4K 硬解与 Btrfs 家用主力', '4 核 + 9 盘扩展 + 原生 VMM', '升级双槽内存、HD 500 与双路 4K']
+      ],
+      ttKeys: { cap: '硬件规格', sta: '链路状态', driver: '驱动/芯片' },
+      nodes: {
+        soc: {
+          title: 'Intel Celeron N3060 SoC (Braswell)',
+          meta: {
+            bdf: 'DSM 平台: braswell (x86_64) ｜ 14nm Airmont ｜ 2C/2T (1.60–2.48 GHz) ｜ 6W TDP',
+            cap: '4× 外置 PCIe 2.0 Lanes + 2× 原生 SATA 6Gbps + Intel HD 400 核显 + AES-NI',
+            sta: '内存 1× DDR3L-1600 non-ECC SO-DIMM (1GB 标配 · 官标不可扩 · 社区实测 8GB) ｜ PCIe 4 / 4 已占满',
+            detail: '2016-06 发布，Chiphell 拆解确认主板采用可插拔 SO-DIMM 内存槽（需拆开卡扣式外壳更换，无防拆贴）。全部 4 条 PCIe 2.0 通道分别连接双 1GbE、EtronTech EJ168A 与 Marvell 88SE9215。'
+          }
+        },
+        dev_lan1: {
+          bdf: '主板板载 (直连 SoC*)', title: '1GbE 网卡 #1 (Intel I211-AT*)',
+          lines: ['板载千兆网卡 LAN 1 (RJ-45)', '接口: PCIe 2.1 x1* (2.5GT/s)', '支持 LACP 链路聚合 / 故障转移'],
+          badge: '2.5GT/s x1* (250MB/s · 千兆满速)',
+          meta: {
+            bdf: 'Onboard NIC #1 (按 2016 braswell 同代机型推算 Intel WGI211AT；BDF 待 lspci 核验)',
+            cap: 'Root Port PCIe 2.0 x1* ｜ 网卡 PCIe 2.1 x1* (2.5GT/s, 250 MB/s)',
+            sta: '250 MB/s 有效带宽 (1GbE 线速 125 MB/s)',
+            driver: 'igb* (待 lspci 核验)',
+            detail: '官方规格确认配备双 1GbE RJ-45 网口；同代 2016 braswell 机型 DS916+ / DS716+II / DS216+ 拆解均采用 Intel WGI211AT (igb)，确切网卡芯片与 BDF 待实机 lspci 核验。'
+          }
+        },
+        dev_lan2: {
+          bdf: '主板板载 (直连 SoC*)', title: '1GbE 网卡 #2 (Intel I211-AT*)',
+          lines: ['板载千兆网卡 LAN 2 (RJ-45)', '接口: PCIe 2.1 x1* (2.5GT/s)', '无内置 10GbE 扩展槽'],
+          badge: '⚠ 2.5GT/s x1* (无 10G 槽)',
+          meta: {
+            bdf: 'Onboard NIC #2 (按 2016 braswell 同代机型推算 Intel WGI211AT；BDF 待 lspci 核验)',
+            cap: 'Root Port PCIe 2.0 x1* ｜ 网卡 PCIe 2.1 x1* (2.5GT/s, 250 MB/s)',
+            sta: '官方 RAID 5 实测读 225.68 / 写 186.67 MB/s (双口聚合)',
+            driver: 'igb* (待 lspci 核验)',
+            warn: '无内置 PCIe 万兆升级槽；社区常通过 USB 3.0 外接 2.5GbE 网卡提速（建议优先接前置 SoC 原生 USB 3.0 口）。'
+          }
+        },
+        dev_usb_ctrl: {
+          bdf: '主板子卡 (拆解与社区确认)', title: 'EtronTech EJ168A',
+          lines: ['2口 USB 3.0 xHCI 控制器', 'PCIe 2.0 x1 (500 MB/s)', '驱动背部 2× USB 3.0 口'],
+          badge: 'PCIe 2.0 x1 · 后置双 USB 3.0',
+          meta: {
+            bdf: 'Onboard USB 3.0 Host Controller (Chiphell 拆解确认 EJ168A；社区实机确认 Etron xHCI)',
+            cap: 'PCIe 2.0 x1 (5GT/s, 500 MB/s) ｜ 2× USB 3.0 (5Gbps)',
+            sta: '负责背部 2 个 USB 3.0 接口（前置 1 口由 SoC 原生 xHCI 提供）',
+            driver: 'etxhci_hcd / xhci_hcd',
+            warn: 'DS416play 共 3 个 USB 3.0 接口（前 1 后 2）。部分社区用户反馈在 DSM 旧内核下，部分非存储设备（如 USB 2.5GbE 网卡）在 Etron xHCI 上可能回落至 USB 2.0 速率。'
+          }
+        },
+        dev_sata: {
+          bdf: '主板板载 (Chiphell 拆解确认)', title: 'Marvell 88SE9215',
+          lines: ['4口 AHCI SATA III 控制器', 'PCIe 2.0 x1 (500 MB/s)', '推算带 2× 内置盘* (无 eSATA)'],
+          badge: '⚠ 瓶颈: PCIe 2.0 x1 (500 MB/s)',
+          meta: {
+            bdf: 'Onboard SATA Controller (Chiphell 拆解确认 Marvell 88SE9215；BDF 待 lspci 核验)',
+            cap: 'PCIe 2.0 x1 (5GT/s, 500 MB/s) ｜ 4× SATA 6Gbps (无 eSATA 引出)',
+            sta: '推算承载 2× 内置盘（2 口空闲；若 4 盘全挂 88SE9215 而原生口未用亦有可能，待 sysfs 核验）',
+            driver: 'ahci',
+            warn: '相比前代 DS415play 的 88SX7042 (SATA II) 升级为 SATA III 6Gbps 的 Marvell 88SE9215。因取消 eSATA 口无扩展柜分流，双机械盘并发足用；双 SATA SSD 并发仍受限于 PCIe 2.0 x1 (500 MB/s) 上行。'
+          }
+        },
+        dev_pch_sata: {
+          bdf: 'SoC 片内集成 (原生直连)', title: 'Intel 原生 AHCI SATA',
+          lines: ['Braswell 原生 2口 AHCI', '驱动: ahci · 零外置桥芯片', '推算直连 2× 内置盘位*'],
+          badge: '片内直连 · 每盘独享 600 MB/s',
+          meta: {
+            bdf: 'Intel Braswell Integrated SATA AHCI Controller (2× SATA 6Gbps)',
+            cap: '片内直连总线 ｜ 2× 原生 SATA III 6Gbps',
+            sta: '推算直连 2 块内置盘位（具体盘位归属与 ata/host 编号待 syno_slot_mapping 与 sysfs 核验）',
+            driver: 'ahci',
+            detail: 'Intel N3060 片内原生仅集成 2 个 SATA III 6Gbps 端口，因此需搭配 Marvell 88SE9215 共同提供 4 个内置盘位（具体 4 盘在两个控制器间的接线分配待实机 sysfs 核验）。'
+          }
+        },
+        dev_on_die: {
+          bdf: 'SoC 片内与板载辅助', title: '核显 / 前置USB / 引导DOM',
+          lines: ['• Intel HD 400 (4K 硬解)', '• 1× 前置 USB 3.0 (SoC xHCI)', '• 子卡 DSM 引导 DOM 闪存', '• 双 92mm 滚珠风扇 · 90W 电源'],
+          badge: '29.01W 读写 / 12.5W 休眠 · 2×92mm',
+          meta: {
+            bdf: 'HD 400 + On-Die xHCI + Boot DOM + Dual 92mm Fans',
+            cap: '片内核显 (1路 4K 或 3路 1080p) + 前置 USB 3.0 (5Gbps) + 子卡 DOM',
+            sta: '官测功耗 29.01W 访问 / 12.5W 休眠 ｜ 双 92×92mm 风扇 ｜ 90W 外置电源',
+            driver: 'i915 / xhci_hcd / synobios',
+            detail: 'Intel HD Graphics 400 支持 H.264/HEVC/MPEG-2/VC-1 硬件转码；前置 1× USB 3.0 由 SoC 原生 xHCI 直出；Chiphell 拆解确认 DSM 引导 DOM 位于接口子卡上，配合背部双 92mm 双滚珠风扇散热。'
+          }
+        },
+        hdd_1: {
+          bay: '内置盘位 1 (推算*)', title: 'SATA 盘位 1',
+          lines: ['3.5" HDD / 2.5" SSD (热插拔)', 'SATA III 6Gbps · 免工具托架', '经 88SE9215* (待 sysfs)'],
+          meta: {
+            bdf: 'Internal Bay 1 (推算归属 Marvell 88SE9215；exact ata/host 待 sysfs 核验)',
+            sta: 'SATA III 6Gbps · 与同控制器盘位共享 500 MB/s 上行*',
+            detail: '支持免工具热插拔托架与 Btrfs/EXT4；4 个内置盘位在 88SE9215 与 SoC 原生 SATA 间的精确对应待实机 syno_slot_mapping 与 sysfs 核验。'
+          }
+        },
+        hdd_2: {
+          bay: '内置盘位 2 (推算*)', title: 'SATA 盘位 2',
+          lines: ['3.5" HDD / 2.5" SSD (热插拔)', 'SATA III 6Gbps · 免工具托架', '经 88SE9215* (待 sysfs)'],
+          meta: {
+            bdf: 'Internal Bay 2 (推算归属 Marvell 88SE9215；exact ata/host 待 sysfs 核验)',
+            sta: 'SATA III 6Gbps · 无 eSATA 扩展柜争抢上行',
+            detail: '推算与盘位 1 共用 Marvell 88SE9215 的 PCIe 2.0 x1 (500 MB/s) 上行链路；因 DS416play 无 eSATA 扩展口，不会被外置盘柜分流带宽。'
+          }
+        },
+        hdd_3: {
+          bay: '内置盘位 3 (推算*)', title: 'SATA 盘位 3',
+          lines: ['3.5" HDD / 2.5" SSD (热插拔)', 'SATA III 6Gbps · 免工具托架', 'SoC 原生 SATA* (待 sysfs)'],
+          meta: {
+            bdf: 'Internal Bay 3 (推算归属 Intel N3060 原生 SATA；exact ata/host 待 sysfs 核验)',
+            sta: 'SATA III 6Gbps · 片内直连无外置 PCIe 争抢',
+            detail: '推算直连 N3060 片内原生 AHCI SATA 控制器，单盘独享完整 SATA 6Gbps 带宽。'
+          }
+        },
+        hdd_4: {
+          bay: '内置盘位 4 (推算*)', title: 'SATA 盘位 4',
+          lines: ['3.5" HDD / 2.5" SSD (热插拔)', 'SATA III 6Gbps · 免工具托架', 'SoC 原生 SATA* (待 sysfs)'],
+          meta: {
+            bdf: 'Internal Bay 4 (推算归属 Intel N3060 原生 SATA；exact ata/host 待 sysfs 核验)',
+            sta: 'SATA III 6Gbps · 固定 4 盘位上限 (不支持扩展柜)',
+            detail: '推算直连 N3060 片内原生 AHCI SATA 控制器；无 M.2 槽位时如启用 SSD 缓存需占用内置 2.5" SATA 盘位（注：社区整理 DSM 7.2.1 下该机不支持原生 SSD TRIM）。'
+          }
+        }
+      }
+    },
+
+    en: {
+      navHome: '← All Models',
+      footerHome: 'Back to Synology Hardware Topology',
+      pageTitle: 'Synology DS416play (Intel Celeron N3060) Hardware & 4-Bay PCIe/SATA Topology',
+      toolbarTitle: 'Synology DS416play Hardware Topology (Intel N3060 + Dual 1GbE + EJ168A + 88SE9215)',
+      toolbarSub: 'Source: Teardown + Spec (official specs, Chiphell teardown, Intel ARK & braswell architecture; * denotes inferred items)  |  Hover or tap to inspect',
+      exportBtn: 'Export PNG',
+      exportName: 'synology-ds416play-4bay-topology-en.png',
+      canvasTitle: 'SYNOLOGY DS416play HARDWARE & 4-BAY PCIe / SATA TOPOLOGY',
+      canvasSub: 'Intel Celeron N3060 (Braswell · 2C/2T · 4× PCIe 2.0 Lanes · HD 400 iGPU)  |  Released 2016-06 · No eSATA / No M.2  |  Effective BW (8b/10b for Gen1/2)',
+      socBanner: 'Intel Celeron N3060 SoC — braswell Platform (4× External PCIe 2.0 Lanes + On-Die 2-Port SATA / HD 400 iGPU / Front USB 3.0)',
+      socSummary: 'RAM: 1× DDR3L-1600 SO-DIMM (1GB std · officially fixed / 8GB community) | 6W TDP | PCIe Budget: x1×2 (LAN) + x1 (EJ168A) + x1 (88SE9215) = 4 / 4 Lanes Saturated',
+      socExtLabel: 'External PCIe 2.0 Direct Lanes (4 / 4 Lanes Allocated, 0 Free; No M.2 NVMe, eSATA or 10GbE Slot)',
+      socIntLabel: 'On-Die Integrated Bus (No External PCIe · Direct SATA / Front USB3 / iGPU)',
+      backplaneTitle: 'Internal 4-Bay Backplane (4× 3.5"/2.5" SATA III · Hot-Swap · Btrfs · Inferred 2 Bays on 88SE9215, 2 on Native SATA*)',
+      pins: {
+        p_lan1: 'PCIe 2.0 x1 Direct*',
+        p_lan2: 'PCIe 2.0 x1 Direct*',
+        p_usb:  'PCIe 2.0 x1 Link',
+        p_sata: 'PCIe 2.0 x1 Link',
+        p_pch:  'On-Die 2-Port SATA',
+        p_soc:  'On-Die Peripherals'
+      },
+      linkSpecs: {
+        l_lan1:  { bw: '250 MB/s',   spec: 'PCIe 2.1 x1* · 2.5GT/s' },
+        l_lan2:  { bw: '250 MB/s',   spec: 'PCIe 2.1 x1* · 2.5GT/s' },
+        l_usb:   { bw: '500 MB/s',   spec: 'PCIe 2.0 x1 · 5GT/s' },
+        l_sata:  { bw: '500 MB/s',   spec: 'PCIe 2.0 x1 · 5GT/s' },
+        l_pch:   { bw: 'On-Die Bus', spec: '2× Native SATA 6Gbps' },
+        l_soc:   { bw: 'On-Die Bus', spec: 'HD 400 / Front USB3' },
+        l_hdd_m: { bw: '600 MB/s',   spec: '88SE9215 · 6Gbps*' },
+        l_hdd_n: { bw: '600 MB/s',   spec: 'Native SATA 6Gbps*' }
+      },
+      panel1Title: 'DS416play Hardware Provenance (Teardown Confirmed vs Platform Inferred)',
+      panel1Lines: [
+        '• Teardown & Community-Confirmed ICs: Intel Celeron N3060 (HD 400 iGPU · AES-NI), Marvell 88SE9215 4-port SATA, EtronTech EJ168A (rear 2× USB 3.0), DOM',
+        '• Single-DIMM & Transcoding: 1× DDR3L-1600 SO-DIMM slot (1GB stock, listed non-expandable; community teardowns confirm 8GB); 4K H.264/HEVC QSV & Btrfs',
+        '• 4/4 PCIe 2.0 Saturated: Dual 1GbE (2× x1*) + EJ168A (x1) + 88SE9215 (x1) consume all 4 lanes; omits DS916+\'s rear eSATA port (no expansion unit support)',
+        '• * Pending Verification: Exact NIC silicon & BDFs and bay-to-controller split between 88SE9215 & native SATA await live lspci, syno_slot_mapping & sysfs'
+      ],
+      panel2Title: 'Link Legend & Key Bottlenecks',
+      legend: [
+        'PCIe 2.1 x1* · 1GbE (250 MB/s)',
+        'PCIe 2.0 x1 · USB 3.0 (500 MB/s)',
+        'PCIe 2.0 x1 · 88SE9215 (500 MB/s)',
+        'SATA III 6Gbps (600 MB/s)',
+        'On-Die Integrated SoC Bus'
+      ],
+      notes: [
+        { title: '1. Network Ceiling · Dual 1GbE Only (Etron USB Caveat)', text: 'Rated 225.68 MB/s read / 186.67 MB/s write (RAID 5); prefer front SoC USB 3.0 for 2.5GbE USB dongles.' },
+        { title: '2. Fixed 4-Bay & 1GB Stock RAM · No eSATA or M.2 Slots', text: 'Cannot attach DX513/DX517; 1GB stock RAM is tight for DSM 7 / Btrfs (community upgrades to 8GB).' },
+        { title: '3. 88SE9215 PCIe 2.0 x1 Uplink (500 MB/s)', text: 'With eSATA omitted, it serves internal bays only*; ample for 2 HDDs, though 2 SATA SSDs cap at 500 MB/s.' }
+      ],
+      cmpTitle: 'Sibling & Successor Comparison: DS416play vs DS916+ vs DS418play',
+      cmpHeaders: ['Attribute', 'DS416play (This · 2016-06)', 'DS916+ (Sibling · 2016-05)', 'DS418play (Successor · 2017-09)'],
+      cmpRows: [
+        ['SoC / iGPU', 'Intel N3060 · 2C/2T · HD 400', 'Intel N3710 · 4C/4T · HD 405', 'Intel J3355 · 2C/2T · HD 500'],
+        ['PCIe Lanes', '4× PCIe 2.0 (4/4 Allocated)', '4× PCIe 2.0 (4/4 Allocated)', '6× PCIe 2.0 (3/6 Allocated* · 3 Free)'],
+        ['Memory', '1× DDR3L SODIMM (1GB / 8GB comm.)', '1× DDR3L SODIMM (2G/8G · 8GB max)', '2× DDR3L SODIMM (2GB / 6GB max)'],
+        ['Bays / Exp', '4 Internal · No eSATA (Non-expandable)', '4 Internal + 5 Exp (eSATA · DX513/517)', '4 Internal · No eSATA (Non-expandable)'],
+        ['M.2 NVMe', 'None (SSD cache needs 2.5" SATA bay)', 'None (SSD cache needs 2.5" SATA bay)', 'None (SSD cache needs 2.5" SATA bay)'],
+        ['NIC / USB', '2× 1GbE · 3× USB 3.0 (1F + 2R)', '2× 1GbE · 3× USB 3.0 (1F + 2R)', '2× 1GbE · 2× USB 3.0 (1F+1R Native)'],
+        ['Positioning', 'Budget 4-bay 4K transcode & Btrfs NAS', 'Quad-core + 9-bay DX + official VMM', 'Adds dual DIMM, HD 500 & 2-ch 4K']
+      ],
+      ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Driver / IC' },
+      nodes: {
+        soc: {
+          title: 'Intel Celeron N3060 SoC (Braswell)',
+          meta: {
+            bdf: 'DSM Platform: braswell (x86_64)  |  14nm Airmont  |  2C/2T (1.60–2.48 GHz)  |  6W TDP',
+            cap: '4× External PCIe 2.0 Lanes + 2× Native SATA 6Gbps + Intel HD 400 iGPU + AES-NI',
+            sta: 'RAM: 1× DDR3L-1600 non-ECC SO-DIMM (1GB std · officially fixed · 8GB community)  |  4 / 4 PCIe Allocated',
+            detail: 'Released June 2016; Chiphell teardown confirms a removable internal SO-DIMM slot inside the snap-fit chassis (upgradeable to 8GB DDR3L-1600 without tamper seals). All 4 PCIe 2.0 lanes feed dual 1GbE, EtronTech EJ168A, and Marvell 88SE9215.'
+          }
+        },
+        dev_lan1: {
+          bdf: 'Onboard (Direct to SoC*)', title: '1GbE NIC #1 (Intel I211-AT*)',
+          lines: ['Onboard GbE LAN 1 (RJ-45)', 'Interface: PCIe 2.1 x1* (2.5GT/s)', 'LACP / Failover Support'],
+          badge: '2.5GT/s x1* (250 MB/s · Full GbE)',
+          meta: {
+            bdf: 'Onboard NIC #1 (Inferred Intel WGI211AT from 2016 braswell siblings; BDF pending lspci)',
+            cap: 'Root Port PCIe 2.0 x1* | NIC PCIe 2.1 x1* (2.5GT/s, 250 MB/s)',
+            sta: '250 MB/s effective BW (1GbE line rate 125 MB/s)',
+            driver: 'igb* (pending lspci)',
+            detail: 'Official specs confirm dual 1GbE RJ-45 ports; 2016 Braswell siblings (DS916+, DS716+II, DS216+) use Intel WGI211AT (igb), though exact NIC silicon and BDF await live lspci verification.'
+          }
+        },
+        dev_lan2: {
+          bdf: 'Onboard (Direct to SoC*)', title: '1GbE NIC #2 (Intel I211-AT*)',
+          lines: ['Onboard GbE LAN 2 (RJ-45)', 'Interface: PCIe 2.1 x1* (2.5GT/s)', 'No Internal 10GbE Slot'],
+          badge: '⚠ 2.5GT/s x1* (No 10G Slot)',
+          meta: {
+            bdf: 'Onboard NIC #2 (Inferred Intel WGI211AT from 2016 braswell siblings; BDF pending lspci)',
+            cap: 'Root Port PCIe 2.0 x1* | NIC PCIe 2.1 x1* (2.5GT/s, 250 MB/s)',
+            sta: 'Rated RAID 5: 225.68 MB/s read / 186.67 MB/s write (LACP)',
+            driver: 'igb* (pending lspci)',
+            warn: 'No internal PCIe 10GbE slot. Users adding a USB 3.0 2.5GbE adapter should prefer the front SoC USB 3.0 port for best compatibility.'
+          }
+        },
+        dev_usb_ctrl: {
+          bdf: 'Daughterboard / Teardown Verified', title: 'EtronTech EJ168A',
+          lines: ['2-Port USB 3.0 xHCI Ctrl', 'PCIe 2.0 x1 (500 MB/s)', 'Drives 2× Rear USB 3.0 Ports'],
+          badge: 'PCIe 2.0 x1 · Rear 2× USB 3.0',
+          meta: {
+            bdf: 'Onboard USB 3.0 Host Controller (Chiphell teardown: EJ168A; community USB tree: Etron xHCI)',
+            cap: 'PCIe 2.0 x1 (5GT/s, 500 MB/s) | 2× USB 3.0 (5Gbps)',
+            sta: 'Drives 2 rear USB 3.0 ports (front port runs on SoC xHCI)',
+            driver: 'etxhci_hcd / xhci_hcd',
+            warn: 'DS416play provides 3 total USB 3.0 ports (1 front + 2 rear). Community reports note some non-storage devices (such as USB 2.5GbE dongles) can fall back to USB 2.0 speeds on the Etron xHCI controller under DSM\'s legacy kernel.'
+          }
+        },
+        dev_sata: {
+          bdf: 'Onboard (Chiphell Verified)', title: 'Marvell 88SE9215',
+          lines: ['4-Port AHCI SATA III Ctrl', 'PCIe 2.0 x1 (500 MB/s)', 'Inferred 2× Bays* (No eSATA)'],
+          badge: '⚠ Cap: PCIe 2.0 x1 (500 MB/s)',
+          meta: {
+            bdf: 'Onboard SATA Controller (Chiphell teardown: Marvell 88SE9215; BDF pending lspci)',
+            cap: 'PCIe 2.0 x1 (5GT/s, 500 MB/s) | 4× SATA 6Gbps (no eSATA routed)',
+            sta: 'Inferred to drive 2 internal bays (2 ports unused; 4 bays on 88SE9215 is an alternative pending sysfs)',
+            driver: 'ahci',
+            warn: 'Upgraded from DS415play\'s SATA II 88SX7042 to SATA III 6Gbps Marvell 88SE9215. Without an eSATA port, it serves internal drive(s) only—ample for 2 HDDs, though dual SATA SSDs saturate its 500 MB/s PCIe 2.0 x1 uplink.'
+          }
+        },
+        dev_pch_sata: {
+          bdf: 'SoC On-Die Integrated', title: 'Intel Native AHCI SATA',
+          lines: ['Braswell 2-Port AHCI', 'Driver: ahci · Zero Bridge IC', 'Inferred to 2× Internal Bays*'],
+          badge: 'On-Die Direct · 600 MB/s per Bay',
+          meta: {
+            bdf: 'Intel Braswell Integrated SATA AHCI Controller (2× SATA 6Gbps)',
+            cap: 'On-Die Bus | 2× Native SATA III 6Gbps',
+            sta: 'Inferred direct to 2 internal bays (exact bay mapping & ata/host pending syno_slot_mapping & sysfs)',
+            driver: 'ahci',
+            detail: 'Intel N3060 integrates only 2 native SATA III 6Gbps ports on-die, pairing with Marvell 88SE9215 to serve the 4 internal bays (exact bay assignment across both controllers awaits live sysfs verification).'
+          }
+        },
+        dev_on_die: {
+          bdf: 'On-Die & Board Support', title: 'iGPU / Front USB / DOM',
+          lines: ['• Intel HD 400 (QSV 4K)', '• 1× Front USB 3.0 (SoC xHCI)', '• Daughterboard Boot DOM', '• Dual 92mm Fans · 90W PSU'],
+          badge: '29.01W Access / 12.5W Idle · 2×92mm',
+          meta: {
+            bdf: 'HD 400 + On-Die xHCI + Boot DOM + Dual 92mm Fans',
+            cap: 'Integrated iGPU (1-ch 4K or 3-ch 1080p) + Front USB 3.0 (5Gbps) + Boot DOM',
+            sta: 'Rated 29.01W access / 12.5W hibernation | Dual 92×92mm fans | 90W PSU',
+            driver: 'i915 / xhci_hcd / synobios',
+            detail: 'Intel HD Graphics 400 accelerates H.264/HEVC/MPEG-2/VC-1 transcoding; the single front USB 3.0 port runs on N3060\'s native xHCI; Chiphell teardown confirms the DSM boot DOM sits on the I/O daughterboard cooled by dual rear 92mm ball-bearing fans.'
+          }
+        },
+        hdd_1: {
+          bay: 'Internal Bay 1 (Inferred*)', title: 'SATA Bay 1',
+          lines: ['3.5" HDD / 2.5" SSD (Hot-Swap)', 'SATA III 6Gbps · Tool-less Tray', 'Via 88SE9215* (sysfs pending)'],
+          meta: {
+            bdf: 'Internal Bay 1 (Inferred on Marvell 88SE9215; exact ata/host pending sysfs)',
+            sta: 'SATA III 6Gbps · Shares 500 MB/s uplink with sibling bay*',
+            detail: 'Supports tool-less hot-swap trays and Btrfs/EXT4; exact bay-to-controller split between 88SE9215 and native SATA awaits live syno_slot_mapping & sysfs.'
+          }
+        },
+        hdd_2: {
+          bay: 'Internal Bay 2 (Inferred*)', title: 'SATA Bay 2',
+          lines: ['3.5" HDD / 2.5" SSD (Hot-Swap)', 'SATA III 6Gbps · Tool-less Tray', 'Via 88SE9215* (sysfs pending)'],
+          meta: {
+            bdf: 'Internal Bay 2 (Inferred on Marvell 88SE9215; exact ata/host pending sysfs)',
+            sta: 'SATA III 6Gbps · Zero eSATA expansion contention',
+            detail: 'Inferred to share Marvell 88SE9215\'s PCIe 2.0 x1 (500 MB/s) uplink with Bay 1; without an eSATA port, no external expansion unit contends for bandwidth.'
+          }
+        },
+        hdd_3: {
+          bay: 'Internal Bay 3 (Inferred*)', title: 'SATA Bay 3',
+          lines: ['3.5" HDD / 2.5" SSD (Hot-Swap)', 'SATA III 6Gbps · Tool-less Tray', 'SoC Native SATA* (sysfs pending)'],
+          meta: {
+            bdf: 'Internal Bay 3 (Inferred on Intel N3060 Native SATA; exact ata/host pending sysfs)',
+            sta: 'SATA III 6Gbps · Direct Attach, Zero Contention',
+            detail: 'Inferred wired directly to N3060\'s on-die AHCI SATA controller for unthrottled 600 MB/s per-bay bandwidth.'
+          }
+        },
+        hdd_4: {
+          bay: 'Internal Bay 4 (Inferred*)', title: 'SATA Bay 4',
+          lines: ['3.5" HDD / 2.5" SSD (Hot-Swap)', 'SATA III 6Gbps · Tool-less Tray', 'SoC Native SATA* (sysfs pending)'],
+          meta: {
+            bdf: 'Internal Bay 4 (Inferred on Intel N3060 Native SATA; exact ata/host pending sysfs)',
+            sta: 'SATA III 6Gbps · Fixed 4-Bay Ceiling (No Expansion)',
+            detail: 'Inferred wired directly to N3060\'s on-die AHCI SATA controller; without M.2 slots, SSD caching requires a 2.5" SATA bay (note: community wikis list no native SSD TRIM support under DSM 7.2.1).'
+          }
+        }
+      }
+    }
+  };
+
+  const socPins = {
+    p_lan1: { x: 152,  y: 186, color: COLORS.pcie1x1 },
+    p_lan2: { x: 396,  y: 186, color: COLORS.pcie1x1 },
+    p_usb:  { x: 649,  y: 186, color: COLORS.pcie2x1_usb },
+    p_sata: { x: 940,  y: 186, color: COLORS.pcie2x1_sata },
+    p_pch:  { x: 1259, y: 186, color: COLORS.internal },
+    p_soc:  { x: 1525, y: 186, color: COLORS.internal }
+  };
+
+  const nodes = [
+    { id: 'soc',          x: 40,   y: 74,  w: 1600, h: 112, type: 'soc' },
+    { id: 'dev_lan1',     x: 40,   y: 304, w: 224,  h: 148, type: 'chip', color: COLORS.pcie1x1,      badgeLevel: 'ok' },
+    { id: 'dev_lan2',     x: 284,  y: 304, w: 224,  h: 148, type: 'chip', color: COLORS.pcie1x1,      badgeLevel: 'warn' },
+    { id: 'dev_usb_ctrl', x: 528,  y: 304, w: 242,  h: 148, type: 'chip', color: COLORS.pcie2x1_usb,  badgeLevel: 'ok' },
+    { id: 'dev_sata',     x: 800,  y: 304, w: 280,  h: 148, type: 'chip', color: COLORS.pcie2x1_sata, badgeLevel: 'warn' },
+    { id: 'dev_pch_sata', x: 1128, y: 304, w: 262,  h: 148, type: 'chip', color: COLORS.internal,     badgeLevel: 'ok' },
+    { id: 'dev_on_die',   x: 1410, y: 304, w: 230,  h: 148, type: 'chip', color: COLORS.internal,     badgeLevel: 'ok' },
+    { id: 'hdd_1',        x: 938,  y: 552, w: 158,  h: 112, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_2',        x: 1112, y: 552, w: 158,  h: 112, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_3',        x: 1286, y: 552, w: 158,  h: 112, type: 'hdd',  color: COLORS.internal },
+    { id: 'hdd_4',        x: 1460, y: 552, w: 158,  h: 112, type: 'hdd',  color: COLORS.internal }
+  ];
+
+  const links = [
+    { id: 'l_lan1', specKey: 'l_lan1',  from: 'soc', pin: 'p_lan1', to: 'dev_lan1',     color: COLORS.pcie1x1,      width: 2.5 },
+    { id: 'l_lan2', specKey: 'l_lan2',  from: 'soc', pin: 'p_lan2', to: 'dev_lan2',     color: COLORS.pcie1x1,      width: 2.5 },
+    { id: 'l_usb',  specKey: 'l_usb',   from: 'soc', pin: 'p_usb',  to: 'dev_usb_ctrl', color: COLORS.pcie2x1_usb,  width: 3 },
+    { id: 'l_sata', specKey: 'l_sata',  from: 'soc', pin: 'p_sata', to: 'dev_sata',     color: COLORS.pcie2x1_sata, width: 3.5 },
+    { id: 'l_pch',  specKey: 'l_pch',   from: 'soc', pin: 'p_pch',  to: 'dev_pch_sata', color: COLORS.internal,     width: 4.5, dashed: true },
+    { id: 'l_soc',  specKey: 'l_soc',   from: 'soc', pin: 'p_soc',  to: 'dev_on_die',   color: COLORS.internal,     width: 4.5, dashed: true },
+    { id: 'l_hdd1', specKey: 'l_hdd_m', from: 'dev_sata',     to: 'hdd_1', color: COLORS.sata,     width: 2.5, mode: 'sata_drop', srcX: 980,  midY: 474, pillY: 512 },
+    { id: 'l_hdd2', specKey: 'l_hdd_m', from: 'dev_sata',     to: 'hdd_2', color: COLORS.sata,     width: 2.5, mode: 'sata_drop', srcX: 1050, midY: 464, pillY: 512 },
+    { id: 'l_hdd3', specKey: 'l_hdd_n', from: 'dev_pch_sata', to: 'hdd_3', color: COLORS.internal, width: 2.5, mode: 'sata_drop', srcX: 1265, midY: 486, pillY: 512 },
+    { id: 'l_hdd4', specKey: 'l_hdd_n', from: 'dev_pch_sata', to: 'hdd_4', color: COLORS.internal, width: 2.5, mode: 'sata_drop', srcX: 1340, midY: 476, pillY: 512 }
+  ];
+
+  function t() { return I18N[currentLang]; }
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  function getRelatedIds(nodeId) {
+    if (!nodeId || nodeId === 'soc') return null;
+    const set = new Set([nodeId]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (set.has(l.to) && !set.has(l.from)) { set.add(l.from); changed = true; }
+      }
+    }
+    const down = new Set([nodeId]);
+    changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (down.has(l.from) && !down.has(l.to)) { down.add(l.to); set.add(l.to); changed = true; }
+      }
+    }
+    return set;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawArrow(x, y, dir, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (dir === 'down') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y - 9); ctx.lineTo(x + 5, y - 9);
+    } else if (dir === 'right') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 9, y - 5); ctx.lineTo(x - 9, y + 5);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawGrid() {
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= LOGICAL_W; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGICAL_H); ctx.stroke();
+    }
+    for (let y = 0; y <= LOGICAL_H; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGICAL_W, y); ctx.stroke();
+    }
+  }
+
+  function drawHeader() {
+    const tr = t();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 20px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasTitle, 40, 36, 1600);
+
+    ctx.fillStyle = COLORS.textSub;
+    ctx.font = '12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasSub, 40, 56, 1600);
+  }
+
+  function drawEnclosures() {
+    const tr = t();
+    roundRect(920, 540, 720, 156, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.035)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 11.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.backplaneTitle, 938, 684, 684);
+  }
+
+  function drawSoCNode(isHover) {
+    const tr = t();
+    const s = getNode('soc');
+    roundRect(s.x, s.y, s.w, s.h, 14);
+    ctx.fillStyle = COLORS.socBg;
+    ctx.fill();
+    ctx.lineWidth = isHover ? 2.2 : 1.7;
+    ctx.strokeStyle = isHover ? COLORS.nodeHover : 'rgba(59, 130, 246, 0.65)';
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+    roundRect(s.x + 1, s.y + 1, s.w - 2, 30, 12);
+    ctx.fill();
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socBanner, s.x + 16, s.y + 21, s.w - 32);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.5px ui-monospace, Menlo, "PingFang SC", sans-serif';
+    ctx.fillText(tr.socSummary, s.x + 16, s.y + 52, s.w - 32);
+
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(1106, s.y + 66);
+    ctx.lineTo(1106, s.y + s.h - 4);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#60a5fa';
+    ctx.font = '600 10.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socExtLabel, s.x + 16, s.y + 74, 1060);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText(tr.socIntLabel, 1122, s.y + 74, 502);
+
+    ctx.textAlign = 'center';
+    for (const key in socPins) {
+      const p = socPins[key];
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 10.5px ui-monospace, Menlo, "PingFang SC", sans-serif';
+      ctx.fillText(tr.pins[key], p.x, p.y - 10, 180);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0b111e';
+      ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawSpeedPill(cx, cy, bw, spec, color, compact = false, customW = null) {
+    const w = customW || (compact ? 96 : 140);
+    const h = compact ? 28 : 34;
+    roundRect(cx - w / 2, cy - h / 2, w, h, 5);
+    ctx.fillStyle = '#0d1526';
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = compact ? '700 10px ui-monospace, Menlo, sans-serif' : '700 11px ui-monospace, Menlo, sans-serif';
+    ctx.fillText(bw, cx, cy - 1.5, w - 8);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = compact ? '9.5px "Segoe UI", "PingFang SC", sans-serif' : '10px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(spec, cx, cy + 10.5, w - 8);
+    ctx.textAlign = 'left';
+  }
+
+  function drawLinks(activeSet) {
+    const specs = t().linkSpecs;
+    for (const l of links) {
+      const sp = specs[l.specKey];
+      const isActive = !activeSet || (activeSet.has(l.from) && activeSet.has(l.to));
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.16;
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = (isActive && activeSet) ? l.width + 1.2 : l.width;
+      if (l.dashed) ctx.setLineDash([6, 4]);
+
+      const dst = getNode(l.to);
+
+      if (l.pin) {
+        const p = socPins[l.pin];
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + 4);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill((p.x + x2) / 2, (p.y + y2) / 2, sp.bw, sp.spec, l.color);
+      } else if (l.mode === 'sata_drop') {
+        const src = getNode(l.from);
+        const x1 = l.srcX;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        if (Math.abs(x1 - x2) > 1) {
+          ctx.lineTo(x1, l.midY); ctx.lineTo(x2, l.midY);
+        }
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, 102);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawNodes(activeSet) {
+    const trNodes = t().nodes;
+    drawSoCNode(hoveredNode && hoveredNode.id === 'soc');
+
+    for (const n of nodes) {
+      if (n.type === 'soc') continue;
+      const nt = trNodes[n.id];
+      const isHover = hoveredNode && hoveredNode.id === n.id;
+      const isActive = !activeSet || activeSet.has(n.id);
+      const innerMaxW = n.w - 20;
+
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.25;
+
+      roundRect(n.x, n.y, n.w, n.h, 8);
+      ctx.fillStyle = n.type === 'hdd' ? '#111b2e' : COLORS.nodeBg;
+      ctx.fill();
+
+      ctx.lineWidth = isHover ? 2.2 : 1.3;
+      ctx.strokeStyle = isHover ? COLORS.nodeHover : (n.color || COLORS.nodeBorder);
+      ctx.stroke();
+
+      ctx.fillStyle = n.color;
+      roundRect(n.x + 1, n.y + 1, n.w - 2, 4, 2);
+      ctx.fill();
+
+      if (n.type === 'chip') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 10.5px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bdf, n.x + 10, n.y + 20, innerMaxW);
+
+        ctx.fillStyle = COLORS.textMain;
+        ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 39, innerMaxW);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '10.8px "Segoe UI", "PingFang SC", sans-serif';
+        const lineGap = nt.lines.length >= 4 ? 15.2 : 16;
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 10, n.y + 57 + idx * lineGap, innerMaxW);
+        });
+
+        if (nt.badge) {
+          const by = n.y + n.h - 25;
+          roundRect(n.x + 8, by, n.w - 16, 19, 4);
+          if (n.badgeLevel === 'crit') {
+            ctx.fillStyle = COLORS.critBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.critText;
+          } else if (n.badgeLevel === 'warn') {
+            ctx.fillStyle = COLORS.warnBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.warnText;
+          } else {
+            ctx.fillStyle = COLORS.okBg;
+            ctx.fill();
+            ctx.fillStyle = COLORS.okText;
+          }
+          ctx.font = '700 10px "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillText(nt.badge, n.x + 13, by + 13, n.w - 26);
+        }
+      } else if (n.type === 'hdd') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 10px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.bay, n.x + 10, n.y + 21, innerMaxW);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 13.5px "Segoe UI", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 41, innerMaxW);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10.5px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 10, n.y + 60 + idx * 16, innerMaxW);
+        });
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawInfoPanels() {
+    const tr = t();
+
+    // Panel 1: Provenance & Architecture Highlights (Left Middle)
+    roundRect(40, 540, 856, 156, 10);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel1Title, 56, 566, 824);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.2px "Segoe UI", "PingFang SC", sans-serif';
+    tr.panel1Lines.forEach((txt, i) => {
+      ctx.fillText(txt, 56, 594 + i * 24, 824);
+    });
+
+    // Panel 2: Link Legend & Key Bottlenecks (Bottom Left)
+    roundRect(40, 720, 560, 272, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel2Title, 56, 746, 528);
+
+    const legendMeta = [
+      { color: COLORS.pcie1x1,      x: 56,  y: 774, maxW: 215 },
+      { color: COLORS.pcie2x1_usb,  x: 316, y: 774, maxW: 235 },
+      { color: COLORS.pcie2x1_sata, x: 56,  y: 798, maxW: 215 },
+      { color: COLORS.sata,         x: 316, y: 798, maxW: 235 },
+      { color: COLORS.internal,     x: 56,  y: 822, maxW: 260, dashed: true }
+    ];
+
+    ctx.font = '600 11px "Segoe UI", "PingFang SC", sans-serif';
+    legendMeta.forEach((it, idx) => {
+      ctx.save();
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = 3.2;
+      if (it.dashed) ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(it.x, it.y - 4);
+      ctx.lineTo(it.x + 24, it.y - 4);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(tr.legend[idx], it.x + 32, it.y, it.maxW);
+    });
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(56, 838);
+    ctx.lineTo(584, 838);
+    ctx.stroke();
+
+    const noteColors = [COLORS.critText, COLORS.warnText, COLORS.warnText];
+    let ny = 860;
+    tr.notes.forEach((nt, idx) => {
+      ctx.fillStyle = noteColors[idx];
+      ctx.font = '700 11.2px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.title, 56, ny, 528);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10.8px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.text, 56, ny + 17, 528);
+      ny += 45;
+    });
+
+    // Panel 3: Comparison Table — DS416play vs DS916+ vs DS418play (Bottom Right)
+    const tx = 624;
+    const ty = 720;
+    const tw = 1016;
+    const th = 272;
+
+    roundRect(tx, ty, tw, th, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.cmpTitle, tx + 16, ty + 26, tw - 32);
+
+    const colX = [tx + 16, tx + 132, tx + 428, tx + 724];
+    const colW = [108, 286, 286, 276];
+    const headerY = ty + 40;
+    const rowH = 29;
+
+    roundRect(tx + 12, headerY, tw - 24, 24, 5);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.10)';
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.055)';
+    ctx.fillRect(colX[1] - 6, headerY, colW[1] + 10, 24 + tr.cmpRows.length * rowH);
+
+    ctx.font = '700 11px "Segoe UI", "PingFang SC", sans-serif';
+    tr.cmpHeaders.forEach((h, ci) => {
+      ctx.fillStyle = ci === 1 ? '#38bdf8' : '#cbd5e1';
+      ctx.fillText(h, colX[ci], headerY + 16, colW[ci]);
+    });
+
+    tr.cmpRows.forEach((row, ri) => {
+      const ry = headerY + 24 + ri * rowH;
+      if (ri % 2 === 1) {
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.035)';
+        ctx.fillRect(tx + 12, ry, tw - 24, rowH);
+      }
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.10)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(tx + 12, ry);
+      ctx.lineTo(tx + tw - 12, ry);
+      ctx.stroke();
+
+      row.forEach((cell, ci) => {
+        if (ci === 0) {
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '700 10.8px "Segoe UI", "PingFang SC", sans-serif';
+        } else if (ci === 1) {
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = '600 10.8px "Segoe UI", "PingFang SC", sans-serif';
+        } else {
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '10.8px "Segoe UI", "PingFang SC", sans-serif';
+        }
+        ctx.fillText(cell, colX[ci], ry + 19, colW[ci]);
+      });
+    });
+  }
+
+  const SOURCE_INFO = {
+    zh: {
+      badge: '拆解推算',
+      title: '数据来源：拆解推算',
+      desc: '依据群晖官方文档、Intel ARK 处理器规格、Chiphell 拆解评测与社区资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      refHeading: '参考资料（官方置顶，点击在新窗口打开）'
+    },
+    en: {
+      badge: 'Teardown + Spec',
+      title: 'Data Source: Teardown + Spec (Inferred)',
+      desc: 'Compiled from official Synology docs, Intel ARK processor specs, Chiphell teardown review, and community hardware docs (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      refHeading: 'References (Official first, opens in new tab)'
+    },
+    refs: [
+      {
+        zh: '官方文档 — Synology DS416play 下载中心、规格书与安装指南',
+        en: 'Official Docs — Synology DS416play Support, Datasheet & HIG',
+        url: 'https://www.synology.com/en-global/support/download/DS416play#docs'
+      },
+      {
+        zh: '官方 KB — 群晖 NAS 处理器型号与平台架构',
+        en: 'Official KB — Synology NAS CPU & Platform Architecture',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        zh: '官方 ARK — Intel Celeron N3060 处理器规格（2× SATA / 4× PCIe 2.0）',
+        en: 'Official ARK — Intel Celeron N3060 Specs (2× SATA / 4× PCIe 2.0)',
+        url: 'https://www.intel.com/content/www/us/en/products/sku/91832/intel-celeron-processor-n3060-2m-cache-up-to-2-48-ghz.html'
+      },
+      {
+        zh: '第三方拆解评测 — Chiphell DS416play 评测（88SE9215 / EJ168A / 内存槽）',
+        en: '3rd-Party Teardown — Chiphell DS416play Review (88SE9215 / EJ168A / SO-DIMM)',
+        url: 'https://www.chiphell.com/article-16395-3.html'
+      },
+      {
+        zh: '社区实机讨论 (Reddit) — DS416play Etron xHCI 与 Intel xHCI USB 拓扑',
+        en: 'Community Report (Reddit) — DS416play Etron xHCI & Intel xHCI USB Tree',
+        url: 'https://www.reddit.com/r/synology/comments/162st50/ds416play_usb_ports_running_at_usb20_speeds/'
+      },
+      {
+        zh: '社区 Wiki (007revad) — 群晖机型 CPU 与平台对照表',
+        en: 'Community Wiki (007revad) — Synology CPU & Platform Information',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/CPU-information.md'
+      },
+      {
+        zh: '社区 Wiki (WikiDevi) — Synology DiskStation 硬件汇总',
+        en: 'Community Wiki (WikiDevi) — Synology DiskStation Hardware List',
+        url: 'https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices'
+      }
+    ]
+  };
+
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
+  function syncToolbarUI() {
+    renderSourceBadge();
+    const tr = t();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = tr.pageTitle;
+    navHome.textContent = tr.navHome;
+    uiTitle.textContent = tr.toolbarTitle;
+    uiSubtitle.textContent = tr.toolbarSub;
+    btnExport.textContent = tr.exportBtn;
+    uiFooter.innerHTML = '<a href="https://github.com/Einsfier/synology-hardware-topology" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Einsfier/synology-hardware-topology</a>';
+    footerHome.textContent = tr.footerHome;
+    btnZh.classList.toggle('active', currentLang === 'zh');
+    btnEn.classList.toggle('active', currentLang === 'en');
+  }
+
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    drawGrid();
+    drawHeader();
+    drawEnclosures();
+    drawInfoPanels();
+
+    const activeNode = pinnedNode || hoveredNode;
+    const activeSet = activeNode ? getRelatedIds(activeNode.id) : null;
+    drawLinks(activeSet);
+    drawNodes(activeSet);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('github.com/Einsfier/synology-hardware-topology', LOGICAL_W - 40, LOGICAL_H - 13);
+    ctx.textAlign = 'left';
+  }
+
+  function setLang(lang) {
+    if (lang !== 'zh' && lang !== 'en') return;
+    currentLang = lang;
+    try { localStorage.setItem('syno_topo_lang', lang); } catch (_) {}
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    syncToolbarUI();
+    render();
+  }
+
+  function hitTest(mx, my) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h) return n;
+    }
+    return null;
+  }
+
+  function updateTooltip(node, clientX, clientY) {
+    if (!node) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const tr = t();
+    const nt = tr.nodes[node.id];
+    if (!nt || !nt.meta) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const m = nt.meta;
+    const k = tr.ttKeys;
+    let html = `<div class="tt-title">${nt.title}</div>`;
+    if (m.bdf) html += `<div class="tt-bdf">${m.bdf}</div>`;
+    if (m.cap) html += `<div class="tt-row"><span class="tt-key">${k.cap}</span><span class="tt-val">${m.cap}</span></div>`;
+    if (m.sta) html += `<div class="tt-row"><span class="tt-key">${k.sta}</span><span class="tt-val">${m.sta}</span></div>`;
+    if (m.driver) html += `<div class="tt-row"><span class="tt-key">${k.driver}</span><span class="tt-val">${m.driver}</span></div>`;
+    if (m.detail) html += `<div style="margin-top:6px;color:#cbd5e1;font-size:11.5px;">${m.detail}</div>`;
+    if (m.warn) html += `<div class="tt-warn">⚠ ${m.warn}</div>`;
+    if (m.crit) html += `<div class="tt-crit">⛔ ${m.crit}</div>`;
+
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+
+    const rect = wrap.getBoundingClientRect();
+    const ttW = tooltip.offsetWidth || 340;
+    const ttH = tooltip.offsetHeight || 180;
+    let left = clientX - rect.left + 16;
+    let top = clientY - rect.top + 16;
+    if (left + ttW + 10 > rect.width) left = clientX - rect.left - ttW - 16;
+    if (top + ttH + 10 > rect.height) top = clientY - rect.top - ttH - 16;
+    left = Math.max(8, Math.min(left, Math.max(8, rect.width - ttW - 8)));
+    top = Math.max(8, Math.min(top, Math.max(8, rect.height - ttH - 8)));
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function getLogicalCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      mx: (e.clientX - rect.left) * (LOGICAL_W / rect.width),
+      my: (e.clientY - rect.top) * (LOGICAL_H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    canvas.style.cursor = hit ? 'pointer' : 'default';
+    if (hit !== hoveredNode) {
+      hoveredNode = hit;
+      render();
+    }
+    updateTooltip(hit, e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    if (!hit) {
+      if (pinnedNode || hoveredNode) {
+        pinnedNode = null;
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+        render();
+      }
+      return;
+    }
+    if (pinnedNode && pinnedNode.id === hit.id) {
+      pinnedNode = null;
+      if (e.pointerType !== 'mouse') {
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+      }
+    } else {
+      pinnedNode = hit;
+      hoveredNode = hit;
+      updateTooltip(hit, e.clientX, e.clientY);
+    }
+    render();
+  });
+
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (pinnedNode && !wrap.contains(e.target)) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+      render();
+    }
+  });
+
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  btnExport.addEventListener('click', () => {
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+    const link = document.createElement('a');
+    link.download = t().exportName;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+
+  window.addEventListener('resize', render);
+  syncToolbarUI();
+  render();
+})();
+</script>
+</body>
+</html>
