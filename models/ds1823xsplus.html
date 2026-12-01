@@ -422,14 +422,14 @@
       footerHome: '返回 Synology Hardware Topology 首页',
       pageTitle: 'Synology DS1823xs+ (AMD V1780B) 硬件架构与 18 盘位 PCIe/SATA 拓扑图',
       toolbarTitle: 'Synology DS1823xs+ 硬件互联与 18 盘位拓扑图（8× 内置 SATA + 2× DX517 扩展 = 18 盘位）',
-      toolbarSub: '数据来源：拆解推算（官方规格确认 V1780B / 板载 10GbE / OOB / PCIe x8(x4) 槽；控制器型号与通道分配待实机 lspci / syno_slot_mapping / sysfs 核验）｜ 悬停或点击节点查看详情',
+      toolbarSub: '数据来源：拆解推算（官方规格确认 V1780B / 板载 10GbE / OOB / PCIe x8(x4) 槽；社区实测与反馈确认双 M.2 为 Gen3 x1；控制器型号与盘位待实机 lspci / syno_slot_mapping / sysfs 核验）｜ 悬停或点击节点查看详情',
       exportBtn: '导出高清 PNG',
       exportName: 'synology-ds1823xsplus-18bay-topology-zh.png',
       canvasTitle: 'SYNOLOGY DS1823xs+ 硬件架构与 18 盘位扩展拓扑图',
-      canvasSub: 'AMD Ryzen Embedded V1780B (4C/8T · 3.35–3.6GHz · 45W TDP · 16× PCIe 3.0) ｜ PCIe 3.0 x8 (x4 电气) 通用槽 + 板载 10GbE + 2× 1GbE + 独立 OOB + 双 M.2 + 双 DX517',
+      canvasSub: 'AMD Ryzen Embedded V1780B (4C/8T · 3.35–3.6GHz · 45W TDP · 16× PCIe 3.0) ｜ PCIe 3.0 x8 (x4 电气) 通用槽 + 板载 10GbE + 2× 1GbE + 独立 OOB + 双 M.2 (3.0 x1) + 双 DX517',
       socBanner: 'AMD Ryzen Embedded V1780B SoC — v1000 平台（16× 外置 PCIe 3.0 通道 + 2× 片内虚拟总线）',
-      socSummary: '内存：2× DDR4 ECC SODIMM (标配8GB/最高32GB) ｜ 无核显 ｜ PCIe 预算：x4(通用槽) + x2×2*(M.2) + x2*(10GbE) + x2*(双千兆) + x2×2*(双SATA) = 16 / 16 Lanes*',
-      socExtLabel: '外置 PCIe 3.0 直出通道（16 通道满配：标准 PCIe 3.0 x8/x4 槽 + 双 M.2 + 板载 10GbE + 双 1GbE + 双独立 SATA）',
+      socSummary: '内存：2× DDR4 ECC SODIMM (标配8GB/最高32GB) ｜ 无核显 ｜ PCIe 预算：x4(通用槽) + x1×2(M.2) + x2*(10GbE) + x2*(双千兆) + x2×2*(双SATA) = 14 / 16 Lanes*',
+      socExtLabel: '外置 PCIe 3.0 直出通道（推算已用 14/16：标准 PCIe 3.0 x8/x4 槽 + 双 M.2 x1 + 板载 10GbE + 双 1GbE + 双独立 SATA）',
       socIntLabel: '片内 Infinity Fabric 虚拟总线',
       backplaneTitle: '内置 8 盘位硬盘背板（8× 3.5"/2.5" SATA III · 热插拔 · 推算盘位 1–4 走 SATA 控制器 #1，5–6 走控制器 #2，7–8 走 FCH 直连）',
       dx1Title: '扩展柜 #1：Synology DX517（eSATA 6Gbps · 5 盘位）',
@@ -438,8 +438,8 @@
       expPort2: 'eSATA #2',
       pins: {
         p_pcie:  'PCIe 3.0 x4 (通用槽)',
-        p_nvme1: 'PCIe 3.0 x2* (M.2 #1)',
-        p_nvme2: 'PCIe 3.0 x2* (M.2 #2)',
+        p_nvme1: 'PCIe 3.0 x1 (M.2 #1)',
+        p_nvme2: 'PCIe 3.0 x1 (M.2 #2)',
         p_gbe:   'PCIe x2* (双千兆)',
         p_10g:   'PCIe 3.0 x2* (10GbE)',
         p_sata1: 'PCIe 3.0 x2* (SATA#1)',
@@ -449,8 +449,8 @@
       },
       linkSpecs: {
         l_pcie:  { bw: '3.94 GB/s',  spec: 'PCIe 3.0 x4 · 8GT/s' },
-        l_nvme1: { bw: '1.97 GB/s*', spec: 'PCIe 3.0 x2 · 8GT/s' },
-        l_nvme2: { bw: '1.97 GB/s*', spec: 'PCIe 3.0 x2 · 8GT/s' },
+        l_nvme1: { bw: '985 MB/s',   spec: 'PCIe 3.0 x1 · 8GT/s' },
+        l_nvme2: { bw: '985 MB/s',   spec: 'PCIe 3.0 x1 · 8GT/s' },
         l_gbe:   { bw: '1.00 GB/s*', spec: 'PCIe 2.0 x2 / 2×x1*' },
         l_10g:   { bw: '1.97 GB/s*', spec: 'PCIe 3.0 x2 · 8GT/s' },
         l_sata1: { bw: '1.97 GB/s*', spec: 'PCIe 3.0 x2 · 8GT/s' },
@@ -466,13 +466,13 @@
       panel1Title: 'DS1823xs+ 架构核实与推算边界（数据来源：拆解推算）',
       panel1Lines: [
         '• 官方确认：V1780B (4C/8T 3.35–3.6GHz 45W)、8GB ECC (最高32GB)、PCIe 3.0 x8 (x4 电气) 槽、双 M.2、板载 10GbE + 2× 1GbE + OOB、3× USB 3.2、双 eSATA',
-        '• 拆解推算：双 M.2 为 3.0 x2*；板载 10GbE 走 3.0 x2*；双千兆走 PCIe x2*；8 内置 + 2 eSATA 推算由双 5 口 SATA 控制器 (x2×2*) + 片内 FCH (2 口) 承载',
+        '• 社区核实与推算：双 M.2 实测为 3.0 x1（~715–900 MB/s）；板载 10GbE 推算 3.0 x2*；双千兆 x2*；8 内置 + 2 eSATA 推算由双 5 口 SATA (x2×2*) + FCH (2 口) 承载',
         '• 待核验项：网卡/SATA 控制器精确芯片型号、PCIe 实际协商速率与盘位归属待实机执行 lspci、syno_slot_mapping 与 sysfs 校准'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
       legend: [
         'PCIe 3.0 x4 · 通用扩展槽 (~3.94 GB/s)',
-        'PCIe 3.0 x2* · M.2 / SATA (~1.97 GB/s)',
+        'PCIe 3.0 x1 · 双 M.2 NVMe (~985 MB/s)',
         'PCIe 3.0 x2* · 板载 10GbE (~1.97 GB/s)',
         'PCIe x2* / OOB · 双千兆与独立带外管理',
         'SATA III / eSATA 6Gbps (600 MB/s)',
@@ -481,7 +481,7 @@
       notes: [
         { title: '1. 强瓶颈 · 单台 DX517 5 盘共享单路 eSATA 6Gbps', text: '内置 Marvell 88SM9705 1转5 端口倍增器，5 盘并发上限 ~600 MB/s (~120 MB/s/盘)。' },
         { title: '2. 企业定位 · 板载 10GbE + 独立 OOB + PCIe x8 (x4 电气) 槽', text: '开箱即享万兆与硬件级带外管理；PCIe 通用槽仍可再扩展双口 10G/25G 或光纤通道卡。' },
-        { title: '3. 性能提示 · V1780B (45W) 高频 + 双 M.2 推算 3.0 x2*', text: '相比 V1500B 单核频率大幅提升；板载 M.2 推算 ~1.97 GB/s，如需满速 x4 可走 PCIe 槽。' }
+        { title: '3. 带宽限制 · 双板载 M.2 仅 PCIe 3.0 x1（单盘 ~715–900 MB/s）', text: '单盘无法跑满 10GbE 顺序吞吐；如需高速全闪存，建议使用 PCIe 3.0 x4 槽搭配 M2D20/E10M20-T1。' }
       ],
       ttKeys: { cap: '硬件规格', sta: '链路状态', driver: '驱动 / 芯片' },
       nodes: {
@@ -490,7 +490,7 @@
           meta: {
             bdf: 'DSM Platform: v1000 ｜ 官方规格确认',
             cap: '4C/8T @ 3.35–3.6GHz · 45W TDP · 16× PCIe 3.0 Lanes · 无核显',
-            sta: '内存 2× DDR4 ECC SODIMM (标配 8GB / 最高 32GB) ｜ 推算 16 / 16 通道满配',
+            sta: '内存 2× DDR4 ECC SODIMM (标配 8GB / 最高 32GB) ｜ 推算 14 / 16 通道已分配',
             detail: '相比 Plus 系列常见的 V1500B (2.2GHz 16W)，V1780B 主频跃升至 3.35–3.6GHz (45W TDP)，面向高并发 SMB/虚拟化/数据库负载；提供 16 条外置 PCIe 3.0 通道与片内 2 路原生 FCH SATA。'
           }
         },
@@ -508,26 +508,26 @@
         },
         dev_nvme1: {
           bdf: '内置主板仓 · M.2 槽位 1', title: 'M.2 2280 NVMe #1',
-          lines: ['缓存 / NVMe 存储池', '社区推算: 3.0 x2*', '非热插拔 (机身内侧)'],
-          badge: '~1.97 GB/s* (待 lspci)',
+          lines: ['缓存 / NVMe 存储池', '社区核实: PCIe 3.0 x1', '非热插拔 (机身内侧)'],
+          badge: '985 MB/s · Gen3 x1 限宽',
           meta: {
-            bdf: 'Internal M.2 2280 NVMe Slot #1 (官方确认槽位；x2 宽度为拆解推算)',
-            cap: 'PCIe 3.0 x2* (~1.97 GB/s)',
-            sta: 'CPU 直出 PCIe 3.0 通道（精确宽度与 BDF 待实机 lspci 与 sysfs 确认）',
+            bdf: 'Internal M.2 2280 NVMe Slot #1 (官方确认槽位；社区实测与反馈确认 Gen3 x1)',
+            cap: 'PCIe 3.0 x1 (~985 MB/s 理论上限；实测单盘 ~715–900 MB/s)',
+            sta: 'CPU 直出单通道 PCIe 3.0 x1（精确 BDF 待实机 lspci 与 sysfs 确认）',
             driver: 'nvme',
-            detail: '支持 M.2 2280 NVMe SSD 读写缓存与原生存储池；因 V1780B 16 条外置通道需同时兼顾 x4 扩展槽、板载 10GbE、双千兆与双 SATA 控制器，板载 M.2 推算为 Gen3 x2。'
+            warn: '受限于 PCIe 3.0 x1 单通道宽度，单块 NVMe 顺序读写上限约 715–900 MB/s（低于 10GbE 线速）；适合随机 IOPS 缓存或 RAID 0/1 池，如需更高带宽建议走 PCIe x4 槽扩展 M2D20/E10M20-T1。'
           }
         },
         dev_nvme2: {
           bdf: '内置主板仓 · M.2 槽位 2', title: 'M.2 2280 NVMe #2',
-          lines: ['缓存 / NVMe 存储池', '社区推算: 3.0 x2*', '非热插拔 (机身内侧)'],
-          badge: '~1.97 GB/s* (待 lspci)',
+          lines: ['缓存 / NVMe 存储池', '社区核实: PCIe 3.0 x1', '非热插拔 (机身内侧)'],
+          badge: '985 MB/s · Gen3 x1 限宽',
           meta: {
-            bdf: 'Internal M.2 2280 NVMe Slot #2 (官方确认槽位；x2 宽度为拆解推算)',
-            cap: 'PCIe 3.0 x2* (~1.97 GB/s)',
-            sta: 'CPU 直出 PCIe 3.0 通道（精确宽度与 BDF 待实机 lspci 与 sysfs 确认）',
+            bdf: 'Internal M.2 2280 NVMe Slot #2 (官方确认槽位；社区实测与反馈确认 Gen3 x1)',
+            cap: 'PCIe 3.0 x1 (~985 MB/s 理论上限；实测单盘 ~715–900 MB/s)',
+            sta: 'CPU 直出单通道 PCIe 3.0 x1（精确 BDF 待实机 lspci 与 sysfs 确认）',
             driver: 'nvme',
-            detail: '可与 M.2 #1 组建 RAID 1 读写缓存或全闪存高速存储池，适合虚拟机、Docker 与热数据访问。'
+            warn: '与 M.2 #1 均为 PCIe 3.0 x1 链路；可组建 RAID 1 读写缓存或独立全闪存存储池，满足虚拟化、Docker 与高频随机读写。'
           }
         },
         dev_gbe: {
@@ -674,14 +674,14 @@
       footerHome: 'Back to Synology Hardware Topology',
       pageTitle: 'Synology DS1823xs+ (AMD V1780B) Hardware & 18-Bay PCIe/SATA Topology',
       toolbarTitle: 'Synology DS1823xs+ Hardware Topology (8× Internal SATA + 2× DX517 = 18 Bays)',
-      toolbarSub: 'Source: Teardown + Spec (Official V1780B / Onboard 10GbE / OOB / PCIe x8(x4) Slot; exact ICs & lane/bay split pending live lspci / syno_slot_mapping / sysfs)  |  Hover or tap to inspect',
+      toolbarSub: 'Source: Teardown + Spec (Official V1780B / Onboard 10GbE / OOB / PCIe x8(x4) Slot; Community-verified M.2 Gen3 x1; exact ICs & bay split pending live lspci / syno_slot_mapping / sysfs)  |  Hover or tap to inspect',
       exportBtn: 'Export PNG',
       exportName: 'synology-ds1823xsplus-18bay-topology-en.png',
       canvasTitle: 'SYNOLOGY DS1823xs+ HARDWARE & 18-BAY EXPANSION TOPOLOGY',
-      canvasSub: 'AMD Ryzen Embedded V1780B (4C/8T · 3.35–3.6GHz · 45W TDP · 16× PCIe 3.0)  |  PCIe 3.0 x8 (x4 Link) Slot + Onboard 10GbE + 2× 1GbE + Dedicated OOB + Dual M.2 + Dual DX517',
+      canvasSub: 'AMD Ryzen Embedded V1780B (4C/8T · 3.35–3.6GHz · 45W TDP · 16× PCIe 3.0)  |  PCIe 3.0 x8 (x4 Link) Slot + Onboard 10GbE + 2× 1GbE + Dedicated OOB + Dual M.2 (3.0 x1) + Dual DX517',
       socBanner: 'AMD Ryzen Embedded V1780B SoC — v1000 Platform (16× External PCIe 3.0 Lanes + 2× On-Die Virtual x16 Links)',
-      socSummary: 'RAM: 2× DDR4 ECC SODIMM (8GB std / 32GB max) | Headless | PCIe Budget: x4(Open Slot) + x2×2*(M.2) + x2*(10GbE) + x2*(Dual GbE) + x2×2*(Dual SATA) = 16 / 16 Lanes*',
-      socExtLabel: 'External PCIe 3.0 Direct Lanes (16/16 Fully Allocated: PCIe 3.0 x8/x4 Open Slot + Dual M.2 + 10GbE + Dual 1GbE + Dual SATA)',
+      socSummary: 'RAM: 2× DDR4 ECC SODIMM (8GB std / 32GB max) | Headless | PCIe Budget: x4(Open Slot) + x1×2(M.2) + x2*(10GbE) + x2*(Dual GbE) + x2×2*(Dual SATA) = 14 / 16 Lanes*',
+      socExtLabel: 'External PCIe 3.0 Direct Lanes (14/16 Inferred: PCIe 3.0 x8/x4 Open Slot + Dual M.2 x1 + 10GbE + Dual 1GbE + Dual SATA)',
       socIntLabel: 'On-Die Infinity Fabric Virtual Bus',
       backplaneTitle: 'Internal 8-Bay Backplane (8× 3.5"/2.5" SATA III · Hot-Swap · Inferred: Bays 1–4 via SATA Ctrl #1, 5–6 via Ctrl #2, 7–8 via FCH)',
       dx1Title: 'Expansion #1: Synology DX517 (eSATA 6Gbps · 5 Bays)',
@@ -690,8 +690,8 @@
       expPort2: 'eSATA #2',
       pins: {
         p_pcie:  'PCIe 3.0 x4 (Open)',
-        p_nvme1: 'PCIe 3.0 x2* (M.2 #1)',
-        p_nvme2: 'PCIe 3.0 x2* (M.2 #2)',
+        p_nvme1: 'PCIe 3.0 x1 (M.2 #1)',
+        p_nvme2: 'PCIe 3.0 x1 (M.2 #2)',
         p_gbe:   'PCIe x2* (2× GbE)',
         p_10g:   'PCIe 3.0 x2* (10GbE)',
         p_sata1: 'PCIe 3.0 x2* (SATA#1)',
@@ -701,8 +701,8 @@
       },
       linkSpecs: {
         l_pcie:  { bw: '3.94 GB/s',  spec: 'PCIe 3.0 x4 · 8GT/s' },
-        l_nvme1: { bw: '1.97 GB/s*', spec: 'PCIe 3.0 x2 · 8GT/s' },
-        l_nvme2: { bw: '1.97 GB/s*', spec: 'PCIe 3.0 x2 · 8GT/s' },
+        l_nvme1: { bw: '985 MB/s',   spec: 'PCIe 3.0 x1 · 8GT/s' },
+        l_nvme2: { bw: '985 MB/s',   spec: 'PCIe 3.0 x1 · 8GT/s' },
         l_gbe:   { bw: '1.00 GB/s*', spec: 'PCIe 2.0 x2 / 2×x1*' },
         l_10g:   { bw: '1.97 GB/s*', spec: 'PCIe 3.0 x2 · 8GT/s' },
         l_sata1: { bw: '1.97 GB/s*', spec: 'PCIe 3.0 x2 · 8GT/s' },
@@ -718,13 +718,13 @@
       panel1Title: 'DS1823xs+ Architecture & Provenance (Source: Teardown + Spec)',
       panel1Lines: [
         '• Official Specs: V1780B (4C/8T 3.35–3.6GHz 45W), 8GB ECC (32GB max), PCIe 3.0 x8 (x4 link) slot, dual M.2, 10GbE + 2× 1GbE + OOB, 3× USB 3.2, dual eSATA',
-        '• Teardown + Spec Inferred: Dual M.2 at 3.0 x2*; onboard 10GbE at 3.0 x2*; dual 1GbE at x2*; 10 SATA ports via dual 5-port SATA controllers (x2×2*) + FCH (2 ports)',
+        '• Community & Inferred: Dual M.2 verified at 3.0 x1 (~715–900 MB/s); onboard 10GbE at 3.0 x2*; dual 1GbE at x2*; 10 SATA via dual 5-port SATA (x2×2*) + FCH (2 ports)',
         '• Pending Verification: Exact NIC/SATA controller ICs, negotiated PCIe widths, and bay-to-port map pending live lspci, syno_slot_mapping, and sysfs'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
       legend: [
         'PCIe 3.0 x4 · Open Slot (~3.94 GB/s)',
-        'PCIe 3.0 x2* · M.2 / SATA (~1.97 GB/s)',
+        'PCIe 3.0 x1 · Dual M.2 NVMe (~985 MB/s)',
         'PCIe 3.0 x2* · Onboard 10GbE (~1.97 GB/s)',
         'PCIe x2* / OOB · Dual 1GbE & Out-of-Band',
         'SATA III / eSATA 6Gbps (600 MB/s)',
@@ -733,7 +733,7 @@
       notes: [
         { title: '1. Severe · Each DX517 Shares One eSATA 6Gbps Link', text: 'Built-in Marvell 88SM9705 1-to-5 PM caps 5 drives at ~600 MB/s (~120 MB/s/drive).' },
         { title: '2. Enterprise · Onboard 10GbE + OOB + PCIe x8 (x4 Link)', text: 'Built-in 10GbE & hardware OOB out of the box; open PCIe slot remains free for 25GbE/FC.' },
-        { title: '3. Performance · 45W V1780B + Dual M.2 Inferred 3.0 x2*', text: 'High clock boost over V1500B; onboard M.2 inferred ~1.97 GB/s (use PCIe slot for full x4).' }
+        { title: '3. Width Cap · Dual Onboard M.2 Wired at PCIe 3.0 x1 (~715–900 MB/s)', text: 'Single NVMe caps below 10GbE line rate; use PCIe 3.0 x4 slot (M2D20/E10M20-T1) for full speed.' }
       ],
       ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Driver / IC' },
       nodes: {
@@ -742,7 +742,7 @@
           meta: {
             bdf: 'DSM Platform: v1000  |  Official Spec Verified',
             cap: '4C/8T @ 3.35–3.6GHz · 45W TDP · 16× PCIe 3.0 Lanes · Headless',
-            sta: 'RAM: 2× DDR4 ECC SODIMM (8GB std / 32GB max) | 16 / 16 Lanes Inferred Allocated',
+            sta: 'RAM: 2× DDR4 ECC SODIMM (8GB std / 32GB max) | 14 / 16 Lanes Inferred Allocated',
             detail: 'Steps up significantly in clock speed (3.35–3.6GHz, 45W TDP) over the V1500B (2.2GHz, 16W) for SMB virtualization and heavy workloads, exposing 16 external PCIe 3.0 lanes plus 2 on-die FCH SATA ports.'
           }
         },
@@ -760,26 +760,26 @@
         },
         dev_nvme1: {
           bdf: 'Internal Bay · M.2 Slot 1', title: 'M.2 2280 NVMe #1',
-          lines: ['Cache / Storage Pool', 'Community Inf.: 3.0 x2*', 'Non-Hot-Swap (Internal)'],
-          badge: '~1.97 GB/s* (Pending lspci)',
+          lines: ['Cache / Storage Pool', 'Verified: PCIe 3.0 x1', 'Non-Hot-Swap (Internal)'],
+          badge: '985 MB/s · Gen3 x1 Cap',
           meta: {
-            bdf: 'Internal M.2 2280 NVMe Slot #1 (Official Slot; x2 width inferred)',
-            cap: 'PCIe 3.0 x2* (~1.97 GB/s)',
-            sta: 'Direct CPU PCIe 3.0 lanes (exact width & BDF pending live lspci and sysfs)',
+            bdf: 'Internal M.2 2280 NVMe Slot #1 (Official Slot; Community-Verified Gen3 x1)',
+            cap: 'PCIe 3.0 x1 (~985 MB/s theoretical; ~715–900 MB/s real-world)',
+            sta: 'Direct CPU PCIe 3.0 x1 lane (exact BDF pending live lspci and sysfs)',
             driver: 'nvme',
-            detail: 'Supports M.2 2280 NVMe cache and storage pools. Given the 16-lane V1780B budget across x4 open slot, 10GbE, dual 1GbE, and dual SATA controllers, onboard M.2 is inferred at Gen3 x2.'
+            warn: 'Capped to a single PCIe 3.0 x1 lane (~715–900 MB/s real-world sequential), below 10GbE line rate on a single drive; suitable for random IOPS cache/pools, or use an M2D20/E10M20-T1 in the x4 PCIe slot.'
           }
         },
         dev_nvme2: {
           bdf: 'Internal Bay · M.2 Slot 2', title: 'M.2 2280 NVMe #2',
-          lines: ['Cache / Storage Pool', 'Community Inf.: 3.0 x2*', 'Non-Hot-Swap (Internal)'],
-          badge: '~1.97 GB/s* (Pending lspci)',
+          lines: ['Cache / Storage Pool', 'Verified: PCIe 3.0 x1', 'Non-Hot-Swap (Internal)'],
+          badge: '985 MB/s · Gen3 x1 Cap',
           meta: {
-            bdf: 'Internal M.2 2280 NVMe Slot #2 (Official Slot; x2 width inferred)',
-            cap: 'PCIe 3.0 x2* (~1.97 GB/s)',
-            sta: 'Direct CPU PCIe 3.0 lanes (exact width & BDF pending live lspci and sysfs)',
+            bdf: 'Internal M.2 2280 NVMe Slot #2 (Official Slot; Community-Verified Gen3 x1)',
+            cap: 'PCIe 3.0 x1 (~985 MB/s theoretical; ~715–900 MB/s real-world)',
+            sta: 'Direct CPU PCIe 3.0 x1 lane (exact BDF pending live lspci and sysfs)',
             driver: 'nvme',
-            detail: 'Pairs with M.2 #1 for RAID 1 SSD cache or an independent all-flash NVMe storage pool for VMs, containers, and hot data.'
+            warn: 'Wired at PCIe 3.0 x1 alongside M.2 #1; pairs for RAID 1 SSD cache or an independent all-flash NVMe storage pool for VMs and containers.'
           }
         },
         dev_gbe: {
@@ -939,8 +939,8 @@
 
     // Row 1: Direct SoC devices & controllers (y=266..392)
     { id: 'dev_pcie',     x: 40,   y: 266, w: 178,  h: 126, type: 'chip', color: COLORS.pcie3x4,   badgeLevel: 'ok' },
-    { id: 'dev_nvme1',    x: 228,  y: 266, w: 150,  h: 126, type: 'chip', color: COLORS.pcie3x2,   badgeLevel: 'ok' },
-    { id: 'dev_nvme2',    x: 388,  y: 266, w: 150,  h: 126, type: 'chip', color: COLORS.pcie3x2,   badgeLevel: 'ok' },
+    { id: 'dev_nvme1',    x: 228,  y: 266, w: 150,  h: 126, type: 'chip', color: COLORS.pcie3x2,   badgeLevel: 'warn' },
+    { id: 'dev_nvme2',    x: 388,  y: 266, w: 150,  h: 126, type: 'chip', color: COLORS.pcie3x2,   badgeLevel: 'warn' },
     { id: 'dev_gbe',      x: 548,  y: 266, w: 146,  h: 126, type: 'chip', color: COLORS.pcie1x1,   badgeLevel: 'ok' },
     { id: 'dev_10g',      x: 704,  y: 266, w: 160,  h: 126, type: 'chip', color: COLORS.nic10g,    badgeLevel: 'ok' },
     { id: 'dev_sata1',    x: 874,  y: 266, w: 176,  h: 126, type: 'chip', color: COLORS.pcie3sata, badgeLevel: 'ok' },
@@ -1504,7 +1504,7 @@
   }
 
 
-  const SOURCE_INFO = {"zh": {"badge": "拆解推算", "title": "数据来源：拆解推算", "desc": "依据群晖官方规格文档、平台/SoC 架构、公开拆解与社区硬件资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。", "refHeading": "参考资料（点击在新窗口打开）"}, "en": {"badge": "Teardown + Spec", "title": "Data Source: Teardown + Spec (Inferred)", "desc": "Compiled from official Synology specs, platform/SoC architecture, teardowns, and community hardware docs (* marks items pending live lspci, syno_slot_mapping & sysfs verification).", "refHeading": "References (opens in new tab)"}, "refs": [{"en": "Synology Official Docs — DS1823xs+", "zh": "群晖官方文档与规格书 — DS1823xs+", "url": "https://www.synology.com/en-global/support/download/DS1823xs+#docs"}, {"en": "Synology Official KB — NAS CPU & Platform", "zh": "群晖官方 KB — NAS 处理器与平台架构", "url": "https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have"}, {"en": "Community Wiki (007revad) — NVMe Speed & PCIe Width", "zh": "社区 Wiki (007revad) — NVMe 实测速率与通道宽", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/NVMe-speed.md"}, {"en": "Community Wiki (007revad) — PCIe Slot Summary", "zh": "社区 Wiki (007revad) — PCIe 扩展槽汇总", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-with-PCIe-slots.md"}, {"en": "Community Wiki (007revad) — eSATA Expansion Support", "zh": "社区 Wiki (007revad) — eSATA 扩展柜支持整理", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/eSATA-Expansion-Unit-Support.md"}, {"en": "Community Wiki (WikiDevi) — Synology Hardware & SoC List", "zh": "社区 Wiki (WikiDevi) — Synology 硬件与芯片汇总", "url": "https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices"}]};
+  const SOURCE_INFO = {"zh": {"badge": "拆解推算", "title": "数据来源：拆解推算", "desc": "依据群晖官方规格文档、平台/SoC 架构、公开拆解与社区硬件资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。", "refHeading": "参考资料（点击在新窗口打开）"}, "en": {"badge": "Teardown + Spec", "title": "Data Source: Teardown + Spec (Inferred)", "desc": "Compiled from official Synology specs, platform/SoC architecture, teardowns, and community hardware docs (* marks items pending live lspci, syno_slot_mapping & sysfs verification).", "refHeading": "References (opens in new tab)"}, "refs": [{"en": "Synology Official Docs — DS1823xs+", "zh": "群晖官方文档与规格书 — DS1823xs+", "url": "https://www.synology.com/en-global/support/download/DS1823xs+#docs"}, {"en": "Synology Official KB — NAS CPU & Platform", "zh": "群晖官方 KB — NAS 处理器与平台架构", "url": "https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have"}, {"en": "Community Wiki (007revad) — NVMe Speed & PCIe Width", "zh": "社区 Wiki (007revad) — NVMe 实测速率与通道宽", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/NVMe-speed.md"}, {"en": "Community Wiki (007revad) — PCIe Slot Summary", "zh": "社区 Wiki (007revad) — PCIe 扩展槽汇总", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-with-PCIe-slots.md"}, {"en": "Community Wiki (007revad) — eSATA Expansion Support", "zh": "社区 Wiki (007revad) — eSATA 扩展柜支持整理", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/eSATA-Expansion-Unit-Support.md"}, {"en": "Community Wiki (WikiDevi) — Synology Hardware & SoC List", "zh": "社区 Wiki (WikiDevi) — Synology 硬件与芯片汇总", "url": "https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices"}, {"en": "Community Forum Feedback (Chiphell #27) — DS1823xs+ M.2 Gen3 x1 Correction", "zh": "社区论坛反馈 (Chiphell #27 楼) — DS1823xs+ M.2 3.0 x1 勘误", "url": "https://www.chiphell.com/forum.php?mod=redirect&goto=findpost&ptid=2921644&pid=61053632"}]};
   const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
   const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
   const sourcePopover = document.getElementById('sourcePopover');

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
 <title>Synology DS1621xs+ (Intel Xeon D-1527) Hardware & PCIe/SATA Topology | 群晖 DS1621xs+ 硬件拓扑图</title>
-<meta name="description" content="Interactive hardware topology diagram for Synology DS1621xs+ (Intel Xeon D-1527 Broadwell-DE): 24 PCIe 3.0 + 8 PCIe 2.0 lanes, full PCIe 3.0 x8 (x8 link) expansion slot, dual M.2 NVMe (Gen3 x2), onboard 10GbE RJ-45 + dual 1GbE, 6-bay native SATA + dual DX517 16-bay expansion. 群晖 DS1621xs+ 硬件互联与 16 盘位 PCIe/SATA 拓扑图。" />
+<meta name="description" content="Interactive hardware topology diagram for Synology DS1621xs+ (Intel Xeon D-1527 Broadwell-DE): 24 PCIe 3.0 + 8 PCIe 2.0 lanes, full PCIe 3.0 x8 (x8 link) expansion slot, dual M.2 NVMe (Gen3 x4), onboard 10GbE RJ-45 + dual 1GbE, 6-bay native SATA + dual DX517 16-bay expansion. 群晖 DS1621xs+ 硬件互联与 16 盘位 PCIe/SATA 拓扑图。" />
 <meta name="keywords" content="Synology DS1621xs+, Intel Xeon D-1527, broadwellnk, Broadwell-DE, PCIe topology, SATA topology, 10GbE, PCIe x8 x8 slot, M.2 NVMe, DX517, eSATA, 16-bay, ECC DDR4, 群晖DS1621xs+, 群晖硬件拓扑, 16盘位扩展" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
@@ -421,14 +421,14 @@
       footerHome: '返回 Synology Hardware Topology 首页',
       pageTitle: 'Synology DS1621xs+ (Intel Xeon D-1527) 硬件架构与 16 盘位 PCIe/SATA 拓扑图',
       toolbarTitle: 'Synology DS1621xs+ 硬件互联与 16 盘位拓扑图（6× 内置 SATA + 2× DX517 扩展 = 16 盘位）',
-      toolbarSub: '数据来源：拆解推算（官方确认 Xeon D-1527 / 10GbE / PCIe 3.0 x8(x8 电气) 槽；社区实测双 M.2 为 Gen3 x2；精确芯片与盘位待实机 lspci / syno_slot_mapping / sysfs 核验）｜ 悬停或点击节点查看详情',
+      toolbarSub: '数据来源：拆解推算（官方确认 Xeon D-1527 / 10GbE / PCIe 3.0 x8(x8 电气) 槽；社区实测与反馈确认双 M.2 为 Gen3 x4；精确芯片与盘位待实机 lspci / syno_slot_mapping / sysfs 核验）｜ 悬停或点击节点查看详情',
       exportBtn: '导出高清 PNG',
       exportName: 'synology-ds1621xsplus-16bay-topology-zh.png',
       canvasTitle: 'SYNOLOGY DS1621xs+ 硬件架构与 16 盘位扩展拓扑图',
-      canvasSub: 'Intel Xeon D-1527 (Broadwell-DE · 4C/8T · 2.2–2.7GHz · 35W TDP · 32 PCIe Lanes) ｜ 满速 PCIe 3.0 x8 (x8 电气) 槽 + 板载 10GbE + 2× 1GbE + 双 M.2 (3.0 x2) + 双 DX517',
+      canvasSub: 'Intel Xeon D-1527 (Broadwell-DE · 4C/8T · 2.2–2.7GHz · 35W TDP · 32 PCIe Lanes) ｜ 满速 PCIe 3.0 x8 (x8 电气) 槽 + 板载 10GbE + 2× 1GbE + 双 M.2 (3.0 x4) + 双 DX517',
       socBanner: 'Intel Xeon D-1527 SoC — broadwellnk 平台 / Linux 4.4（24× PCIe 3.0 + 8× PCH PCIe 2.0 + 6× 原生 SATA）',
-      socSummary: '内存：2× DDR4 ECC SODIMM (标配8GB/最高32GB) ｜ 无核显 ｜ PCIe 预算：Gen3 x8(通用槽) + x2×2(M.2) + x2*(10GbE) + Gen2 x2*(双千兆) + x2*(eSATA) = 18 / 32 Lanes*',
-      socPcie3Label: 'CPU 直出 PCIe 3.0 通道（24 通道可用 · 推算已用 14/24）',
+      socSummary: '内存：2× DDR4 ECC SODIMM (标配8GB/最高32GB) ｜ 无核显 ｜ PCIe 预算：Gen3 x8(通用槽) + x4×2(M.2) + x2*(10GbE) + Gen2 x2*(双千兆) + x2*(eSATA) = 22 / 32 Lanes*',
+      socPcie3Label: 'CPU 直出 PCIe 3.0 通道（24 通道可用 · 推算已用 18/24）',
       socPcie2Label: '集成 PCH PCIe 2.0（8 通道可用 · 推算已用 4/8）',
       socIntLabel: '集成 PCH 原生接口（SATA / USB）',
       backplaneTitle: '内置 6 盘位硬盘背板（6× 3.5"/2.5" SATA III · 热插拔 · 推算由 Xeon D-1527 集成 PCH 原生 6 口 SATA 直连）',
@@ -438,8 +438,8 @@
       expPort2: 'eSATA #2',
       pins: {
         p_pcie:     'PCIe 3.0 x8 (通用槽)',
-        p_nvme1:    'PCIe 3.0 x2 (M.2 #1)',
-        p_nvme2:    'PCIe 3.0 x2 (M.2 #2)',
+        p_nvme1:    'PCIe 3.0 x4 (M.2 #1)',
+        p_nvme2:    'PCIe 3.0 x4 (M.2 #2)',
         p_10g:      'PCIe 3.0 x2* (10GbE)',
         p_gbe:      'PCIe 2.0 x2* (双千兆)',
         p_esata:    'PCIe 2.0 x2* (双eSATA)',
@@ -448,8 +448,8 @@
       },
       linkSpecs: {
         l_pcie:     { bw: '7.88 GB/s',  spec: 'PCIe 3.0 x8 · 8GT/s' },
-        l_nvme1:    { bw: '1.97 GB/s',  spec: 'PCIe 3.0 x2 · 8GT/s' },
-        l_nvme2:    { bw: '1.97 GB/s',  spec: 'PCIe 3.0 x2 · 8GT/s' },
+        l_nvme1:    { bw: '3.94 GB/s',  spec: 'PCIe 3.0 x4 · 8GT/s' },
+        l_nvme2:    { bw: '3.94 GB/s',  spec: 'PCIe 3.0 x4 · 8GT/s' },
         l_10g:      { bw: '1.97 GB/s*', spec: 'PCIe 3.0 x2* · 8GT/s' },
         l_gbe:      { bw: '1.00 GB/s*', spec: 'PCIe 2.0 x2 / 2×x1*' },
         l_esata:    { bw: '1.00 GB/s*', spec: 'PCIe 2.0 x2* · 5GT/s' },
@@ -465,14 +465,14 @@
       panel1Lines: [
         '• 官方确认：Xeon D-1527 (4C/8T 2.2–2.7GHz 35W)、8GB ECC (最高32GB)、',
         '  满速 PCIe 3.0 x8 (x8 电气) 槽、双 M.2、板载 10GbE + 2× 1GbE、3× USB 3.0、双 eSATA',
-        '• 社区实测：007revad Wiki 确认 PCIe 槽为 x8 电气链路，双 M.2 为 PCIe 3.0 x2',
+        '• 社区核实：PCIe 槽为 x8 电气链路；实测单盘 ~2400 MB/s 与社区反馈确认双 M.2 为 PCIe 3.0 x4',
         '• 推算边界：内置 6 盘推算直连 PCH 原生 6 口 SATA，双 eSATA 经独立 PM 控制器*',
         '• 待核验项：网卡/eSATA 芯片型号与精确盘位待实机 lspci、syno_slot_mapping、sysfs 校准'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
       legend: [
         'PCIe 3.0 x8 · 满速通用槽 (~7.88 GB/s)',
-        'PCIe 3.0 x2 · 双 M.2 NVMe (~1.97 GB/s)',
+        'PCIe 3.0 x4 · 双 M.2 NVMe (~3.94 GB/s)',
         'PCIe 3.0 x2* · 板载 10GbE (~1.97 GB/s)',
         'PCIe 2.0 x2* · 双千兆 / eSATA (~1.00 GB/s)',
         'SATA III / eSATA 6Gbps (600 MB/s)',
@@ -481,7 +481,7 @@
       notes: [
         { title: '1. 强瓶颈 · 单台 DX517 5 盘共享单路 eSATA 6Gbps', text: '内置 Marvell 88SM9705 1转5 端口倍增器，5 盘并发上限 ~600 MB/s (~120 MB/s/盘)。' },
         { title: '2. 旗舰扩展 · 真 PCIe 3.0 x8 (x8 电气) + 板载 10GbE', text: '7.88 GB/s 满速 x8 槽可轻松跑满双口 10GbE/25GbE，且开箱即自带板载万兆电口。' },
-        { title: '3. 通道充裕 · Xeon D-1527 (32 通道) + 双 M.2 Gen3 x2', text: '社区实测板载双 M.2 为 Gen3 x2（双盘并发约 2400 MB/s），支持缓存与原生存储池。' }
+        { title: '3. 通道充裕 · Xeon D-1527 (32 通道) + 双 M.2 Gen3 x4', text: '双板载 M.2 均提供满血 PCIe 3.0 x4（理论 ~3.94 GB/s，实测单盘可达 ~2400+ MB/s）。' }
       ],
       ttKeys: { cap: '硬件规格', sta: '链路状态', driver: '驱动 / 芯片' },
       nodes: {
@@ -490,8 +490,8 @@
           meta: {
             bdf: 'DSM Platform: broadwellnk (Linux 4.4) ｜ 官方规格确认',
             cap: '4C/8T @ 2.2–2.7GHz · 35W TDP · 24× PCIe 3.0 + 8× PCIe 2.0 · 无核显',
-            sta: '内存 2× DDR4 ECC SODIMM (标配 8GB / 最高 32GB) ｜ 推算 18 / 32 通道已分配',
-            detail: '服务器级 Broadwell-DE SoC，支持 AES-NI 硬件加密与 ECC 内存；集成 24 条 PCIe 3.0 通道、8 条 PCH PCIe 2.0 通道及 6 路原生 SATA 6Gbps，相比消费级/嵌入式平台提供更充裕的 I/O 余量（可直接拉出满速 PCIe 3.0 x8 电气槽）。'
+            sta: '内存 2× DDR4 ECC SODIMM (标配 8GB / 最高 32GB) ｜ 推算 22 / 32 通道已分配',
+            detail: '服务器级 Broadwell-DE SoC，支持 AES-NI 硬件加密与 ECC 内存；集成 24 条 PCIe 3.0 通道、8 条 PCH PCIe 2.0 通道及 6 路原生 SATA 6Gbps，相比消费级/嵌入式平台提供更充裕的 I/O 余量（可直接拉出满速 PCIe 3.0 x8 电气槽与双路 Gen3 x4 M.2）。'
           }
         },
         dev_pcie: {
@@ -508,26 +508,26 @@
         },
         dev_nvme1: {
           bdf: '内置主板仓 · M.2 槽位 1', title: 'M.2 2280 NVMe #1',
-          lines: ['官方支持缓存 / 存储池', 'Wiki 实测: PCIe 3.0 x2', '非热插拔 (机身内侧)'],
-          badge: '1.97 GB/s (Gen3 x2)',
+          lines: ['官方支持缓存 / 存储池', '社区核实: PCIe 3.0 x4', '非热插拔 (机身内侧)'],
+          badge: '3.94 GB/s (Gen3 x4)',
           meta: {
-            bdf: 'Internal M.2 2280 NVMe Slot #1 (官方确认槽位；社区 Wiki 实测 Gen3 x2)',
-            cap: 'PCIe 3.0 x2 (~1.97 GB/s 单盘有效上限；社区实测双盘约 2400 MB/s)',
-            sta: 'CPU 直出 PCIe 3.0 通道（精确 BDF 待实机 lspci 与 sysfs 核验）',
+            bdf: 'Internal M.2 2280 NVMe Slot #1 (官方确认槽位；社区实测与反馈确认 Gen3 x4)',
+            cap: 'PCIe 3.0 x4 (~3.94 GB/s 有效上限；社区实测单盘可达 ~2400+ MB/s)',
+            sta: 'CPU 直出 PCIe 3.0 x4 通道（精确 BDF 待实机 lspci 与 sysfs 核验）',
             driver: 'nvme',
-            detail: '支持 M.2 2280 NVMe SSD 读写缓存及官方 NVMe 存储池（DSM 7.2+）。社区 007revad Wiki 实测链路宽度为 PCIe 3.0 x2。'
+            detail: '支持 M.2 2280 NVMe SSD 读写缓存及官方 NVMe 存储池（DSM 7.2+）。得益于 Xeon D-1527 充裕的 24 条 PCIe 3.0 通道，板载 M.2 提供满速 PCIe 3.0 x4（007revad Wiki 实测单盘 2400 MB/s 已超出 x2 理论上限，且经社区反馈与交叉检索确认）。'
           }
         },
         dev_nvme2: {
           bdf: '内置主板仓 · M.2 槽位 2', title: 'M.2 2280 NVMe #2',
-          lines: ['官方支持缓存 / 存储池', 'Wiki 实测: PCIe 3.0 x2', '非热插拔 (机身内侧)'],
-          badge: '1.97 GB/s (Gen3 x2)',
+          lines: ['官方支持缓存 / 存储池', '社区核实: PCIe 3.0 x4', '非热插拔 (机身内侧)'],
+          badge: '3.94 GB/s (Gen3 x4)',
           meta: {
-            bdf: 'Internal M.2 2280 NVMe Slot #2 (官方确认槽位；社区 Wiki 实测 Gen3 x2)',
-            cap: 'PCIe 3.0 x2 (~1.97 GB/s 单盘有效上限；社区实测双盘约 2400 MB/s)',
-            sta: 'CPU 直出 PCIe 3.0 通道（精确 BDF 待实机 lspci 与 sysfs 核验）',
+            bdf: 'Internal M.2 2280 NVMe Slot #2 (官方确认槽位；社区实测与反馈确认 Gen3 x4)',
+            cap: 'PCIe 3.0 x4 (~3.94 GB/s 有效上限；社区实测单盘可达 ~2400+ MB/s)',
+            sta: 'CPU 直出 PCIe 3.0 x4 通道（精确 BDF 待实机 lspci 与 sysfs 核验）',
             driver: 'nvme',
-            detail: '可与 M.2 #1 组建 RAID 1 读写缓存或独立全闪存存储池，满足虚拟化、Docker 与高频随机读写需求。'
+            detail: '可与 M.2 #1 组建 RAID 1 读写缓存或独立全闪存存储池，满速 Gen3 x4 可充分满足 10GbE 及虚拟化/Docker 高频随机读写需求。'
           }
         },
         dev_10g: {
@@ -648,14 +648,14 @@
       footerHome: 'Back to Synology Hardware Topology',
       pageTitle: 'Synology DS1621xs+ (Intel Xeon D-1527) Hardware & 16-Bay PCIe/SATA Topology',
       toolbarTitle: 'Synology DS1621xs+ Hardware Topology (6× Internal SATA + 2× DX517 = 16 Bays)',
-      toolbarSub: 'Source: Teardown + Spec (Official Xeon D-1527 / 10GbE / PCIe 3.0 x8(x8) Slot; Community-verified M.2 Gen3 x2; exact ICs & bay map pending live lspci / syno_slot_mapping / sysfs)  |  Hover or tap to inspect',
+      toolbarSub: 'Source: Teardown + Spec (Official Xeon D-1527 / 10GbE / PCIe 3.0 x8(x8) Slot; Community-verified M.2 Gen3 x4; exact ICs & bay map pending live lspci / syno_slot_mapping / sysfs)  |  Hover or tap to inspect',
       exportBtn: 'Export PNG',
       exportName: 'synology-ds1621xsplus-16bay-topology-en.png',
       canvasTitle: 'SYNOLOGY DS1621xs+ HARDWARE & 16-BAY EXPANSION TOPOLOGY',
-      canvasSub: 'Intel Xeon D-1527 (Broadwell-DE · 4C/8T · 2.2–2.7GHz · 35W TDP · 32 PCIe Lanes)  |  Full PCIe 3.0 x8 (x8 Link) Slot + Onboard 10GbE + 2× 1GbE + Dual M.2 (3.0 x2) + Dual DX517',
+      canvasSub: 'Intel Xeon D-1527 (Broadwell-DE · 4C/8T · 2.2–2.7GHz · 35W TDP · 32 PCIe Lanes)  |  Full PCIe 3.0 x8 (x8 Link) Slot + Onboard 10GbE + 2× 1GbE + Dual M.2 (3.0 x4) + Dual DX517',
       socBanner: 'Intel Xeon D-1527 SoC — broadwellnk Platform / Linux 4.4 (24× PCIe 3.0 + 8× PCH PCIe 2.0 + 6× Native SATA)',
-      socSummary: 'RAM: 2× DDR4 ECC SODIMM (8GB std / 32GB max) | Headless | PCIe Budget: Gen3 x8(Open) + x2×2(M.2) + x2*(10GbE) + Gen2 x2*(2× GbE) + x2*(eSATA) = 18 / 32 Lanes*',
-      socPcie3Label: 'CPU Direct PCIe 3.0 Lanes (24 Avail · 14/24 Inferred)',
+      socSummary: 'RAM: 2× DDR4 ECC SODIMM (8GB std / 32GB max) | Headless | PCIe Budget: Gen3 x8(Open) + x4×2(M.2) + x2*(10GbE) + Gen2 x2*(2× GbE) + x2*(eSATA) = 22 / 32 Lanes*',
+      socPcie3Label: 'CPU Direct PCIe 3.0 Lanes (24 Avail · 18/24 Inferred)',
       socPcie2Label: 'Integrated PCH PCIe 2.0 (8 Avail · 4/8 Inferred)',
       socIntLabel: 'Integrated PCH Native I/O (SATA / USB)',
       backplaneTitle: 'Internal 6-Bay Backplane (6× 3.5"/2.5" SATA III · Hot-Swap · Inferred Direct to Xeon D-1527 Native 6-Port PCH SATA)',
@@ -665,8 +665,8 @@
       expPort2: 'eSATA #2',
       pins: {
         p_pcie:     'PCIe 3.0 x8 (Open)',
-        p_nvme1:    'PCIe 3.0 x2 (M.2 #1)',
-        p_nvme2:    'PCIe 3.0 x2 (M.2 #2)',
+        p_nvme1:    'PCIe 3.0 x4 (M.2 #1)',
+        p_nvme2:    'PCIe 3.0 x4 (M.2 #2)',
         p_10g:      'PCIe 3.0 x2* (10GbE)',
         p_gbe:      'PCIe 2.0 x2* (2× GbE)',
         p_esata:    'PCIe 2.0 x2* (2× eSATA)',
@@ -675,8 +675,8 @@
       },
       linkSpecs: {
         l_pcie:     { bw: '7.88 GB/s',  spec: 'PCIe 3.0 x8 · 8GT/s' },
-        l_nvme1:    { bw: '1.97 GB/s',  spec: 'PCIe 3.0 x2 · 8GT/s' },
-        l_nvme2:    { bw: '1.97 GB/s',  spec: 'PCIe 3.0 x2 · 8GT/s' },
+        l_nvme1:    { bw: '3.94 GB/s',  spec: 'PCIe 3.0 x4 · 8GT/s' },
+        l_nvme2:    { bw: '3.94 GB/s',  spec: 'PCIe 3.0 x4 · 8GT/s' },
         l_10g:      { bw: '1.97 GB/s*', spec: 'PCIe 3.0 x2* · 8GT/s' },
         l_gbe:      { bw: '1.00 GB/s*', spec: 'PCIe 2.0 x2 / 2×x1*' },
         l_esata:    { bw: '1.00 GB/s*', spec: 'PCIe 2.0 x2* · 5GT/s' },
@@ -692,14 +692,14 @@
       panel1Lines: [
         '• Official: Xeon D-1527 (4C/8T 2.2–2.7GHz 35W), 8GB ECC (32GB max),',
         '  PCIe 3.0 x8 (x8 link) slot, dual M.2, 10GbE + 2× 1GbE, 3× USB 3.0, dual eSATA',
-        '• Community Wiki: Confirmed x8 electrical slot and PCIe 3.0 x2 dual M.2 NVMe',
+        '• Community: Confirmed x8 electrical slot; ~2400 MB/s benchmarks & feedback confirm Gen3 x4 M.2',
         '• Inferred: 6 internal bays on native PCH SATA; dual eSATA via discrete PM ctrl*',
         '• Pending: Exact NIC/eSATA ICs & bay map pending live lspci, syno_slot_mapping, sysfs'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
       legend: [
         'PCIe 3.0 x8 · Full Open Slot (~7.88 GB/s)',
-        'PCIe 3.0 x2 · Dual M.2 NVMe (~1.97 GB/s)',
+        'PCIe 3.0 x4 · Dual M.2 NVMe (~3.94 GB/s)',
         'PCIe 3.0 x2* · Onboard 10GbE (~1.97 GB/s)',
         'PCIe 2.0 x2* · Dual 1GbE / eSATA (~1.00 GB/s)',
         'SATA III / eSATA 6Gbps (600 MB/s)',
@@ -708,7 +708,7 @@
       notes: [
         { title: '1. Severe · Each DX517 Shares One eSATA 6Gbps Link', text: 'Built-in Marvell 88SM9705 1-to-5 PM caps 5 drives at ~600 MB/s (~120 MB/s/drive).' },
         { title: '2. Flagship I/O · Full PCIe 3.0 x8 (x8 Link) + 10GbE', text: '7.88 GB/s full x8 slot easily drives dual 10GbE/25GbE NICs alongside onboard 10GbE.' },
-        { title: '3. Headroom · Xeon D-1527 (32 Lanes) + M.2 Gen3 x2', text: 'Community-tested M.2 at Gen3 x2 (~2400 MB/s combined); official cache & storage pool.' }
+        { title: '3. Headroom · Xeon D-1527 (32 Lanes) + M.2 Gen3 x4', text: 'Both internal M.2 slots run at full PCIe 3.0 x4 (~3.94 GB/s ceiling; ~2400+ MB/s single-drive).' }
       ],
       ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Driver / IC' },
       nodes: {
@@ -717,8 +717,8 @@
           meta: {
             bdf: 'DSM Platform: broadwellnk (Linux 4.4)  |  Official Spec Verified',
             cap: '4C/8T @ 2.2–2.7GHz · 35W TDP · 24× PCIe 3.0 + 8× PCIe 2.0 · Headless',
-            sta: 'RAM: 2× DDR4 ECC SODIMM (8GB std / 32GB max) | 18 / 32 Lanes Inferred Allocated',
-            detail: 'Server-class Broadwell-DE SoC with AES-NI and ECC support, integrating 24 PCIe 3.0 lanes, 8 PCH PCIe 2.0 lanes, and 6 native SATA 6Gbps ports—providing ample headroom to wire a full PCIe 3.0 x8 electrical slot.'
+            sta: 'RAM: 2× DDR4 ECC SODIMM (8GB std / 32GB max) | 22 / 32 Lanes Inferred Allocated',
+            detail: 'Server-class Broadwell-DE SoC with AES-NI and ECC support, integrating 24 PCIe 3.0 lanes, 8 PCH PCIe 2.0 lanes, and 6 native SATA 6Gbps ports—providing ample headroom to wire a full PCIe 3.0 x8 electrical slot and dual Gen3 x4 M.2 slots.'
           }
         },
         dev_pcie: {
@@ -735,26 +735,26 @@
         },
         dev_nvme1: {
           bdf: 'Internal Bay · M.2 Slot 1', title: 'M.2 2280 NVMe #1',
-          lines: ['Official Cache / Pool', 'Wiki Tested: PCIe 3.0 x2', 'Non-Hot-Swap (Internal)'],
-          badge: '1.97 GB/s (Gen3 x2)',
+          lines: ['Official Cache / Pool', 'Verified: PCIe 3.0 x4', 'Non-Hot-Swap (Internal)'],
+          badge: '3.94 GB/s (Gen3 x4)',
           meta: {
-            bdf: 'Internal M.2 2280 NVMe Slot #1 (Official Slot; Community Wiki Tested Gen3 x2)',
-            cap: 'PCIe 3.0 x2 (~1.97 GB/s per slot; ~2400 MB/s community benchmark)',
-            sta: 'Direct CPU PCIe 3.0 lanes (exact BDF pending live lspci and sysfs)',
+            bdf: 'Internal M.2 2280 NVMe Slot #1 (Official Slot; Community-Verified Gen3 x4)',
+            cap: 'PCIe 3.0 x4 (~3.94 GB/s unidirectional; ~2400+ MB/s single-drive benchmarks)',
+            sta: 'Direct CPU PCIe 3.0 x4 lanes (exact BDF pending live lspci and sysfs)',
             driver: 'nvme',
-            detail: 'Officially supports M.2 2280 NVMe SSD cache and native NVMe storage pools (DSM 7.2+). Community 007revad Wiki testing confirms PCIe 3.0 x2 link width.'
+            detail: 'Officially supports M.2 2280 NVMe SSD cache and native NVMe storage pools (DSM 7.2+). Backed by Xeon D-1527\'s 24 PCIe 3.0 lanes, both M.2 slots run at full PCIe 3.0 x4 (2400 MB/s benchmarks exceed Gen3 x2\'s 1.97 GB/s ceiling, cross-confirmed by community feedback).'
           }
         },
         dev_nvme2: {
           bdf: 'Internal Bay · M.2 Slot 2', title: 'M.2 2280 NVMe #2',
-          lines: ['Official Cache / Pool', 'Wiki Tested: PCIe 3.0 x2', 'Non-Hot-Swap (Internal)'],
-          badge: '1.97 GB/s (Gen3 x2)',
+          lines: ['Official Cache / Pool', 'Verified: PCIe 3.0 x4', 'Non-Hot-Swap (Internal)'],
+          badge: '3.94 GB/s (Gen3 x4)',
           meta: {
-            bdf: 'Internal M.2 2280 NVMe Slot #2 (Official Slot; Community Wiki Tested Gen3 x2)',
-            cap: 'PCIe 3.0 x2 (~1.97 GB/s per slot; ~2400 MB/s community benchmark)',
-            sta: 'Direct CPU PCIe 3.0 lanes (exact BDF pending live lspci and sysfs)',
+            bdf: 'Internal M.2 2280 NVMe Slot #2 (Official Slot; Community-Verified Gen3 x4)',
+            cap: 'PCIe 3.0 x4 (~3.94 GB/s unidirectional; ~2400+ MB/s single-drive benchmarks)',
+            sta: 'Direct CPU PCIe 3.0 x4 lanes (exact BDF pending live lspci and sysfs)',
             driver: 'nvme',
-            detail: 'Pairs with M.2 #1 for RAID 1 read-write SSD cache or an independent all-flash NVMe storage pool for VMs, Docker, and hot data.'
+            detail: 'Pairs with M.2 #1 for RAID 1 read-write SSD cache or an independent all-flash NVMe storage pool at full Gen3 x4 bandwidth for VMs, Docker, and 10GbE workloads.'
           }
         },
         dev_10g: {
@@ -1468,7 +1468,8 @@
       { en: 'Community Wiki (007revad) — NVMe Speed & PCIe Width', zh: '社区 Wiki (007revad) — NVMe 实测速率与通道宽', url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/NVMe-speed.md' },
       { en: 'Community Wiki (007revad) — PCIe Slot Summary', zh: '社区 Wiki (007revad) — PCIe 扩展槽汇总', url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-with-PCIe-slots.md' },
       { en: 'Community Wiki (007revad) — eSATA Expansion Support', zh: '社区 Wiki (007revad) — eSATA 扩展柜支持整理', url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/eSATA-Expansion-Unit-Support.md' },
-      { en: 'Community Wiki (WikiDevi) — Synology Hardware & SoC List', zh: '社区 Wiki (WikiDevi) — Synology 硬件与芯片汇总', url: 'https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices' }
+      { en: 'Community Wiki (WikiDevi) — Synology Hardware & SoC List', zh: '社区 Wiki (WikiDevi) — Synology 硬件与芯片汇总', url: 'https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices' },
+      { en: 'Community Forum Feedback (Chiphell #27) — DS1621xs+ M.2 Gen3 x4 Correction', zh: '社区论坛反馈 (Chiphell #27 楼) — DS1621xs+ M.2 3.0 x4 勘误', url: 'https://www.chiphell.com/forum.php?mod=redirect&goto=findpost&ptid=2921644&pid=61053632' }
     ]
   };
   const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
