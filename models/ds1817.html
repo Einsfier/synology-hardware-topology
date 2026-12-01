@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
+<title>Synology DS1817 (Annapurna Labs AL-314) Hardware &amp; 18-Bay SATA/10GbE Topology | 群晖 DS1817 硬件拓扑图</title>
+<meta name="description" content="Interactive hardware topology diagram for Synology DS1817 (DS Value series, Annapurna Labs Alpine AL-314 ARMv7 Cortex-A15 4C/4T): 4GB/8GB DDR3L, onboard dual 10GBASE-T &amp; dual 1GbE RJ-45, 8 internal SATA III bays, and dual eSATA DX517 expansion up to 18 bays. 群晖 DS1817 硬件互联与 18 盘位双万兆电口拓扑图。" />
+<meta name="keywords" content="Synology DS1817, Annapurna Labs AL-314, Alpine, ARMv7, Cortex-A15, 10GBASE-T, 10GbE RJ-45, DX517, eSATA, 18-bay NAS, SATA topology, 群晖DS1817, 群晖硬件拓扑, 双万兆电口, 18盘位扩展" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Synology DS1817 Hardware &amp; 18-Bay SATA/10GbE Topology | 群晖 DS1817 硬件拓扑图" />
+<meta property="og:description" content="Interactive ARMv7 Alpine AL-314 SoC, onboard dual 10GBASE-T, 8-bay SATA, and dual DX517 eSATA expansion topology diagram for Synology DS1817. 群晖 DS1817 交互式硬件互联与 18 盘位拓扑图。" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Synology DS1817 Hardware Topology | 群晖 DS1817 硬件拓扑图" />
+<meta name="twitter:description" content="Interactive 18-bay SATA &amp; dual 10GBASE-T hardware topology diagram for Synology DS1817 (Annapurna Labs AL-314) | 群晖 DS1817 硬件拓扑图。" />
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --panel: #111827;
+    --border: #24324d;
+    --text: #e6edf7;
+    --muted: #8fa3c4;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .nav-bar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .nav-left, .nav-models {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: #1b2840;
+  }
+  .nav-link.active {
+    color: #fff;
+    background: #1d4ed8;
+    border-color: #3b82f6;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-group h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #f8fafc;
+  }
+  .title-group p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #0d1526;
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-switch button.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .lang-switch button:not(.active):hover {
+    background: #1b2840;
+    color: #f8fafc;
+  }
+  button.action-btn {
+    background: #1b2840;
+    color: var(--text);
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.action-btn:hover {
+    background: #253859;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    background: #0b111e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: default;
+    touch-action: manipulation;
+  }
+  #tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    max-width: min(380px, calc(100% - 20px));
+    background: rgba(11, 17, 30, 0.97);
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    z-index: 20;
+  }
+  #tooltip .tt-title {
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+  #tooltip .tt-bdf {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #tooltip .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  #tooltip .tt-key { color: #94a3b8; white-space: nowrap; }
+  #tooltip .tt-val { color: #f8fafc; font-weight: 600; text-align: right; }
+  #tooltip .tt-warn { color: #fbbf24; margin-top: 6px; font-size: 11.5px; }
+  #tooltip .tt-crit { color: #f87171; margin-top: 6px; font-size: 11.5px; font-weight: 600; }
+  .seo-footer {
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 14px;
+    padding: 12px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .seo-footer a { color: var(--accent); text-decoration: none; }
+  .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(390px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar" aria-label="Breadcrumb">
+  <div class="nav-left">
+    <a class="nav-link" id="navHome" href="../index.html">← All Models</a>
+  </div>
+  <div class="nav-models">
+    <span class="nav-link active" aria-current="page">Synology DS1817</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="title-group">
+    <h1 id="uiTitle"></h1>
+    <p id="uiSubtitle"></p>
+  </div>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language Switcher">
+      <button id="btnZh" type="button">中文</button>
+      <button id="btnEn" type="button">EN</button>
+    </div>
+    <button id="btnExport" class="action-btn" type="button"></button>
+  </div>
+</div>
+
+<div class="canvas-wrap" id="wrap">
+  <canvas id="topoCanvas" role="img" aria-label="Synology DS1817 Hardware and 18-Bay SATA/10GbE Topology Diagram"></canvas>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<noscript>
+  <div class="seo-footer">JavaScript is required to render the interactive Synology DS1817 (Annapurna Labs Alpine AL-314 ARMv7) 18-bay SATA and dual 10GBASE-T hardware topology diagram.</div>
+</noscript>
+
+<footer class="seo-footer">
+  <span id="uiFooter"></span>
+  <a id="footerHome" href="../index.html">Synology Hardware Topology</a>
+</footer>
+
+<script>
+(() => {
+  const LOGICAL_W = 1680;
+  const LOGICAL_H = 1025;
+
+  const canvas = document.getElementById('topoCanvas');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  const wrap = document.getElementById('wrap');
+  const uiTitle = document.getElementById('uiTitle');
+  const uiSubtitle = document.getElementById('uiSubtitle');
+  const btnExport = document.getElementById('btnExport');
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  const navHome = document.getElementById('navHome');
+  const uiFooter = document.getElementById('uiFooter');
+  const footerHome = document.getElementById('footerHome');
+
+  const COLORS = {
+    bg: '#0b111e',
+    grid: 'rgba(148, 163, 184, 0.045)',
+    socBg: '#101a2e',
+    nodeBg: '#131e33',
+    nodeBorder: '#293b5c',
+    nodeHover: '#38bdf8',
+    lan10g: '#22d3ee',    // Cyan (Onboard Dual 10GBASE-T RJ-45)
+    gbe: '#a78bfa',       // Violet (Onboard Dual 1GbE RJ-45)
+    sataA: '#38bdf8',     // Sky (SATA Controller Group A / Bays 1-4)
+    sataB: '#60a5fa',     // Blue (SATA Controller Group B / Bays 5-8)
+    esata: '#fb7185',     // Rose (Dual eSATA 6Gbps / 2× DX517)
+    internal: '#34d399',  // Emerald (SoC On-Die Peripherals / Thermal & PSU)
+    warnBg: 'rgba(245, 158, 11, 0.16)',
+    warnText: '#fbbf24',
+    critBg: 'rgba(239, 68, 68, 0.18)',
+    critText: '#f87171',
+    okBg: 'rgba(52, 211, 153, 0.14)',
+    okText: '#34d399',
+    textMain: '#f1f5f9',
+    textSub: '#94a3b8'
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('syno_topo_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh' : 'en';
+  }
+
+  let currentLang = detectInitialLang();
+  let hoveredNode = null;
+  let pinnedNode = null;
+
+  const I18N = {
+    zh: {
+      navHome: '← 全部机型',
+      footerHome: '返回 Synology Hardware Topology 首页',
+      pageTitle: 'Synology DS1817 (Annapurna Labs AL-314) 硬件架构与 18 盘位双万兆拓扑图',
+      toolbarTitle: 'Synology DS1817 硬件互联与 18 盘位拓扑图（DS Value · Alpine AL-314 + 双 10GBASE-T + 2× DX517）',
+      toolbarSub: '依据 Synology 官方规格与 Alpine AL-314 平台架构绘制（* 为平台推算项，待实机 lspci / syno_slot_mapping / sysfs 核验）｜ 悬停或点击节点查看详情',
+      exportBtn: '导出高清 PNG',
+      exportName: 'synology-ds1817-18bay-topology-zh.png',
+      canvasTitle: 'SYNOLOGY DS1817 硬件架构与 18 盘位双万兆电口拓扑图（DS VALUE 系列）',
+      canvasSub: 'Annapurna Labs Alpine AL-314 (ARMv7 Cortex-A15 · 4C/4T @ 1.7GHz · alpine / Linux 3.10-bsp) ｜ 2017-06 发布 · 4GB/8GB DDR3L · 2× 10GBASE-T + 2× 1GbE · 8 内置 + 2× DX517 = 18 盘（仅 ext4）',
+      socBanner: 'Annapurna Labs Alpine AL-314 SoC — alpine 平台（ARMv7 32-bit Cortex-A15 4C/4T @ 1.7GHz · Linux 3.10.x-bsp · 片内集成双 10GbE MAC 与 SerDes/PCIe 织网）',
+      socSummary: '内存：4GB DDR3L 标配 (1× 4GB · 2× SODIMM 官方上限 8GB) ｜ 硬件加密 + RAID 校验卸载 ｜ 无核显 ｜ 无 M.2 NVMe / 无开放 PCIe 槽 ｜ 仅支持 ext4（不支持 Btrfs）',
+      socLeftLabel: '内置存储控制总线（8× 内置 SATA III 控制器分组为平台推算*）',
+      socMidLabel: '双万兆电口 (10GBASE-T) 与双千兆网络子系统',
+      socRightLabel: '双路 eSATA 扩展总线与片内/板载外设',
+      backplaneTitle: '内置 8 盘位热插拔硬盘背板（8× 3.5"/2.5" SATA III 6Gbps · 带锁盘架 · 盘位控制器分组为平台推算*，待实机 sysfs 核验）',
+      dx1Title: '扩展柜 #1：Synology DX517（eSATA #1 6Gbps · 5 盘位）',
+      dx2Title: '扩展柜 #2：Synology DX517（eSATA #2 6Gbps · 5 盘位）',
+      expPort1: 'eSATA #1',
+      expPort2: 'eSATA #2',
+      pins: {
+        p_sata1: 'SATA 控制器 A*',
+        p_sata2: 'SATA 控制器 B*',
+        p_10g:   '片内 10G MAC/SerDes*',
+        p_gbe:   '片内/板载 GbE*',
+        p_esata: 'eSATA 扩展总线*',
+        p_io:    '片内/板载外设'
+      },
+      linkSpecs: {
+        l_sata1: { bw: '片内/PCIe*',  spec: '4× SATA 6Gbps*' },
+        l_sata2: { bw: '片内/PCIe*',  spec: '4× SATA 6Gbps*' },
+        l_10g:   { bw: '20 Gbps',     spec: '2× 10G MAC→PHY*' },
+        l_gbe:   { bw: '2 Gbps',      spec: '2× 1GbE MAC/PHY*' },
+        l_esata: { bw: 'PCIe/SATA*',  spec: '双路 eSATA 总线*' },
+        l_io:    { bw: '片内/板载',    spec: 'USB3 / 加密 / PWM' },
+        l_hdd:   { bw: '600 MB/s',    spec: 'SATA 6Gbps' },
+        l_exp1:  { bw: '600 MB/s',    spec: 'eSATA #1' },
+        l_exp2:  { bw: '600 MB/s',    spec: 'eSATA #2' },
+        l_ext:   { bw: '6Gbps',       spec: '5盘共享' }
+      },
+      panel1Title: 'DS1817 硬件规格溯源与平台边界（官方确认 vs ARM 平台推算*）',
+      panel1Lines: [
+        '• 官方规格确认 (2017-06)：AL-314 (ARMv7 4C/4T @ 1.7GHz, alpine / Linux 3.10-bsp)、4GB DDR3L (2 槽最高 8GB)、无核显',
+        '• 网络与性能确认：板载 2× 10GBASE-T (RJ-45) + 2× 1GbE (支持 LACP/故障转移，RAID 5 顺序读 >1,577 / 写 >739 MB/s)',
+        '• 存储与扩展确认：8× 内置 SATA III 热插拔盘位 + 2× eSATA (支持 2 台 DX517，最高 18 盘)；仅支持 ext4，不支持 Btrfs',
+        '• 机箱与限制确认：无 M.2 NVMe / 无开放 PCIe 槽；2× 后置 USB 3.0 (无前置 USB)、双 120mm 风扇、内置 250W 电源',
+        '• * 平台推算边界：8 内置盘 SATA 组拆分、2× eSATA 控制器与 10G/1G PHY 具体 IC 型号待实机 lspci / syno_slot_mapping / sysfs 核验'
+      ],
+      panel2Title: '链路图例与关键架构/瓶颈分析',
+      legend: [
+        '双 10GBASE-T · 2× 10GbE RJ-45 (20 Gbps)',
+        '双千兆电口 · 2× 1GbE RJ-45 (2 Gbps)',
+        '内置 SATA III 组 A* (盘位 1–4 · 6Gbps)',
+        '内置 SATA III 组 B* (盘位 5–8 · 6Gbps)',
+        'eSATA 6Gbps · DX517 5 盘共享 (600 MB/s)',
+        'SoC 片内/板载总线 (USB 3.0 / 加密 / PWM)'
+      ],
+      notes: [
+        { title: '1. 强瓶颈 · 每台 DX517 的 5 盘共享单路 eSATA 6Gbps (~600 MB/s)', text: '每路 eSATA 通过 1转5 端口倍增器挂载 5 块硬盘（平均约 120 MB/s/盘），强烈建议每台 DX517 单独建立独立存储池，避免跨柜建池。' },
+        { title: '2. Value 定位取舍 · 无 PCIe / 无 M.2，且 32 位 ARMv7 仅支持 ext4', text: '自带双 10GBASE-T 无需占槽，但无法加装 NVMe 缓存或 16GB+ 内存；DSM alpine 平台仅支持 ext4（无 Btrfs 快照/校验）且无 Docker/VMM。' },
+        { title: '3. 10GBASE-T 铜缆布线与 SSD 缓存建议', text: '双万兆电口建议搭配 Cat6A 及以上网线；因无 M.2 槽，若需启用 SSD 缓存需占用内置 2.5" SATA 盘位。' }
+      ],
+      ttKeys: { cap: '硬件规格', sta: '链路/角色', driver: '总线/驱动' },
+      nodes: {
+        soc: {
+          title: 'Annapurna Labs Alpine AL-314 SoC (ARMv7 Cortex-A15)',
+          meta: {
+            bdf: 'DSM 平台: alpine (Linux 3.10.x-bsp) ｜ 官方规格确认 + 平台架构推算',
+            cap: 'ARMv7 32-bit 4C/4T @ 1.7GHz · 硬件加密 + RAID 校验卸载 · 无核显',
+            sta: '内存 4GB DDR3L 标配 (1× 4GB, 2× SODIMM 最高 8GB) ｜ 无 PCIe 槽 / 无 M.2 槽',
+            detail: 'Synology 首款内置双 10GbE 的 Value 系列 SoC；高集成 ARMv7 架构搭配被动散热块，受限于 32 位平台与 Linux 3.10-bsp，仅支持 ext4 文件系统。'
+          }
+        },
+        dev_sata1: {
+          bdf: '板载/片内 SATA 组 A (推算*)', title: '内部 SATA 控制器组 A*',
+          lines: ['4× SATA III 6Gbps (推算*)', '承载内置盘位 1–4*', '片内 AHCI / PCIe 桥接*'],
+          badge: '推算归属 · 待 sysfs 核验',
+          meta: {
+            bdf: 'Internal SATA Controller Group A (具体控制器 IC 与 BDF 待实机 lspci / sysfs 核验)',
+            cap: '4× SATA III 6Gbps (单盘 600 MB/s) ｜ 推算由片内/板载 AHCI 控制器承载*',
+            sta: '负责内置热插拔盘位 1–4（具体控制器拆分方式待实机确认）',
+            driver: 'ahci / ahci_platform (推算*)',
+            detail: 'DS1817 官方确认具备 8 个内置热插拔 SATA III 盘位；AL-314 平台通常由片内 AHCI 与板载 PCIe-to-SATA 桥接组合提供多路 SATA，精确映射待实机核验。'
+          }
+        },
+        dev_sata2: {
+          bdf: '板载/片内 SATA 组 B (推算*)', title: '内部 SATA 控制器组 B*',
+          lines: ['4× SATA III 6Gbps (推算*)', '承载内置盘位 5–8*', '片内 AHCI / PCIe 桥接*'],
+          badge: '推算归属 · 待 sysfs 核验',
+          meta: {
+            bdf: 'Internal SATA Controller Group B (具体控制器 IC 与 BDF 待实机 lspci / sysfs 核验)',
+            cap: '4× SATA III 6Gbps (单盘 600 MB/s) ｜ 推算由片内/板载 AHCI 控制器承载*',
+            sta: '负责内置热插拔盘位 5–8（具体控制器拆分方式待实机确认）',
+            driver: 'ahci / ahci_platform (推算*)',
+            detail: '与控制器组 A 共同承载 8 个内置 SATA III 盘位，支持 3.5" 机械盘与 2.5" SATA SSD（可占用盘位建立 SATA SSD 读写缓存）。'
+          }
+        },
+        dev_10g: {
+          bdf: '主板板载 · 双万兆电口 (官方确认)', title: '板载 2× 10GBASE-T (RJ-45)',
+          lines: ['后置 2× 10GBASE-T 铜缆口', 'AL-314 10G MAC + 外置 PHY*', '支持 LACP / 故障转移'],
+          badge: '原生双万兆 · 读 >1,577 MB/s',
+          meta: {
+            bdf: 'Onboard Dual 10GBASE-T RJ-45 (AL-314 10G MAC + 10GBASE-T PHY* 待拆解/实机核验)',
+            cap: '2× 10GbE RJ-45 (总计 20 Gbps 全双工) ｜ 建议 Cat6A 及以上线缆',
+            sta: '内置无需扩展槽；官方 RAID 5 聚合顺序读 > 1,577 MB/s、写 > 739 MB/s',
+            driver: 'al_eth (Alpine Ethernet) + 10G PHY*',
+            detail: 'DS1817 作为首款标配万兆的 Value 系列机型，通过片内 10G MAC 配合板载 10GBASE-T 铜缆 PHY 芯片（具体 PHY 型号如 AQR105/AQR107 级方案待拆解核实）直接提供双万兆电口。'
+          }
+        },
+        dev_gbe: {
+          bdf: '主板板载 · 双千兆电口 (官方确认)', title: '板载 2× 1GbE RJ-45',
+          lines: ['后置 2× 1GbE RJ-45 网口', '支持 LACP / 故障转移', '管理口 / 常规链路隔离'],
+          badge: '双千兆 · 独立于万兆口',
+          meta: {
+            bdf: 'Onboard Dual 1GbE RJ-45 (具体 PHY/控制器归属待实机 lspci / sysfs 核验)',
+            cap: '2× 1GbE RJ-45 (每口 125 MB/s 全双工)',
+            sta: '与双 10GBASE-T 合计提供 4 个板载网口',
+            driver: 'al_eth / GbE PHY*',
+            detail: '除双万兆电口外额外提供 2 个标准千兆网口，适合管理网络隔离、故障转移或低速备份链路。'
+          }
+        },
+        dev_esata: {
+          bdf: '后置面板 · 2× eSATA 6Gbps (官方确认)', title: '双路 eSATA 扩展控制器*',
+          lines: ['2× 后置 eSATA 6Gbps 接口', '支持连接 2 台 Synology DX517', '支持 FIS 端口倍增器 (PM)*'],
+          badge: '支持 2× DX517 (+10 盘)',
+          meta: {
+            bdf: 'Dual Rear eSATA 6Gbps Ports (具体控制器 IC 与 BDF 待实机 lspci / sysfs 核验)',
+            cap: '2× eSATA 6Gbps (每口理论 600 MB/s · 兼容 Synology DX517)',
+            sta: '最多接入 2 台 5 盘位 DX517（总盘位 8 + 5 + 5 = 18）',
+            driver: 'ahci (FIS Port Multiplier*)',
+            warn: '底层 eSATA 控制器型号及是否与内置盘共享通道待实机 lspci / sysfs 核验；跨机箱建池风险极高，务必在每台 DX517 上建立独立存储池。'
+          }
+        },
+        dev_io: {
+          bdf: '片内外设与整机供电散热', title: 'USB 3.0 / 加密 / 散热电源',
+          lines: ['• 2× 后置 USB 3.0 (无前置)', '• 硬件加密 & RAID 校验卸载', '• 双 120mm 风扇 PWM 调速', '• 内置 250W PSU (被动 CPU)'],
+          badge: '~59.1W 存取 / ~26.4W 休眠',
+          meta: {
+            bdf: 'AL-314 On-Die / Onboard USB 3.0 + Crypto Engine + Thermal/PSU',
+            cap: '2× 后置 USB 3.0 (5Gbps) · 250W 内置电源 · 双 120mm×25mm 风扇',
+            sta: '运行功耗约 59.1W (存取) / ~26.4W (硬盘休眠)；CPU 采用被动散热块',
+            driver: 'xhci_hcd / al_crypto',
+            detail: '后置配备 2 个 USB 3.0 接口（无前置 USB 及 One-Touch Copy 按键）；双 120mm 机箱风扇支持低温/静音模式以同时照顾被动散热 SoC 与 10GBASE-T PHY 散热。'
+          }
+        },
+        hdd_1: { bay: '内置盘位 1*', title: 'SATA 盘位 1', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 A*'], meta: { bdf: 'Internal Bay 1 (推算归属 SATA 控制器组 A*)', sta: 'SATA III 6Gbps (热插拔 · 带锁)', detail: '官方确认 8 盘位热插拔 SATA III；具体盘位与控制器对应关系待实机 syno_slot_mapping / sysfs 核验。' } },
+        hdd_2: { bay: '内置盘位 2*', title: 'SATA 盘位 2', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 A*'], meta: { bdf: 'Internal Bay 2 (推算归属 SATA 控制器组 A*)', sta: 'SATA III 6Gbps (热插拔 · 带锁)', detail: '支持 3.5" SATA HDD 与 2.5" SATA SSD（无 M.2 槽，SSD 缓存需占用 SATA 盘位）。' } },
+        hdd_3: { bay: '内置盘位 3*', title: 'SATA 盘位 3', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 A*'], meta: { bdf: 'Internal Bay 3 (推算归属 SATA 控制器组 A*)', sta: 'SATA III 6Gbps (热插拔 · 带锁)', detail: '仅支持 ext4 文件系统（AL-314 / alpine 平台不支持 Btrfs）。' } },
+        hdd_4: { bay: '内置盘位 4*', title: 'SATA 盘位 4', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 A*'], meta: { bdf: 'Internal Bay 4 (推算归属 SATA 控制器组 A*)', sta: 'SATA III 6Gbps (热插拔 · 带锁)', detail: '具体控制器映射待实机 /sys/block/sata* 核验。' } },
+        hdd_5: { bay: '内置盘位 5*', title: 'SATA 盘位 5', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 B*'], meta: { bdf: 'Internal Bay 5 (推算归属 SATA 控制器组 B*)', sta: 'SATA III 6Gbps (热插拔 · 带锁)', detail: '官方确认 8 盘位热插拔 SATA III；具体盘位与控制器对应关系待实机 syno_slot_mapping / sysfs 核验。' } },
+        hdd_6: { bay: '内置盘位 6*', title: 'SATA 盘位 6', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 B*'], meta: { bdf: 'Internal Bay 6 (推算归属 SATA 控制器组 B*)', sta: 'SATA III 6Gbps (热插拔 · 带锁)', detail: '支持 3.5" SATA HDD 与 2.5" SATA SSD，支持 SHR / RAID 5/6。' } },
+        hdd_7: { bay: '内置盘位 7*', title: 'SATA 盘位 7', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 B*'], meta: { bdf: 'Internal Bay 7 (推算归属 SATA 控制器组 B*)', sta: 'SATA III 6Gbps (热插拔 · 带锁)', detail: '8 盘内置配合双 10GBASE-T 可跑出 >1.5 GB/s 顺序读取。' } },
+        hdd_8: { bay: '内置盘位 8*', title: 'SATA 盘位 8', lines: ['3.5" / 2.5"', 'SATA 6Gbps', '推算: 组 B*'], meta: { bdf: 'Internal Bay 8 (推算归属 SATA 控制器组 B*)', sta: 'SATA III 6Gbps (热插拔 · 带锁)', detail: '内置第 8 盘位；可通过后置 2× eSATA 外接最多 2 台 DX517。' } },
+        dev_pm1: {
+          bdf: 'DX517 #1 内置 SATA 端口倍增器 (推算)', title: '1转5 SATA 端口倍增器 #1*',
+          lines: ['将 eSATA #1 (6Gbps) 拆分为 5× SATA 6Gbps 接入 DX517 #1 盘位'],
+          badge: '⚠ 瓶颈: 5 盘共享 ~600 MB/s eSATA',
+          meta: {
+            bdf: 'eSATA #1 → DX517 #1 Port Multiplier (推算 1-to-5 FIS PM*)',
+            cap: '上行 1× eSATA 6Gbps (~600 MB/s) ｜ 下行 5× SATA 6Gbps',
+            sta: '支持 FIS 端口倍增（官方支持 Synology DX517）',
+            crit: 'DX517 #1 内 5 块硬盘共享单条 eSATA 6Gbps 线缆（均分仅 ~120 MB/s/盘），强烈建议单独建立独立存储池。'
+          }
+        },
+        dev_pm2: {
+          bdf: 'DX517 #2 内置 SATA 端口倍增器 (推算)', title: '1转5 SATA 端口倍增器 #2*',
+          lines: ['将 eSATA #2 (6Gbps) 拆分为 5× SATA 6Gbps 接入 DX517 #2 盘位'],
+          badge: '⚠ 瓶颈: 5 盘共享 ~600 MB/s eSATA',
+          meta: {
+            bdf: 'eSATA #2 → DX517 #2 Port Multiplier (推算 1-to-5 FIS PM*)',
+            cap: '上行 1× eSATA 6Gbps (~600 MB/s) ｜ 下行 5× SATA 6Gbps',
+            sta: '支持 FIS 端口倍增（官方支持 Synology DX517）',
+            crit: 'DS1817 最多连接 2 台 DX517（总计 18 盘位）。请为 DX517 #2 建立独立存储池，切勿跨机箱扩展主阵列。'
+          }
+        },
+        ext1_1: { bay: 'DX1 · E1', title: '扩展盘 1', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #1 Bay 1 (总第 9 盘)', sta: 'SATA 6Gbps (共享 600 MB/s)', detail: 'DX517 #1 第 1 盘位；与 E2–E5 共享 eSATA #1。' } },
+        ext1_2: { bay: 'DX1 · E2', title: '扩展盘 2', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #1 Bay 2 (总第 10 盘)', sta: 'SATA 6Gbps (共享 600 MB/s)', detail: 'DX517 #1 第 2 盘位；与同柜其余 4 盘共享带宽。' } },
+        ext1_3: { bay: 'DX1 · E3', title: '扩展盘 3', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #1 Bay 3 (总第 11 盘)', sta: 'SATA 6Gbps (共享 600 MB/s)', detail: 'DX517 #1 第 3 盘位；适合冷数据/备份独立存储池。' } },
+        ext1_4: { bay: 'DX1 · E4', title: '扩展盘 4', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #1 Bay 4 (总第 12 盘)', sta: 'SATA 6Gbps (共享 600 MB/s)', detail: 'DX517 #1 第 4 盘位；与同柜其余 4 盘共享 eSATA #1。' } },
+        ext1_5: { bay: 'DX1 · E5', title: '扩展盘 5', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #1 Bay 5 (总第 13 盘)', sta: 'SATA 6Gbps (共享 600 MB/s)', detail: 'DX517 #1 第 5 盘位；接入单台 DX517 合计 13 盘。' } },
+        ext2_1: { bay: 'DX2 · E6', title: '扩展盘 6', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #2 Bay 1 (总第 14 盘)', sta: 'SATA 6Gbps (共享 600 MB/s)', detail: 'DX517 #2 第 1 盘位；请与 DX517 #1 分开建池。' } },
+        ext2_2: { bay: 'DX2 · E7', title: '扩展盘 7', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #2 Bay 2 (总第 15 盘)', sta: 'SATA 6Gbps (共享 600 MB/s)', detail: 'DX517 #2 第 2 盘位；与 E6、E8–E10 共享 eSATA #2。' } },
+        ext2_3: { bay: 'DX2 · E8', title: '扩展盘 8', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #2 Bay 3 (总第 16 盘)', sta: 'SATA 6Gbps (共享 600 MB/s)', detail: 'DX517 #2 第 3 盘位；与同柜其余 4 盘共享带宽。' } },
+        ext2_4: { bay: 'DX2 · E9', title: '扩展盘 9', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #2 Bay 4 (总第 17 盘)', sta: 'SATA 6Gbps (共享 600 MB/s)', detail: 'DX517 #2 第 4 盘位；与同柜其余 4 盘共享 eSATA #2。' } },
+        ext2_5: { bay: 'DX2 · E10', title: '扩展盘 10', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #2 Bay 5 (总第 18 盘)', sta: 'SATA 6Gbps (共享 600 MB/s)', detail: 'DX517 #2 第 5 盘位；全系统合计 8 + 5 + 5 = 18 盘。' } }
+      }
+    },
+
+    en: {
+      navHome: '← All Models',
+      footerHome: 'Back to Synology Hardware Topology',
+      pageTitle: 'Synology DS1817 (Annapurna Labs AL-314) Hardware & 18-Bay SATA/10GbE Topology',
+      toolbarTitle: 'Synology DS1817 Hardware Topology (DS Value · Alpine AL-314 + Dual 10GBASE-T + 2× DX517)',
+      toolbarSub: 'Compiled from official Synology specs & Alpine AL-314 architecture (* = platform-inferred; awaiting lspci / syno_slot_mapping / sysfs)  |  Hover or tap to inspect',
+      exportBtn: 'Export PNG',
+      exportName: 'synology-ds1817-18bay-topology-en.png',
+      canvasTitle: 'SYNOLOGY DS1817 HARDWARE & 18-BAY DUAL 10GBASE-T TOPOLOGY (DS VALUE SERIES)',
+      canvasSub: 'Annapurna Labs Alpine AL-314 (ARMv7 Cortex-A15 · 4C/4T @ 1.7GHz · alpine / Linux 3.10-bsp)  |  Released 2017-06 · 4GB/8GB DDR3L · 2× 10GBASE-T + 2× 1GbE · 8 Int + 2× DX517 = 18 Bays (ext4 only)',
+      socBanner: 'Annapurna Labs Alpine AL-314 SoC — alpine Platform (ARMv7 32-bit Cortex-A15 4C/4T @ 1.7GHz · Linux 3.10.x-bsp · Integrated Dual 10GbE MAC & SerDes/PCIe Fabric)',
+      socSummary: 'RAM: 4GB DDR3L Std (1× 4GB, 2× SODIMM 8GB Max) | HW Crypto + RAID Offload | Headless | No M.2 NVMe / No Open PCIe Slot | ext4 Only (No Btrfs)',
+      socLeftLabel: 'Internal Storage Bus (8× Internal SATA III Controller Split Inferred*)',
+      socMidLabel: 'Dual 10GBASE-T & Dual 1GbE Network Subsystem',
+      socRightLabel: 'Dual eSATA Expansion Bus & On-Die/Board I/O',
+      backplaneTitle: 'Internal 8-Bay Hot-Swap Backplane (8× 3.5"/2.5" SATA III 6Gbps · Lockable Trays · Controller Split Inferred*, Pending Live sysfs Verification)',
+      dx1Title: 'Expansion #1: Synology DX517 (eSATA #1 6Gbps · 5 Bays)',
+      dx2Title: 'Expansion #2: Synology DX517 (eSATA #2 6Gbps · 5 Bays)',
+      expPort1: 'eSATA #1',
+      expPort2: 'eSATA #2',
+      pins: {
+        p_sata1: 'SATA Ctrl A*',
+        p_sata2: 'SATA Ctrl B*',
+        p_10g:   'On-Die 10G MAC*',
+        p_gbe:   'On-Die/Board GbE*',
+        p_esata: 'eSATA Exp. Bus*',
+        p_io:    'On-Die/Board I/O'
+      },
+      linkSpecs: {
+        l_sata1: { bw: 'On-Die/PCIe*', spec: '4× SATA 6Gbps*' },
+        l_sata2: { bw: 'On-Die/PCIe*', spec: '4× SATA 6Gbps*' },
+        l_10g:   { bw: '20 Gbps',      spec: '2× 10G MAC→PHY*' },
+        l_gbe:   { bw: '2 Gbps',       spec: '2× 1GbE MAC/PHY*' },
+        l_esata: { bw: 'PCIe/SATA*',   spec: 'Dual eSATA Bus*' },
+        l_io:    { bw: 'On-Die/Board', spec: 'USB3 / Crypto / PWM' },
+        l_hdd:   { bw: '600 MB/s',     spec: 'SATA 6Gbps' },
+        l_exp1:  { bw: '600 MB/s',     spec: 'eSATA #1' },
+        l_exp2:  { bw: '600 MB/s',     spec: 'eSATA #2' },
+        l_ext:   { bw: '6Gbps',        spec: '5-Bay Shared' }
+      },
+      panel1Title: 'DS1817 Spec Provenance & Platform Boundaries (Official vs ARM Inferred*)',
+      panel1Lines: [
+        '• Official Specs (2017-06): AL-314 (ARMv7 4C/4T @ 1.7GHz, alpine / Linux 3.10-bsp), 4GB DDR3L (2 slots, 8GB max), headless',
+        '• Official Networking: Built-in 2× 10GBASE-T (RJ-45) + 2× 1GbE (LACP/failover; RAID 5 >1,577 MB/s read, >739 MB/s write)',
+        '• Official Storage & Expansion: 8× internal SATA III bays + 2× eSATA (2× DX517, up to 18 bays); ext4 only (no Btrfs)',
+        '• Official Chassis & Limits: No M.2 NVMe / no open PCIe slot; 2× rear USB 3.0 (no front USB), dual 120mm fans, 250W PSU',
+        '• * Platform-Inferred: Exact SATA controller split, eSATA controller IC & 10G/1G PHY ICs await lspci / syno_slot_mapping / sysfs'
+      ],
+      panel2Title: 'Link Legend & Key Architecture / Bottleneck Analysis',
+      legend: [
+        'Dual 10GBASE-T · 2× 10GbE RJ-45 (20 Gbps)',
+        'Dual GbE · 2× 1GbE RJ-45 (2 Gbps)',
+        'Internal SATA III Group A* (Bays 1–4 · 6Gbps)',
+        'Internal SATA III Group B* (Bays 5–8 · 6Gbps)',
+        'eSATA 6Gbps · DX517 5-Bay Shared (600 MB/s)',
+        'SoC On-Die/Board Bus (USB 3.0 / Crypto / PWM)'
+      ],
+      notes: [
+        { title: '1. Severe Bottleneck · 5 Drives per DX517 Share One eSATA 6Gbps Link (~600 MB/s)', text: 'Each eSATA port uses a 1-to-5 port multiplier (~120 MB/s per bay). Always create an independent storage pool per DX517 rather than spanning.' },
+        { title: '2. Value Trade-offs · No PCIe/M.2 & 32-bit ARMv7 Restricted to ext4', text: 'Built-in dual 10GBASE-T needs no add-in card, but there is no M.2 NVMe cache or >8GB RAM path; alpine lacks Btrfs, Docker, and VMM.' },
+        { title: '3. 10GBASE-T Cabling & SATA SSD Cache Guidance', text: 'Use Cat6A+ cabling for 10GBASE-T links. With no M.2 slots, adding SSD read/write cache requires occupying internal 2.5" SATA bays.' }
+      ],
+      ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Bus / Driver' },
+      nodes: {
+        soc: {
+          title: 'Annapurna Labs Alpine AL-314 SoC (ARMv7 Cortex-A15)',
+          meta: {
+            bdf: 'DSM Platform: alpine (Linux 3.10.x-bsp)  |  Official Spec + Platform Inferred',
+            cap: 'ARMv7 32-bit 4C/4T @ 1.7GHz · HW Crypto + RAID Offload · Headless',
+            sta: 'RAM: 4GB DDR3L Std (1× 4GB, 2× SODIMM 8GB Max) | No PCIe Slot / No M.2 Slot',
+            detail: 'First Synology Value-series SoC with built-in dual 10GbE. High-integration ARMv7 design cooled passively; 32-bit alpine platform supports ext4 only (no Btrfs).'
+          }
+        },
+        dev_sata1: {
+          bdf: 'Onboard/On-Die SATA A (Inferred*)', title: 'Internal SATA Ctrl Group A*',
+          lines: ['4× SATA III 6Gbps (Inf.*)', 'Serves Internal Bays 1–4*', 'On-Die AHCI / PCIe Bridge*'],
+          badge: 'Inferred · Pending sysfs',
+          meta: {
+            bdf: 'Internal SATA Controller Group A (Exact IC & BDF pending live lspci / sysfs)',
+            cap: '4× SATA III 6Gbps (600 MB/s/bay) | Inferred on-die/onboard AHCI*',
+            sta: 'Serves internal hot-swap Bays 1–4 (exact split pending live verification)',
+            driver: 'ahci / ahci_platform (Inferred*)',
+            detail: 'DS1817 provides 8 confirmed internal hot-swap SATA III bays; Alpine AL-314 boards pair on-die AHCI with onboard PCIe-to-SATA bridges for multi-bay storage. Exact mapping awaits live dump.'
+          }
+        },
+        dev_sata2: {
+          bdf: 'Onboard/On-Die SATA B (Inferred*)', title: 'Internal SATA Ctrl Group B*',
+          lines: ['4× SATA III 6Gbps (Inf.*)', 'Serves Internal Bays 5–8*', 'On-Die AHCI / PCIe Bridge*'],
+          badge: 'Inferred · Pending sysfs',
+          meta: {
+            bdf: 'Internal SATA Controller Group B (Exact IC & BDF pending live lspci / sysfs)',
+            cap: '4× SATA III 6Gbps (600 MB/s/bay) | Inferred on-die/onboard AHCI*',
+            sta: 'Serves internal hot-swap Bays 5–8 (exact split pending live verification)',
+            driver: 'ahci / ahci_platform (Inferred*)',
+            detail: 'Combines with Group A to drive all 8 internal SATA III bays, supporting 3.5" HDDs and 2.5" SATA SSDs (including SATA SSD read/write cache).'
+          }
+        },
+        dev_10g: {
+          bdf: 'Onboard · Dual 10GBASE-T (Official)', title: 'Onboard 2× 10GBASE-T (RJ-45)',
+          lines: ['Rear 2× 10GBASE-T Copper', 'AL-314 10G MAC + Ext. PHY*', 'LACP / Failover Support'],
+          badge: 'Native 10GbE · >1,577 MB/s',
+          meta: {
+            bdf: 'Onboard Dual 10GBASE-T RJ-45 (AL-314 10G MAC + 10GBASE-T PHY* pending teardown/lspci)',
+            cap: '2× 10GbE RJ-45 (20 Gbps full-duplex total) | Cat6A+ recommended',
+            sta: 'Built-in without a PCIe card; rated > 1,577 MB/s read & > 739 MB/s write (RAID 5 LACP)',
+            driver: 'al_eth (Alpine Ethernet) + 10G PHY*',
+            detail: 'First Value-series model with integrated 10GBASE-T: AL-314 on-die 10G MACs pair with external copper 10GBASE-T PHYs (exact IC such as AQR105/AQR107-class pending board inspection).'
+          }
+        },
+        dev_gbe: {
+          bdf: 'Onboard · Dual 1GbE RJ-45 (Official)', title: 'Onboard 2× 1GbE RJ-45',
+          lines: ['Rear 2× 1GbE RJ-45 Ports', 'LACP / Failover Support', 'Mgmt / Standard LAN Link'],
+          badge: 'Dual GbE · Separate from 10G',
+          meta: {
+            bdf: 'Onboard Dual 1GbE RJ-45 (Exact PHY/controller wiring pending live lspci / sysfs)',
+            cap: '2× 1GbE RJ-45 (125 MB/s full-duplex per port)',
+            sta: 'Pairs with dual 10GBASE-T for 4 total built-in RJ-45 ports',
+            driver: 'al_eth / GbE PHY*',
+            detail: 'Provides two standard Gigabit Ethernet RJ-45 ports alongside the dual 10GBASE-T ports for management isolation, failover, or backup traffic.'
+          }
+        },
+        dev_esata: {
+          bdf: 'Rear Panel · 2× eSATA 6Gbps (Official)', title: 'Dual eSATA Expansion Ctrl*',
+          lines: ['2× Rear eSATA 6Gbps Ports', 'Supports 2× Synology DX517', 'FIS Port Multiplier Support*'],
+          badge: 'Supports 2× DX517 (+10 Bays)',
+          meta: {
+            bdf: 'Dual Rear eSATA 6Gbps Ports (Exact controller IC & BDF pending live lspci / sysfs)',
+            cap: '2× eSATA 6Gbps (600 MB/s each · Official DX517 compatibility)',
+            sta: 'Connects up to 2× 5-bay Synology DX517 units (8 + 5 + 5 = 18 bays total)',
+            driver: 'ahci (FIS Port Multiplier*)',
+            warn: 'Underlying eSATA controller IC and lane sharing await live lspci / sysfs verification. Create an independent storage pool per DX517 rather than spanning RAID.'
+          }
+        },
+        dev_io: {
+          bdf: 'On-Die/Board I/O, Thermal & Power', title: 'USB 3.0 / Crypto / Thermal',
+          lines: ['• 2× Rear USB 3.0 (No Front)', '• HW Crypto & RAID Offload', '• Dual 120mm PWM Fans', '• 250W PSU (Passive CPU)'],
+          badge: '~59.1W Access / ~26.4W Idle',
+          meta: {
+            bdf: 'AL-314 On-Die / Onboard USB 3.0 + Crypto Engine + System Thermal/PSU',
+            cap: '2× Rear USB 3.0 (5Gbps) · Internal 250W PSU · Dual 120mm×25mm Fans',
+            sta: 'Typical ~59.1W access / ~26.4W HDD hibernation; passive CPU heatsink',
+            driver: 'xhci_hcd / al_crypto',
+            detail: 'Rear panel provides two USB 3.0 ports (no front USB or One-Touch Copy button); dual 120mm chassis fans cool both the passive ARM heatsink and 10GBASE-T PHYs.'
+          }
+        },
+        hdd_1: { bay: 'Bay 1*', title: 'SATA Bay 1', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp A*'], meta: { bdf: 'Internal Bay 1 (Inferred SATA Controller Group A*)', sta: 'SATA III 6Gbps (Hot-Swap · Lockable)', detail: 'Confirmed 8-bay hot-swap SATA III; exact bay-to-controller mapping pending syno_slot_mapping / sysfs.' } },
+        hdd_2: { bay: 'Bay 2*', title: 'SATA Bay 2', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp A*'], meta: { bdf: 'Internal Bay 2 (Inferred SATA Controller Group A*)', sta: 'SATA III 6Gbps (Hot-Swap · Lockable)', detail: 'Supports 3.5" SATA HDD and 2.5" SATA SSD (SSD cache uses SATA bays since no M.2 slots exist).' } },
+        hdd_3: { bay: 'Bay 3*', title: 'SATA Bay 3', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp A*'], meta: { bdf: 'Internal Bay 3 (Inferred SATA Controller Group A*)', sta: 'SATA III 6Gbps (Hot-Swap · Lockable)', detail: 'ext4 filesystem only (alpine ARMv7 platform does not support Btrfs).' } },
+        hdd_4: { bay: 'Bay 4*', title: 'SATA Bay 4', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp A*'], meta: { bdf: 'Internal Bay 4 (Inferred SATA Controller Group A*)', sta: 'SATA III 6Gbps (Hot-Swap · Lockable)', detail: 'Exact controller assignment awaits live /sys/block/sata* verification.' } },
+        hdd_5: { bay: 'Bay 5*', title: 'SATA Bay 5', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp B*'], meta: { bdf: 'Internal Bay 5 (Inferred SATA Controller Group B*)', sta: 'SATA III 6Gbps (Hot-Swap · Lockable)', detail: 'Confirmed 8-bay hot-swap SATA III; exact bay-to-controller mapping pending syno_slot_mapping / sysfs.' } },
+        hdd_6: { bay: 'Bay 6*', title: 'SATA Bay 6', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp B*'], meta: { bdf: 'Internal Bay 6 (Inferred SATA Controller Group B*)', sta: 'SATA III 6Gbps (Hot-Swap · Lockable)', detail: 'Supports 3.5" SATA HDD and 2.5" SATA SSD; supports SHR / RAID 5/6.' } },
+        hdd_7: { bay: 'Bay 7*', title: 'SATA Bay 7', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp B*'], meta: { bdf: 'Internal Bay 7 (Inferred SATA Controller Group B*)', sta: 'SATA III 6Gbps (Hot-Swap · Lockable)', detail: '8 internal bays pair with onboard dual 10GBASE-T for >1.5 GB/s sequential read.' } },
+        hdd_8: { bay: 'Bay 8*', title: 'SATA Bay 8', lines: ['3.5" / 2.5"', 'SATA 6Gbps', 'Inf: Grp B*'], meta: { bdf: 'Internal Bay 8 (Inferred SATA Controller Group B*)', sta: 'SATA III 6Gbps (Hot-Swap · Lockable)', detail: '8th internal bay; expand via two rear eSATA ports with up to 2× DX517.' } },
+        dev_pm1: {
+          bdf: 'DX517 #1 Built-in SATA Port Multiplier (Inferred)', title: '1-to-5 SATA Port Multiplier #1*',
+          lines: ['Splits eSATA #1 (6Gbps) into 5× SATA 6Gbps for DX517 #1'],
+          badge: '⚠ Severe: 5 Bays Share ~600 MB/s eSATA',
+          meta: {
+            bdf: 'eSATA #1 → DX517 #1 Port Multiplier (Inferred 1-to-5 FIS PM*)',
+            cap: 'Uplink 1× eSATA 6Gbps (~600 MB/s) | 5× Downstream SATA 6Gbps',
+            sta: 'FIS-based Port Multiplier (Official Synology DX517 support)',
+            crit: 'All 5 drives share a single eSATA 6Gbps cable (~600 MB/s total, ~120 MB/s/drive). Create an independent storage pool on DX517 #1.'
+          }
+        },
+        dev_pm2: {
+          bdf: 'DX517 #2 Built-in SATA Port Multiplier (Inferred)', title: '1-to-5 SATA Port Multiplier #2*',
+          lines: ['Splits eSATA #2 (6Gbps) into 5× SATA 6Gbps for DX517 #2'],
+          badge: '⚠ Severe: 5 Bays Share ~600 MB/s eSATA',
+          meta: {
+            bdf: 'eSATA #2 → DX517 #2 Port Multiplier (Inferred 1-to-5 FIS PM*)',
+            cap: 'Uplink 1× eSATA 6Gbps (~600 MB/s) | 5× Downstream SATA 6Gbps',
+            sta: 'FIS-based Port Multiplier (Official Synology DX517 support)',
+            crit: 'DS1817 supports up to two DX517 units for 18 bays total. Keep DX517 #2 as an independent storage pool.'
+          }
+        },
+        ext1_1: { bay: 'DX1 · E1', title: 'Ext Bay 1', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #1 Bay 1 (Drive #9)', sta: 'SATA 6Gbps (600 MB/s Shared)', detail: 'DX517 #1 Bay 1 via port multiplier; best kept as an independent pool.' } },
+        ext1_2: { bay: 'DX1 · E2', title: 'Ext Bay 2', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #1 Bay 2 (Drive #10)', sta: 'SATA 6Gbps (600 MB/s Shared)', detail: 'DX517 #1 Bay 2; shares eSATA #1 6Gbps uplink with E1, E3–E5.' } },
+        ext1_3: { bay: 'DX1 · E3', title: 'Ext Bay 3', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #1 Bay 3 (Drive #11)', sta: 'SATA 6Gbps (600 MB/s Shared)', detail: 'DX517 #1 Bay 3; shares eSATA #1 6Gbps uplink with E1–E2, E4–E5.' } },
+        ext1_4: { bay: 'DX1 · E4', title: 'Ext Bay 4', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #1 Bay 4 (Drive #12)', sta: 'SATA 6Gbps (600 MB/s Shared)', detail: 'DX517 #1 Bay 4; shares eSATA #1 6Gbps uplink with E1–E3, E5.' } },
+        ext1_5: { bay: 'DX1 · E5', title: 'Ext Bay 5', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #1 Bay 5 (Drive #13)', sta: 'SATA 6Gbps (600 MB/s Shared)', detail: 'DX517 #1 Bay 5; brings total capacity to 13 bays with one DX517.' } },
+        ext2_1: { bay: 'DX2 · E6', title: 'Ext Bay 6', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #2 Bay 1 (Drive #14)', sta: 'SATA 6Gbps (600 MB/s Shared)', detail: 'DX517 #2 Bay 1 via port multiplier; keep separate from DX517 #1 pool.' } },
+        ext2_2: { bay: 'DX2 · E7', title: 'Ext Bay 7', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #2 Bay 2 (Drive #15)', sta: 'SATA 6Gbps (600 MB/s Shared)', detail: 'DX517 #2 Bay 2; shares eSATA #2 6Gbps uplink with E6, E8–E10.' } },
+        ext2_3: { bay: 'DX2 · E8', title: 'Ext Bay 8', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #2 Bay 3 (Drive #16)', sta: 'SATA 6Gbps (600 MB/s Shared)', detail: 'DX517 #2 Bay 3; shares eSATA #2 6Gbps uplink with E6–E7, E9–E10.' } },
+        ext2_4: { bay: 'DX2 · E9', title: 'Ext Bay 9', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #2 Bay 4 (Drive #17)', sta: 'SATA 6Gbps (600 MB/s Shared)', detail: 'DX517 #2 Bay 4; shares eSATA #2 6Gbps uplink with E6–E8, E10.' } },
+        ext2_5: { bay: 'DX2 · E10', title: 'Ext Bay 10', lines: ['SATA 6Gbps'], meta: { bdf: 'DX517 #2 Bay 5 (Drive #18)', sta: 'SATA 6Gbps (600 MB/s Shared)', detail: 'DX517 #2 Bay 5; brings total capacity to 8 + 5 + 5 = 18 bays.' } }
+      }
+    }
+  };
+
+  const socPins = {
+    p_sata1: { x: 162,  y: 182, color: COLORS.sataA },
+    p_sata2: { x: 420,  y: 182, color: COLORS.sataB },
+    p_10g:   { x: 698,  y: 182, color: COLORS.lan10g },
+    p_gbe:   { x: 958,  y: 182, color: COLORS.gbe },
+    p_esata: { x: 1230, y: 182, color: COLORS.esata },
+    p_io:    { x: 1519, y: 182, color: COLORS.internal }
+  };
+
+  const nodes = [
+    { id: 'soc',       x: 40,   y: 70,  w: 1600, h: 112, type: 'soc' },
+
+    // Row 1: Direct SoC controllers & interfaces (y=270..404)
+    { id: 'dev_sata1', x: 40,   y: 270, w: 244,  h: 134, type: 'chip', color: COLORS.sataA,    badgeLevel: 'warn' },
+    { id: 'dev_sata2', x: 298,  y: 270, w: 244,  h: 134, type: 'chip', color: COLORS.sataB,    badgeLevel: 'warn' },
+    { id: 'dev_10g',   x: 562,  y: 270, w: 272,  h: 134, type: 'chip', color: COLORS.lan10g,   badgeLevel: 'ok' },
+    { id: 'dev_gbe',   x: 854,  y: 270, w: 208,  h: 134, type: 'chip', color: COLORS.gbe,      badgeLevel: 'ok' },
+    { id: 'dev_esata', x: 1082, y: 270, w: 296,  h: 134, type: 'chip', color: COLORS.esata,    badgeLevel: 'warn' },
+    { id: 'dev_io',    x: 1398, y: 270, w: 242,  h: 134, type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
+
+    // Row 2 Left: Internal 8-Bay SATA Backplane (x=40..932, y=486..654)
+    { id: 'hdd_1',     x: 58,   y: 496, w: 100,  h: 118, type: 'hdd',  color: COLORS.sataA },
+    { id: 'hdd_2',     x: 166,  y: 496, w: 100,  h: 118, type: 'hdd',  color: COLORS.sataA },
+    { id: 'hdd_3',     x: 274,  y: 496, w: 100,  h: 118, type: 'hdd',  color: COLORS.sataA },
+    { id: 'hdd_4',     x: 382,  y: 496, w: 100,  h: 118, type: 'hdd',  color: COLORS.sataA },
+    { id: 'hdd_5',     x: 490,  y: 496, w: 100,  h: 118, type: 'hdd',  color: COLORS.sataB },
+    { id: 'hdd_6',     x: 598,  y: 496, w: 100,  h: 118, type: 'hdd',  color: COLORS.sataB },
+    { id: 'hdd_7',     x: 706,  y: 496, w: 100,  h: 118, type: 'hdd',  color: COLORS.sataB },
+    { id: 'hdd_8',     x: 814,  y: 496, w: 100,  h: 118, type: 'hdd',  color: COLORS.sataB },
+
+    // Row 3 Mid: Expansion Unit #1 (DX517 #1)
+    { id: 'dev_pm1',   x: 652,  y: 738, w: 340,  h: 88,  type: 'chip', color: COLORS.esata, badgeLevel: 'crit' },
+    { id: 'ext1_1',    x: 570,  y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext1_2',    x: 672,  y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext1_3',    x: 774,  y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext1_4',    x: 876,  y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext1_5',    x: 978,  y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+
+    // Row 3 Right: Expansion Unit #2 (DX517 #2)
+    { id: 'dev_pm2',   x: 1204, y: 738, w: 340,  h: 88,  type: 'chip', color: COLORS.esata, badgeLevel: 'crit' },
+    { id: 'ext2_1',    x: 1122, y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext2_2',    x: 1224, y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext2_3',    x: 1326, y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext2_4',    x: 1428, y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext2_5',    x: 1530, y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata }
+  ];
+
+  const links = [
+    // SoC to Row 1
+    { id: 'l_sata1', specKey: 'l_sata1', from: 'soc', pin: 'p_sata1', to: 'dev_sata1', color: COLORS.sataA,    width: 3.6 },
+    { id: 'l_sata2', specKey: 'l_sata2', from: 'soc', pin: 'p_sata2', to: 'dev_sata2', color: COLORS.sataB,    width: 3.6 },
+    { id: 'l_10g',   specKey: 'l_10g',   from: 'soc', pin: 'p_10g',   to: 'dev_10g',   color: COLORS.lan10g,   width: 4.4, dashed: true },
+    { id: 'l_gbe',   specKey: 'l_gbe',   from: 'soc', pin: 'p_gbe',   to: 'dev_gbe',   color: COLORS.gbe,      width: 3.2, dashed: true },
+    { id: 'l_esata', specKey: 'l_esata', from: 'soc', pin: 'p_esata', to: 'dev_esata', color: COLORS.esata,    width: 3.8 },
+    { id: 'l_io',    specKey: 'l_io',    from: 'soc', pin: 'p_io',    to: 'dev_io',    color: COLORS.internal, width: 3.6, dashed: true },
+
+    // SATA Group A -> Bays 1..4 (x <= 432)
+    { id: 'l_hdd1', specKey: 'l_hdd', from: 'dev_sata1', to: 'hdd_1', color: COLORS.sataA, width: 2.3, mode: 'sata_drop', srcX: 108, midY: 424, pillY: 460, pillW: 86 },
+    { id: 'l_hdd2', specKey: 'l_hdd', from: 'dev_sata1', to: 'hdd_2', color: COLORS.sataA, width: 2.3, mode: 'sata_drop', srcX: 160, midY: 424, pillY: 460, pillW: 86 },
+    { id: 'l_hdd3', specKey: 'l_hdd', from: 'dev_sata1', to: 'hdd_3', color: COLORS.sataA, width: 2.3, mode: 'sata_drop', srcX: 216, midY: 424, pillY: 460, pillW: 86 },
+    { id: 'l_hdd4', specKey: 'l_hdd', from: 'dev_sata1', to: 'hdd_4', color: COLORS.sataA, width: 2.3, mode: 'sata_drop', srcX: 270, midY: 424, pillY: 460, pillW: 86 },
+
+    // SATA Group B -> Bays 5..8 (x >= 448, zero crossing with Group A)
+    { id: 'l_hdd5', specKey: 'l_hdd', from: 'dev_sata2', to: 'hdd_5', color: COLORS.sataB, width: 2.3, mode: 'sata_drop', srcX: 448, midY: 434, pillY: 460, pillW: 86 },
+    { id: 'l_hdd6', specKey: 'l_hdd', from: 'dev_sata2', to: 'hdd_6', color: COLORS.sataB, width: 2.3, mode: 'sata_drop', srcX: 476, midY: 434, pillY: 460, pillW: 86 },
+    { id: 'l_hdd7', specKey: 'l_hdd', from: 'dev_sata2', to: 'hdd_7', color: COLORS.sataB, width: 2.3, mode: 'sata_drop', srcX: 504, midY: 434, pillY: 460, pillW: 86 },
+    { id: 'l_hdd8', specKey: 'l_hdd', from: 'dev_sata2', to: 'hdd_8', color: COLORS.sataB, width: 2.3, mode: 'sata_drop', srcX: 532, midY: 434, pillY: 460, pillW: 86 },
+
+    // Dual eSATA routes through center corridor (x=952 & x=972 between backplane & Panel 1)
+    { id: 'l_exp1', specKey: 'l_exp1', from: 'dev_esata', to: 'dev_pm1', color: COLORS.esata, width: 3.2, mode: 'dual_exp_route', srcX: 1140, exitY: 424, corridorX: 952, busY: 674, entryX: 596,  pillX: 774,  pillY: 674 },
+    { id: 'l_exp2', specKey: 'l_exp2', from: 'dev_esata', to: 'dev_pm2', color: COLORS.esata, width: 3.2, mode: 'dual_exp_route', srcX: 1320, exitY: 440, corridorX: 972, busY: 674, entryX: 1148, pillX: 1060, pillY: 674 },
+
+    // DX517 #1 fanout
+    { id: 'l_ext1_1', specKey: 'l_ext', from: 'dev_pm1', to: 'ext1_1', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext1_2', specKey: 'l_ext', from: 'dev_pm1', to: 'ext1_2', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext1_3', specKey: 'l_ext', from: 'dev_pm1', to: 'ext1_3', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext1_4', specKey: 'l_ext', from: 'dev_pm1', to: 'ext1_4', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext1_5', specKey: 'l_ext', from: 'dev_pm1', to: 'ext1_5', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+
+    // DX517 #2 fanout
+    { id: 'l_ext2_1', specKey: 'l_ext', from: 'dev_pm2', to: 'ext2_1', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext2_2', specKey: 'l_ext', from: 'dev_pm2', to: 'ext2_2', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext2_3', specKey: 'l_ext', from: 'dev_pm2', to: 'ext2_3', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext2_4', specKey: 'l_ext', from: 'dev_pm2', to: 'ext2_4', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext2_5', specKey: 'l_ext', from: 'dev_pm2', to: 'ext2_5', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 }
+  ];
+
+  function t() { return I18N[currentLang]; }
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  function getRelatedIds(nodeId) {
+    if (!nodeId || nodeId === 'soc') return null;
+    const set = new Set([nodeId]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (set.has(l.to) && !set.has(l.from)) { set.add(l.from); changed = true; }
+      }
+    }
+    const down = new Set([nodeId]);
+    changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (down.has(l.from) && !down.has(l.to)) { down.add(l.to); set.add(l.to); changed = true; }
+      }
+    }
+    return set;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawArrow(x, y, dir, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (dir === 'down') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y - 9); ctx.lineTo(x + 5, y - 9);
+    } else if (dir === 'right') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 9, y - 5); ctx.lineTo(x - 9, y + 5);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawGrid() {
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= LOGICAL_W; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGICAL_H); ctx.stroke();
+    }
+    for (let y = 0; y <= LOGICAL_H; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGICAL_W, y); ctx.stroke();
+    }
+  }
+
+  function drawHeader() {
+    const tr = t();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 20px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasTitle, 40, 34, 1600);
+
+    ctx.fillStyle = COLORS.textSub;
+    ctx.font = '12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasSub, 40, 54, 1600);
+  }
+
+  function drawEnclosures() {
+    const tr = t();
+
+    // Internal 8-Bay Backplane (x=40..932, y=486..654)
+    roundRect(40, 486, 892, 168, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.035)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.44)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 11.2px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.backplaneTitle, 54, 640, 864);
+
+    // DX517 #1 container (x=556..1088, y=700..988)
+    roundRect(556, 700, 532, 288, 14);
+    ctx.save();
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.04)';
+    ctx.fill();
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = 'rgba(251, 113, 133, 0.5)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#fda4af';
+    ctx.font = '700 12px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.dx1Title, 652, 722, 422);
+
+    // DX517 #2 container (x=1108..1640, y=700..988)
+    roundRect(1108, 700, 532, 288, 14);
+    ctx.save();
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.04)';
+    ctx.fill();
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = 'rgba(251, 113, 133, 0.5)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#fda4af';
+    ctx.font = '700 12px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.dx2Title, 1204, 722, 422);
+  }
+
+  function drawPortMarkers() {
+    const tr = t();
+    const markers = [
+      { cx: 596,  label: tr.expPort1 },
+      { cx: 1148, label: tr.expPort2 }
+    ];
+    for (const m of markers) {
+      roundRect(m.cx - 38, 690, 76, 20, 4);
+      ctx.fillStyle = '#2a121d';
+      ctx.fill();
+      ctx.strokeStyle = COLORS.esata;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = '#fda4af';
+      ctx.font = '700 10px ui-monospace, Menlo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(m.label, m.cx, 703.5, 68);
+      ctx.textAlign = 'left';
+    }
+  }
+
+  function drawSoCNode(isHover) {
+    const tr = t();
+    const s = getNode('soc');
+    roundRect(s.x, s.y, s.w, s.h, 14);
+    ctx.fillStyle = COLORS.socBg;
+    ctx.fill();
+    ctx.lineWidth = isHover ? 2.2 : 1.7;
+    ctx.strokeStyle = isHover ? COLORS.nodeHover : 'rgba(59, 130, 246, 0.65)';
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+    roundRect(s.x + 1, s.y + 1, s.w - 2, 28, 12);
+    ctx.fill();
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socBanner, s.x + 16, s.y + 19.5, s.w - 32);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.4px ui-monospace, Menlo, "PingFang SC", sans-serif';
+    ctx.fillText(tr.socSummary, s.x + 16, s.y + 49, s.w - 32);
+
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(552, s.y + 62);
+    ctx.lineTo(552, s.y + s.h - 4);
+    ctx.moveTo(1072, s.y + 62);
+    ctx.lineTo(1072, s.y + s.h - 4);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.font = '600 10.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillText(tr.socLeftLabel, s.x + 16, s.y + 72, 520);
+    ctx.fillStyle = '#22d3ee';
+    ctx.fillText(tr.socMidLabel, 566, s.y + 72, 492);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText(tr.socRightLabel, 1086, s.y + 72, 538);
+
+    ctx.textAlign = 'center';
+    for (const key in socPins) {
+      const p = socPins[key];
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 10.2px ui-monospace, Menlo, "PingFang SC", sans-serif';
+      ctx.fillText(tr.pins[key], p.x, p.y - 10.5, 200);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0b111e';
+      ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawSpeedPill(cx, cy, bw, spec, color, compact = false, customW = null) {
+    const w = customW || (compact ? 88 : 140);
+    const h = compact ? 26 : 32;
+    roundRect(cx - w / 2, cy - h / 2, w, h, 5);
+    ctx.fillStyle = '#0d1526';
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = compact ? '700 9.6px ui-monospace, Menlo, sans-serif' : '700 10.8px ui-monospace, Menlo, sans-serif';
+    ctx.fillText(bw, cx, cy - 1.5, w - 8);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = compact ? '8.8px "Segoe UI", "PingFang SC", sans-serif' : '9.6px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(spec, cx, cy + 9.5, w - 8);
+    ctx.textAlign = 'left';
+  }
+
+  function drawLinks(activeSet) {
+    const specs = t().linkSpecs;
+    for (const l of links) {
+      const sp = specs[l.specKey];
+      const isActive = !activeSet || (activeSet.has(l.from) && activeSet.has(l.to));
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.16;
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = (isActive && activeSet) ? l.width + 1.2 : l.width;
+      if (l.dashed) ctx.setLineDash([6, 4]);
+
+      const dst = getNode(l.to);
+
+      if (l.pin) {
+        const p = socPins[l.pin];
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + 4);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        if (sp) drawSpeedPill((p.x + x2) / 2, (p.y + y2) / 2, sp.bw, sp.spec, l.color);
+      } else if (l.mode === 'sata_drop') {
+        const src = getNode(l.from);
+        const x1 = l.srcX;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        if (Math.abs(x1 - x2) > 1) {
+          ctx.lineTo(x1, l.midY);
+          ctx.lineTo(x2, l.midY);
+        }
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        if (sp) drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, l.pillW || 86);
+      } else if (l.mode === 'dual_exp_route') {
+        const src = getNode(l.from);
+        const sx = l.srcX;
+        const sy = src.y + src.h;
+        const ty = dst.y + dst.h / 2;
+        const tx = dst.x;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx, l.exitY);
+        ctx.lineTo(l.corridorX, l.exitY);
+        ctx.lineTo(l.corridorX, l.busY);
+        ctx.lineTo(l.entryX, l.busY);
+        ctx.lineTo(l.entryX, ty);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+        drawArrow(tx, ty, 'right', l.color);
+        if (sp) drawSpeedPill(l.pillX, l.pillY, sp.bw, sp.spec, l.color, true, 88);
+      } else if (l.mode === 'pm_fan') {
+        const src = getNode(l.from);
+        const x1 = src.x + src.w / 2;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1, l.midY);
+        ctx.lineTo(x2, l.midY);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        if (sp) drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, 78);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawNodes(activeSet) {
+    const trNodes = t().nodes;
+    drawSoCNode(hoveredNode && hoveredNode.id === 'soc');
+
+    for (const n of nodes) {
+      if (n.type === 'soc') continue;
+      const nt = trNodes[n.id];
+      const isHover = hoveredNode && hoveredNode.id === n.id;
+      const isActive = !activeSet || activeSet.has(n.id);
+      const innerMaxW = n.w - 18;
+
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.25;
+
+      roundRect(n.x, n.y, n.w, n.h, 8);
+      ctx.fillStyle = (n.type === 'hdd' || n.type === 'ext_hdd') ? '#111b2e' : COLORS.nodeBg;
+      ctx.fill();
+
+      ctx.lineWidth = isHover ? 2.2 : 1.3;
+      ctx.strokeStyle = isHover ? COLORS.nodeHover : (n.color || COLORS.nodeBorder);
+      ctx.stroke();
+
+      ctx.fillStyle = n.color;
+      roundRect(n.x + 1, n.y + 1, n.w - 2, 4, 2);
+      ctx.fill();
+
+      if (n.type === 'chip') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 9.8px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bdf, n.x + 9, n.y + 19, innerMaxW);
+
+        ctx.fillStyle = COLORS.textMain;
+        ctx.font = '700 12.6px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 9, n.y + 37, innerMaxW);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '10.5px "Segoe UI", "PingFang SC", sans-serif';
+        const lineStep = n.h <= 96 ? 13.5 : (nt.lines.length >= 4 ? 13.5 : 15.5);
+        const lineStart = n.h <= 96 ? 52 : (nt.lines.length >= 4 ? 53 : 55);
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 9, n.y + lineStart + idx * lineStep, innerMaxW);
+        });
+
+        if (nt.badge) {
+          const by = n.y + n.h - 23;
+          roundRect(n.x + 8, by, n.w - 16, 17, 4);
+          if (n.badgeLevel === 'crit') {
+            ctx.fillStyle = COLORS.critBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.critText;
+          } else if (n.badgeLevel === 'warn') {
+            ctx.fillStyle = COLORS.warnBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.warnText;
+          } else {
+            ctx.fillStyle = COLORS.okBg;
+            ctx.fill();
+            ctx.fillStyle = COLORS.okText;
+          }
+          ctx.font = '700 9.5px "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillText(nt.badge, n.x + 12, by + 11.8, n.w - 24);
+        }
+      } else if (n.type === 'hdd') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 9.8px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.bay, n.x + 8, n.y + 21, n.w - 16);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 12.2px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 8, n.y + 40, n.w - 16);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 8, n.y + 60 + idx * 16.5, n.w - 16);
+        });
+      } else if (n.type === 'ext_hdd') {
+        ctx.fillStyle = '#fda4af';
+        ctx.font = '700 9.5px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bay, n.x + 8, n.y + 21, n.w - 16);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 12px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 8, n.y + 42, n.w - 16);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.lines[0], n.x + 8, n.y + 62, n.w - 16);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawInfoPanels() {
+    const tr = t();
+
+    // Panel 1: Architecture & Provenance (x=992..1640, y=486..654)
+    roundRect(992, 486, 648, 168, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel1Title, 1008, 508, 616);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '10.8px "Segoe UI", "PingFang SC", sans-serif';
+    tr.panel1Lines.forEach((txt, i) => {
+      ctx.fillText(txt, 1008, 531 + i * 25.5, 616);
+    });
+
+    // Panel 2: Legend & Bottleneck Guide (x=40..536, y=700..988)
+    roundRect(40, 700, 496, 288, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel2Title, 56, 726, 464);
+
+    const legendMeta = [
+      { color: COLORS.lan10g,   x: 56,  y: 754, maxW: 195, dashed: true },
+      { color: COLORS.gbe,      x: 288, y: 754, maxW: 205, dashed: true },
+      { color: COLORS.sataA,    x: 56,  y: 778, maxW: 195 },
+      { color: COLORS.sataB,    x: 288, y: 778, maxW: 205 },
+      { color: COLORS.esata,    x: 56,  y: 802, maxW: 195 },
+      { color: COLORS.internal, x: 288, y: 802, maxW: 205, dashed: true }
+    ];
+
+    ctx.font = '600 10.6px "Segoe UI", "PingFang SC", sans-serif';
+    legendMeta.forEach((it, idx) => {
+      ctx.save();
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = 3.2;
+      if (it.dashed) ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(it.x, it.y - 4);
+      ctx.lineTo(it.x + 24, it.y - 4);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(tr.legend[idx], it.x + 32, it.y, it.maxW);
+    });
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(56, 822);
+    ctx.lineTo(520, 822);
+    ctx.stroke();
+
+    const noteColors = [COLORS.critText, COLORS.warnText, COLORS.okText];
+    let ny = 848;
+    tr.notes.forEach((nt, idx) => {
+      ctx.fillStyle = noteColors[idx];
+      ctx.font = '700 11.2px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.title, 56, ny, 464);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10.6px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.text, 56, ny + 17, 464);
+      ny += 45;
+    });
+  }
+
+  const SOURCE_INFO = {
+    zh: {
+      badge: '拆解推算',
+      title: '数据来源：拆解推算',
+      desc: '依据群晖官方规格文档、第三方评测与 Annapurna Labs Alpine AL-314 平台架构推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      refHeading: '参考资料（官方优先 · 点击在新窗口打开）'
+    },
+    en: {
+      badge: 'Teardown + Spec',
+      title: 'Data Source: Teardown + Spec (Inferred)',
+      desc: 'Compiled from official Synology specs, third-party review, and Annapurna Labs Alpine AL-314 platform architecture (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      refHeading: 'References (Official First · opens in new tab)'
+    },
+    refs: [
+      {
+        en: 'Synology Official Docs — DS1817',
+        zh: '群晖官方文档与规格书 — DS1817',
+        url: 'https://www.synology.com/en-global/support/download/DS1817#docs'
+      },
+      {
+        en: 'Synology Official KB — NAS CPU & Platform',
+        zh: '群晖官方 KB — NAS 处理器与平台架构',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        en: 'Third-Party Review (SmallNetBuilder) — Synology DS1817',
+        zh: '第三方评测 (SmallNetBuilder) — Synology DS1817',
+        url: 'https://www.smallnetbuilder.com/nas/nas-reviews/synology-ds1817-diskstation-reviewed/'
+      },
+      {
+        en: 'Community Wiki (007revad) — CPU & Platform',
+        zh: '社区 Wiki (007revad) — CPU 与平台整理',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/CPU-information.md'
+      },
+      {
+        en: 'Community Wiki (007revad) — Linux Kernel by Platform',
+        zh: '社区 Wiki (007revad) — 各平台 Linux 内核版本',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Linux-Kernel-in-each-platform-arch.md'
+      },
+      {
+        en: 'Community Wiki (007revad) — eSATA Expansion Units',
+        zh: '社区 Wiki (007revad) — eSATA 扩展柜兼容整理',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/eSATA-Expansion-Unit-Support.md'
+      },
+      {
+        en: 'Community Wiki (WikiDevi) — Synology Hardware & SoC List',
+        zh: '社区 Wiki (WikiDevi) — Synology 硬件与芯片汇总',
+        url: 'https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices'
+      }
+    ]
+  };
+
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
+  function syncToolbarUI() {
+    renderSourceBadge();
+    const tr = t();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = tr.pageTitle;
+    navHome.textContent = tr.navHome;
+    uiTitle.textContent = tr.toolbarTitle;
+    uiSubtitle.textContent = tr.toolbarSub;
+    btnExport.textContent = tr.exportBtn;
+    uiFooter.innerHTML = '<a href="https://github.com/Einsfier/synology-hardware-topology" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Einsfier/synology-hardware-topology</a>';
+    footerHome.textContent = tr.footerHome;
+    btnZh.classList.toggle('active', currentLang === 'zh');
+    btnEn.classList.toggle('active', currentLang === 'en');
+  }
+
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    drawGrid();
+    drawHeader();
+    drawEnclosures();
+    drawInfoPanels();
+
+    const activeNode = pinnedNode || hoveredNode;
+    const activeSet = activeNode ? getRelatedIds(activeNode.id) : null;
+    drawLinks(activeSet);
+    drawPortMarkers();
+    drawNodes(activeSet);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('github.com/Einsfier/synology-hardware-topology', LOGICAL_W - 40, LOGICAL_H - 13);
+    ctx.textAlign = 'left';
+  }
+
+  function setLang(lang) {
+    if (lang !== 'zh' && lang !== 'en') return;
+    currentLang = lang;
+    try { localStorage.setItem('syno_topo_lang', lang); } catch (_) {}
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    syncToolbarUI();
+    render();
+  }
+
+  function hitTest(mx, my) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h) return n;
+    }
+    return null;
+  }
+
+  function updateTooltip(node, clientX, clientY) {
+    if (!node) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const tr = t();
+    const nt = tr.nodes[node.id];
+    if (!nt || !nt.meta) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const m = nt.meta;
+    const k = tr.ttKeys;
+    let html = `<div class="tt-title">${nt.title}</div>`;
+    if (m.bdf) html += `<div class="tt-bdf">${m.bdf}</div>`;
+    if (m.cap) html += `<div class="tt-row"><span class="tt-key">${k.cap}</span><span class="tt-val">${m.cap}</span></div>`;
+    if (m.sta) html += `<div class="tt-row"><span class="tt-key">${k.sta}</span><span class="tt-val">${m.sta}</span></div>`;
+    if (m.driver) html += `<div class="tt-row"><span class="tt-key">${k.driver}</span><span class="tt-val">${m.driver}</span></div>`;
+    if (m.detail) html += `<div style="margin-top:6px;color:#cbd5e1;font-size:11.5px;">${m.detail}</div>`;
+    if (m.warn) html += `<div class="tt-warn">⚠ ${m.warn}</div>`;
+    if (m.crit) html += `<div class="tt-crit">⛔ ${m.crit}</div>`;
+
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+
+    const rect = wrap.getBoundingClientRect();
+    const ttW = tooltip.offsetWidth || 350;
+    const ttH = tooltip.offsetHeight || 180;
+    let left = clientX - rect.left + 16;
+    let top = clientY - rect.top + 16;
+    if (left + ttW + 10 > rect.width) left = clientX - rect.left - ttW - 16;
+    if (top + ttH + 10 > rect.height) top = clientY - rect.top - ttH - 16;
+    left = Math.max(8, Math.min(left, Math.max(8, rect.width - ttW - 8)));
+    top = Math.max(8, Math.min(top, Math.max(8, rect.height - ttH - 8)));
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function getLogicalCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      mx: (e.clientX - rect.left) * (LOGICAL_W / rect.width),
+      my: (e.clientY - rect.top) * (LOGICAL_H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    canvas.style.cursor = hit ? 'pointer' : 'default';
+    if (hit !== hoveredNode) {
+      hoveredNode = hit;
+      render();
+    }
+    updateTooltip(hit, e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    if (!hit) {
+      if (pinnedNode || hoveredNode) {
+        pinnedNode = null;
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+        render();
+      }
+      return;
+    }
+    if (pinnedNode && pinnedNode.id === hit.id) {
+      pinnedNode = null;
+      if (e.pointerType !== 'mouse') {
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+      }
+    } else {
+      pinnedNode = hit;
+      hoveredNode = hit;
+      updateTooltip(hit, e.clientX, e.clientY);
+    }
+    render();
+  });
+
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (pinnedNode && !wrap.contains(e.target)) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+      render();
+    }
+  });
+
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  btnExport.addEventListener('click', () => {
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+    const link = document.createElement('a');
+    link.download = t().exportName;
+    link.href = canvas.toDataURL('image/png', 1.0);
+    link.click();
+  });
+
+  window.addEventListener('resize', () => {
+    if (pinnedNode) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+    }
+    render();
+  });
+
+  syncToolbarUI();
+  render();
+})();
+</script>
+</body>
+</html>
