@@ -70,7 +70,7 @@ lrwxrwxrwx 1 root root 0 ... /sys/block/sata3 -> ../devices/pci0000:00/0000:00:0
   href: './models/ds1525plus.html',
   status: 'inferred',                    // 'verified'（实机核验）| 'inferred'（拆解推算）
   searchText: 'synology ds1525+ ...',
-  soc: ['AMD V1500B', 'x86_64 · 4C/8T'], // [处理器名称, 架构 · 核心规格]；双控机型用 `{ zh, en }`：zh 末尾加 ` 每控制器`（不加 `/`，不要单写“控”），en 末尾加 ` / ctrl`（pcie/nic/exp 同理）
+  soc: ['AMD V1500B', 'x86_64 · 4C/8T'], // [处理器名称, 架构 · 核心规格]；架构按位宽统一写 `x86_64` / `x86_32` / `ARM64` / `ARM32` / `PowerPC`（详情页内保留 `ARMv7`/`ARMv5` 等具体指令集）；双控机型用 `{ zh, en }`：zh 末尾加 ` 每控制器`（不加 `/`，不要单写“控”），en 末尾加 ` / ctrl`（pcie/nic/exp 同理）
   pcie: {
     zh: ['16× PCIe 3.0', '10/16 已分配 (x2 Mini 10G)'], // 仅填可分配 PCIe 通道；混合代际写 `24× PCIe 3.0 + 8× 2.0`；无外置 PCIe 统一填 ['—']（不写否定句、不重复架构）；第二行必须是 `已用/总数 已分配`（不确定时写范围，如 `6–7/16`），有开放槽仅在末尾括号补充，不要只写槽位而不写分配情况
     en: ['16× PCIe 3.0', '10/16 Allocated (x2 Mini 10G)']

@@ -70,7 +70,7 @@ lrwxrwxrwx 1 root root 0 ... /sys/block/sata3 -> ../devices/pci0000:00/0000:00:0
   href: './models/ds1525plus.html',
   status: 'inferred',                    // 'verified' | 'inferred'
   searchText: 'synology ds1525+ ...',
-  soc: ['AMD V1500B', 'x86_64 · 4C/8T'], // [Model, Arch · Cores/Threads]; dual-controller models use `{ zh, en }`: zh appends ` 每控制器` (no `/`, never bare `控`), en appends ` / ctrl` (same for pcie/nic/exp)
+  soc: ['AMD V1500B', 'x86_64 · 4C/8T'], // [Model, Arch · Cores/Threads]; Arch uses bitness-unified labels (`x86_64` | `x86_32` | `ARM64` | `ARM32` | `PowerPC`, keeping specific ISA such as ARMv7/ARMv5 in detail pages); dual-controller models use `{ zh, en }`: zh appends ` 每控制器` (no `/`, never bare `控`), en appends ` / ctrl` (same for pcie/nic/exp)
   pcie: {
     zh: ['16× PCIe 3.0', '10/16 已分配 (x2 Mini 10G)'], // Allocatable PCIe lanes only; mixed generations as `24× PCIe 3.0 + 8× 2.0`; use ['—'] if none (no negative phrasing or repeated arch). Line 2 is always `used/total Allocated` (use a range like `6–7/16` if uncertain), with an open slot noted only in trailing parentheses (never the slot alone on line 2)
     en: ['16× PCIe 3.0', '10/16 Allocated (x2 Mini 10G)']
