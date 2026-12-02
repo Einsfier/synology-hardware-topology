@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
+<title>Synology DS216play (STM STiH412) Hardware &amp; On-Die SATA Topology | 群晖 DS216play 硬件拓扑图</title>
+<meta name="description" content="Interactive hardware topology diagram for Synology DS216play (Value Series, STMicroelectronics Monaco STiH412 ARMv7 Cortex-A9 2C/2T @ 1.5GHz): 1GB soldered DDR3 (2× SK Hynix H5TQ4G63CFR), 2 non-hot-swap SATA III bays (ext4 only, 16TB max single volume), Realtek RTL8211E 1GbE PHY, rear USB 3.0 + USB 2.0, 4K H.265 Faroudja transcoding, and no M.2 or expansion unit. 群晖 DS216play 交互式硬件互联与片内直连 2 盘位拓扑图。" />
+<meta name="keywords" content="Synology DS216play, STiH412, STM Monaco, monaco, ARMv7, Cortex-A9, ARM32, H5TQ4G63CFR, RTL8211E, PIC16F1829, 25Q064A, Mali-400, Faroudja, 4K H.265, ext4, 16TB, 1GbE, SATA topology, 群晖DS216play, 群晖硬件拓扑, 价值系列, 2盘位NAS" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Synology DS216play (STM STiH412) Hardware Topology | 群晖 DS216play 硬件拓扑图" />
+<meta property="og:description" content="Interactive ARMv7 SoC, 2-bay native SATA, Realtek RTL8211E 1GbE, and 4K H.265 transcoding hardware topology diagram for Synology DS216play (STM STiH412). 群晖 DS216play 交互式硬件互联与片内直连拓扑图。" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Synology DS216play Hardware Topology | 群晖 DS216play 硬件拓扑图" />
+<meta name="twitter:description" content="Interactive STMicroelectronics STiH412 Monaco on-die SATA, RTL8211E 1GbE &amp; rear USB interconnect diagram for Synology DS216play | 群晖 DS216play 硬件拓扑图。" />
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --panel: #111827;
+    --border: #24324d;
+    --text: #e6edf7;
+    --muted: #8fa3c4;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .nav-bar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .nav-left, .nav-models {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: #1b2840;
+  }
+  .nav-link.active {
+    color: #fff;
+    background: #1d4ed8;
+    border-color: #3b82f6;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-group h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #f8fafc;
+  }
+  .title-group p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #0d1526;
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-switch button.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .lang-switch button:not(.active):hover {
+    background: #1b2840;
+    color: #f8fafc;
+  }
+  button.action-btn {
+    background: #1b2840;
+    color: var(--text);
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.action-btn:hover {
+    background: #253859;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    background: #0b111e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: default;
+    touch-action: manipulation;
+  }
+  #tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    max-width: min(380px, calc(100% - 20px));
+    background: rgba(11, 17, 30, 0.97);
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    z-index: 20;
+  }
+  #tooltip .tt-title {
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+  #tooltip .tt-bdf {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #tooltip .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  #tooltip .tt-key { color: #94a3b8; white-space: nowrap; }
+  #tooltip .tt-val { color: #f8fafc; font-weight: 600; text-align: right; }
+  #tooltip .tt-warn { color: #fbbf24; margin-top: 6px; font-size: 11.5px; }
+  #tooltip .tt-crit { color: #f87171; margin-top: 6px; font-size: 11.5px; font-weight: 600; }
+  .seo-footer {
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 14px;
+    padding: 12px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .seo-footer a { color: var(--accent); text-decoration: none; }
+  .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(400px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar" aria-label="Breadcrumb">
+  <div class="nav-left">
+    <a class="nav-link" id="navHome" href="../index.html">← All Models</a>
+  </div>
+  <div class="nav-models">
+    <span class="nav-link active" aria-current="page">Synology DS216play</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="title-group">
+    <h1 id="uiTitle"></h1>
+    <p id="uiSubtitle"></p>
+  </div>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language Switcher">
+      <button id="btnZh" type="button">中文</button>
+      <button id="btnEn" type="button">EN</button>
+    </div>
+    <button id="btnExport" class="action-btn" type="button"></button>
+  </div>
+</div>
+
+<div class="canvas-wrap" id="wrap">
+  <canvas id="topoCanvas" role="img" aria-label="Synology DS216play Hardware and On-Die ARMv7 SATA Topology Diagram"></canvas>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<noscript>
+  <div class="seo-footer">JavaScript is required to render the interactive Synology DS216play (STMicroelectronics STiH412 Monaco) hardware topology diagram.</div>
+</noscript>
+
+<footer class="seo-footer">
+  <span id="uiFooter"></span>
+  <a id="footerHome" href="../index.html">Synology Hardware Topology</a>
+</footer>
+
+<script>
+(() => {
+  const LOGICAL_W = 1680;
+  const LOGICAL_H = 1025;
+
+  const canvas = document.getElementById('topoCanvas');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  const wrap = document.getElementById('wrap');
+  const uiTitle = document.getElementById('uiTitle');
+  const uiSubtitle = document.getElementById('uiSubtitle');
+  const btnExport = document.getElementById('btnExport');
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  const navHome = document.getElementById('navHome');
+  const uiFooter = document.getElementById('uiFooter');
+  const footerHome = document.getElementById('footerHome');
+
+  const COLORS = {
+    bg: '#0b111e',
+    grid: 'rgba(148, 163, 184, 0.045)',
+    socBg: '#101a2e',
+    nodeBg: '#131e33',
+    nodeBorder: '#293b5c',
+    nodeHover: '#38bdf8',
+    ram: '#a78bfa',       // Violet (Soldered 1GB DDR3 Memory Bus)
+    lan: '#22d3ee',       // Cyan (RGMII · 1GbE)
+    internal: '#34d399',  // Emerald (On-Die SoC MiPHY / Platform Bus)
+    sata: '#38bdf8',      // Sky (SATA III 6Gbps)
+    usb: '#f59e0b',       // Amber (Rear USB 3.0 + USB 2.0)
+    sys: '#60a5fa',       // Blue (SPI / MCU / PWM / Power Control)
+    warnBg: 'rgba(245, 158, 11, 0.16)',
+    warnText: '#fbbf24',
+    critBg: 'rgba(239, 68, 68, 0.18)',
+    critText: '#f87171',
+    okBg: 'rgba(52, 211, 153, 0.14)',
+    okText: '#34d399',
+    textMain: '#f1f5f9',
+    textSub: '#94a3b8'
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('syno_topo_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh' : 'en';
+  }
+
+  let currentLang = detectInitialLang();
+  let hoveredNode = null;
+  let pinnedNode = null;
+
+  const I18N = {
+    zh: {
+      navHome: '← 全部机型',
+      footerHome: '返回 Synology Hardware Topology 首页',
+      pageTitle: 'Synology DS216play (STM STiH412) 硬件架构与片内直连拓扑图',
+      toolbarTitle: 'Synology DS216play 硬件互联与 2 盘位拓扑图（价值系列 · STM STiH412 + 1GB DDR3 + 单 1GbE）',
+      toolbarSub: '依据官方规格书、monaco 平台架构与 TechPowerUp 主板拆解资料推算绘制（* 为平台推算项，待实机 lspci / syno_slot_mapping / sysfs 核验）｜ 悬停或点击查看详情',
+      exportBtn: '导出高清 PNG',
+      exportName: 'synology-ds216play-2bay-topology-zh.png',
+      canvasTitle: 'SYNOLOGY DS216PLAY 硬件互联与 ARMV7 片内直连拓扑图（VALUE 价值系列）',
+      canvasSub: 'STMicroelectronics Monaco STiH412 (ARMv7 Cortex-A9 · 2C/2T @ 1.5GHz · 1GB DDR3 板载) ｜ 2× 固定 SATA III 盘位 (仅 ext4) · 1× 1GbE · 后置 1×3.0 + 1×2.0 · 4K H.265 硬解',
+      socBanner: 'STMicroelectronics Monaco STiH412 SoC — monaco 平台（ARMv7 32-bit Cortex-A9 2C/2T @ 1.5GHz · Linux 3.10.108 · 28nm · 无外置扩展槽）',
+      socSummary: '内存：1GB DDR3 板载不可扩 ｜ 图形/转码：Mali-400 MP4 + Faroudja (Video Station 4K H.265 30fps; DSM 7.2.2+ 移除) ｜ FPU · 无硬件加密引擎 ｜ 15.08W / 6.83W',
+      socZoneMem: 'DDR3 内存控制器域',
+      socZoneLan: '片内 GMAC 域',
+      socZoneSata: '片内原生 2× AHCI SATA 域 (MiPHY 通道*)',
+      socZoneUsb: '片内 USB 控制器域',
+      socZoneSys: '引导与系统管理域',
+      backplaneTitle: '内置 2 盘位固定硬盘仓（2× 3.5"/2.5" SATA III · 非热插拔拆壳安装 · 仅 ext4 / 单卷上限 16TB · 盘位 2 含转接卡*）',
+      diffPanelTitle: 'DS216play vs DS216 / DS218play',
+      diffPanelLines: [
+        '• SoC：STiH412 双核 (非 88F6820/RTD1296)',
+        '• 内存：1GB DDR3 焊死 (DS216 为 512MB)',
+        '• 转码：4K H.265 30fps (仅 Video Station)',
+        '• 加密：无硬件加密引擎 (软件 AES 较慢)',
+        '• 结构：拆壳非热插拔 · 无前置 USB/SD 卡',
+        '• 边界：仅 ext4 (16TB 封顶) · 无 Docker'
+      ],
+      pins: {
+        p_ram:  'DDR3 内存总线',
+        p_lan:  '片内 GMAC (RGMII*)',
+        p_sata: '片内 AHCI + 转接卡*',
+        p_usb:  '片内 DWC3 + EHCI*',
+        p_sys:  'SPI / MCU / RTC*'
+      },
+      linkSpecs: {
+        l_ram:     { bw: '板载直连',    spec: '1GB DDR3' },
+        l_lan:     { bw: '1 Gbps',      spec: 'RGMII · stmmac*' },
+        l_sata:    { bw: '片内 / 卡槽', spec: '2× SATA 6Gbps*' },
+        l_usb:     { bw: '片内直连',    spec: '1× 5G + 1× 480M*' },
+        l_sys:     { bw: '板载总线',    spec: 'SPI / MCU / PWM*' },
+        l_rj45:    { bw: '125 MB/s',    spec: '1000BASE-T' },
+        l_hdd:     { bw: '600 MB/s',    spec: 'SATA III 6Gbps' },
+        l_usbport: { bw: '5G + 480M',   spec: '后 1×3.0 + 1×2.0' },
+        l_chassis: { bw: '温控 / 供电', spec: 'PWM + 12V DC' }
+      },
+      panel1Title: 'DS216play 硬件架构特征与数据溯源（官方规格 + 主板拆解 vs 平台推算）',
+      panel1Lines: [
+        '• 官方规格已确认：STM STiH412 (2C/2T @ 1.5GHz · 含 FPU)、1GB DDR3、2× 固定盘位、1× 1GbE、后置 1× USB 3.0 + 1× USB 2.0、60W 电源 (2015-10 发布)',
+        '• 主板拆解确认（TechPowerUp）：2× SK Hynix H5TQ4G63CFR (1GB DDR3)、Realtek RTL8211E 千兆 PHY、Micron 25Q064A 闪存、PIC16F1829 MCU 与 92mm 风扇',
+        '• 转码与加密特性：Faroudja 引擎支持 Video Station 4K H.265 30fps 硬解（不含 Plex，无 HDMI 输出）；未配独立硬件加密引擎，加密共享文件夹依赖 CPU 软算',
+        '• 32 位平台边界：monaco (Linux 3.10.108 BSP)，内置卷仅支持 ext4（单卷上限 16 TB，不支持 Btrfs、SSD TRIM 与官方 Docker / VMM），无外置扩展柜',
+        '• * 待实机核验项：STiH412 原生双 SATA (sata0/sata1) 与盘位 2 卡槽转接板是否走 MiPHY 原生通道或 PCIe 桥接，待 lspci / syno_slot_mapping / sysfs 核验'
+      ],
+      panel2Title: '链路图例与关键瓶颈分析',
+      legend: [
+        'SoC 片内集成总线（虚线）',
+        'SATA III 6Gbps (600 MB/s)',
+        'RGMII · 1GbE (125 MB/s)',
+        'DDR3 内存总线 (1GB 封顶)',
+        '后置 USB 3.0 + USB 2.0',
+        'SPI / MCU / PWM 系统总线'
+      ],
+      notes: [
+        { title: '1. 32 位平台边界 · 16 TB 单卷上限 + 仅 ext4（无 Btrfs / TRIM / 官方 Docker）', text: '1 GB 板载 DDR3 不可升级；ARMv7 32 位平台单卷封顶 16 TB 且不支持 Btrfs 快照与 SSD TRIM，亦不支持 Docker / VMM。' },
+        { title: '2. 加密与转码局限 · 无硬件加密引擎 + 4K H.265 仅限 Video Station', text: 'STiH412 未启用独立 AES 硬件加速（TechPowerUp 实测加密传输明显掉速）；4K 硬解依赖原生 Video Station，DSM 7.2.2+ 已移除该套件。' },
+        { title: '3. 接口与结构精简 · 非热插拔拆壳安装 + 无前置 USB / eSATA 扩展', text: '相比前代 DS214play 取消热插拔托架、SD 卡槽、前置 USB 与 eSATA；仅后置 1× USB 3.0 + 1× USB 2.0 与单 1GbE（读 107.7 / 写 91.47 MB/s）。' }
+      ],
+      ttKeys: { cap: '硬件规格', sta: '链路 / 角色', driver: '总线 / 驱动', note: '架构说明' },
+      nodes: {
+        soc: {
+          title: 'STMicroelectronics Monaco STiH412 SoC (ARMv7 Cortex-A9)',
+          meta: {
+            bdf: 'DSM 平台: monaco (Linux 3.10.108 BSP · 32-bit ARMv7) ｜ 官方规格 + 拆解推算',
+            cap: 'ARMv7 2C/2T @ 1.5 GHz · FPU · 无硬件加密引擎 · 整机 15.08W(存取)/6.83W(休眠)',
+            sta: '1GB DDR3 板载不可扩 ｜ Mali-400 MP4 + Faroudja 4K H.265 30fps VPU（HDMI 未引出）',
+            detail: '28nm 多媒体 SoC，集成 Cortex-A9 双核、Mali-400 MP 3D GPU、Faroudja 转码引擎及 MiPHY 高速通道（支持 SATA/PCIe 与 USB 3.0）；32 位平台限制内置卷仅支持 ext4 且单卷上限 16 TB。'
+          }
+        },
+        dev_ram: {
+          bdf: '主板板载焊接（不可扩展）', title: '1 GB DDR3 non-ECC',
+          lines: ['2× SK Hynix H5TQ4G63CFR (确认)', '无 SODIMM 内存扩展槽', '搭配 32 位 16TB 单卷上限'],
+          badge: '⚠ 固定 1GB 不可扩 · 无 Docker',
+          meta: {
+            bdf: 'Onboard Soldered DDR3 (2× SK Hynix H5TQ4G63CFR 4Gb) — 拆解确认',
+            cap: '1 GB DDR3 non-ECC（焊死不可扩展）',
+            sta: '直连 STiH412 片内 DDR3 内存控制器',
+            warn: '无 SODIMM 扩展槽：1 GB 内存定位轻量文件共享与 Video Station 转码，不支持 Docker / VMM；搭配 32 位平台单卷上限 16 TB。'
+          }
+        },
+        dev_phy: {
+          bdf: '主板板载 PHY（拆解确认）', title: 'Realtek RTL8211E GbE PHY',
+          lines: ['SoC 片内 GMAC 经 RGMII 直连*', 'Realtek RTL8211E 千兆收发器', '单口 1Gbps · 无聚合/万兆槽'],
+          badge: '⚠ 网络上限: 单口 1GbE (~108MB/s)',
+          meta: {
+            bdf: 'STiH412 On-Die GMAC → Realtek RTL8211E PHY (TechPowerUp 拆解确认)',
+            cap: 'RGMII 接口 ｜ 10/100/1000 Mbps 全双工',
+            sta: '官方 RAID 1 顺序读 107.7 MB/s / 写 91.47 MB/s（未配硬件加密加速）',
+            driver: 'stmmac / realtek PHY (monaco 平台*)',
+            warn: '单千兆网口不支持链路聚合或 PCIe 万兆扩展；开启共享文件夹加密时由于缺乏硬件加密引擎，传输速率受双核 Cortex-A9 软算限制明显下降。'
+          }
+        },
+        dev_sata: {
+          bdf: 'SoC 原生 AHCI + 卡槽转接*', title: 'STiH412 2口 SATA (MiPHY*)',
+          lines: ['原生双路 AHCI SATA (sata0/1*)', '盘位 2 经专用插槽转接小板(拆解)', '仅 ext4 (16TB 封顶) · 无 TRIM'],
+          badge: '含盘位 2 转接小板 · 待实机核验',
+          meta: {
+            bdf: 'STiH412 Integrated AHCI SATA (sata0/sata1) + Internal Riser Card (待 lspci / syno_slot_mapping / sysfs)',
+            cap: '2× SATA III 6Gbps（单口 600 MB/s 理论带宽）',
+            sta: '盘位 1 走主板直出接口，盘位 2 经由单卡槽上的专用 SATA 转接小板（含 FDS4435 供电 FET）引出',
+            driver: 'ahci_st / snps,dwc-ahci*',
+            detail: 'STiH410/412 设备树原生提供 sata0 与 sata1 两个 AHCI 控制器，而主板紧凑布局使盘位 2 借用卡边插槽转接小板接入；该小板究竟为无源 SATA 引出或含 PCIe 桥芯片待 lspci 与 /sys/block/sata* 核验。'
+          }
+        },
+        dev_usb: {
+          bdf: 'SoC 片内 USB（均位于后部）', title: 'STiH412 USB 3.0 + 2.0 Ctrl*',
+          lines: ['后置 1× USB 3.0 (5Gbps)', '后置 1× USB 2.0 (480Mbps)', '无前置 USB / 无 SD 卡槽'],
+          badge: '后置 1×3.0 + 1×2.0（无扩展柜）',
+          meta: {
+            bdf: 'STiH412 On-Die DWC3 USB 3.0 + USB 2.0 Host (Rear Only)*',
+            cap: '1× USB 3.0 (5Gbps) + 1× USB 2.0 (480Mbps)，均位于机身后部',
+            sta: '支持外置存储备份（ext4/ext3/FAT/NTFS/HFS+）与 USB UPS',
+            driver: 'dwc3-st / ehci-st*',
+            detail: '相比前代 DS214play，DS216play 取消了前置 USB 拷贝口、SD 读卡器与 eSATA 接口，仅在机身后部保留 1 个 USB 3.0 和 1 个 USB 2.0，不支持任何 DX 扩展柜。'
+          }
+        },
+        dev_sys: {
+          bdf: '板载固件与系统控制（拆解确认）', title: 'SPI / PIC16F1829 / 供电',
+          lines: ['• Micron 25Q064A 8MiB SPI 闪存', '• PIC16F1829 8-bit MCU + RTC', '• Y.S. Tech 92mm 风扇 (18.5 dB)', '• 60W 外置电源 (15.08W 存取)'],
+          badge: '15.08W 存取 / 6.83W 休眠',
+          meta: {
+            bdf: 'Micron 25Q064A (SPI) + Microchip PIC16F1829 MCU + Coin-Cell RTC (TechPowerUp 确认)',
+            cap: '60W 外置电源适配器 ｜ 92×92×25mm 后置风扇 (FD129225LL-N, 1900 RPM)',
+            sta: '主板背面焊接 PIC16F1829 负责电源/LED 管家控制，日系 Chemi-Con/Sanyo 固态电容',
+            driver: 'spi-nor / pwm-fan*',
+            detail: 'Micron 25Q064A 存放 U-Boot 与引导镜像（完整 DSM 安装在硬盘分区）；板载 6 针 JP4 串口调试排针（未焊），低功耗 STiH412 采用被动散热片配合 92mm 后置风扇。'
+          }
+        },
+        port_lan: {
+          bdf: '机身后部网络接口（官方确认）', title: '1× RJ-45 1GbE LAN',
+          lines: ['1000BASE-T 全双工 (125 MB/s)', '官方 RAID 1 读 107.7 / 写 91.47 MB/s', '不支持链路聚合 / 故障转移'],
+          badge: '⚠ 网络上限: 单口 1GbE',
+          meta: {
+            bdf: 'Rear Panel RJ-45 1GbE Port (Realtek RTL8211E PHY) — 官方规格确认',
+            cap: '1× 1GbE (10/100/1000 Mbps)，支持 Wake on LAN/WAN',
+            sta: '非加密 SMB 顺序读 107.7 MB/s、写 91.47 MB/s（Windows RAID 1）',
+            warn: '无第二网口与万兆扩展槽；由于缺少硬件加密引擎，启用文件夹加密后网络吞吐会明显低于未加密速率。'
+          }
+        },
+        hdd_1: {
+          bay: '内置盘位 1（非热插拔）', title: 'SATA 盘位 1',
+          lines: ['3.5" HDD / 2.5" 盘(需选配支架)', 'SATA III 6Gbps · 仅 ext4 (16TB)', '主板直出 SATA+供电*'],
+          meta: {
+            bdf: 'Internal Bay 1 (主板原生 SATA+供电直连，待 syno_slot_mapping / sysfs 核验)',
+            cap: '3.5" SATA HDD / 2.5" SATA HDD/SSD（2.5" 需选配 C 型支架）',
+            sta: 'SATA III 6Gbps · 非热插拔（拆壳螺丝固定）· 仅 ext4 (单卷上限 16TB) · 无 TRIM',
+            detail: '支持 SHR / Basic / JBOD / RAID 0 / RAID 1；32 位平台限制内置文件系统仅为 ext4（无 Btrfs 与 SSD TRIM），精确 ataX 映射待 /sys/block/sata* 核验。'
+          }
+        },
+        hdd_2: {
+          bay: '内置盘位 2（非热插拔）', title: 'SATA 盘位 2',
+          lines: ['3.5" HDD / 2.5" 盘(需选配支架)', 'SATA III 6Gbps · 仅 ext4 (16TB)', '经专用 SATA 转接小板接入*'],
+          meta: {
+            bdf: 'Internal Bay 2 (Via Dedicated SATA Riser Card, 待 lspci / syno_slot_mapping / sysfs)',
+            cap: '3.5" SATA HDD / 2.5" SATA HDD/SSD（2.5" 需选配 C 型支架）',
+            sta: 'SATA III 6Gbps · 非热插拔（拆壳螺丝固定）· 仅 ext4 (单卷上限 16TB) · 无 TRIM',
+            detail: 'TechPowerUp 拆解显示盘位 2 接入紧凑主板唯一卡边插槽上的专用 SATA 转接小板（含 FDS4435 供电 FET）；具体走原生 SATA 或 PCIe 桥待实机 lspci 与 /sys/block/sata* 核验。'
+          }
+        },
+        port_usb: {
+          bdf: '机身后部外设接口（官方确认）', title: '1× USB 3.0 + 1× USB 2.0',
+          lines: ['后置 1× USB 3.0 (5Gbps)', '后置 1× USB 2.0 (480Mbps)', '无前置 USB 与一键拷贝键'],
+          badge: '纯外设用途（无扩展柜）',
+          meta: {
+            bdf: 'Rear Panel 1× USB 3.0 + 1× USB 2.0 Type-A — 官方规格书确认',
+            cap: '1× USB 3.0 (5Gbps) + 1× USB 2.0 (480Mbps)，均位于机身后部',
+            sta: '支持外接备份硬盘、USB 打印机与 USB UPS；无 eSATA，不支持 DX 扩展柜',
+            detail: '前面板仅保留电源按键与指示灯，无前置 USB 接口；高速外置硬盘请接入后置蓝色 USB 3.0 接口。'
+          }
+        },
+        port_chassis: {
+          bdf: '机身散热与供电（官方确认）', title: '92mm 风扇 & 60W 电源',
+          lines: ['1× 92×92×25mm Y.S. Tech 风扇', '外置 60W 12V DC-in 适配器', '机身 165×100×225.5mm (0.88kg)'],
+          badge: '18.5 dB(A) 静音节能',
+          meta: {
+            bdf: 'Rear 92mm Fan (FD129225LL-N) + 60W External Adapter — 官方规格 & 拆解确认',
+            cap: '92mm 系统风扇 (1900 RPM) ｜ 60W 外置电源 ｜ 165 × 100 × 225.5 mm · 0.88 kg',
+            sta: '官方标称噪音仅 18.5 dB(A)，支持定时开关机与网络唤醒 (WOL)',
+            detail: '整机存取功耗仅 15.08 W（硬盘休眠 6.83 W），采用纯塑料外壳与免工具快拆外盖结构（内部硬盘仍需螺丝固定）。'
+          }
+        }
+      }
+    },
+
+    en: {
+      navHome: '← All Models',
+      footerHome: 'Back to Synology Hardware Topology',
+      pageTitle: 'Synology DS216play (STM STiH412) Hardware & On-Die SATA Topology',
+      toolbarTitle: 'Synology DS216play Hardware Topology (Value Series · STM STiH412 + 1GB DDR3 + 1GbE)',
+      toolbarSub: 'Compiled from official specs, monaco platform architecture & TechPowerUp PCB teardown (* = platform-inferred; awaiting lspci / syno_slot_mapping / sysfs)  |  Hover or tap to inspect',
+      exportBtn: 'Export PNG',
+      exportName: 'synology-ds216play-2bay-topology-en.png',
+      canvasTitle: 'SYNOLOGY DS216PLAY HARDWARE & ARMV7 ON-DIE TOPOLOGY (VALUE SERIES)',
+      canvasSub: 'STMicroelectronics Monaco STiH412 (ARMv7 Cortex-A9 · 2C/2T @ 1.5GHz · 1GB Soldered DDR3)  |  2× Fixed SATA III Bays (ext4 Only) · 1× 1GbE · Rear USB 3.0+2.0 · 4K H.265 VPU',
+      socBanner: 'STMicroelectronics Monaco STiH412 SoC — monaco Platform (ARMv7 32-bit Cortex-A9 2C/2T @ 1.5GHz · Linux 3.10.108 · 28nm · No External Slots)',
+      socSummary: 'RAM: 1GB Soldered DDR3 (Fixed) | GPU/VPU: Mali-400 MP4 + Faroudja (Video Station 4K H.265 30fps; dropped DSM 7.2.2+) | FPU · No HW Crypto | 15.08W / 6.83W',
+      socZoneMem: 'DDR3 Memory Controller',
+      socZoneLan: 'On-Die GMAC',
+      socZoneSata: 'On-Die Native 2× AHCI SATA (MiPHY Lanes*)',
+      socZoneUsb: 'On-Die USB Ctrl',
+      socZoneSys: 'Boot & System Ctrl',
+      backplaneTitle: 'Internal 2-Bay Fixed Drive Cage (2× 3.5"/2.5" SATA III · Non-Hot-Swap · ext4 Only / 16TB Max Volume · Bay 2 via Riser*)',
+      diffPanelTitle: 'DS216play vs DS216 / DS218play',
+      diffPanelLines: [
+        '• SoC: STiH412 2C (vs 88F6820 / RTD1296)',
+        '• RAM: 1GB Soldered DDR3 (vs 512MB DS216)',
+        '• Media: 4K H.265 30fps (Video Station)',
+        '• Crypto: No HW AES Engine (CPU-bound)',
+        '• Chassis: Screw-mount; no front USB/SD',
+        '• Limits: ext4 (16TB cap), no Docker/VMM'
+      ],
+      pins: {
+        p_ram:  'DDR3 Memory Bus',
+        p_lan:  'On-Die GMAC (RGMII*)',
+        p_sata: 'On-Die AHCI + Riser*',
+        p_usb:  'On-Die DWC3 + EHCI*',
+        p_sys:  'SPI / MCU / RTC*'
+      },
+      linkSpecs: {
+        l_ram:     { bw: 'Soldered',   spec: '1GB DDR3' },
+        l_lan:     { bw: '1 Gbps',     spec: 'RGMII · stmmac*' },
+        l_sata:    { bw: 'On-Die/Card', spec: '2× SATA 6Gbps*' },
+        l_usb:     { bw: 'On-Die Bus', spec: '1× 5G + 1× 480M*' },
+        l_sys:     { bw: 'Board Bus',  spec: 'SPI / MCU / PWM*' },
+        l_rj45:    { bw: '125 MB/s',   spec: '1000BASE-T' },
+        l_hdd:     { bw: '600 MB/s',   spec: 'SATA III 6Gbps' },
+        l_usbport: { bw: '5G + 480M',  spec: 'Rear 1×3.0 + 1×2.0' },
+        l_chassis: { bw: 'Fan / PSU',  spec: 'PWM + 12V DC' }
+      },
+      panel1Title: 'DS216play Architecture Highlights & Provenance (Official Spec + PCB Teardown vs Inferred)',
+      panel1Lines: [
+        '• Confirmed Official Specs: STM STiH412 (2C/2T @ 1.5GHz, FPU), 1GB DDR3, 2× fixed SATA bays, 1× 1GbE, rear 1× USB 3.0 + 1× USB 2.0, 60W PSU (2015-10)',
+        '• PCB Teardown (TechPowerUp): Confirms 2× SK Hynix H5TQ4G63CFR (1GB DDR3), Realtek RTL8211E GbE PHY, Micron 25Q064A SPI flash, PIC16F1829 MCU & 92mm fan',
+        '• Media & Encryption Profile: Faroudja engine handles Video Station 4K H.265 30fps transcoding (no Plex HW, no HDMI); lacks HW encryption engine (software AES only)',
+        '• 32-bit Platform Bounds: monaco (Linux 3.10.108 BSP); internal volumes restricted to ext4 (16 TB max single volume, no Btrfs or SSD TRIM), no Docker / VMM / DX unit',
+        '• * Pending Verification: Whether Bay 2 riser daughterboard routes STiH412 native SATA (sata0/sata1 MiPHY) or a PCIe bridge awaits lspci / syno_slot_mapping / sysfs'
+      ],
+      panel2Title: 'Link Legend & Key Bottlenecks',
+      legend: [
+        'On-Die Integrated SoC Bus (Dashed)',
+        'SATA III 6Gbps (600 MB/s)',
+        'RGMII · 1GbE (125 MB/s)',
+        'DDR3 Memory Bus (1GB Fixed)',
+        'Rear USB 3.0 + USB 2.0',
+        'SPI / MCU / PWM System Bus'
+      ],
+      notes: [
+        { title: '1. 32-bit Platform Ceiling · 16 TB Volume Cap + ext4 Only (No Btrfs / TRIM / Docker)', text: 'Fixed 1 GB DDR3 cannot be expanded; 32-bit ARMv7 caps single volumes at 16 TB with no Btrfs snapshots, SSD TRIM, Docker, or VMM.' },
+        { title: '2. Crypto & Transcode Limits · No HW AES Engine + Video Station Only 4K H.265', text: 'Encrypted shared folders run via CPU software AES (notably slower); 4K H.265 HW transcoding requires Video Station (removed in DSM 7.2.2+).' },
+        { title: '3. Stripped-Down I/O · Non-Hot-Swap Chassis + Rear-Only USB (No eSATA / SD)', text: 'Drops DS214play hot-swap trays, SD reader, front USB & eSATA; retains rear 1× USB 3.0 + 1× USB 2.0 and single 1GbE (107.7 MB/s R / 91.47 MB/s W).' }
+      ],
+      ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Bus / Driver', note: 'Notes' },
+      nodes: {
+        soc: {
+          title: 'STMicroelectronics Monaco STiH412 SoC (ARMv7 Cortex-A9)',
+          meta: {
+            bdf: 'DSM Platform: monaco (Linux 3.10.108 BSP · 32-bit ARMv7)  |  Official Spec + Teardown Inferred',
+            cap: 'ARMv7 2C/2T @ 1.5 GHz · FPU · No HW Crypto Engine · 15.08W Access / 6.83W Hibernation',
+            sta: '1GB Soldered DDR3 (Fixed) | Mali-400 MP4 + Faroudja 4K H.265 30fps VPU (No HDMI Out)',
+            detail: '28nm media-oriented SoC integrating dual Cortex-A9 cores, quad-core Mali-400 MP GPU, Faroudja transcoding engine, and MiPHY lanes for SATA/PCIe & USB 3.0. 32-bit DSM caps single volumes at 16 TB (ext4 only).'
+          }
+        },
+        dev_ram: {
+          bdf: 'Onboard Soldered (Fixed)', title: '1 GB DDR3 non-ECC',
+          lines: ['2× SK Hynix H5TQ4G63CFR (Confirmed)', 'No SODIMM Expansion Slot', 'Paired with 32-bit 16TB Cap'],
+          badge: '⚠ Fixed 1GB · No Official Docker',
+          meta: {
+            bdf: 'Onboard Soldered DDR3 (2× SK Hynix H5TQ4G63CFR 4Gb) — Teardown Confirmed',
+            cap: '1 GB DDR3 non-ECC (Fixed, Non-Expandable)',
+            sta: 'Direct to STiH412 On-Die DDR3 Memory Controller',
+            warn: 'No SODIMM slot: 1 GB RAM suits basic file sharing and Video Station streaming, but Docker and VMM are unsupported; 32-bit ARMv7 also enforces a 16 TB max single-volume limit.'
+          }
+        },
+        dev_phy: {
+          bdf: 'Onboard PHY (Teardown Confirmed)', title: 'Realtek RTL8211E GbE PHY',
+          lines: ['On-Die GMAC via RGMII*', 'Realtek RTL8211E GbE Transceiver', 'Single 1Gbps · No LACP / 10G'],
+          badge: '⚠ Network Cap: 1× 1GbE (~108 MB/s)',
+          meta: {
+            bdf: 'STiH412 On-Die GMAC → Realtek RTL8211E PHY (TechPowerUp Teardown Confirmed)',
+            cap: 'RGMII Interface | 10/100/1000 Mbps Full-Duplex',
+            sta: 'Rated 107.7 MB/s read / 91.47 MB/s write (RAID 1, unencrypted)',
+            driver: 'stmmac / realtek PHY (monaco platform*)',
+            warn: 'Single Gigabit Ethernet port with no link aggregation or 10GbE upgrade slot; without a hardware encryption engine, encrypted folder speeds drop sharply under CPU-bound AES.'
+          }
+        },
+        dev_sata: {
+          bdf: 'SoC AHCI + Riser Slot*', title: 'STiH412 2-Port SATA (MiPHY*)',
+          lines: ['Native Dual AHCI SATA (sata0/1*)', 'Bay 2 via Dedicated Riser Card', 'ext4 Only (16 TB Cap) · No TRIM'],
+          badge: 'Bay 2 Riser Card · Pending Live Check',
+          meta: {
+            bdf: 'STiH412 Integrated AHCI SATA (sata0/sata1) + Internal Riser Card (Pending lspci / syno_slot_mapping / sysfs)',
+            cap: '2× SATA III 6Gbps (600 MB/s per port)',
+            sta: 'Bay 1 attaches to mainboard SATA+power; Bay 2 routes through a dedicated SATA riser card in the compact board slot (with FDS4435 FETs)',
+            driver: 'ahci_st / snps,dwc-ahci*',
+            detail: 'STiH410/412 device tree defines native sata0 and sata1 AHCI controllers while the compact PCB puts Bay 2 on an edge-slot riser card; whether that riser carries native MiPHY SATA or a PCIe bridge awaits lspci and /sys/block/sata* verification.'
+          }
+        },
+        dev_usb: {
+          bdf: 'SoC On-Die USB (Rear Only)', title: 'STiH412 USB 3.0 + 2.0 Ctrl*',
+          lines: ['1× Rear USB 3.0 (5Gbps)', '1× Rear USB 2.0 (480Mbps)', 'No Front USB / No SD Reader'],
+          badge: 'Rear 1×3.0 + 1×2.0 (No DX Unit)',
+          meta: {
+            bdf: 'STiH412 On-Die DWC3 USB 3.0 + USB 2.0 Host (Rear Only)*',
+            cap: '1× USB 3.0 (5Gbps) + 1× USB 2.0 (480Mbps), both rear-mounted',
+            sta: 'Supports external backup drives (ext4/ext3/FAT/NTFS/HFS+) & USB UPS',
+            driver: 'dwc3-st / ehci-st*',
+            detail: 'Compared to DS214play, DS216play omits the front USB Copy port, SD card reader, and eSATA port, providing only 1× USB 3.0 and 1× USB 2.0 on the rear with no DX expansion unit support.'
+          }
+        },
+        dev_sys: {
+          bdf: 'Board Firmware & MCU (Confirmed)', title: 'SPI / PIC16F1829 / Power',
+          lines: ['• Micron 25Q064A 8MiB SPI Flash', '• PIC16F1829 8-bit MCU + RTC', '• Y.S. Tech 92mm Fan (18.5 dB)', '• 60W Ext PSU (15.08W Access)'],
+          badge: '15.08W Access / 6.83W Idle',
+          meta: {
+            bdf: 'Micron 25Q064A (SPI) + Microchip PIC16F1829 MCU + Coin-Cell RTC (TechPowerUp Confirmed)',
+            cap: '60W External Adapter | 92×92×25mm Rear Fan (FD129225LL-N, 1900 RPM)',
+            sta: 'PIC16F1829 on solder side handles power/LED supervision; Chemi-Con & Sanyo polymer caps',
+            driver: 'spi-nor / pwm-fan*',
+            detail: 'Micron 25Q064A holds U-Boot & bootstrap firmware while full DSM resides on the internal drives. Passive STiH412 heatsink + quiet 92mm fan keep acoustics at 18.5 dB(A).'
+          }
+        },
+        port_lan: {
+          bdf: 'Rear Panel Network Port (Confirmed)', title: '1× RJ-45 1GbE LAN',
+          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'Rated 107.7 MB/s R / 91.47 MB/s W', 'No Dual-NIC Failover or LACP'],
+          badge: '⚠ Network Cap: 1× 1GbE',
+          meta: {
+            bdf: 'Rear Panel RJ-45 1GbE Port (Realtek RTL8211E PHY) — Official Spec Confirmed',
+            cap: '1× 1GbE (10/100/1000 Mbps) with Wake on LAN/WAN',
+            sta: 'RAID 1 Windows seq 107.7 MB/s read / 91.47 MB/s write (unencrypted)',
+            warn: 'Single 1GbE port caps LAN transfers without LACP or 10GbE expansion; encrypted transfers drop further due to no hardware AES engine.'
+          }
+        },
+        hdd_1: {
+          bay: 'Internal Bay 1 (Non-Hot-Swap)', title: 'SATA Bay 1',
+          lines: ['3.5" HDD / 2.5" (Optional Holder)', 'SATA III 6Gbps · ext4 Only (16TB)', 'Mainboard Direct SATA+Power*'],
+          meta: {
+            bdf: 'Internal Bay 1 (Mainboard Direct SATA+Power, pending syno_slot_mapping / sysfs)',
+            cap: '3.5" SATA HDD / 2.5" SATA HDD/SSD (optional Type C disk holder for 2.5")',
+            sta: 'SATA III 6Gbps · Non-hot-swappable (screw mount) · ext4 only (16TB cap) · No TRIM',
+            detail: 'Supports SHR, Basic, JBOD, RAID 0, RAID 1 with ext4 internal filesystem only (no Btrfs or SSD TRIM); exact ataX mapping awaits /sys/block/sata* verification.'
+          }
+        },
+        hdd_2: {
+          bay: 'Internal Bay 2 (Non-Hot-Swap)', title: 'SATA Bay 2',
+          lines: ['3.5" HDD / 2.5" (Optional Holder)', 'SATA III 6Gbps · ext4 Only (16TB)', 'Via Dedicated SATA Riser Card*'],
+          meta: {
+            bdf: 'Internal Bay 2 (Via Dedicated SATA Riser Card, pending lspci / syno_slot_mapping / sysfs)',
+            cap: '3.5" SATA HDD / 2.5" SATA HDD/SSD (optional Type C disk holder for 2.5")',
+            sta: 'SATA III 6Gbps · Non-hot-swappable (screw mount) · ext4 only (16TB cap) · No TRIM',
+            detail: 'TechPowerUp teardown shows Bay 2 connects via a compact SATA riser daughterboard (with FDS4435 power FETs) seated in the board edge slot; native MiPHY SATA vs PCIe bridge awaits live lspci & /sys/block/sata* check.'
+          }
+        },
+        port_usb: {
+          bdf: 'Rear Panel External I/O (Confirmed)', title: '1× USB 3.0 + 1× USB 2.0',
+          lines: ['1× Rear USB 3.0 (5Gbps)', '1× Rear USB 2.0 (480Mbps)', 'No Front USB / Copy Button'],
+          badge: 'Peripherals Only (No DX Unit)',
+          meta: {
+            bdf: 'Rear Panel 1× USB 3.0 + 1× USB 2.0 Type-A — Official Data Sheet Confirmed',
+            cap: '1× USB 3.0 (5Gbps) + 1× USB 2.0 (480Mbps), both rear-mounted',
+            sta: 'Supports external backup drives, USB printers & USB UPS; no eSATA or DX unit',
+            detail: 'Front bezel carries only status LEDs and the power button (no front USB or Copy button). Use the rear blue USB 3.0 port for fast external backups.'
+          }
+        },
+        port_chassis: {
+          bdf: 'Chassis Cooling & Power (Confirmed)', title: '92mm Fan & 60W PSU',
+          lines: ['1× 92×92×25mm Y.S. Tech Fan', 'External 60W 12V DC-in Brick', '165×100×225.5mm (0.88 kg)'],
+          badge: '18.5 dB(A) Quiet Operation',
+          meta: {
+            bdf: 'Rear 92mm Fan (FD129225LL-N) + 60W External Adapter — Official Spec & Teardown',
+            cap: '92mm System Fan (1900 RPM) | 60W External PSU | 165 × 100 × 225.5 mm · 0.88 kg',
+            sta: '18.5 dB(A) rated acoustic output · Scheduled power on/off & WOL',
+            detail: 'Low power draw (15.08W access / 6.83W HDD hibernation) and tool-less sliding outer shell (drives still require internal screws).'
+          }
+        }
+      }
+    }
+  };
+
+  const socPins = {
+    p_ram:  { x: 188,  y: 194, color: COLORS.ram },
+    p_lan:  { x: 504,  y: 194, color: COLORS.lan },
+    p_sata: { x: 910,  y: 194, color: COLORS.internal },
+    p_usb:  { x: 1279, y: 194, color: COLORS.usb },
+    p_sys:  { x: 1525, y: 194, color: COLORS.sys }
+  };
+
+  const nodes = [
+    { id: 'soc',          x: 40,   y: 74,  w: 1600, h: 120, type: 'soc' },
+    { id: 'dev_ram',      x: 40,   y: 308, w: 296,  h: 154, type: 'chip', color: COLORS.ram,      badgeLevel: 'warn' },
+    { id: 'dev_phy',      x: 364,  y: 308, w: 280,  h: 154, type: 'chip', color: COLORS.lan,      badgeLevel: 'warn' },
+    { id: 'dev_sata',     x: 672,  y: 308, w: 476,  h: 154, type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
+    { id: 'dev_usb',      x: 1176, y: 308, w: 206,  h: 154, type: 'chip', color: COLORS.usb,      badgeLevel: 'ok' },
+    { id: 'dev_sys',      x: 1410, y: 308, w: 230,  h: 154, type: 'chip', color: COLORS.sys,      badgeLevel: 'ok' },
+    { id: 'port_lan',     x: 364,  y: 556, w: 280,  h: 128, type: 'chip', color: COLORS.lan,      badgeLevel: 'warn' },
+    { id: 'hdd_1',        x: 684,  y: 556, w: 216,  h: 114, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_2',        x: 920,  y: 556, w: 216,  h: 114, type: 'hdd',  color: COLORS.sata },
+    { id: 'port_usb',     x: 1176, y: 556, w: 206,  h: 128, type: 'chip', color: COLORS.usb,      badgeLevel: 'ok' },
+    { id: 'port_chassis', x: 1410, y: 556, w: 230,  h: 128, type: 'chip', color: COLORS.sys,      badgeLevel: 'ok' }
+  ];
+
+  const links = [
+    { id: 'l_ram',     specKey: 'l_ram',     from: 'soc',      pin: 'p_ram',  to: 'dev_ram',      color: COLORS.ram,      width: 4,   dashed: true },
+    { id: 'l_lan',     specKey: 'l_lan',     from: 'soc',      pin: 'p_lan',  to: 'dev_phy',      color: COLORS.lan,      width: 3.5, dashed: true },
+    { id: 'l_sata',    specKey: 'l_sata',    from: 'soc',      pin: 'p_sata', to: 'dev_sata',     color: COLORS.internal, width: 4.5, dashed: true },
+    { id: 'l_usb',     specKey: 'l_usb',     from: 'soc',      pin: 'p_usb',  to: 'dev_usb',      color: COLORS.usb,      width: 3.5, dashed: true },
+    { id: 'l_sys',     specKey: 'l_sys',     from: 'soc',      pin: 'p_sys',  to: 'dev_sys',      color: COLORS.sys,      width: 3,   dashed: true },
+    { id: 'l_rj45',    specKey: 'l_rj45',    from: 'dev_phy',  to: 'port_lan',     color: COLORS.lan,  width: 3,   mode: 'straight', pillY: 506 },
+    { id: 'l_hdd1',    specKey: 'l_hdd',     from: 'dev_sata', to: 'hdd_1',        color: COLORS.sata, width: 3,   mode: 'sata_drop', srcX: 792,  pillY: 504 },
+    { id: 'l_hdd2',    specKey: 'l_hdd',     from: 'dev_sata', to: 'hdd_2',        color: COLORS.sata, width: 3,   mode: 'sata_drop', srcX: 1028, pillY: 504 },
+    { id: 'l_usbport', specKey: 'l_usbport', from: 'dev_usb',  to: 'port_usb',     color: COLORS.usb,  width: 2.8, mode: 'straight', pillY: 506 },
+    { id: 'l_chassis', specKey: 'l_chassis', from: 'dev_sys',  to: 'port_chassis', color: COLORS.sys,  width: 2.5, mode: 'straight', pillY: 506, dashed: true }
+  ];
+
+  function t() { return I18N[currentLang]; }
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  function getRelatedIds(nodeId) {
+    if (!nodeId || nodeId === 'soc') return null;
+    const set = new Set([nodeId]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (set.has(l.to) && !set.has(l.from)) { set.add(l.from); changed = true; }
+      }
+    }
+    const down = new Set([nodeId]);
+    changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (down.has(l.from) && !down.has(l.to)) { down.add(l.to); set.add(l.to); changed = true; }
+      }
+    }
+    return set;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawArrow(x, y, dir, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (dir === 'down') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y - 9); ctx.lineTo(x + 5, y - 9);
+    } else if (dir === 'right') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 9, y - 5); ctx.lineTo(x - 9, y + 5);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawGrid() {
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= LOGICAL_W; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGICAL_H); ctx.stroke();
+    }
+    for (let y = 0; y <= LOGICAL_H; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGICAL_W, y); ctx.stroke();
+    }
+  }
+
+  function drawHeader() {
+    const tr = t();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 20px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasTitle, 40, 36, 1600);
+
+    ctx.fillStyle = COLORS.textSub;
+    ctx.font = '12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasSub, 40, 56, 1600);
+  }
+
+  function drawEnclosures() {
+    const tr = t();
+
+    // Left Comparison Card: DS216play vs DS216 / DS218play
+    roundRect(40, 540, 296, 160, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(245, 158, 11, 0.04)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = '700 12px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.diffPanelTitle, 54, 563, 268);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '10.6px "Segoe UI", "PingFang SC", sans-serif';
+    tr.diffPanelLines.forEach((line, idx) => {
+      ctx.fillText(line, 54, 585 + idx * 19.5, 268);
+    });
+
+    // Internal 2-Bay Fixed Drive Cage
+    roundRect(668, 540, 484, 160, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.035)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 11.2px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.backplaneTitle, 684, 688, 452);
+  }
+
+  function drawSoCNode(isHover) {
+    const tr = t();
+    const s = getNode('soc');
+    roundRect(s.x, s.y, s.w, s.h, 14);
+    ctx.fillStyle = COLORS.socBg;
+    ctx.fill();
+    ctx.lineWidth = isHover ? 2.2 : 1.7;
+    ctx.strokeStyle = isHover ? COLORS.nodeHover : 'rgba(59, 130, 246, 0.65)';
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+    roundRect(s.x + 1, s.y + 1, s.w - 2, 30, 12);
+    ctx.fill();
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socBanner, s.x + 16, s.y + 21, s.w - 32);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.5px ui-monospace, Menlo, "PingFang SC", sans-serif';
+    ctx.fillText(tr.socSummary, s.x + 16, s.y + 52, s.w - 32);
+
+    const dividers = [350, 658, 1162, 1396];
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+    ctx.lineWidth = 1.2;
+    dividers.forEach(dx => {
+      ctx.beginPath();
+      ctx.moveTo(dx, s.y + 66);
+      ctx.lineTo(dx, s.y + s.h - 4);
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    ctx.font = '600 10.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillStyle = COLORS.ram;
+    ctx.fillText(tr.socZoneMem, 56, s.y + 78, 280);
+    ctx.fillStyle = COLORS.lan;
+    ctx.fillText(tr.socZoneLan, 366, s.y + 78, 276);
+    ctx.fillStyle = COLORS.internal;
+    ctx.fillText(tr.socZoneSata, 674, s.y + 78, 472);
+    ctx.fillStyle = COLORS.usb;
+    ctx.fillText(tr.socZoneUsb, 1178, s.y + 78, 202);
+    ctx.fillStyle = COLORS.sys;
+    ctx.fillText(tr.socZoneSys, 1412, s.y + 78, 212);
+
+    ctx.textAlign = 'center';
+    for (const key in socPins) {
+      const p = socPins[key];
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 10.5px ui-monospace, Menlo, "PingFang SC", sans-serif';
+      ctx.fillText(tr.pins[key], p.x, p.y - 11, 210);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0b111e';
+      ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawSpeedPill(cx, cy, bw, spec, color, compact = false, customW = null) {
+    const w = customW || (compact ? 112 : 148);
+    const h = compact ? 30 : 34;
+    roundRect(cx - w / 2, cy - h / 2, w, h, 5);
+    ctx.fillStyle = '#0d1526';
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = compact ? '700 10.2px ui-monospace, Menlo, sans-serif' : '700 11px ui-monospace, Menlo, sans-serif';
+    ctx.fillText(bw, cx, cy - 1.5, w - 8);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = compact ? '9.6px "Segoe UI", "PingFang SC", sans-serif' : '10px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(spec, cx, cy + 10.5, w - 8);
+    ctx.textAlign = 'left';
+  }
+
+  function drawLinks(activeSet) {
+    const specs = t().linkSpecs;
+    for (const l of links) {
+      const sp = specs[l.specKey];
+      const isActive = !activeSet || (activeSet.has(l.from) && activeSet.has(l.to));
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.16;
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = (isActive && activeSet) ? l.width + 1.2 : l.width;
+      if (l.dashed) ctx.setLineDash([6, 4]);
+
+      const dst = getNode(l.to);
+
+      if (l.pin) {
+        const p = socPins[l.pin];
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + 4);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill((p.x + x2) / 2, (p.y + y2) / 2, sp.bw, sp.spec, l.color);
+      } else if (l.mode === 'straight') {
+        const src = getNode(l.from);
+        const x1 = src.x + src.w / 2;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY || (y1 + y2) / 2, sp.bw, sp.spec, l.color, false, 134);
+      } else if (l.mode === 'sata_drop') {
+        const src = getNode(l.from);
+        const x1 = l.srcX;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, 126);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawNodes(activeSet) {
+    const trNodes = t().nodes;
+    drawSoCNode(hoveredNode && hoveredNode.id === 'soc');
+
+    for (const n of nodes) {
+      if (n.type === 'soc') continue;
+      const nt = trNodes[n.id];
+      const isHover = hoveredNode && hoveredNode.id === n.id;
+      const isActive = !activeSet || activeSet.has(n.id);
+      const innerMaxW = n.w - 20;
+
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.25;
+
+      roundRect(n.x, n.y, n.w, n.h, 8);
+      ctx.fillStyle = (n.type === 'hdd') ? '#111b2e' : COLORS.nodeBg;
+      ctx.fill();
+
+      ctx.lineWidth = isHover ? 2.2 : 1.3;
+      ctx.strokeStyle = isHover ? COLORS.nodeHover : (n.color || COLORS.nodeBorder);
+      ctx.stroke();
+
+      ctx.fillStyle = n.color;
+      roundRect(n.x + 1, n.y + 1, n.w - 2, 4, 2);
+      ctx.fill();
+
+      if (n.type === 'chip') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 10.5px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bdf, n.x + 10, n.y + 20, innerMaxW);
+
+        ctx.fillStyle = COLORS.textMain;
+        ctx.font = '700 13.5px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 39, innerMaxW);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '11px "Segoe UI", "PingFang SC", sans-serif';
+        const lineStep = nt.lines.length >= 4 ? 15.5 : 17.5;
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 10, n.y + 59 + idx * lineStep, innerMaxW);
+        });
+
+        if (nt.badge) {
+          const by = n.y + n.h - 26;
+          roundRect(n.x + 8, by, n.w - 16, 20, 4);
+          if (n.badgeLevel === 'crit') {
+            ctx.fillStyle = COLORS.critBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.critText;
+          } else if (n.badgeLevel === 'warn') {
+            ctx.fillStyle = COLORS.warnBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.warnText;
+          } else {
+            ctx.fillStyle = COLORS.okBg;
+            ctx.fill();
+            ctx.fillStyle = COLORS.okText;
+          }
+          ctx.font = '700 10.2px "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillText(nt.badge, n.x + 13, by + 13.5, n.w - 26);
+        }
+      } else if (n.type === 'hdd') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 10.5px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.bay, n.x + 12, n.y + 21, innerMaxW);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 14px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 12, n.y + 42, innerMaxW);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 12, n.y + 62 + idx * 17, innerMaxW);
+        });
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawInfoPanels() {
+    const tr = t();
+
+    // Panel 1 (Left): Architecture Highlights & Provenance
+    roundRect(40, 730, 786, 262, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel1Title, 58, 758, 750);
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(58, 770);
+    ctx.lineTo(808, 770);
+    ctx.stroke();
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.5px "Segoe UI", "PingFang SC", sans-serif';
+    tr.panel1Lines.forEach((txt, i) => {
+      ctx.fillText(txt, 58, 798 + i * 38, 750);
+    });
+
+    // Panel 2 (Right): Link Legend & Bottleneck Guide
+    roundRect(854, 730, 786, 262, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel2Title, 872, 758, 750);
+
+    const legendMeta = [
+      { color: COLORS.internal, x: 872,  y: 786, maxW: 210, dashed: true },
+      { color: COLORS.sata,     x: 1126, y: 786, maxW: 210 },
+      { color: COLORS.lan,      x: 1380, y: 786, maxW: 210, dashed: true },
+      { color: COLORS.ram,      x: 872,  y: 810, maxW: 210, dashed: true },
+      { color: COLORS.usb,      x: 1126, y: 810, maxW: 210 },
+      { color: COLORS.sys,      x: 1380, y: 810, maxW: 210, dashed: true }
+    ];
+
+    ctx.font = '600 11px "Segoe UI", "PingFang SC", sans-serif';
+    legendMeta.forEach((it, idx) => {
+      ctx.save();
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = 3.2;
+      if (it.dashed) ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(it.x, it.y - 4);
+      ctx.lineTo(it.x + 24, it.y - 4);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(tr.legend[idx], it.x + 32, it.y, it.maxW);
+    });
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(872, 826);
+    ctx.lineTo(1622, 826);
+    ctx.stroke();
+
+    const noteColors = [COLORS.warnText, COLORS.warnText, COLORS.warnText];
+    let ny = 852;
+    tr.notes.forEach((nt, idx) => {
+      ctx.fillStyle = noteColors[idx];
+      ctx.font = '700 11.5px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.title, 872, ny, 750);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11.2px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.text, 872, ny + 18, 750);
+      ny += 47;
+    });
+  }
+
+  const SOURCE_INFO = {
+    zh: {
+      badge: '拆解推算',
+      title: '数据来源：拆解推算',
+      desc: '依据群晖官方规格文档、monaco (STiH412) 平台架构与 TechPowerUp 拆解实测推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      refHeading: '参考资料（官方置顶，点击在新窗口打开）'
+    },
+    en: {
+      badge: 'Teardown + Spec',
+      title: 'Data Source: Teardown + Spec (Inferred)',
+      desc: 'Compiled from official Synology specs, monaco (STiH412) platform architecture, and TechPowerUp PCB teardown (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      refHeading: 'References (Official first, opens in new tab)'
+    },
+    refs: [
+      {
+        zh: '官方文档 — Synology DS216play 支持中心、规格与使用指南',
+        en: 'Official Docs — Synology DS216play Download Center & Docs',
+        url: 'https://www.synology.com/en-global/support/download/DS216play#docs'
+      },
+      {
+        zh: '官方规格书 — Synology DS216play Data Sheet (PDF)',
+        en: 'Official Datasheet — Synology DS216play Data Sheet (PDF)',
+        url: 'https://global.download.synology.com/download/Document/Hardware/DataSheet/DiskStation/16-year/DS216play/enu/Synology_DS216play_Data_Sheet_enu.pdf'
+      },
+      {
+        zh: '官方 KB — 群晖 NAS 处理器型号与平台架构',
+        en: 'Official KB — Synology NAS CPU & Platform Architecture',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        zh: '官方 KB — 支持 Btrfs 文件系统的 Synology NAS 机型列表',
+        en: 'Official KB — Synology NAS Models Supporting Btrfs',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_NAS_models_support_the_Btrfs_file_system'
+      },
+      {
+        zh: '第三方拆解 — TechPowerUp: DS216play 主板拆解与芯片丝印 (H5TQ4G63CFR / RTL8211E / PIC16F1829)',
+        en: 'Third-Party Teardown — TechPowerUp: DS216play PCB & ICs (H5TQ4G63CFR / RTL8211E / PIC16F1829)',
+        url: 'https://www.techpowerup.com/review/synology-ds216play/5.html'
+      },
+      {
+        zh: 'Linux 主线内核设备树 — STMicroelectronics STiH410/412 SoC (stih410.dtsi)',
+        en: 'Linux Mainline Device Tree — STMicroelectronics STiH410/412 SoC (stih410.dtsi)',
+        url: 'https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm/boot/dts/stih410.dtsi'
+      },
+      {
+        zh: '社区 Wiki (007revad) — 群晖机型 CPU、平台与内核版本对照',
+        en: 'Community Wiki (007revad) — Synology CPU, Platform & Kernel Info',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/CPU-information.md'
+      },
+      {
+        zh: '社区 Wiki (007revad) — SSD TRIM 支持机型清单',
+        en: 'Community Wiki (007revad) — Synology SSD TRIM Support List',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/SSD-TRIM-support.md'
+      },
+      {
+        zh: '社区 Wiki (WikiDevi) — Synology DiskStation 硬件汇总',
+        en: 'Community Wiki (WikiDevi) — Synology DiskStation Hardware List',
+        url: 'https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices'
+      }
+    ]
+  };
+
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
+  function syncToolbarUI() {
+    renderSourceBadge();
+    const tr = t();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = tr.pageTitle;
+    navHome.textContent = tr.navHome;
+    uiTitle.textContent = tr.toolbarTitle;
+    uiSubtitle.textContent = tr.toolbarSub;
+    btnExport.textContent = tr.exportBtn;
+    uiFooter.innerHTML = '<a href="https://github.com/Einsfier/synology-hardware-topology" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Einsfier/synology-hardware-topology</a>';
+    footerHome.textContent = tr.footerHome;
+    btnZh.classList.toggle('active', currentLang === 'zh');
+    btnEn.classList.toggle('active', currentLang === 'en');
+  }
+
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    drawGrid();
+    drawHeader();
+    drawEnclosures();
+    drawInfoPanels();
+
+    const activeNode = pinnedNode || hoveredNode;
+    const activeSet = activeNode ? getRelatedIds(activeNode.id) : null;
+    drawLinks(activeSet);
+    drawNodes(activeSet);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('github.com/Einsfier/synology-hardware-topology', LOGICAL_W - 40, LOGICAL_H - 13);
+    ctx.textAlign = 'left';
+  }
+
+  function setLang(lang) {
+    if (lang !== 'zh' && lang !== 'en') return;
+    currentLang = lang;
+    try { localStorage.setItem('syno_topo_lang', lang); } catch (_) {}
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    syncToolbarUI();
+    render();
+  }
+
+  function hitTest(mx, my) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h) return n;
+    }
+    return null;
+  }
+
+  function updateTooltip(node, clientX, clientY) {
+    if (!node) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const tr = t();
+    const nt = tr.nodes[node.id];
+    if (!nt || !nt.meta) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const m = nt.meta;
+    const k = tr.ttKeys;
+    let html = `<div class="tt-title">${nt.title}</div>`;
+    if (m.bdf) html += `<div class="tt-bdf">${m.bdf}</div>`;
+    if (m.cap) html += `<div class="tt-row"><span class="tt-key">${k.cap}</span><span class="tt-val">${m.cap}</span></div>`;
+    if (m.sta) html += `<div class="tt-row"><span class="tt-key">${k.sta}</span><span class="tt-val">${m.sta}</span></div>`;
+    if (m.driver) html += `<div class="tt-row"><span class="tt-key">${k.driver}</span><span class="tt-val">${m.driver}</span></div>`;
+    if (m.detail) html += `<div style="margin-top:6px;color:#cbd5e1;font-size:11.5px;">${m.detail}</div>`;
+    if (m.warn) html += `<div class="tt-warn">⚠ ${m.warn}</div>`;
+    if (m.crit) html += `<div class="tt-crit">⛔ ${m.crit}</div>`;
+
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+
+    const rect = wrap.getBoundingClientRect();
+    const ttW = tooltip.offsetWidth || 350;
+    const ttH = tooltip.offsetHeight || 180;
+    let left = clientX - rect.left + 16;
+    let top = clientY - rect.top + 16;
+    if (left + ttW + 10 > rect.width) left = clientX - rect.left - ttW - 16;
+    if (top + ttH + 10 > rect.height) top = clientY - rect.top - ttH - 16;
+    left = Math.max(8, Math.min(left, Math.max(8, rect.width - ttW - 8)));
+    top = Math.max(8, Math.min(top, Math.max(8, rect.height - ttH - 8)));
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function getLogicalCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      mx: (e.clientX - rect.left) * (LOGICAL_W / rect.width),
+      my: (e.clientY - rect.top) * (LOGICAL_H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    canvas.style.cursor = hit ? 'pointer' : 'default';
+    if (hit !== hoveredNode) {
+      hoveredNode = hit;
+      render();
+    }
+    updateTooltip(hit, e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    if (!hit) {
+      if (pinnedNode || hoveredNode) {
+        pinnedNode = null;
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+        render();
+      }
+      return;
+    }
+    if (pinnedNode && pinnedNode.id === hit.id) {
+      pinnedNode = null;
+      if (e.pointerType !== 'mouse') {
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+      }
+    } else {
+      pinnedNode = hit;
+      hoveredNode = hit;
+      updateTooltip(hit, e.clientX, e.clientY);
+    }
+    render();
+  });
+
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (pinnedNode && !wrap.contains(e.target)) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+      render();
+    }
+  });
+
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  btnExport.addEventListener('click', () => {
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+    const link = document.createElement('a');
+    link.download = t().exportName;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+
+  window.addEventListener('resize', render);
+  syncToolbarUI();
+  render();
+})();
+</script>
+</body>
+</html>
