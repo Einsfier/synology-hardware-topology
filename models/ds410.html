@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
+<title>Synology DS410 (Freescale MPC8533E) Hardware &amp; 4-Bay SATA/eSATA Topology | 群晖 DS410 硬件拓扑图</title>
+<meta name="description" content="Interactive hardware topology diagram for Synology DS410 (Freescale PowerQUICC III MPC8533E PowerPC e500v2 32-bit 1C/1T @ 1.067GHz, ppc853x): 512MB DDR2 SO-DIMM (1GB upgradeable), Marvell 88SX7042 PCIe 1.0a 4-port SATA II (4 internal non-hot-swap bays), Silicon Image SiI3531/SiI3132 PCIe rear eSATA (standalone drives only, no DX expansion), Intel 82574L PCIe 1GbE (WOL), NEC uPD720102 PCI 2.2 USB 2.0 (2 rear ports), dual 80mm fans, ext4 16TB cap, DSM 5.2 EOL. 群晖 DS410 交互式硬件互联与总线拓扑图。" />
+<meta name="keywords" content="Synology DS410, Freescale MPC8533E, PowerQUICC III, PowerPC e500v2, ppc853x, 512MB DDR2 SO-DIMM, Marvell 88SX7042, sata_mv, Silicon Image SiI3531, SiI3132, sata_sil24, Intel 82574L, e1000e, NEC uPD720102, D702102GC, 1GbE, WOL, rear eSATA, USB 2.0, ext4, DSM 5.2, 群晖DS410, 群晖硬件拓扑, 4盘位NAS" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Synology DS410 (Freescale MPC8533E) Hardware &amp; 4-Bay SATA/eSATA Topology | 群晖 DS410 硬件拓扑图" />
+<meta property="og:description" content="Interactive PowerQUICC III MPC8533E, Marvell 88SX7042 4-bay SATA II, Silicon Image SiI3531 rear eSATA, Intel 82574L 1GbE, and NEC uPD720102 USB 2.0 hardware topology diagram for Synology DS410. 群晖 DS410 交互式硬件拓扑图。" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Synology DS410 Hardware Topology | 群晖 DS410 硬件拓扑图" />
+<meta name="twitter:description" content="Interactive Freescale MPC8533E PCIe 1.0a / PCI 2.2 / 4-bay SATA II / rear eSATA interconnect diagram for Synology DS410 | 群晖 DS410 硬件拓扑图。" />
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --panel: #111827;
+    --border: #24324d;
+    --text: #e6edf7;
+    --muted: #8fa3c4;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .nav-bar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .nav-left, .nav-models {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: #1b2840;
+  }
+  .nav-link.active {
+    color: #fff;
+    background: #1d4ed8;
+    border-color: #3b82f6;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-group h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #f8fafc;
+  }
+  .title-group p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #0d1526;
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-switch button.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .lang-switch button:not(.active):hover {
+    background: #1b2840;
+    color: #f8fafc;
+  }
+  button.action-btn {
+    background: #1b2840;
+    color: var(--text);
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.action-btn:hover {
+    background: #253859;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    background: #0b111e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: default;
+    touch-action: manipulation;
+  }
+  #tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    max-width: min(390px, calc(100% - 20px));
+    background: rgba(11, 17, 30, 0.97);
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    z-index: 20;
+  }
+  #tooltip .tt-title {
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+  #tooltip .tt-bdf {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #tooltip .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  #tooltip .tt-key { color: #94a3b8; white-space: nowrap; }
+  #tooltip .tt-val { color: #f8fafc; font-weight: 600; text-align: right; }
+  #tooltip .tt-warn { color: #fbbf24; margin-top: 6px; font-size: 11.5px; }
+  #tooltip .tt-crit { color: #f87171; margin-top: 6px; font-size: 11.5px; font-weight: 600; }
+  .seo-footer {
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 14px;
+    padding: 12px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .seo-footer a { color: var(--accent); text-decoration: none; }
+  .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(420px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar" aria-label="Breadcrumb">
+  <div class="nav-left">
+    <a class="nav-link" id="navHome" href="../index.html">← All Models</a>
+  </div>
+  <div class="nav-models">
+    <span class="nav-link active" aria-current="page">Synology DS410</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="title-group">
+    <h1 id="uiTitle"></h1>
+    <p id="uiSubtitle"></p>
+  </div>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language Switcher">
+      <button id="btnZh" type="button">中文</button>
+      <button id="btnEn" type="button">EN</button>
+    </div>
+    <button id="btnExport" class="action-btn" type="button"></button>
+  </div>
+</div>
+
+<div class="canvas-wrap" id="wrap">
+  <canvas id="topoCanvas" role="img" aria-label="Synology DS410 Hardware and 4-Bay SATA/eSATA Topology Diagram"></canvas>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<noscript>
+  <div class="seo-footer">JavaScript is required to render the interactive Synology DS410 (Freescale PowerQUICC III MPC8533E PowerPC e500v2) 4-bay SATA II and rear eSATA hardware topology diagram.</div>
+</noscript>
+
+<footer class="seo-footer">
+  <span id="uiFooter"></span>
+  <a id="footerHome" href="../index.html">Synology Hardware Topology</a>
+</footer>
+
+<script>
+(() => {
+  const LOGICAL_W = 1680;
+  const LOGICAL_H = 1025;
+
+  const canvas = document.getElementById('topoCanvas');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  const wrap = document.getElementById('wrap');
+  const uiTitle = document.getElementById('uiTitle');
+  const uiSubtitle = document.getElementById('uiSubtitle');
+  const btnExport = document.getElementById('btnExport');
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  const navHome = document.getElementById('navHome');
+  const uiFooter = document.getElementById('uiFooter');
+  const footerHome = document.getElementById('footerHome');
+
+  const COLORS = {
+    bg: '#0b111e',
+    grid: 'rgba(148, 163, 184, 0.045)',
+    socBg: '#101a2e',
+    nodeBg: '#131e33',
+    nodeBorder: '#293b5c',
+    nodeHover: '#38bdf8',
+    ram: '#a78bfa',       // Violet (64-bit DDR2 SO-DIMM)
+    lan: '#22d3ee',       // Cyan (PCIe 1.0a x1 · Intel 82574L* 1GbE)
+    pcieSata: '#34d399',  // Emerald (PCIe 1.0a x1-x4 · Marvell 88SX7042* -> 4 Internal Bays)
+    sata: '#38bdf8',      // Sky (Internal 4-Bay SATA II 3Gbps)
+    pcieEsata: '#fb923c', // Orange (PCIe 1.0a x1 · Silicon Image SiI3531* -> Rear eSATA)
+    esata: '#fb7185',     // Rose (Rear eSATA 3Gbps · Standalone Drive Only)
+    usb: '#f59e0b',       // Amber (32-bit PCI 2.2 · NEC uPD720102* -> 2x Rear USB 2.0)
+    sys: '#60a5fa',       // Blue (eLBC / Boot Flash / MCU / CPLD / Dual 80mm Fans / 100W PSU)
+    warnBg: 'rgba(245, 158, 11, 0.16)',
+    warnText: '#fbbf24',
+    critBg: 'rgba(239, 68, 68, 0.18)',
+    critText: '#f87171',
+    okBg: 'rgba(52, 211, 153, 0.14)',
+    okText: '#34d399',
+    textMain: '#f1f5f9',
+    textSub: '#94a3b8'
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('syno_topo_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh' : 'en';
+  }
+
+  let currentLang = detectInitialLang();
+  let hoveredNode = null;
+  let pinnedNode = null;
+
+  const I18N = {
+    zh: {
+      navHome: '← 全部机型',
+      footerHome: '返回 Synology Hardware Topology 首页',
+      pageTitle: 'Synology DS410 (Freescale MPC8533E) 硬件架构与 4 盘位 SATA / eSATA 拓扑图',
+      toolbarTitle: 'Synology DS410 硬件互联与 4 盘位拓扑图（Value 价值系列 · MPC8533E + 512MB DDR2 SO-DIMM + 88SX7042* + SiI3531* + 82574L*）',
+      toolbarSub: '依据官方发布规格、NXP MPC8533E 手册与 DS409+ / DS210+ 拆解及社区实机资料推算绘制（* 为推算/继承项，待实机 lspci / syno_slot_mapping / sysfs 核验）｜ 悬停或点击节点查看详情',
+      exportBtn: '导出高清 PNG',
+      exportName: 'synology-ds410-4bay-topology-zh.png',
+      canvasTitle: 'SYNOLOGY DS410 硬件架构与 POWERQUICC III MPC8533E 4 盘位拓扑图（DS-VALUE 价值系列 · 2010-03）',
+      canvasSub: 'Freescale MPC8533E (PowerPC e500v2 32-bit · 1C/1T @ 1.067GHz · 512MB DDR2 SO-DIMM) ｜ 88SX7042* 内置 4 盘 · SiI3531* 后置 eSATA · Intel 82574L* 1GbE (WOL) · uPD720102* 2× USB 2.0',
+      socBanner: 'Freescale PowerQUICC III MPC8533E SoC — ppc853x 平台（PowerPC e500v2 32-bit 1C/1T @ 1.067GHz · 256KB L2 · 最高 DSM 5.2-5967 EOL · 无核显）',
+      socSummary: '内存：512MB DDR2 SO-DIMM (64-bit) ｜ FPU + SEC AES 硬件加密 ｜ 无原生 SATA / 无原生 USB ｜ 3× PCIe 1.0a (2×x4 + 1×x1 = 9 通道 · 3–6/9 已分配*) + 1× 32-bit PCI 2.2',
+      socZoneMem: '64-bit DDR2 内存域',
+      socZoneNic: 'PCIe 1.0a 根端口 (1/9*)',
+      socZoneSata: 'PCIe 1.0a 根端口 (x1–x4* · 无原生 SATA)',
+      socZoneEsata: 'PCIe 1.0a (3–6/9 总*)',
+      socZoneUsb2: '32-bit PCI 2.2 总线*',
+      socZoneSys: 'eLBC / I2C / UART',
+      absentTitle: '4 盘位非热插拔与 32 位边界',
+      absentLines: [
+        '• 非热插拔：拆外盖拧螺丝固定 4 盘架',
+        '• 无 DX 扩展柜：后置 eSATA 仅接单盘',
+        '• 无前置 USB / 无 USB 3.0 / 无 M.2',
+        '• 无开放 PCIe 槽 / 单千兆无 LACP',
+        '• 止步 DSM 5.2 · 仅 ext4 (16TB 封顶)'
+      ],
+      backplaneTitle: '内置 4 盘位固定盘架（3.5"/2.5" 非热插拔 · 需断电拆壳 · SATA II 3Gbps · 仅 ext4 / 单卷 16TB 上限 · 推算走 88SX7042*）',
+      pins: {
+        p_ram:   '64-bit DDR2',
+        p_nic:   'PCIe 1.0a x1*',
+        p_sata:  'PCIe 1.0a x1–x4*',
+        p_esata: 'PCIe 1.0a x1*',
+        p_usb2:  'PCI 2.2 33MHz*',
+        p_sys:   'eLBC / GPIO / I2C'
+      },
+      linkSpecs: {
+        l_ram:      { bw: '64-bit SO-DIMM',  spec: '512MB DDR2' },
+        l_nic:      { bw: '250 MB/s*',       spec: 'PCIe 1.0a x1 (8b/10b)' },
+        l_sata:     { bw: '250–1000 MB/s*',  spec: 'PCIe 1.0a x1–x4*' },
+        l_esata:    { bw: '250 MB/s*',       spec: 'PCIe 1.0a x1 (8b/10b)' },
+        l_usb2:     { bw: '133 MB/s*',       spec: 'PCI 2.2 32b/33MHz' },
+        l_sys:      { bw: '板载总线',        spec: 'eLBC / MCU / PWM' },
+        l_rj45:     { bw: '125 MB/s',        spec: '1000BASE-T · WOL' },
+        l_hdd:      { bw: '300 MB/s',        spec: 'SATA II 3G' },
+        l_esataExt: { bw: '300 MB/s*',       spec: '后置 eSATA (单盘)' },
+        l_usb2port: { bw: '480 Mbps',        spec: '2口共享 (无前置)' },
+        l_chassis:  { bw: '散热 / 供电',     spec: '2×80mm + 100W' }
+      },
+      panel1Title: 'DS410 硬件架构特征与数据溯源（官方规格 + 社区拆解 vs 平台继承推算*）',
+      panel1Lines: [
+        '• 官方规格 (2010-03-18 发布)：MPC8533E (1C/1T @ 1.06GHz · FPU+SEC)、512MB DDR2、4× 非热插拔、1× 1GbE (WOL/WAN)、2× 后置 USB 2.0 + 1× 后置 eSATA、56W/20W',
+        '• 社区拆机实测确认：200-pin DDR2 SO-DIMM 单槽（标配 512MB，社区实测可拆机换 1GB PC2-5300/4200；插 2GB 仅认 1GB）；主板含 JP1 6-pin UART、P1/J2 排针',
+        '• 前代继承与控制器方案*：MPC8533E 无原生 SATA/USB；沿用 DS409+ 拆解确认的 Marvell 88SX7042* (PCIe x1–x4 转 4× SATA II) 与 NEC uPD720102* (PCI 2.2 USB 2.0)',
+        '• x10 代际升级推算*：同代 DS210+ 拆解确认改用 Intel 82574L* 取代 88E8001 以支持 WOL，并用单口 SiI3531* 接 eSATA；备用网卡假设为片内 eTSEC + 88E1116R PHY*',
+        '• * 实机核验边界：88SX7042 实际链路位宽 (x1 vs x4)、NIC 型号 (82574L vs eTSEC)、eSATA 芯片 (SiI3531 vs SiI3132) 及 4 盘映射待 lspci / syno_slot_mapping / sysfs 核验'
+      ],
+      panel2Title: '链路图例与关键瓶颈分析',
+      legend: [
+        '64-bit DDR2 内存 (SO-DIMM 单槽)',
+        'PCIe 1.0a x1* · Intel 82574L (1GbE)',
+        'PCIe 1.0a x1–x4* · 88SX7042 (4 盘)',
+        'PCIe 1.0a x1* · SiI3531 (后置 eSATA)',
+        '32-bit PCI 2.2* · uPD720102 (USB 2.0)',
+        'SATA II 3Gbps / 板载系统控制总线'
+      ],
+      notes: [
+        { title: '1. 首要瓶颈 · 32 位 DSM 5.2 EOL + 512MB 默认内存 + 单卷 16 TB 封顶', text: '官方支持止步 DSM 5.2-5967，无 Btrfs / Docker / SSD TRIM，仅支持 ext4 (单卷上限 16 TB)；SO-DIMM 位于机壳内部且带保修标签（社区可升 1GB）。' },
+        { title: '2. 单千兆网口 + 单核 RAID 5 写入天花板 (115 读 / 54 写 MB/s)', text: '官方 Windows RAID 5 实测顺序读 115 MB/s (接近千兆线速)、写 54 MB/s (受 1.067 GHz 单核奇偶校验算力限制)；SEC 引擎显著加速 AES 加密读取。' },
+        { title: '3. 非热插拔、无 USB 3.0 且不支持 DX 扩展柜 · 后置 eSATA 仅接单盘', text: '无前置抽拉托架（需卸 4 颗后盖螺丝滑开外罩装盘）；无前置 USB 与 USB 3.0；后置无锁孔 eSATA 仅接外置单盘备份，官方不支持 DX510 / DX213 / DX513。' }
+      ],
+      ttKeys: { cap: '硬件规格', sta: '链路 / 角色', driver: '总线 / 驱动', note: '架构说明' },
+      nodes: {
+        soc: {
+          title: 'Freescale PowerQUICC III MPC8533E SoC',
+          meta: {
+            bdf: 'DSM 平台: ppc853x (PowerPC e500v2 32-bit · 最高 DSM 5.2-5967 EOL) ｜ 官方 KB & 规格确认',
+            cap: '1C/1T PowerPC e500v2 @ 1.067 GHz (官方标称 1.06 GHz) · 256KB L2 Cache · 双精度 FPU + SEC 硬件加密 · 核心典型 3.9W / 最大 6.5W',
+            sta: '64-bit DDR2 SO-DIMM ｜ 无核显 ｜ 无原生 SATA / 无原生 USB ｜ 3× PCIe 1.0a (2×x4 + 1×x1 = 9 通道, 3–6/9 已分配*) + 1× PCI 2.2',
+            detail: 'NXP/Freescale 嵌入式 PowerPC SoC（较 DS409+ 所用 MPC8533 升级为带 SEC 加密引擎的 MPC8533E）。因片内无原生 SATA 与 USB，DS410 经 PCIe 1.0a 外挂 4 口 Marvell 88SX7042*、eSATA 控制器 SiI3531* 与 Intel 82574L* 网卡，USB 2.0 接 32-bit PCI 2.2 总线*。'
+          }
+        },
+        dev_ram: {
+          bdf: '200-pin SO-DIMM 插槽 (社区拆机确认)', title: '512 MB DDR2 SO-DIMM',
+          lines: ['1× 200-pin DDR2 SO-DIMM', '64-bit 总线 · 需拆壳访问', '社区可升 1GB · 16TB 上限'],
+          badge: '⚠ 默认 512MB (拆壳可升 1GB)',
+          meta: {
+            bdf: '1× 200-pin DDR2 SO-DIMM Slot (512 MB Stock) — DS409+ TechSpot 拆解 & DS410 社区升级实测确认',
+            cap: '标配 512 MB DDR2-533/667 (64-bit 总线)，社区实测拆开外罩后可换装 1 GB PC2-4200/5300 SO-DIMM（插 2 GB 仅识别 1 GB）',
+            sta: '直连 MPC8533E 片内 64-bit DDR2 内存控制器',
+            warn: '内存槽位于内部主板上，拆壳更换会破坏原厂保修封签；32 位 ppc853x 架构止步 DSM 5.2-5967，仅支持 ext4 (单卷 16 TB 上限)，不支持 Btrfs / Docker / VMM。'
+          }
+        },
+        dev_nic: {
+          bdf: 'PCIe 1.0a x1 · Intel 82574L* (推算)', title: 'Intel 82574L GbE 控制器*',
+          lines: ['PCIe 1.0a x1 (250 MB/s · 1/9*)', '取代 DS409+ 88E8001 · 获 WOL', '备选*: 片内 eTSEC + 88E1116R'],
+          badge: 'PCIe 1.0a x1 · 1/9 通道*',
+          meta: {
+            bdf: 'Intel WG82574L Gigabit Ethernet Controller [8086:10d3]* (参考同代 DS210+ F-Center 拆解；待 lspci 核验)',
+            cap: 'PCIe 1.0a x1 (2.5GT/s, 8b/10b 有效单向 250 MB/s) ｜ 1× 10/100/1000 Mbps MAC+PHY',
+            sta: '前代 DS409+ 采用无 WOL 的 Marvell 88E8001；2010 年 x10 系列新增 Wake-on-LAN/WAN，同代 DS210+ 实拆确认换用 Intel 82574L*',
+            driver: 'e1000e* (若实机走片内 eTSEC + Marvell 88E1116R PHY 则为 gianfar* 且占 0 PCIe 通道)',
+            warn: '占用 MPC8533E 1 条 PCIe 1.0a x1 通道*（具体芯片与 BDF 待实机 lspci 核验）；单千兆口不支持 LACP 聚合，亦无万兆升级槽。'
+          }
+        },
+        dev_sata: {
+          bdf: 'PCIe 1.0a x1–x4* · Marvell 88SX7042*', title: 'Marvell 88SX7042 (4× SATA II)*',
+          lines: ['• PCIe 1.0a x1–x4* (2.5 GT/s · 8b/10b 有效单向 250–1000 MB/s · 承袭 DS409+ PCIe 4x*)', '• 4× SATA II 3Gbps (300 MB/s/口 · 非 RAID 桥) → 驱动内置 4 个 3.5"/2.5" 非热插拔盘位*', '• 接 SATA III 盘/SSD 会降速至 3Gbps；支持 NCQ 与原生 Linux 软 RAID (mdadm)'],
+          badge: '⚠ 全盘封顶 SATA II 3Gbps · 实际链路位宽 (x1 vs x4) 待 lspci 核验*',
+          meta: {
+            bdf: 'Marvell 88SX7042 4-Port SATA-II Controller [11ab:7042]* (继承自 DS409+ TechSpot 拆解；BDF 与 LnkSta 待 lspci)',
+            cap: 'PCIe 1.0a (2.5GT/s, 8b/10b: x1 为 250 MB/s / x4 为 1000 MB/s*) ｜ 4× SATA II 3Gbps (300 MB/s/口)',
+            sta: 'TechSpot DS409+ 拆解明确记录 88SX7042 为 PCIe 4x 控制器接管 4 个内置盘位；MPC8533E 有 2×x4 PCIe 根端口可支持 x4 挂载*',
+            driver: 'sata_mv* (ppc853x 平台)',
+            warn: '88SX7042 仅支持 SATA II 3Gbps（不支持 6Gbps），接入现代 SATA III 硬盘或 SSD 均协商至 3Gbps；实际协商位宽 (x1 或 x4) 及精确 sysfs 映射待实机 lspci / syno_slot_mapping / sysfs 核验。'
+          }
+        },
+        dev_esata: {
+          bdf: 'PCIe 1.0a x1* · SiI3531* (或 SiI3132)', title: 'Silicon Image SiI3531 (1× eSATA)*',
+          lines: ['PCIe 1.0a x1 (250 MB/s · 1/9*)', '单口 SATA II 3Gbps (DS409+ 用 3132)', '专供机身后部 eSATA 接口*'],
+          badge: 'PCIe 1.0a x1 · 3–6/9 总通道*',
+          meta: {
+            bdf: 'Silicon Image SiI3531 1-Port SATA-II Controller [1095:3531]* (或沿用 DS409+ 的 SiI3132CNU [1095:3132]；BDF 待 lspci)',
+            cap: 'PCIe 1.0a x1 (2.5GT/s, 8b/10b 有效单向 250 MB/s) ｜ 1× SATA II 3Gbps',
+            sta: '因 88SX7042 4 口已全部用于内置 4 盘，第 5 口（后置 eSATA）需独立 PCIe SATA 芯片；同代 DS210+ 已以单口 SiI3531 取代 SiI3132*',
+            driver: 'sata_sil24*',
+            detail: '连同 88SX7042 (1–4 条*) 与 Intel 82574L* (1 条)，全机共分配 MPC8533E 9 条 PCIe 1.0a 通道中的 3–6 条*（其余通道未引出，无开放插槽）。'
+          }
+        },
+        dev_usb2: {
+          bdf: '32-bit PCI 2.2 · NEC uPD720102*', title: 'NEC uPD720102 (USB 2.0)*',
+          lines: ['32-bit PCI 2.2 (33MHz · 133MB/s*)', '1× EHCI (480M) + 2× OHCI', '引出 2× 后置 USB 2.0 · 无前置口'],
+          badge: '⚠ 32-bit PCI 2.2 · 无 USB 3.0',
+          meta: {
+            bdf: 'NEC uPD720102 (D702102GC) USB 2.0 Host Controller [1033:0035/00e0]* (继承自 DS409+/DS209+II*；BDF 待 lspci)',
+            cap: '32-bit 33MHz PCI 2.2 总线 (133 MB/s) ｜ 1× EHCI 480Mbps + 2× OHCI 12Mbps',
+            sta: 'MPC8533E 无原生 USB 控制器，推算沿用同代 MPC8533 平台确认的 NEC D702102GC 挂接片内 32-bit PCI 2.2 总线*',
+            driver: 'ehci_hcd / ohci_hcd*',
+            warn: '仅提供 2 个后置 USB 2.0（共享 480 Mbps 总线，实测外接盘约 20–30 MB/s）；无前置 USB 接口、无 USB Copy 按键、无 USB 3.0。'
+          }
+        },
+        dev_sys: {
+          bdf: 'eLBC 局部总线 / 调试接口', title: 'Boot Flash / MCU / JP1 UART',
+          lines: ['• 4 MB Boot Flash (U-Boot*)', '• MCU + CPLD* + CR2032 电池', '• JP1 (2×3 UART) · P1/J2 排针', '• SEC 256-bit AES 硬件加密'],
+          badge: 'JP1 UART + SEC 硬件加密',
+          meta: {
+            bdf: 'Boot Flash (4MB*) + MCU/CPLD* + CR2032 CMOS + JP1 2×3 5V TTL UART + P1(2×8)/J2(1×8)',
+            cap: 'Boot Flash 存放 U-Boot 与恢复内核（完整 DSM 位于硬盘 RAID1 系统分区）｜ SEC 引擎硬件加速 AES-256 加密共享文件夹',
+            sta: 'Synology 社区拆机实测确认 Reset 旁 JP1 (2×3) 串口调试针座、P1/J2 内部排针及 CR2032 电池',
+            driver: 'talitos (SEC*) / synobios*',
+            detail: '官方规格书确认启用 AES-256 硬件加密共享文件夹时，加密读取速度较纯软件加密提升约 200%。'
+          }
+        },
+        port_lan: {
+          bdf: '机身后部网络接口（官方确认）', title: '1× RJ-45 1GbE LAN',
+          lines: ['1000BASE-T 全双工 (125 MB/s)', 'RAID 5: 115读 / 54写 MB/s', '支持 WOL/WAN · 无 LACP'],
+          badge: '单千兆（支持 WOL/WAN）',
+          meta: {
+            bdf: 'Rear Panel 1× RJ-45 1GbE Port — 官方发布新闻稿与规格确认',
+            cap: '1× 1GbE (10/100/1000 Mbps) · 支持 Wake on LAN / WAN、定时开关机与 Jumbo Frames',
+            sta: '官方 Windows RAID 5 实验室测得 115 MB/s 读取 / 54 MB/s 写入；加密共享读取受益于 SEC 硬件加速',
+            warn: '单千兆网口不支持 LACP 链路聚合，亦无 PCIe 万兆扩展槽。'
+          }
+        },
+        hdd_1: {
+          bay: '盘位 1 (非热插拔)', title: 'SATA 盘位 1',
+          lines: ['3.5"/2.5" 螺丝盘架', 'SATA II 3G · 仅 ext4', '走 88SX7042 (ata1*)'],
+          meta: {
+            bdf: 'Internal Non-Hot-Swap Bay 1 (推算归属 Marvell 88SX7042*, 待 syno_slot_mapping / sysfs 核验)',
+            cap: '3.5" SATA HDD（侧边 4 颗螺丝固定到盘架）或 2.5" SATA HDD/SSD（底部 4 颗螺丝固定）',
+            sta: 'SATA II 3Gbps（兼容 SATA III 盘降速至 3G · 仅 ext4 · 单卷 16TB 上限 · 无 SSD TRIM）',
+            detail: '官方 QIG 确认须断电并卸下后盖 4 颗螺丝取下上盖后安装；支持 Basic / JBOD / RAID 0/1/5/5+Spare/6/10 / SHR。精确映射待实机 syno_slot_mapping 与 /sys/block/sata* 核验。'
+          }
+        },
+        hdd_2: {
+          bay: '盘位 2 (非热插拔)', title: 'SATA 盘位 2',
+          lines: ['3.5"/2.5" 螺丝盘架', 'SATA II 3G · 仅 ext4', '走 88SX7042 (ata2*)'],
+          meta: {
+            bdf: 'Internal Non-Hot-Swap Bay 2 (推算归属 Marvell 88SX7042*, 待 syno_slot_mapping / sysfs 核验)',
+            cap: '3.5" SATA HDD 或 2.5" SATA HDD/SSD（非热插拔，需拆外罩拧螺丝固定）',
+            sta: 'SATA II 3Gbps（仅 ext4 · 单卷 16TB 上限 · 无 SSD TRIM）',
+            detail: '与其余 3 个盘位共同经 Marvell 88SX7042 接入系统；精确 ataX/hostY 映射待实机 sysfs 验证。'
+          }
+        },
+        hdd_3: {
+          bay: '盘位 3 (非热插拔)', title: 'SATA 盘位 3',
+          lines: ['3.5"/2.5" 螺丝盘架', 'SATA II 3G · 仅 ext4', '走 88SX7042 (ata3*)'],
+          meta: {
+            bdf: 'Internal Non-Hot-Swap Bay 3 (推算归属 Marvell 88SX7042*, 待 syno_slot_mapping / sysfs 核验)',
+            cap: '3.5" SATA HDD 或 2.5" SATA HDD/SSD（非热插拔螺丝盘架）',
+            sta: 'SATA II 3Gbps（仅 ext4 · 单卷 16TB 上限 · 无 SSD TRIM）',
+            detail: '由 Marvell 88SX7042 四口控制器提供 SATA II 通道；RAID 5/6/10 或 SHR 写入受单核 1.067 GHz 校验算力制约（官方测 54 MB/s）。'
+          }
+        },
+        hdd_4: {
+          bay: '盘位 4 (非热插拔)', title: 'SATA 盘位 4',
+          lines: ['3.5"/2.5" 螺丝盘架', 'SATA II 3G · 仅 ext4', '走 88SX7042 (ata4*)'],
+          meta: {
+            bdf: 'Internal Non-Hot-Swap Bay 4 (推算归属 Marvell 88SX7042*, 待 syno_slot_mapping / sysfs 核验)',
+            cap: '3.5" SATA HDD 或 2.5" SATA HDD/SSD（非热插拔螺丝盘架）',
+            sta: 'SATA II 3Gbps（仅 ext4 · 单卷 16TB 上限）· 整机封顶 4 盘位',
+            detail: '整机最高 4 块内置硬盘；若存储池总容量超过 16 TB，须在多卷模式下拆分为多个独立 ext4 存储空间（官方不支持 DX 扩展柜）。'
+          }
+        },
+        port_esata: {
+          bdf: '机身后部 eSATA 接口（官方确认）', title: '1× 后置 eSATA 3Gbps',
+          lines: ['标准无锁孔 eSATA (无供电)', '仅支持外接单盘存储 / 备份', '官方不支持 DX 扩展柜'],
+          badge: '⛔ 无 DX 扩展支持 (单盘)',
+          meta: {
+            bdf: 'Rear Panel 1× Unpowered eSATA 3Gbps Port (推算经 SiI3531*) — 官方规格 & 扩展柜兼容列表确认',
+            cap: 'eSATA 3Gbps (仅支持外接独立单盘硬盘盒，支持 ext4/ext3/FAT/NTFS；端口无固定锁孔)',
+            sta: '官方 Synology 扩展柜兼容列表不含 DS410（不支持 DX510 / DX213 / DX513 多盘扩展柜与联动开机）',
+            crit: '扩展限制：DS410 后置 eSATA 为标准无锁孔接口，仅面向外接单盘高速备份或独立外置磁盘；官方不支持 Synology DX 系列多盘扩展柜扩充存储池。'
+          }
+        },
+        port_usb2: {
+          bdf: '机身后部 2× USB 2.0 (官方确认)', title: '2× 后置 USB 2.0',
+          lines: ['仅后置 2× USB 2.0 Type-A', '480 Mbps 共享 · 无前置 USB', '无 Copy 键 / 无 USB 3.0'],
+          badge: '仅后置 2 口 · 无 USB 3.0',
+          meta: {
+            bdf: 'Rear Panel 2× USB 2.0 Type-A Ports (经 NEC uPD720102*) — 官方规格确认',
+            cap: '2× USB 2.0 High-Speed (480 Mbps 共享，实测 ~20–30 MB/s) · 无前置 USB / 无 SD 卡槽',
+            sta: '支持外置 USB 硬盘、USB 无线网卡、USB UPS 与打印服务器共享',
+            warn: '无前置 USB 与 Copy 按键，亦无 USB 3.0；大容量高速本地备份请优先使用后置 eSATA 3Gbps 接口。'
+          }
+        },
+        port_chassis: {
+          bdf: '机身散热、结构与供电（官方确认）', title: '双 80mm 风扇 & 100W 电源',
+          lines: ['2× 80×80×20mm 后置风扇', '21.9 dB(A) · 56W 存取 / 20W 休眠', '168×184×230mm · 2.23 kg'],
+          badge: '56W 存取 / 20W 休眠',
+          meta: {
+            bdf: '2× 80×80×20mm Rear Fans + 100W External PSU (12V 8.33A 4-pin DIN, 如 EDAC EA11001E-120) — 官方规格确认',
+            cap: '双 80×80×20mm 温控风扇 | 100W/120W 4-pin DIN 外置电源 | 168 × 184 × 230 mm | 2.23 kg',
+            sta: '官方标称噪音 21.9 dB(A)、存取功耗 56W / 硬盘休眠 20W（支持定时开关机、电源恢复与 WOL）',
+            detail: '延续 DS409+ 哑光黑紧凑型 4 盘位金属滑壳机身，SoC 配备被动散热片；安装或更换硬盘需关机拆下背部 4 颗螺丝并滑开外壳。'
+          }
+        }
+      }
+    },
+
+    en: {
+      navHome: '← All Models',
+      footerHome: 'Back to Synology Hardware Topology',
+      pageTitle: 'Synology DS410 (Freescale MPC8533E) Hardware & 4-Bay SATA / eSATA Topology',
+      toolbarTitle: 'Synology DS410 Hardware Topology (Value Series · MPC8533E + 512MB DDR2 SO-DIMM + 88SX7042* + SiI3531* + 82574L*)',
+      toolbarSub: 'Compiled from official specs, NXP MPC8533E datasheet, DS409+ / DS210+ teardowns & community logs (* = inferred/inherited; awaiting lspci / syno_slot_mapping / sysfs)  |  Hover or tap to inspect',
+      exportBtn: 'Export PNG',
+      exportName: 'synology-ds410-4bay-topology-en.png',
+      canvasTitle: 'SYNOLOGY DS410 HARDWARE & POWERQUICC III MPC8533E 4-BAY TOPOLOGY (DS-VALUE SERIES · 2010-03)',
+      canvasSub: 'Freescale MPC8533E (PowerPC e500v2 32-bit · 1C/1T @ 1.067GHz · 512MB DDR2 SO-DIMM)  |  88SX7042* 4× Internal SATA · SiI3531* Rear eSATA · Intel 82574L* 1GbE (WOL) · uPD720102* 2× USB 2.0',
+      socBanner: 'Freescale PowerQUICC III MPC8533E SoC — ppc853x Platform (PowerPC e500v2 32-bit 1C/1T @ 1.067GHz · 256KB L2 · Max DSM 5.2-5967 EOL · No iGPU)',
+      socSummary: 'RAM: 512MB DDR2 SO-DIMM (64-bit) | FPU + SEC AES Crypto | No Native SATA / No Native USB | 3× PCIe 1.0a (2×x4 + 1×x1 = 9 Lanes · 3–6/9 Alloc*) + 1× 32-bit PCI 2.2',
+      socZoneMem: '64-bit DDR2 Ctrl',
+      socZoneNic: 'PCIe 1.0a Root (1/9*)',
+      socZoneSata: 'PCIe 1.0a Root (x1–x4* · No Native SATA)',
+      socZoneEsata: 'PCIe 1.0a (3–6/9 Tot*)',
+      socZoneUsb2: '32-bit PCI 2.2 Bus*',
+      socZoneSys: 'eLBC / I2C / UART',
+      absentTitle: '4-Bay Non-Hot-Swap Limits',
+      absentLines: [
+        '• Non-Hot-Swap: Screw-fixed 4-bay cage',
+        '• No DX Expansion: Rear eSATA 1-drive',
+        '• No Front USB / No USB 3.0 / No M.2',
+        '• No Open PCIe Slots / No LACP',
+        '• Max DSM 5.2 · ext4 Only (16TB Cap)'
+      ],
+      backplaneTitle: 'Internal 4-Bay Fixed Cage (3.5"/2.5" Non-Hot-Swap · Power-Off Shell Removal · SATA II 3Gbps · ext4 Only / 16TB Max · Inferred via 88SX7042*)',
+      pins: {
+        p_ram:   '64-bit DDR2',
+        p_nic:   'PCIe 1.0a x1*',
+        p_sata:  'PCIe 1.0a x1–x4*',
+        p_esata: 'PCIe 1.0a x1*',
+        p_usb2:  'PCI 2.2 33MHz*',
+        p_sys:   'eLBC / GPIO / I2C'
+      },
+      linkSpecs: {
+        l_ram:      { bw: '64-bit SO-DIMM', spec: '512MB DDR2' },
+        l_nic:      { bw: '250 MB/s*',      spec: 'PCIe 1.0a x1 (8b/10b)' },
+        l_sata:     { bw: '250–1000 MB/s*', spec: 'PCIe 1.0a x1–x4*' },
+        l_esata:    { bw: '250 MB/s*',      spec: 'PCIe 1.0a x1 (8b/10b)' },
+        l_usb2:     { bw: '133 MB/s*',      spec: 'PCI 2.2 32b/33MHz' },
+        l_sys:      { bw: 'Board Bus',      spec: 'eLBC / MCU / PWM' },
+        l_rj45:     { bw: '125 MB/s',       spec: '1000BASE-T · WOL' },
+        l_hdd:      { bw: '300 MB/s',       spec: 'SATA II 3G' },
+        l_esataExt: { bw: '300 MB/s*',      spec: 'Rear eSATA (1-Bay)' },
+        l_usb2port: { bw: '480 Mbps',       spec: 'Shared 2× (Rear)' },
+        l_chassis:  { bw: 'Fan / PSU',      spec: '2×80mm + 100W' }
+      },
+      panel1Title: 'DS410 Architecture Highlights & Provenance (Official Spec + Community vs Inferred*)',
+      panel1Lines: [
+        '• Official Specs (2010-03-18): MPC8533E (1C/1T @ 1.06GHz · FPU+SEC), 512MB DDR2, 4× non-hot-swap bays, 1× 1GbE (WOL/WAN), 2× rear USB 2.0 + 1× rear eSATA, 56W/20W',
+        '• Community Hardware Reports: Single 200-pin DDR2 SO-DIMM slot (512MB stock; user-upgradable to 1GB PC2-5300/4200; 2GB caps at 1GB); onboard JP1 6-pin UART & P1/J2 headers',
+        '• Predecessor Inheritance*: MPC8533E has zero native SATA/USB; inherits DS409+ TechSpot-confirmed Marvell 88SX7042* (PCIe x1–x4 to 4× SATA II) & NEC uPD720102* (PCI 2.2 USB 2.0)',
+        '• x10-Series Transition*: Co-launched DS210+ teardown confirms Intel 82574L* replacing 88E8001 for WOL and 1-port SiI3531* for eSATA (alt. NIC*: on-die eTSEC + 88E1116R PHY)',
+        '• * Pending Live Check: Active 88SX7042 width (x1 vs x4), exact NIC silicon (82574L vs eTSEC), eSATA IC (SiI3531 vs SiI3132) & bay mapping via lspci, syno_slot_mapping & sysfs'
+      ],
+      panel2Title: 'Link Legend & Key Bottlenecks',
+      legend: [
+        '64-bit DDR2 Bus (SO-DIMM Slot)',
+        'PCIe 1.0a x1* · Intel 82574L (1GbE)',
+        'PCIe 1.0a x1–x4* · 88SX7042 (4 Bays)',
+        'PCIe 1.0a x1* · SiI3531 (Rear eSATA)',
+        '32-bit PCI 2.2* · uPD720102 (USB 2.0)',
+        'SATA II 3Gbps / Board System Bus'
+      ],
+      notes: [
+        { title: '1. Primary Ceiling · 32-bit DSM 5.2 EOL + 512MB Default RAM + 16 TB Volume Cap', text: 'OS support ends at DSM 5.2-5967 with no Btrfs, Docker, or SSD TRIM (ext4 only, 16 TB max single volume); SO-DIMM sits inside the shell (1GB community upgradeable).' },
+        { title: '2. Single 1GbE + Single-Core RAID 5 Write Cap (115 MB/s Read / 54 MB/s Write)', text: 'Official Windows RAID 5 benchmarks reach 115 MB/s read (near gigabit wire speed) and 54 MB/s write (bounded by 1.067 GHz parity compute); SEC offloads AES reads.' },
+        { title: '3. Non-Hot-Swap, No USB 3.0 & No DX Expansion · Unpowered Rear eSATA for 1 Drive', text: 'Requires removing 4 rear screws & sliding off the shell to mount drives; no front USB or USB 3.0; screwless rear eSATA supports single external drives only (no DX510/DX513).' }
+      ],
+      ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Bus / Driver', note: 'Notes' },
+      nodes: {
+        soc: {
+          title: 'Freescale PowerQUICC III MPC8533E SoC',
+          meta: {
+            bdf: 'DSM Platform: ppc853x (PowerPC e500v2 32-bit · Max DSM 5.2-5967 EOL)  |  Official KB & Spec Confirmed',
+            cap: '1C/1T PowerPC e500v2 @ 1.067 GHz (rated 1.06 GHz) · 256KB L2 Cache · Double-Precision FPU + SEC HW Crypto · Core 3.9W Typ / 6.5W Max',
+            sta: '64-bit DDR2 SO-DIMM | No iGPU | No Native SATA / No Native USB | 3× PCIe 1.0a (2×x4 + 1×x1 = 9 Lanes, 3–6/9 Alloc*) + 1× PCI 2.2',
+            detail: 'NXP/Freescale embedded PowerPC SoC (upgrading DS409+ MPC8533 to MPC8533E with integrated SEC hardware crypto). Lacking native SATA or USB, DS410 attaches Marvell 88SX7042* (4-bay SATA II), Silicon Image SiI3531* (rear eSATA), and Intel 82574L* (1GbE) over PCIe 1.0a, plus NEC uPD720102* USB 2.0 over 32-bit PCI 2.2*.'
+          }
+        },
+        dev_ram: {
+          bdf: '200-pin SO-DIMM Slot (Community Verified)', title: '512 MB DDR2 SO-DIMM',
+          lines: ['1× 200-pin DDR2 SO-DIMM', '64-bit Bus · Internal Access', '1GB User Upgrade · 16TB Cap'],
+          badge: '⚠ 512MB Stock (1GB Upgradeable)',
+          meta: {
+            bdf: '1× 200-pin DDR2 SO-DIMM Slot (512 MB Stock) — DS409+ TechSpot Teardown & DS410 Community Upgrade Confirmed',
+            cap: '512 MB DDR2-533/667 stock (64-bit bus); community reports confirm stable upgrade to 1 GB PC2-4200/5300 SO-DIMM (2 GB modules cap at 1 GB)',
+            sta: 'Direct to MPC8533E On-Die 64-bit DDR2 Memory Controller',
+            warn: 'Requires opening the outer chassis shell (voids factory warranty sticker). 32-bit ppc853x stops at DSM 5.2-5967 (ext4 only, 16 TB max single volume, no Btrfs, Docker, or VMM).'
+          }
+        },
+        dev_nic: {
+          bdf: 'PCIe 1.0a x1 · Intel 82574L* (Inferred)', title: 'Intel 82574L GbE Controller*',
+          lines: ['PCIe 1.0a x1 (250 MB/s · 1/9*)', 'Replaces 88E8001 · Adds WOL', 'Alt*: On-Die eTSEC + 88E1116R'],
+          badge: 'PCIe 1.0a x1 · 1/9 Lanes*',
+          meta: {
+            bdf: 'Intel WG82574L Gigabit Ethernet Controller [8086:10d3]* (Inferred from co-launched DS210+ F-Center teardown; pending lspci)',
+            cap: 'PCIe 1.0a x1 (2.5GT/s, 8b/10b 250 MB/s effective) | 1× 10/100/1000 Mbps MAC+PHY',
+            sta: 'Predecessor DS409+ used Marvell 88E8001 (no WOL); x10-series added Wake-on-LAN/WAN, with sibling DS210+ confirmed switching to Intel 82574L*',
+            driver: 'e1000e* (or gianfar* with 0 PCIe lanes if on-die eTSEC + Marvell 88E1116R PHY is wired)',
+            warn: 'Consumes 1 PCIe 1.0a x1 lane* (exact silicon and BDF pending live lspci); single 1GbE port with no link aggregation or 10GbE expansion slot.'
+          }
+        },
+        dev_sata: {
+          bdf: 'PCIe 1.0a x1–x4* · Marvell 88SX7042*', title: 'Marvell 88SX7042 (4× SATA II)*',
+          lines: ['• PCIe 1.0a x1–x4* (2.5 GT/s · 8b/10b 250–1000 MB/s Effective · Inherited DS409+ PCIe 4x*)', '• 4× SATA II 3Gbps (300 MB/s/port · Non-RAID Bridge) → 4× Internal 3.5"/2.5" Non-Hot-Swap Bays*', '• SATA III drives/SSDs downshift to 3Gbps; supports NCQ and Linux software RAID (mdadm)'],
+          badge: '⚠ All-SATA II 3Gbps · Link Width (x1 vs x4) Pending lspci*',
+          meta: {
+            bdf: 'Marvell 88SX7042 4-Port SATA-II Controller [11ab:7042]* (Inherited from DS409+ TechSpot teardown; BDF & LnkSta pending lspci)',
+            cap: 'PCIe 1.0a (2.5GT/s, 8b/10b: 250 MB/s @ x1 / 1000 MB/s @ x4*) | 4× SATA II 3Gbps (300 MB/s per port)',
+            sta: 'TechSpot DS409+ teardown explicitly identifies 88SX7042 as a PCIe 4x controller serving all 4 internal bays; MPC8533E provides 2×x4 PCIe root ports*',
+            driver: 'sata_mv* (ppc853x platform)',
+            warn: '88SX7042 is limited to SATA II 3Gbps (no 6Gbps); SATA III HDDs/SSDs down-negotiate to 3Gbps. Active link width (x1 vs x4) and per-bay sysfs paths await live lspci, syno_slot_mapping & sysfs.'
+          }
+        },
+        dev_esata: {
+          bdf: 'PCIe 1.0a x1* · SiI3531* (or SiI3132)', title: 'Silicon Image SiI3531 (1× eSATA)*',
+          lines: ['PCIe 1.0a x1 (250 MB/s · 1/9*)', '1× SATA II 3G (DS409+ used 3132)', 'Drives Rear Panel eSATA Port*'],
+          badge: 'PCIe 1.0a x1 · 3–6/9 Lanes*',
+          meta: {
+            bdf: 'Silicon Image SiI3531 1-Port SATA-II Controller [1095:3531]* (or inherited DS409+ SiI3132CNU [1095:3132]; BDF pending lspci)',
+            cap: 'PCIe 1.0a x1 (2.5GT/s, 8b/10b 250 MB/s effective) | 1× SATA II 3Gbps',
+            sta: 'Because 88SX7042 allocates all 4 ports to the internal cage, the 5th port (rear eSATA) requires a discrete PCIe SATA controller; sibling DS210+ switched from SiI3132 to 1-port SiI3531*',
+            driver: 'sata_sil24*',
+            detail: 'Together with 88SX7042 (1–4 lanes*) and Intel 82574L* (1 lane), 3–6 of the 9 MPC8533E PCIe 1.0a lanes are allocated* (remaining lanes unrouted, no open slots).'
+          }
+        },
+        dev_usb2: {
+          bdf: '32-bit PCI 2.2 · NEC uPD720102*', title: 'NEC uPD720102 (USB 2.0)*',
+          lines: ['32-bit PCI 2.2 (33MHz · 133MB/s*)', '1× EHCI (480M) + 2× OHCI', '2× Rear USB 2.0 · No Front Port'],
+          badge: '⚠ 32-bit PCI 2.2 · No USB 3.0',
+          meta: {
+            bdf: 'NEC uPD720102 (D702102GC) USB 2.0 Host Controller [1033:0035/00e0]* (Inherited from DS409+/DS209+II*; BDF pending lspci)',
+            cap: '32-bit 33MHz PCI 2.2 Bus (133 MB/s) | 1× EHCI 480Mbps + 2× OHCI 12Mbps',
+            sta: 'MPC8533E lacks native USB; inferred to retain the NEC D702102GC on the integrated 32-bit PCI 2.2 controller*',
+            driver: 'ehci_hcd / ohci_hcd*',
+            warn: 'Only 2 rear USB 2.0 ports are provided (sharing 480 Mbps EHCI, ~20–30 MB/s real-world); no front USB port, no USB Copy button, and no USB 3.0.'
+          }
+        },
+        dev_sys: {
+          bdf: 'eLBC Local Bus / Debug Headers', title: 'Boot Flash / MCU / JP1 UART',
+          lines: ['• 4 MB Boot Flash (U-Boot*)', '• MCU + CPLD* + CR2032 Battery', '• JP1 (2×3 UART) · P1/J2 Headers', '• SEC 256-bit AES HW Crypto'],
+          badge: 'JP1 UART + SEC HW Crypto',
+          meta: {
+            bdf: 'Boot Flash (4MB*) + MCU/CPLD* + CR2032 CMOS + JP1 2×3 5V TTL UART + P1(2×8)/J2(1×8)',
+            cap: 'Boot Flash stores U-Boot & rescue kernel (full DSM resides on internal HDDs) | On-die SEC accelerates 256-bit AES folder encryption',
+            sta: 'Synology Community hardware teardown confirms JP1 (2×3) serial console header near reset switch, P1/J2 headers, and CR2032 CMOS cell',
+            driver: 'talitos (SEC*) / synobios*',
+            detail: 'Official datasheet confirms the hardware SEC engine boosts AES-256 encrypted read throughput by ~200% over software-only encryption.'
+          }
+        },
+        port_lan: {
+          bdf: 'Rear Panel Network Port (Official)', title: '1× RJ-45 1GbE LAN',
+          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'RAID 5: 115 R / 54 W MB/s', 'WOL / WAN Supported · No LACP'],
+          badge: 'Single 1GbE (WOL / WAN)',
+          meta: {
+            bdf: 'Rear Panel 1× RJ-45 1GbE Port — Official Launch Press Release & Specs Confirmed',
+            cap: '1× 1GbE (10/100/1000 Mbps) · Wake on LAN / WAN, Scheduled Power On/Off & 9KB Jumbo Frames',
+            sta: 'Official Windows RAID 5 rated 115 MB/s read / 54 MB/s write (hardware AES crypto accelerates encrypted SMB reads)',
+            warn: 'Single 1GbE port with no link aggregation or 10GbE expansion slot.'
+          }
+        },
+        hdd_1: {
+          bay: 'Bay 1 (Non-Hot-Swap)', title: 'SATA Bay 1',
+          lines: ['3.5"/2.5" Screw Cage', 'SATA II 3G · ext4 Only', 'Via 88SX7042 (ata1*)'],
+          meta: {
+            bdf: 'Internal Non-Hot-Swap Bay 1 (Inferred on Marvell 88SX7042*, pending syno_slot_mapping / sysfs)',
+            cap: '3.5" SATA HDD (4 side screws to tray) or 2.5" SATA HDD/SSD (4 bottom screws)',
+            sta: 'SATA II 3Gbps (SATA III drives downshift to 3G · ext4 only · 16 TB max volume · no SSD TRIM)',
+            detail: 'Official QIG requires powering off, removing 4 rear cover screws, and sliding off the upper shell. Supports Basic / JBOD / RAID 0/1/5/5+Spare/6/10 / SHR. Exact mapping awaits syno_slot_mapping & /sys/block/sata*.'
+          }
+        },
+        hdd_2: {
+          bay: 'Bay 2 (Non-Hot-Swap)', title: 'SATA Bay 2',
+          lines: ['3.5"/2.5" Screw Cage', 'SATA II 3G · ext4 Only', 'Via 88SX7042 (ata2*)'],
+          meta: {
+            bdf: 'Internal Non-Hot-Swap Bay 2 (Inferred on Marvell 88SX7042*, pending syno_slot_mapping / sysfs)',
+            cap: '3.5" SATA HDD or 2.5" SATA HDD/SSD (non-hot-swap screw-fastened internal tray)',
+            sta: 'SATA II 3Gbps (ext4 only · 16 TB max volume · no SSD TRIM)',
+            detail: 'Shares the Marvell 88SX7042 controller with Bays 1, 3, and 4; exact ataX/hostY mapping awaits live sysfs verification.'
+          }
+        },
+        hdd_3: {
+          bay: 'Bay 3 (Non-Hot-Swap)', title: 'SATA Bay 3',
+          lines: ['3.5"/2.5" Screw Cage', 'SATA II 3G · ext4 Only', 'Via 88SX7042 (ata3*)'],
+          meta: {
+            bdf: 'Internal Non-Hot-Swap Bay 3 (Inferred on Marvell 88SX7042*, pending syno_slot_mapping / sysfs)',
+            cap: '3.5" SATA HDD or 2.5" SATA HDD/SSD (non-hot-swap screw-fastened internal tray)',
+            sta: 'SATA II 3Gbps (ext4 only · 16 TB max volume · no SSD TRIM)',
+            detail: 'Driven by Marvell 88SX7042; RAID 5/6/10 & SHR writes are bounded by 1.067 GHz single-core parity compute (~54 MB/s rated).'
+          }
+        },
+        hdd_4: {
+          bay: 'Bay 4 (Non-Hot-Swap)', title: 'SATA Bay 4',
+          lines: ['3.5"/2.5" Screw Cage', 'SATA II 3G · ext4 Only', 'Via 88SX7042 (ata4*)'],
+          meta: {
+            bdf: 'Internal Non-Hot-Swap Bay 4 (Inferred on Marvell 88SX7042*, pending syno_slot_mapping / sysfs)',
+            cap: '3.5" SATA HDD or 2.5" SATA HDD/SSD (non-hot-swap screw-fastened internal tray)',
+            sta: 'SATA II 3Gbps (ext4 only · 16 TB max volume) · 4 Bays Maximum',
+            detail: '4 internal bays maximum; pools exceeding 16 TB must be split into multiple ext4 volumes on a multi-volume pool (no official DX expansion support).'
+          }
+        },
+        port_esata: {
+          bdf: 'Rear Panel eSATA Port (Official)', title: '1× Rear eSATA 3Gbps',
+          lines: ['Unpowered Screwless eSATA', 'Single External Backup Drive Only', 'No Synology DX Expansion Support'],
+          badge: '⛔ No DX Expansion (1-Drive)',
+          meta: {
+            bdf: 'Rear Panel 1× Unpowered eSATA 3Gbps Port (Inferred via SiI3531*) — Official Spec & Expansion Matrix Confirmed',
+            cap: 'eSATA 3Gbps (standalone external single-drive enclosures only; ext4/ext3/FAT/NTFS; no locking screw holes)',
+            sta: 'Official Synology compatibility matrix excludes DS410 from DX510 / DX213 / DX513 expansion units and auto power-sync',
+            crit: 'Expansion limit: DS410 uses a standard unpowered, screwless rear eSATA port intended for standalone external drive backups; Synology DX expansion units are officially unsupported.'
+          }
+        },
+        port_usb2: {
+          bdf: 'Rear 2× USB 2.0 (Official)', title: '2× Rear USB 2.0',
+          lines: ['2× Rear USB 2.0 Type-A Only', '480 Mbps Shared · No Front USB', 'No Copy Btn / No USB 3.0'],
+          badge: 'Rear 2× Only · No USB 3.0',
+          meta: {
+            bdf: 'Rear Panel 2× USB 2.0 Type-A Ports (via NEC uPD720102*) — Official Spec Confirmed',
+            cap: '2× USB 2.0 High-Speed (480 Mbps shared, ~20–30 MB/s real-world) · No Front USB / No SD Slot',
+            sta: 'Supports external USB storage, Wi-Fi dongles, USB UPS & printer sharing',
+            warn: 'No front USB port, no USB Copy button, and no USB 3.0; use the rear eSATA 3Gbps port for faster local external backups.'
+          }
+        },
+        port_chassis: {
+          bdf: 'Cooling, Acoustics & Power (Official)', title: 'Dual 80mm Fans & 100W PSU',
+          lines: ['2× 80×80×20mm Rear Fans', '21.9 dB(A) · 56W Access / 20W Idle', '168×184×230mm · 2.23 kg'],
+          badge: '56W Access / 20W Idle',
+          meta: {
+            bdf: '2× 80×80×20mm Rear Fans + 100W External Adapter (12V 8.33A 4-pin DIN, e.g. EDAC EA11001E-120) — Official Spec Confirmed',
+            cap: 'Dual 80×80×20mm Temp-Controlled Fans | 100W/120W 4-pin DIN External PSU | 168 × 184 × 230 mm | 2.23 kg',
+            sta: '21.9 dB(A) rated noise · 56W active access / 20W HDD hibernation (Scheduled Power, Power Recovery & WOL)',
+            detail: 'Matte-black DS409+-style sliding metal outer shell chassis with passive SoC heatsink; drive installation requires removing 4 rear screws and sliding off the outer cover.'
+          }
+        }
+      }
+    }
+  };
+
+  const socPins = {
+    p_ram:   { x: 140,  y: 194, color: COLORS.ram },
+    p_nic:   { x: 354,  y: 194, color: COLORS.lan },
+    p_sata:  { x: 755,  y: 194, color: COLORS.pcieSata },
+    p_esata: { x: 1151, y: 194, color: COLORS.pcieEsata },
+    p_usb2:  { x: 1351, y: 194, color: COLORS.usb },
+    p_sys:   { x: 1549, y: 194, color: COLORS.sys }
+  };
+
+  const nodes = [
+    { id: 'soc',          x: 40,   y: 74,  w: 1600, h: 120, type: 'soc' },
+
+    // Row 1: DDR2 SO-DIMM, Intel 82574L*, Marvell 88SX7042*, SiI3531*, NEC uPD720102*, Flash/MCU/UART (y=296..444)
+    { id: 'dev_ram',      x: 40,   y: 296, w: 200,  h: 148, type: 'chip', color: COLORS.ram,       badgeLevel: 'warn' },
+    { id: 'dev_nic',      x: 256,  y: 296, w: 196,  h: 148, type: 'chip', color: COLORS.lan,       badgeLevel: 'ok' },
+    { id: 'dev_sata',     x: 468,  y: 296, w: 574,  h: 148, type: 'chip', color: COLORS.pcieSata,  badgeLevel: 'warn' },
+    { id: 'dev_esata',    x: 1058, y: 296, w: 186,  h: 148, type: 'chip', color: COLORS.pcieEsata, badgeLevel: 'ok' },
+    { id: 'dev_usb2',     x: 1260, y: 296, w: 182,  h: 148, type: 'chip', color: COLORS.usb,       badgeLevel: 'warn' },
+    { id: 'dev_sys',      x: 1458, y: 296, w: 182,  h: 148, type: 'chip', color: COLORS.sys,       badgeLevel: 'ok' },
+
+    // Row 2: Ports, Internal 4-Bay Fixed Cage & Chassis (y=538..666)
+    { id: 'port_lan',     x: 256,  y: 538, w: 196,  h: 128, type: 'chip', color: COLORS.lan,       badgeLevel: 'ok' },
+    { id: 'hdd_1',        x: 480,  y: 538, w: 130,  h: 114, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_2',        x: 620,  y: 538, w: 130,  h: 114, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_3',        x: 760,  y: 538, w: 130,  h: 114, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_4',        x: 900,  y: 538, w: 130,  h: 114, type: 'hdd',  color: COLORS.sata },
+    { id: 'port_esata',   x: 1058, y: 538, w: 186,  h: 128, type: 'chip', color: COLORS.esata,     badgeLevel: 'crit' },
+    { id: 'port_usb2',    x: 1260, y: 538, w: 182,  h: 128, type: 'chip', color: COLORS.usb,       badgeLevel: 'warn' },
+    { id: 'port_chassis', x: 1458, y: 538, w: 182,  h: 128, type: 'chip', color: COLORS.sys,       badgeLevel: 'ok' }
+  ];
+
+  const links = [
+    { id: 'l_ram',      specKey: 'l_ram',      from: 'soc',       pin: 'p_ram',   to: 'dev_ram',      color: COLORS.ram,       width: 3.8, dashed: true,  pillW: 140 },
+    { id: 'l_nic',      specKey: 'l_nic',      from: 'soc',       pin: 'p_nic',   to: 'dev_nic',      color: COLORS.lan,       width: 3.4,                pillW: 140 },
+    { id: 'l_sata',     specKey: 'l_sata',     from: 'soc',       pin: 'p_sata',  to: 'dev_sata',     color: COLORS.pcieSata,  width: 3.8,                pillW: 148 },
+    { id: 'l_esata',    specKey: 'l_esata',    from: 'soc',       pin: 'p_esata', to: 'dev_esata',    color: COLORS.pcieEsata, width: 3.4,                pillW: 140 },
+    { id: 'l_usb2',     specKey: 'l_usb2',     from: 'soc',       pin: 'p_usb2',  to: 'dev_usb2',     color: COLORS.usb,       width: 3.2,                pillW: 136 },
+    { id: 'l_sys',      specKey: 'l_sys',      from: 'soc',       pin: 'p_sys',   to: 'dev_sys',      color: COLORS.sys,       width: 3.0, dashed: true,  pillW: 136 },
+
+    { id: 'l_rj45',     specKey: 'l_rj45',     from: 'dev_nic',   to: 'port_lan',     color: COLORS.lan,   width: 3.0, mode: 'straight',  pillY: 491, pillW: 132 },
+    { id: 'l_hdd1',     specKey: 'l_hdd',      from: 'dev_sata',  to: 'hdd_1',        color: COLORS.sata,  width: 2.6, mode: 'sata_drop', srcX: 545, pillY: 491, pillW: 112 },
+    { id: 'l_hdd2',     specKey: 'l_hdd',      from: 'dev_sata',  to: 'hdd_2',        color: COLORS.sata,  width: 2.6, mode: 'sata_drop', srcX: 685, pillY: 491, pillW: 112 },
+    { id: 'l_hdd3',     specKey: 'l_hdd',      from: 'dev_sata',  to: 'hdd_3',        color: COLORS.sata,  width: 2.6, mode: 'sata_drop', srcX: 825, pillY: 491, pillW: 112 },
+    { id: 'l_hdd4',     specKey: 'l_hdd',      from: 'dev_sata',  to: 'hdd_4',        color: COLORS.sata,  width: 2.6, mode: 'sata_drop', srcX: 965, pillY: 491, pillW: 112 },
+    { id: 'l_esataExt', specKey: 'l_esataExt', from: 'dev_esata', to: 'port_esata',   color: COLORS.esata, width: 3.0, mode: 'straight',  pillY: 491, pillW: 132 },
+    { id: 'l_usb2port', specKey: 'l_usb2port', from: 'dev_usb2',  to: 'port_usb2',    color: COLORS.usb,   width: 2.8, mode: 'straight',  pillY: 491, pillW: 132 },
+    { id: 'l_chassis',  specKey: 'l_chassis',  from: 'dev_sys',   to: 'port_chassis', color: COLORS.sys,   width: 2.5, mode: 'straight',  pillY: 491, pillW: 132, dashed: true }
+  ];
+
+  function t() { return I18N[currentLang]; }
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  function getRelatedIds(nodeId) {
+    if (!nodeId || nodeId === 'soc') return null;
+    const set = new Set([nodeId]);
+    let changed = true;
+    const up = new Set([nodeId]);
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (up.has(l.to) && !up.has(l.from)) { up.add(l.from); set.add(l.from); changed = true; }
+      }
+    }
+    const down = new Set([nodeId]);
+    changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (down.has(l.from) && !down.has(l.to)) { down.add(l.to); set.add(l.to); changed = true; }
+      }
+    }
+    return set;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawArrow(x, y, dir, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (dir === 'down') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y - 9); ctx.lineTo(x + 5, y - 9);
+    } else if (dir === 'right') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 9, y - 5); ctx.lineTo(x - 9, y + 5);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawGrid() {
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= LOGICAL_W; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGICAL_H); ctx.stroke();
+    }
+    for (let y = 0; y <= LOGICAL_H; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGICAL_W, y); ctx.stroke();
+    }
+  }
+
+  function drawHeader() {
+    const tr = t();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 20px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasTitle, 40, 36, 1600);
+
+    ctx.fillStyle = COLORS.textSub;
+    ctx.font = '12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasSub, 40, 56, 1600);
+  }
+
+  function drawEnclosures() {
+    const tr = t();
+
+    // Left Hardware Omissions / Boundaries Card (x=40..240, y=524..686)
+    roundRect(40, 524, 200, 162, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(245, 158, 11, 0.04)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = '700 11.4px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.absentTitle, 52, 548, 176);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '10.1px "Segoe UI", "PingFang SC", sans-serif';
+    tr.absentLines.forEach((line, idx) => {
+      ctx.fillText(line, 52, 572 + idx * 22, 176);
+    });
+
+    // Internal 4-Bay Fixed Drive Cage (x=468..1042, y=524..686)
+    roundRect(468, 524, 574, 162, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.035)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 10.6px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.backplaneTitle, 480, 673, 550);
+  }
+
+  function drawSoCNode(isHover) {
+    const tr = t();
+    const s = getNode('soc');
+    roundRect(s.x, s.y, s.w, s.h, 14);
+    ctx.fillStyle = COLORS.socBg;
+    ctx.fill();
+    ctx.lineWidth = isHover ? 2.2 : 1.7;
+    ctx.strokeStyle = isHover ? COLORS.nodeHover : 'rgba(59, 130, 246, 0.65)';
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+    roundRect(s.x + 1, s.y + 1, s.w - 2, 30, 12);
+    ctx.fill();
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socBanner, s.x + 16, s.y + 21, s.w - 32);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.4px ui-monospace, Menlo, "PingFang SC", sans-serif';
+    ctx.fillText(tr.socSummary, s.x + 16, s.y + 52, s.w - 32);
+
+    const dividers = [248, 460, 1050, 1252, 1450];
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+    ctx.lineWidth = 1.2;
+    dividers.forEach(dx => {
+      ctx.beginPath();
+      ctx.moveTo(dx, s.y + 66);
+      ctx.lineTo(dx, s.y + s.h - 4);
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    ctx.font = '600 10.3px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillStyle = COLORS.ram;
+    ctx.fillText(tr.socZoneMem, 52, s.y + 78, 188);
+    ctx.fillStyle = COLORS.lan;
+    ctx.fillText(tr.socZoneNic, 260, s.y + 78, 192);
+    ctx.fillStyle = COLORS.pcieSata;
+    ctx.fillText(tr.socZoneSata, 474, s.y + 78, 560);
+    ctx.fillStyle = COLORS.pcieEsata;
+    ctx.fillText(tr.socZoneEsata, 1062, s.y + 78, 182);
+    ctx.fillStyle = COLORS.usb;
+    ctx.fillText(tr.socZoneUsb2, 1264, s.y + 78, 178);
+    ctx.fillStyle = COLORS.sys;
+    ctx.fillText(tr.socZoneSys, 1462, s.y + 78, 168);
+
+    ctx.textAlign = 'center';
+    for (const key in socPins) {
+      const p = socPins[key];
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 10.3px ui-monospace, Menlo, "PingFang SC", sans-serif';
+      ctx.fillText(tr.pins[key], p.x, p.y - 11, 186);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0b111e';
+      ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawSpeedPill(cx, cy, bw, spec, color, compact = false, customW = null) {
+    const w = customW || (compact ? 112 : 144);
+    const h = compact ? 30 : 34;
+    roundRect(cx - w / 2, cy - h / 2, w, h, 5);
+    ctx.fillStyle = '#0d1526';
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = compact ? '700 10px ui-monospace, Menlo, sans-serif' : '700 10.8px ui-monospace, Menlo, sans-serif';
+    ctx.fillText(bw, cx, cy - 1.5, w - 8);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = compact ? '9.3px "Segoe UI", "PingFang SC", sans-serif' : '9.8px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(spec, cx, cy + 10.5, w - 8);
+    ctx.textAlign = 'left';
+  }
+
+  function drawLinks(activeSet) {
+    const specs = t().linkSpecs;
+    for (const l of links) {
+      const sp = specs[l.specKey];
+      const isActive = !activeSet || (activeSet.has(l.from) && activeSet.has(l.to));
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.16;
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = (isActive && activeSet) ? l.width + 1.2 : l.width;
+      if (l.dashed) ctx.setLineDash([6, 4]);
+
+      const dst = getNode(l.to);
+
+      if (l.pin) {
+        const p = socPins[l.pin];
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + 4);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill((p.x + x2) / 2, (p.y + y2) / 2, sp.bw, sp.spec, l.color, false, l.pillW || 140);
+      } else if (l.mode === 'straight') {
+        const src = getNode(l.from);
+        const x1 = src.x + src.w / 2;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY || (y1 + y2) / 2, sp.bw, sp.spec, l.color, false, l.pillW || 132);
+      } else if (l.mode === 'sata_drop') {
+        const src = getNode(l.from);
+        const x1 = l.srcX;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, l.pillW || 112);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawNodes(activeSet) {
+    const trNodes = t().nodes;
+    drawSoCNode(hoveredNode && hoveredNode.id === 'soc');
+
+    for (const n of nodes) {
+      if (n.type === 'soc') continue;
+      const nt = trNodes[n.id];
+      const isHover = hoveredNode && hoveredNode.id === n.id;
+      const isActive = !activeSet || activeSet.has(n.id);
+      const innerMaxW = n.w - 16;
+
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.25;
+
+      roundRect(n.x, n.y, n.w, n.h, 8);
+      ctx.fillStyle = (n.type === 'hdd') ? '#111b2e' : COLORS.nodeBg;
+      ctx.fill();
+
+      ctx.lineWidth = isHover ? 2.2 : 1.3;
+      ctx.strokeStyle = isHover ? COLORS.nodeHover : (n.color || COLORS.nodeBorder);
+      ctx.stroke();
+
+      ctx.fillStyle = n.color;
+      roundRect(n.x + 1, n.y + 1, n.w - 2, 4, 2);
+      ctx.fill();
+
+      if (n.type === 'chip') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 10px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bdf, n.x + 9, n.y + 20, innerMaxW);
+
+        ctx.fillStyle = COLORS.textMain;
+        ctx.font = '700 12.6px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 9, n.y + 38, innerMaxW);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '10.4px "Segoe UI", "PingFang SC", sans-serif';
+        const lineStep = nt.lines.length >= 4 ? 14.5 : 16.5;
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 9, n.y + 57 + idx * lineStep, innerMaxW);
+        });
+
+        if (nt.badge) {
+          const by = n.y + n.h - 25;
+          roundRect(n.x + 8, by, n.w - 16, 19, 4);
+          if (n.badgeLevel === 'crit') {
+            ctx.fillStyle = COLORS.critBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.critText;
+          } else if (n.badgeLevel === 'warn') {
+            ctx.fillStyle = COLORS.warnBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.warnText;
+          } else {
+            ctx.fillStyle = COLORS.okBg;
+            ctx.fill();
+            ctx.fillStyle = COLORS.okText;
+          }
+          ctx.font = '700 9.6px "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillText(nt.badge, n.x + 12, by + 13, n.w - 24);
+        }
+      } else if (n.type === 'hdd') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 9.8px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.bay, n.x + 9, n.y + 21, innerMaxW);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 12.6px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 9, n.y + 41, innerMaxW);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10.1px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 9, n.y + 60 + idx * 17, innerMaxW);
+        });
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawInfoPanels() {
+    const tr = t();
+
+    // Panel 1 (Left): Architecture Highlights & Provenance
+    roundRect(40, 716, 786, 276, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel1Title, 58, 744, 750);
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(58, 756);
+    ctx.lineTo(808, 756);
+    ctx.stroke();
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.3px "Segoe UI", "PingFang SC", sans-serif';
+    tr.panel1Lines.forEach((txt, i) => {
+      ctx.fillText(txt, 58, 786 + i * 41, 750);
+    });
+
+    // Panel 2 (Right): Link Legend & Bottleneck Guide
+    roundRect(854, 716, 786, 276, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel2Title, 872, 744, 750);
+
+    const legendMeta = [
+      { color: COLORS.ram,       x: 872,  y: 774, maxW: 210, dashed: true },
+      { color: COLORS.lan,       x: 1126, y: 774, maxW: 210 },
+      { color: COLORS.pcieSata,  x: 1380, y: 774, maxW: 210 },
+      { color: COLORS.pcieEsata, x: 872,  y: 798, maxW: 210 },
+      { color: COLORS.usb,       x: 1126, y: 798, maxW: 210 },
+      { color: COLORS.sata,      x: 1380, y: 798, maxW: 210 }
+    ];
+
+    ctx.font = '600 11px "Segoe UI", "PingFang SC", sans-serif';
+    legendMeta.forEach((it, idx) => {
+      ctx.save();
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = 3.2;
+      if (it.dashed) ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(it.x, it.y - 4);
+      ctx.lineTo(it.x + 24, it.y - 4);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(tr.legend[idx], it.x + 32, it.y, it.maxW);
+    });
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(872, 816);
+    ctx.lineTo(1622, 816);
+    ctx.stroke();
+
+    const noteColors = [COLORS.critText, COLORS.warnText, COLORS.warnText];
+    let ny = 844;
+    tr.notes.forEach((nt, idx) => {
+      ctx.fillStyle = noteColors[idx];
+      ctx.font = '700 11.5px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.title, 872, ny, 750);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11.2px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.text, 872, ny + 18, 750);
+      ny += 49;
+    });
+  }
+
+  const SOURCE_INFO = {
+    zh: {
+      badge: '拆解推算',
+      title: '数据来源：官方规格 + 芯片手册 + 前代/同代拆解推算',
+      desc: '依据群晖官方下载中心、发布新闻稿与 KB 文档、NXP MPC8533E 芯片手册，结合 DS409+ (TechSpot) / DS210+ (F-Center) 主板拆解与社区 DS410 内存/调试接口实测记录推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      refHeading: '参考资料（官方文档优先 · 点击在新窗口打开）'
+    },
+    en: {
+      badge: 'Teardown + Spec',
+      title: 'Data Source: Official Spec + Datasheet + Sibling Teardowns',
+      desc: 'Compiled from official Synology docs, launch press release & KB articles, NXP MPC8533E datasheet, DS409+ (TechSpot) / DS210+ (F-Center) board teardowns, and DS410 community RAM/header reports (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      refHeading: 'References (Official Docs First · opens in new tab)'
+    },
+    refs: [
+      {
+        en: '[Official] Synology Download Center & Docs — DS410',
+        zh: '[官方] 群晖技术文档与下载中心 — DS410',
+        url: 'https://www.synology.com/en-global/support/download/DS410#docs'
+      },
+      {
+        en: '[Official] Synology KB — NAS CPU & Platform Architecture (MPC8533E / ppc853x)',
+        zh: '[官方] 群晖知识库 — NAS 处理器与平台架构 (MPC8533E / ppc853x)',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        en: '[Official] Synology KB — Compatible Expansion Units (DS410 Excluded)',
+        zh: '[官方] 群晖知识库 — 扩充设备兼容性列表（DS410 不支持扩展柜）',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_DiskStation_RackStation_can_I_use_with_Synology_Expansion_Units'
+      },
+      {
+        en: '[Official] Synology KB — Single Volume Size Limit (16 TB)',
+        zh: '[官方] 群晖知识库 — 单一存储空间容量上限 (16 TB)',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Why_does_my_Synology_NAS_have_a_single_volume_size_limitation'
+      },
+      {
+        en: '[Official] Synology KB — Btrfs Supported Models List',
+        zh: '[官方] 群晖知识库 — Btrfs 文件系统支持机型列表',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_NAS_models_support_the_Btrfs_file_system'
+      },
+      {
+        en: '[Silicon Official] NXP / Freescale MPC8533E PowerQUICC III Datasheet (MPC8533EEC)',
+        zh: '[芯片官方] NXP / Freescale MPC8533E 硬件规格书 (PCIe 1.0a / PCI 2.2 / SEC)',
+        url: 'https://www.nxp.com/docs/en/data-sheet/MPC8533EEC.pdf'
+      },
+      {
+        en: '[3rd-Party Review] Vortez — Synology DiskStation DS410 Review (Non-Hot-Swap / Dual 80mm Fans)',
+        zh: '[第三方评测] Vortez — Synology DS410 实机评测（非热插拔结构 / 双 80mm 风扇）',
+        url: 'https://www.vortez.net/content_page/synology_diskstation_ds410_review,1.html'
+      },
+      {
+        en: '[3rd-Party Teardown] TechSpot — Predecessor DS409+ Teardown (88SX7042 PCIe 4x / SiI3132 / SO-DIMM)',
+        zh: '[第三方拆解] TechSpot — 前代 DS409+ 主板芯片实拍（88SX7042 PCIe 4x / SiI3132 / SO-DIMM）',
+        url: 'https://www.techspot.com/review/187-synology-ds409-plus/'
+      },
+      {
+        en: '[3rd-Party Teardown] F-Center — Sibling DS210+ Teardown (MPC8533E / Intel 82574L / SiI3531)',
+        zh: '[第三方拆解] F-Center — 同代 DS210+ 主板芯片对照（MPC8533E / Intel 82574L / SiI3531）',
+        url: 'https://fcenter.ru/article/tted/Setevoj_nakopitel_Synology_DS210_'
+      },
+      {
+        en: '[Community Wiki] 007revad — CPU & Platform Information / DSM Versions',
+        zh: '[社区 Wiki] 007revad — CPU 平台与机型支持 DSM 版本汇总',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/CPU-information.md'
+      },
+      {
+        en: '[Community Wiki] WikiDevi — Synology DiskStation Devices',
+        zh: '[社区硬件库] WikiDevi — Synology DiskStation 机型硬件总览',
+        url: 'https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices'
+      }
+    ]
+  };
+
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
+  function syncToolbarUI() {
+    renderSourceBadge();
+    const tr = t();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = tr.pageTitle;
+    navHome.textContent = tr.navHome;
+    uiTitle.textContent = tr.toolbarTitle;
+    uiSubtitle.textContent = tr.toolbarSub;
+    btnExport.textContent = tr.exportBtn;
+    uiFooter.innerHTML = '<a href="https://github.com/Einsfier/synology-hardware-topology" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Einsfier/synology-hardware-topology</a>';
+    footerHome.textContent = tr.footerHome;
+    btnZh.classList.toggle('active', currentLang === 'zh');
+    btnEn.classList.toggle('active', currentLang === 'en');
+  }
+
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    drawGrid();
+    drawHeader();
+    drawEnclosures();
+    drawInfoPanels();
+
+    const activeNode = pinnedNode || hoveredNode;
+    const activeSet = activeNode ? getRelatedIds(activeNode.id) : null;
+    drawLinks(activeSet);
+    drawNodes(activeSet);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('github.com/Einsfier/synology-hardware-topology', LOGICAL_W - 40, LOGICAL_H - 13);
+    ctx.textAlign = 'left';
+  }
+
+  function setLang(lang) {
+    if (lang !== 'zh' && lang !== 'en') return;
+    currentLang = lang;
+    try { localStorage.setItem('syno_topo_lang', lang); } catch (_) {}
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    syncToolbarUI();
+    render();
+  }
+
+  function hitTest(mx, my) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h) return n;
+    }
+    return null;
+  }
+
+  function updateTooltip(node, clientX, clientY) {
+    if (!node) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const tr = t();
+    const nt = tr.nodes[node.id];
+    if (!nt || !nt.meta) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const m = nt.meta;
+    const k = tr.ttKeys;
+    let html = `<div class="tt-title">${nt.title}</div>`;
+    if (m.bdf) html += `<div class="tt-bdf">${m.bdf}</div>`;
+    if (m.cap) html += `<div class="tt-row"><span class="tt-key">${k.cap}</span><span class="tt-val">${m.cap}</span></div>`;
+    if (m.sta) html += `<div class="tt-row"><span class="tt-key">${k.sta}</span><span class="tt-val">${m.sta}</span></div>`;
+    if (m.driver) html += `<div class="tt-row"><span class="tt-key">${k.driver}</span><span class="tt-val">${m.driver}</span></div>`;
+    if (m.detail) html += `<div style="margin-top:6px;color:#cbd5e1;font-size:11.5px;">${m.detail}</div>`;
+    if (m.warn) html += `<div class="tt-warn">⚠ ${m.warn}</div>`;
+    if (m.crit) html += `<div class="tt-crit">⛔ ${m.crit}</div>`;
+
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+
+    const rect = wrap.getBoundingClientRect();
+    const ttW = tooltip.offsetWidth || 350;
+    const ttH = tooltip.offsetHeight || 180;
+    let left = clientX - rect.left + 16;
+    let top = clientY - rect.top + 16;
+    if (left + ttW + 10 > rect.width) left = clientX - rect.left - ttW - 16;
+    if (top + ttH + 10 > rect.height) top = clientY - rect.top - ttH - 16;
+    left = Math.max(8, Math.min(left, Math.max(8, rect.width - ttW - 8)));
+    top = Math.max(8, Math.min(top, Math.max(8, rect.height - ttH - 8)));
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function getLogicalCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      mx: (e.clientX - rect.left) * (LOGICAL_W / rect.width),
+      my: (e.clientY - rect.top) * (LOGICAL_H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    canvas.style.cursor = hit ? 'pointer' : 'default';
+    if (hit !== hoveredNode) {
+      hoveredNode = hit;
+      render();
+    }
+    updateTooltip(hit, e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    if (!hit) {
+      if (pinnedNode || hoveredNode) {
+        pinnedNode = null;
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+        render();
+      }
+      return;
+    }
+    if (pinnedNode && pinnedNode.id === hit.id) {
+      pinnedNode = null;
+      if (e.pointerType !== 'mouse') {
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+      }
+    } else {
+      pinnedNode = hit;
+      hoveredNode = hit;
+      updateTooltip(hit, e.clientX, e.clientY);
+    }
+    render();
+  });
+
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+  });
+
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  btnExport.addEventListener('click', () => {
+    const prevPinned = pinnedNode;
+    const prevHover = hoveredNode;
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+
+    const a = document.createElement('a');
+    a.download = t().exportName;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+
+    pinnedNode = prevPinned;
+    hoveredNode = prevHover;
+    render();
+  });
+
+  window.addEventListener('resize', render);
+
+  syncToolbarUI();
+  render();
+})();
+</script>
+</body>
+</html>
