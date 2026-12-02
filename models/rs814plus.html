@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
+<title>Synology RS814+ / RS814RP+ (Intel Atom D2700) Hardware &amp; 8-Bay PCIe/SATA Topology | 群晖 RS814+ 硬件拓扑图</title>
+<meta name="description" content="Interactive hardware topology diagram for Synology RS814+ and RS814RP+ (Intel Atom D2700 Cedarview + Intel ICH10R): 1U 4-bay rackmount NAS, 1x DDR3 SO-DIMM up to 4GB, 6 ICH10R PCIe 1.1 lanes (no PCIe slot, no M.2), quad 1GbE via 2x PLX PEX8603 and 4x Intel WGI210AT, Etron EJ168A USB 3.0, ICH10R native SATA II 3Gbps, Silicon Image SiI3132 eSATA 3Gbps, and RX415/RX410 expansion up to 8 bays. 群晖 RS814+ / RS814RP+ 1U 4 盘位机架式 NAS 硬件互联与 8 盘位 PCIe/SATA 拓扑图。" />
+<meta name="keywords" content="Synology RS814+, Synology RS814RP+, Intel Atom D2700, cedarview, Intel ICH10R, 82801JIR, 1U rackmount NAS, 4-bay NAS, 8-bay NAS, PCIe topology, SATA topology, PLX PEX8603, Intel WGI210AT, Silicon Image SiI3132, SiI3826, Etron EJ168A, RX415, RX410, eSATA 3Gbps, ext4, 群晖RS814+, 群晖RS814RP+, 群晖硬件拓扑, 8盘位扩展" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Synology RS814+ / RS814RP+ Hardware &amp; 8-Bay PCIe/SATA Topology | 群晖 RS814+ 硬件拓扑图" />
+<meta property="og:description" content="Interactive PCIe 1.1, native SATA II, quad 1GbE (2x PEX8603 + 4x WGI210AT), EJ168A USB 3.0, SiI3132 eSATA, and RX415/RX410 topology diagram for Synology RS814+ / RS814RP+ (Intel Atom D2700 + ICH10R). 群晖 RS814+ / RS814RP+ 交互式硬件互联与 8 盘位拓扑图。" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Synology RS814+ / RS814RP+ Hardware Topology | 群晖 RS814+ 硬件拓扑图" />
+<meta name="twitter:description" content="Interactive 8-bay PCIe/SATA/eSATA topology diagram for Synology RS814+ &amp; RS814RP+ (Intel Atom D2700 + ICH10R) | 群晖 RS814+ 硬件拓扑图。" />
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --panel: #111827;
+    --border: #24324d;
+    --text: #e6edf7;
+    --muted: #8fa3c4;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .nav-bar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .nav-left, .nav-models {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: #1b2840;
+  }
+  .nav-link.active {
+    color: #fff;
+    background: #1d4ed8;
+    border-color: #3b82f6;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-group h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #f8fafc;
+  }
+  .title-group p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #0d1526;
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-switch button.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .lang-switch button:not(.active):hover {
+    background: #1b2840;
+    color: #f8fafc;
+  }
+  button.action-btn {
+    background: #1b2840;
+    color: var(--text);
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.action-btn:hover {
+    background: #253859;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    background: #0b111e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: default;
+    touch-action: manipulation;
+  }
+  #tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    max-width: min(390px, calc(100% - 20px));
+    background: rgba(11, 17, 30, 0.97);
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    z-index: 20;
+  }
+  #tooltip .tt-title {
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+  #tooltip .tt-bdf {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #tooltip .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  #tooltip .tt-key { color: #94a3b8; white-space: nowrap; }
+  #tooltip .tt-val { color: #f8fafc; font-weight: 600; text-align: right; }
+  #tooltip .tt-warn { color: #fbbf24; margin-top: 6px; font-size: 11.5px; }
+  #tooltip .tt-crit { color: #f87171; margin-top: 6px; font-size: 11.5px; font-weight: 600; }
+  .seo-footer {
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 14px;
+    padding: 12px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .seo-footer a { color: var(--accent); text-decoration: none; }
+  .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(410px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar" aria-label="Breadcrumb">
+  <div class="nav-left">
+    <a class="nav-link" id="navHome" href="../index.html">← All Models</a>
+  </div>
+  <div class="nav-models">
+    <span class="nav-link active" aria-current="page">Synology RS814+ / RS814RP+</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="title-group">
+    <h1 id="uiTitle"></h1>
+    <p id="uiSubtitle"></p>
+  </div>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language Switcher">
+      <button id="btnZh" type="button">中文</button>
+      <button id="btnEn" type="button">EN</button>
+    </div>
+    <button id="btnExport" class="action-btn" type="button"></button>
+  </div>
+</div>
+
+<div class="canvas-wrap" id="wrap">
+  <canvas id="topoCanvas" role="img" aria-label="Synology RS814+ and RS814RP+ Hardware and 8-Bay PCIe/SATA Topology Diagram"></canvas>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<noscript>
+  <div class="seo-footer">JavaScript is required to render the interactive Synology RS814+ / RS814RP+ (Intel Atom D2700 + ICH10R) 8-bay PCIe/SATA/eSATA topology diagram.</div>
+</noscript>
+
+<footer class="seo-footer">
+  <span id="uiFooter"></span>
+  <a id="footerHome" href="../index.html">Synology Hardware Topology</a>
+</footer>
+
+<script>
+(() => {
+  const LOGICAL_W = 1680;
+  const LOGICAL_H = 1025;
+
+  const canvas = document.getElementById('topoCanvas');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  const wrap = document.getElementById('wrap');
+  const uiTitle = document.getElementById('uiTitle');
+  const uiSubtitle = document.getElementById('uiSubtitle');
+  const btnExport = document.getElementById('btnExport');
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  const navHome = document.getElementById('navHome');
+  const uiFooter = document.getElementById('uiFooter');
+  const footerHome = document.getElementById('footerHome');
+
+  const COLORS = {
+    bg: '#0b111e',
+    grid: 'rgba(148, 163, 184, 0.045)',
+    socBg: '#101a2e',
+    nodeBg: '#131e33',
+    nodeBorder: '#293b5c',
+    nodeHover: '#38bdf8',
+    pcie1nic: '#a78bfa',   // Violet (ICH10R PCIe 1.1 x1 — PLX PEX8603* -> 2× WGI210AT*)
+    pcie1sata: '#fbbf24',  // Gold-Amber (ICH10R PCIe 1.1 / 1.0 x1 — SiI3132* eSATA 3G)
+    pcie1usb: '#f59e0b',   // Amber (ICH10R PCIe 1.1 x1 — Etron EJ168A* USB 3.0)
+    internal: '#34d399',   // Emerald (DMI x4 / ICH10R Native SATA II / Memory & Console)
+    sata: '#38bdf8',       // Sky (Internal SATA II 3Gbps Backplane Bays)
+    esata: '#fb7185',      // Rose (eSATA 3G/1.5G / RX415 / RX410)
+    warnBg: 'rgba(245, 158, 11, 0.16)',
+    warnText: '#fbbf24',
+    critBg: 'rgba(239, 68, 68, 0.18)',
+    critText: '#f87171',
+    okBg: 'rgba(52, 211, 153, 0.14)',
+    okText: '#34d399',
+    textMain: '#f1f5f9',
+    textSub: '#94a3b8'
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('syno_topo_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh' : 'en';
+  }
+
+  let currentLang = detectInitialLang();
+  let hoveredNode = null;
+  let pinnedNode = null;
+
+  const I18N = {
+    zh: {
+      navHome: '← 全部机型',
+      footerHome: '返回 Synology Hardware Topology 首页',
+      pageTitle: 'Synology RS814+ / RS814RP+ (Intel Atom D2700) 硬件架构与 8 盘位 PCIe/SATA 拓扑图',
+      toolbarTitle: 'Synology RS814+ / RS814RP+ 硬件互联与 8 盘位拓扑图（1U 4× 内置 SATA + 1× RX415/RX410 = 8 盘位）',
+      toolbarSub: '数据来源：拆解推算（官方规格确认 D2700 / 2–4GB DDR3 / 4× 1GbE / 2× USB3 / 1× eSATA / Console；控制器芯片*按同代 cedarview 四千兆机型推算，待实机核验）｜ 悬停或点击节点查看详情',
+      exportBtn: '导出高清 PNG',
+      exportName: 'synology-rs814plus-8bay-topology-zh.png',
+      canvasTitle: 'SYNOLOGY RS814+ / RS814RP+ 硬件架构与 8 盘位扩展拓扑图',
+      canvasSub: 'Intel Atom D2700 (Cedarview · 2C/4T · 2.13GHz) + Intel ICH10R (82801JIR · 6× PCIe 1.1) ｜ 2014-01 发布 · 1U 4 盘位 (RP+ 双冗余电源) · 无 PCIe/M.2 槽 · 4× 1GbE · eSATA (RX415/RX410)',
+      socBanner: 'Intel Atom D2700 (x86_64 · cedarview 平台 / Linux 3.10) + Intel ICH10R (82801JIR 南桥 · DMI x4 1.00 GB/s 互联)',
+      socSummary: '内存：1× DDR3 SO-DIMM (标配 2GB · 官方与 D2700 上限 4GB 非ECC) ｜ GMA 3650 无输出 · 无 AES-NI ｜ ICH10R PCIe 1.1：4–6 / 6 Lanes 已分配* (无开放槽 / 无 M.2)',
+      socExtLabel: 'ICH10R 外置 PCIe 1.1 通道（2.5 GT/s · 8b/10b · 共 6 Lanes，4–6/6 已分配*，无开放槽）',
+      socIntLabel: 'DMI x4 / ICH10R 原生 SATA II (6× 3G) & 内存 / 片内外设',
+      backplaneTitle: '1U 内置 4 盘位热插拔背板（4× 3.5"/2.5" SATA II 3Gbps · 推算直连 ICH10R 原生 AHCI*，2 口原生 SATA II 闲置*；精确映射待 sysfs 核验）',
+      rxTitle: '扩展柜：Synology RX415 (3Gbps) / RX410 (1.5Gbps)（1U · 后置带锁 eSATA · 4 盘位 · 整机最高 8 盘位）',
+      expPort: 'eSATA',
+      pins: {
+        p_pex1:  'PCIe 1.1 x1* (PEX #1*)',
+        p_pex2:  'PCIe 1.1 x1* (PEX #2*)',
+        p_esata: 'PCIe 1.0 x1* (eSATA)',
+        p_usb3:  'PCIe 1.1 x1* (USB 3.0)',
+        p_sata:  'ICH10R 原生 6× SATA II',
+        p_busA:  'D2700 内存 / ICH10R 外设'
+      },
+      linkSpecs: {
+        l_pex1:  { bw: '250 MB/s*',   spec: 'PCIe 1.1 x1* · 2.5GT/s' },
+        l_pex2:  { bw: '250 MB/s*',   spec: 'PCIe 1.1 x1* · 2.5GT/s' },
+        l_esata: { bw: '250 MB/s*',   spec: 'PCIe 1.0 x1* · 2.5GT/s' },
+        l_usb3:  { bw: '250 MB/s*',   spec: 'PCIe 1.1 x1* · 2.5GT/s' },
+        l_sata:  { bw: '4× SATA II*', spec: 'ICH10R DMI x4' },
+        l_busA:  { bw: '片内 / DMI',  spec: 'DDR3 / Console / LPC' },
+        l_lan:   { bw: '125 MB/s',    spec: '1GbE 独立端口' },
+        l_hdd:   { bw: '300 MB/s',    spec: '原生 SATA II 3G*' },
+        l_exp:   { bw: '150–300 MB/s*', spec: 'eSATA 3G/1.5G' },
+        l_ext:   { bw: '1.5/3Gbps',   spec: '4盘共享' }
+      },
+      panel1Title: 'RS814+ / RS814RP+ 架构核实与推算边界（拆解推算 ｜ 4 内置 + 1× RX415/RX410 = 8 盘位）',
+      panel1Lines: [
+        '• 官方规格确认 (2014-01)：Atom D2700 (2C/4T 2.13GHz)、2GB DDR3 (1× SO-DIMM 上限 4GB)、4× 1GbE、2× USB 3.0、1× eSATA、DE-9 Console',
+        '• 同代 cedarview 推算*：2× PEX8603* + 4× WGI210AT* (4–6/6 通道)、EJ168A* (USB3)、SiI3132* (eSATA)、ICH10R 原生 SATA II 3G 直连内置 4 盘*',
+        '• 版本与软件边界：814+ (200W/25.1dBA) vs 814RP+ (2×250W/52.6dBA)；最高 DSM 7.1.1-42962 (仅 ext4)；BDF 与盘位映射*待 lspci / syno_slot_mapping / sysfs 核验'
+      ],
+      panel2Title: '链路图例与关键瓶颈分析',
+      legend: [
+        'PCIe 1.1 x1* · PEX8603* → 2× WGI210AT*',
+        'PCIe 1.0 x1* · SiI3132* eSATA (250 MB/s*)',
+        'PCIe 1.1 x1* · EJ168A* USB3 (250 MB/s*)',
+        '片内 / DMI x4 · ICH10R SATA II / 外设',
+        '内置 SATA II 3Gbps 背板 (300 MB/s*)',
+        'eSATA · RX415 (3G) / RX410 (1.5G) 共享'
+      ],
+      notes: [
+        { title: '1. 强瓶颈 · RX415/RX410 四盘共享单路 eSATA（RX410 仅 1.5Gbps）及 SiI3132* x1*', text: '主机端 SiI3132* 受限于 PCIe 1.0 x1* (250 MB/s*)；接 RX415 跑 3Gbps (~62.5 MB/s/盘)，接老款 RX410 降为 1.5Gbps (~37 MB/s/盘)；独立建池。' },
+        { title: '2. 桥接收敛 · 4× 1GbE 经 2× PEX8603* 汇聚，无 PCIe 与 M.2 扩展槽', text: '每对千兆口共享 1 条 PCIe 1.1 x1 (250 MB/s ≈ 2×125 MB/s 单向)；官方 RAID 5 聚合实测读 >330 / 写 >196 MB/s；无 10GbE 网卡槽或 M.2 槽。' },
+        { title: '3. 全盘 SATA II 3Gbps 与系统上限 · 无 AES-NI，官方止步 DSM 7.1.1 (仅 ext4)', text: 'ICH10R 原生接口上限 SATA II 3Gbps (加装 2.5" SATA SSD 缓存受限于 ~280 MB/s)；D2700 无 AES-NI；官方不支持 DSM 7.2 与 Btrfs 快照。' }
+      ],
+      ttKeys: { cap: '硬件规格', sta: '链路状态', driver: '驱动 / 芯片' },
+      nodes: {
+        soc: {
+          title: 'Intel Atom D2700 + Intel ICH10R (82801JIR)',
+          meta: {
+            bdf: 'DSM Platform: cedarview (Linux 3.10 · 初始 DSM 4.3 · 官方止步 DSM 7.1.1-42962 · 仅 ext4) ｜ 2014-01 发布',
+            cap: '2C/4T @ 2.13GHz · 32nm · 1MB L2 · 10W TDP · 无 AES-NI ｜ ICH10R 6× PCIe 1.1 + 6× SATA II',
+            sta: '1× DDR3 SO-DIMM (标配 2GB / 官方与 D2700 IMC 上限 4GB 非ECC) ｜ 4–6 / 6 PCIe 1.1 Lanes 已分配*',
+            detail: '2014 年 1 月 14 日发布的 1U 4 盘位 x86_64 机架式 Plus 机型，提供单电源 RS814+（200W）与双冗余电源 RS814RP+（2× 250W）。Atom D2700 经 DMI x4 (1.00 GB/s) 互联 ICH10R 南桥，无核显输出、无 AES-NI，亦无 PCIe 或 M.2 扩展槽。'
+          }
+        },
+        dev_pex1: {
+          bdf: 'PCIe 交换桥 #1* + 双千兆 (同代推算)', title: 'PLX PEX8603* #1 + 2× WGI210AT*',
+          lines: ['ICH10R x1* → PEX8603* (3口桥)', '下挂 2× Intel WGI210AT* (LAN 1–2)', '驱动: igb* · 共享 250 MB/s*'],
+          badge: 'PCIe 1.1 x1* 共享 (250 MB/s*)',
+          meta: {
+            bdf: 'PLX Technology PEX8603* #1 → Dual Intel WGI210AT* (按同代 RS2414+ / DS1513+ / DS1813+ 推算；BDF 待 lspci 核验)',
+            cap: '上行 ICH10R PCIe 1.1 x1* (250 MB/s) → PEX8603* 扇出 2× 下行通道至 LAN 1 & LAN 2',
+            sta: '2× 1GbE 单向合计 250 MB/s，恰好匹配 PCIe 1.1 x1 有效载荷极限；亦可能不经桥片直连 ICH10R*（则 4 口共占 4 条通道）',
+            driver: 'igb* / e1000e* (待实机 lspci 核验)',
+            warn: '若采用同代 RS2414+/DS1813+ 的 PEX8603* 桥接方案，LAN 1–2 共享单条 PCIe 1.1 x1 (250 MB/s)；单向双千兆满载恰好吃满上行，双向高并发存在轻微总线开销。'
+          }
+        },
+        dev_pex2: {
+          bdf: 'PCIe 交换桥 #2* + 双千兆 (同代推算)', title: 'PLX PEX8603* #2 + 2× WGI210AT*',
+          lines: ['ICH10R x1* → PEX8603* (3口桥)', '下挂 2× Intel WGI210AT* (LAN 3–4)', '驱动: igb* · 共享 250 MB/s*'],
+          badge: 'PCIe 1.1 x1* 共享 (250 MB/s*)',
+          meta: {
+            bdf: 'PLX Technology PEX8603* #2 → Dual Intel WGI210AT* (按同代 RS2414+ / DS1513+ / DS1813+ 推算；BDF 待 lspci 核验)',
+            cap: '上行 ICH10R PCIe 1.1 x1* (250 MB/s) → PEX8603* 扇出 2× 下行通道至 LAN 3 & LAN 4',
+            sta: '与 PEX8603* #1 共同提供 4× 1GbE RJ-45 网口（官方 RAID 5 链路聚合实测读 >330 / 写 >196 MB/s）',
+            driver: 'igb* / e1000e* (待实机 lspci 核验)',
+            warn: '由于 RS814+ 仅 4 盘且无万兆槽，2× PEX8603* + 4× WGI210AT*（4/6 通道）或 4 颗独立千兆直连 ICH10R*（6/6 通道）均在 ICH10R 的 6 条 PCIe 1.1 预算内，具体拓扑待实机 lspci 核验。'
+          }
+        },
+        dev_esata: {
+          bdf: '独立 eSATA 主控* (同代推算)', title: 'Silicon Image SiI3132*',
+          lines: ['PCIe 1.0 x1* → eSATA 3Gbps', '支持 FIS PM (供 RX415/RX410)', '驱动: sata_sil24*'],
+          badge: '⛔ PCIe 1.0 x1* (250 MB/s*)',
+          meta: {
+            bdf: 'Onboard eSATA Controller — 推算 Silicon Image SiI3132* (或 SiI3531*；参照 DS1513+/DS1813+/DS412+，BDF 待 lspci 核验)',
+            cap: 'PCIe 1.0 x1* (2.5GT/s, 8b/10b → 250 MB/s) · SATA II 3Gbps (支持 FIS Port Multiplier)',
+            sta: '专供后置 1× 带锁 eSATA 接口，官方支持连接 1 台 RX415 (3Gbps) 或 RX410 (1.5Gbps)；不支持 RX418',
+            driver: 'sata_sil24* (1095:3132*，待实机 lspci / sysfs 核验)',
+            crit: 'ICH10R 原生 AHCI 不支持 FIS Port Multiplier，故推算使用独立 SiI3132* 引出 eSATA；4 盘并发受限于 PCIe 1.0 x1* (~250 MB/s*)，若接早期 RX410 更会降为 1.5Gbps (~150 MB/s)。'
+          }
+        },
+        dev_usb3: {
+          bdf: '主板焊载 USB 3.0* (同代推算)', title: 'EtronTech EJ168A*',
+          lines: ['PCIe 2.0 芯片跑在 1.1 x1*', '2× 后置 USB 3.0 (5Gbps)', '驱动: xhci_hcd / etxhci*'],
+          badge: '⚠ PCIe 1.1 x1* 封顶 (250 MB/s)',
+          meta: {
+            bdf: 'Onboard USB 3.0 Host Controller — 推算 EtronTech EJ168A* (参照同代 RS2414+/DS1813+/RS814；BDF 待 lspci 核验)',
+            cap: '芯片支持 PCIe 2.0 x1 (500 MB/s)，受限于 ICH10R 仅工作在 PCIe 1.1 x1* (2.5GT/s → 250 MB/s)',
+            sta: '专供后置 2 个 USB 3.0 接口（RS814+ / RS814RP+ 机身无前置或外部 USB 2.0 接口）',
+            driver: 'xhci_hcd / etxhci* (待实机 lspci 核验)',
+            warn: '虽然 EJ168A 芯片规格为 PCIe 2.0 x1，但 ICH10R 南桥仅输出 PCIe 1.1 (2.5 GT/s)，双 USB 3.0 接口并发总带宽被限制在 ~250 MB/s 以内。'
+          }
+        },
+        dev_sata: {
+          bdf: 'ICH10R 原生 AHCI* (4 口启用)', title: 'ICH10R 原生 SATA II*',
+          lines: ['南桥集成 6 口 SATA II 3Gbps', '直连内置 4 盘* (2 口闲置*)', '驱动: ahci (零 PCIe 占用*)'],
+          badge: '全盘 SATA II 3Gbps (300 MB/s)',
+          meta: {
+            bdf: 'Intel ICH10R (82801JIR) Native 6-Port SATA II Controller (参照同 4 盘位 DS412+，精确端口映射待 syno_slot_mapping / sysfs)',
+            cap: '6× SATA II 3Gbps (单口 300 MB/s · 启用 4 口*，2 口闲置*) · 经 DMI x4 (1.00 GB/s) 连至 Atom D2700',
+            sta: '免消耗 ICH10R 外置 PCIe 通道直接驱动 1U 内置 4 盘热插拔背板；因原生 AHCI 不支持 FIS PM，未用于 eSATA',
+            driver: 'ahci / ata_piix* (待实机 syno_slot_mapping / sysfs 核验)',
+            warn: '全部 4 个内置盘位均为 SATA II 3Gbps (300 MB/s)；机械盘可满速运行，但安装 2.5" SATA SSD 缓存时单盘峰值受限于 ~280 MB/s。'
+          }
+        },
+        dev_busA: {
+          bdf: '内存 · 串口 · 双型号电源对比 (官方)', title: '内存 · Console · 电源对比',
+          lines: ['• 1× DDR3 SO-DIMM (2G/上限4G)', '• 后置 DE-9 RS-232 维护 Console', '• RS814+: 200W 单电 (457.5mm)', '• RS814RP+: 2×250W 冗余 (591.8mm)'],
+          badge: '3× 40mm 风扇 · 无外部 USB2',
+          meta: {
+            bdf: 'D2700 IMC (1× SO-DIMM) + ICH10R UART/USB2(DOM)/LPC + 3× 40mm Fans + 200W / 2×250W RPSU',
+            cap: '1× DDR3 SO-DIMM (标配 2GB，升级 4GB 需拆换原条 · 官方与 CPU 上限 4GB 非ECC) · 1× DE-9 RS-232 Console (仅限生产/维护) · 3× 40×40×20mm 风扇',
+            sta: 'RS814+: 单 200W PSU (44×430.5×457.5mm · 7.11kg · 49.8W/33.6W · 25.1dBA)；RS814RP+: 双 250W 冗余 RPSU (591.8mm 深 · 9.43kg · 57.5W/34.7W · 52.6dBA)',
+            driver: 'UART / ehci-pci (内部 DOM*) / LPC (IT8728F*)',
+            detail: '快速安装指南确认需拧开背部双旋钮拉出主板托盘更换 4GB DDR3 SO-DIMM。机箱无外部 USB 2.0 接口，ICH10R 原生 USB 2.0 仅内部用于引导 DOM*；RS814RP+ 配备双电源蜂鸣器静音按键。'
+          }
+        },
+        dev_lan1: {
+          bdf: '后置 RJ-45 (官方确认)', title: '1GbE · LAN 1',
+          lines: ['Intel WGI210AT* #1', '千兆全双工 (125 MB/s)', '经 PEX8603* #1'],
+          badge: '1GbE 满速 (共享 #1 上行*)',
+          meta: { bdf: 'Rear 1GbE LAN 1 (推算 Intel WGI210AT* via PEX8603* #1，BDF 待 lspci 核验)', cap: '1000BASE-T 全双工 (125 MB/s)', sta: '支持 802.3ad 链路聚合 (LACP) 与故障转移', driver: 'igb* / e1000e* (待 lspci 核验)', detail: '推算与 LAN 2 共享 PEX8603* #1 的 PCIe 1.1 x1 (250 MB/s) 上行。' }
+        },
+        dev_lan2: {
+          bdf: '后置 RJ-45 (官方确认)', title: '1GbE · LAN 2',
+          lines: ['Intel WGI210AT* #2', '千兆全双工 (125 MB/s)', '支持 LACP / SHA 高可用'],
+          badge: '1GbE 满速 (共享 #1 上行*)',
+          meta: { bdf: 'Rear 1GbE LAN 2 (推算 Intel WGI210AT* via PEX8603* #1，BDF 待 lspci 核验)', cap: '1000BASE-T 全双工 (125 MB/s)', sta: '支持 LACP / 故障转移 / Synology High Availability', driver: 'igb* / e1000e* (待 lspci 核验)', detail: '单向双口并发可达 250 MB/s，恰好匹配 PCIe 1.1 x1 有效带宽。' }
+        },
+        dev_lan3: {
+          bdf: '后置 RJ-45 (官方确认)', title: '1GbE · LAN 3',
+          lines: ['Intel WGI210AT* #3', '千兆全双工 (125 MB/s)', '经 PEX8603* #2'],
+          badge: '1GbE 满速 (共享 #2 上行*)',
+          meta: { bdf: 'Rear 1GbE LAN 3 (推算 Intel WGI210AT* via PEX8603* #2，BDF 待 lspci 核验)', cap: '1000BASE-T 全双工 (125 MB/s)', sta: '支持 LACP / VLAN 隔离 / iSCSI 多路径', driver: 'igb* / e1000e* (待 lspci 核验)', detail: '推算与 LAN 4 共享 PEX8603* #2 的 PCIe 1.1 x1 (250 MB/s) 上行。' }
+        },
+        dev_lan4: {
+          bdf: '后置 RJ-45 (官方确认)', title: '1GbE · LAN 4',
+          lines: ['Intel WGI210AT* #4', '四口聚合 >330R / >196W', '无 PCIe 万兆槽'],
+          badge: '四千兆封顶 (无 10G)',
+          meta: { bdf: 'Rear 1GbE LAN 4 (推算 Intel WGI210AT* via PEX8603* #2，BDF 待 lspci 核验)', cap: '1000BASE-T 全双工 (125 MB/s)', sta: '官方 RAID 5 链路聚合实测读 >330 MB/s、写 >196 MB/s', driver: 'igb* / e1000e* (待 lspci 核验)', warn: 'RS814+ / RS814RP+ 无 PCIe 扩展槽，无法加装 10GbE 网卡，4× 1GbE 链路聚合为网络硬上限。' }
+        },
+        hdd_1: { bay: '内置盘位 1*', title: 'SATA 盘位 1', lines: ['3.5" / 2.5" 热插拔', 'ICH10R SATA II*', '3Gbps · 仅 ext4'], meta: { bdf: 'Internal Bay 1 (推算直连 ICH10R 原生 SATA II*，精确 ataX/hostY 待 syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (热插拔 · 支持 HDD / 2.5" SATA SSD 缓存 · 仅 ext4)', detail: '支持 3.5" SATA HDD 与 2.5" SATA SSD（官方支持 2.5" SATA SSD 读写缓存，无 M.2 槽）；全盘均为 SATA II 3Gbps。' } },
+        hdd_2: { bay: '内置盘位 2*', title: 'SATA 盘位 2', lines: ['3.5" / 2.5" 热插拔', 'ICH10R SATA II*', '3Gbps · 仅 ext4'], meta: { bdf: 'Internal Bay 2 (推算直连 ICH10R 原生 SATA II*，精确 ataX/hostY 待 syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (热插拔 · 兼容 SATA III 盘降速至 3G)', detail: '推算直连 ICH10R 原生 AHCI 控制器，精确端口映射待实机 sysfs 核验。' } },
+        hdd_3: { bay: '内置盘位 3*', title: 'SATA 盘位 3', lines: ['3.5" / 2.5" 热插拔', 'ICH10R SATA II*', '3Gbps · 仅 ext4'], meta: { bdf: 'Internal Bay 3 (推算直连 ICH10R 原生 SATA II*，精确 ataX/hostY 待 syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (热插拔 · 仅 ext4 · 不支持 Btrfs)', detail: '受 cedarview 平台与 DSM 7.1.1 限制，官方仅支持 ext4 文件系统。' } },
+        hdd_4: { bay: '内置盘位 4*', title: 'SATA 盘位 4', lines: ['3.5" / 2.5" 热插拔', 'ICH10R SATA II*', '3Gbps · 仅 ext4'], meta: { bdf: 'Internal Bay 4 (推算直连 ICH10R 原生 SATA II*，精确 ataX/hostY 待 syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (热插拔 · 最高支持 DSM 7.1.1-42962)', detail: '4 个内置盘位与南桥经 DMI x4 (1.00 GB/s) 连至 Atom D2700。' } },
+        dev_pm: {
+          bdf: 'RX415 (3G) / RX410 (1.5G) 端口倍增器 (推算)', title: 'Silicon Image SiI3826* / PM* (1转4路 SATA)',
+          lines: ['将后置带锁 eSATA 拆分为 4 路 SATA 供 1U 4 盘位扩展柜（兼容 RX415 3Gbps / RX410 1.5Gbps）'],
+          badge: '⛔ 强瓶颈: 4 盘共享 + 主机 PCIe 1.0 x1* (250 MB/s*)',
+          meta: {
+            bdf: 'SiI3132* Rear eSATA Port → Synology RX415 (3G) / RX410 (1.5G) Port Multiplier*',
+            cap: '上游 PCIe 1.0 x1* (250 MB/s*) + eSATA (RX415 为 3Gbps / RX410 为 1.5Gbps) ｜ 下行 4× SATA',
+            sta: 'FIS-based Port Multiplier 复用（RS814+ / RS814RP+ 官方支持 1 台 RX415 或 RX410，最高 8 盘位；不支持 RX418）',
+            crit: 'RX415 4 盘并发受限于主机 SiI3132* x1* (~250 MB/s*，每盘 ~62.5 MB/s)；若接老款 RX410 则降至 SATA I 1.5Gbps (~150 MB/s，每盘 ~37 MB/s)。务必独立建池，严禁跨机箱组 RAID。'
+          }
+        },
+        ext_1: { bay: 'RX415/410 · E1', title: '扩展盘 1', lines: ['3.5" / 2.5" SATA', '共享 150–250 MB/s*'], meta: { bdf: 'Expansion Bay 1 (总第 5 盘)', sta: 'eSATA 共享 (RX415 3Gbps / RX410 1.5Gbps)', detail: '经 RX415 / RX410 端口倍增器接入，建议与主机内置 4 盘分开建池，用于本地备份或冷归档。' } },
+        ext_2: { bay: 'RX415/410 · E2', title: '扩展盘 2', lines: ['3.5" / 2.5" SATA', '共享 150–250 MB/s*'], meta: { bdf: 'Expansion Bay 2 (总第 6 盘)', sta: 'eSATA 共享 (RX415 3Gbps / RX410 1.5Gbps)', detail: '经 RX415 / RX410 接入，与 E1 / E3 / E4 共享单路 eSATA 线缆。' } },
+        ext_3: { bay: 'RX415/410 · E3', title: '扩展盘 3', lines: ['3.5" / 2.5" SATA', '共享 150–250 MB/s*'], meta: { bdf: 'Expansion Bay 3 (总第 7 盘)', sta: 'eSATA 共享 (RX415 3Gbps / RX410 1.5Gbps)', detail: '经 RX415 / RX410 接入，与 E1 / E2 / E4 共享单路 eSATA 线缆。' } },
+        ext_4: { bay: 'RX415/410 · E4', title: '扩展盘 4', lines: ['3.5" / 2.5" SATA', '共享 150–250 MB/s*'], meta: { bdf: 'Expansion Bay 4 (总第 8 盘)', sta: 'eSATA 共享 (RX415 3Gbps / RX410 1.5Gbps)', detail: '经 RX415 / RX410 接入，整机最高扩展至 4 + 4 = 8 盘位。' } }
+      }
+    },
+
+    en: {
+      navHome: '← All Models',
+      footerHome: 'Back to Synology Hardware Topology',
+      pageTitle: 'Synology RS814+ / RS814RP+ (Intel Atom D2700) Hardware & 8-Bay PCIe/SATA Topology',
+      toolbarTitle: 'Synology RS814+ / RS814RP+ Hardware Topology (1U 4× Internal SATA + 1× RX415/RX410 = 8 Bays)',
+      toolbarSub: 'Source: Teardown + Spec (Official D2700 / 2–4GB DDR3 / 4× 1GbE / 2× USB3 / 1× eSATA / Console; controllers* inferred from cedarview quad-GbE siblings pending live check)  |  Hover or tap to inspect',
+      exportBtn: 'Export PNG',
+      exportName: 'synology-rs814plus-8bay-topology-en.png',
+      canvasTitle: 'SYNOLOGY RS814+ / RS814RP+ HARDWARE & 8-BAY EXPANSION TOPOLOGY',
+      canvasSub: 'Intel Atom D2700 (Cedarview · 2C/4T · 2.13GHz) + Intel ICH10R (82801JIR · 6× PCIe 1.1)  |  Released 2014-01 · 1U 4-Bay (RP+ Redundant PSU) · No PCIe/M.2 Slot · 4× 1GbE · eSATA (RX415/RX410)',
+      socBanner: 'Intel Atom D2700 (x86_64 · cedarview Platform / Linux 3.10) + Intel ICH10R (82801JIR Southbridge · DMI x4 1.00 GB/s Link)',
+      socSummary: 'RAM: 1× DDR3 SO-DIMM (2GB std · 4GB official & D2700 max Non-ECC) | GMA 3650 Unused · No AES-NI | ICH10R PCIe 1.1: 4–6 / 6 Lanes Allocated* (No Open Slot / No M.2)',
+      socExtLabel: 'ICH10R External PCIe 1.1 Lanes (2.5 GT/s · 8b/10b · 6 Lanes Total, 4–6/6 Allocated*, No Open Slot)',
+      socIntLabel: 'DMI x4 / ICH10R Native SATA II (6× 3G) & Peripherals',
+      backplaneTitle: '1U Internal 4-Bay Hot-Swap Backplane (4× 3.5"/2.5" SATA II 3Gbps · Inferred Direct to ICH10R Native AHCI*, 2 Native Ports Unused*; Bay Map Pending sysfs)',
+      rxTitle: 'Expansion Unit: Synology RX415 (3Gbps) / RX410 (1.5Gbps) (1U · Locking eSATA · 4 Bays · Up to 8 Bays Total)',
+      expPort: 'eSATA',
+      pins: {
+        p_pex1:  'PCIe 1.1 x1* (PEX #1*)',
+        p_pex2:  'PCIe 1.1 x1* (PEX #2*)',
+        p_esata: 'PCIe 1.0 x1* (eSATA)',
+        p_usb3:  'PCIe 1.1 x1* (USB 3.0)',
+        p_sata:  'ICH10R Native 6× SATA II',
+        p_busA:  'D2700 RAM / ICH10R Bus'
+      },
+      linkSpecs: {
+        l_pex1:  { bw: '250 MB/s*',     spec: 'PCIe 1.1 x1* · 2.5GT/s' },
+        l_pex2:  { bw: '250 MB/s*',     spec: 'PCIe 1.1 x1* · 2.5GT/s' },
+        l_esata: { bw: '250 MB/s*',     spec: 'PCIe 1.0 x1* · 2.5GT/s' },
+        l_usb3:  { bw: '250 MB/s*',     spec: 'PCIe 1.1 x1* · 2.5GT/s' },
+        l_sata:  { bw: '4× SATA II*',   spec: 'ICH10R DMI x4' },
+        l_busA:  { bw: 'On-Die / DMI',  spec: 'DDR3 / Console / LPC' },
+        l_lan:   { bw: '125 MB/s',      spec: '1GbE Dedicated' },
+        l_hdd:   { bw: '300 MB/s',      spec: 'Native SATA II 3G*' },
+        l_exp:   { bw: '150–300 MB/s*', spec: 'eSATA 3G/1.5G' },
+        l_ext:   { bw: '1.5/3Gbps',     spec: '4-Bay Shared' }
+      },
+      panel1Title: 'RS814+ / RS814RP+ Spec & Platform Inference Boundaries (Teardown + Spec | 4 Internal + 1× RX415/RX410 = 8 Bays)',
+      panel1Lines: [
+        '• Official Specs (2014-01): Atom D2700 (2C/4T 2.13GHz), 2GB DDR3 (1× SO-DIMM, 4GB max), 4× 1GbE, 2× USB 3.0, 1× eSATA, DE-9 Console',
+        '• Cedarview-Inferred ICs*: 2× PEX8603* + 4× WGI210AT* (4–6/6 lanes), EJ168A* (USB3), SiI3132* (eSATA), ICH10R Native SATA II 3G for 4 bays*',
+        '• SKUs & OS Cap: 814+ (200W/25.1dBA) vs 814RP+ (2×250W/52.6dBA); max DSM 7.1.1-42962 (ext4 only); BDFs & bay map* pending lspci / syno_slot_mapping / sysfs'
+      ],
+      panel2Title: 'Link Legend & Key Bottlenecks',
+      legend: [
+        'PCIe 1.1 x1* · PEX8603* → 2× WGI210AT*',
+        'PCIe 1.0 x1* · SiI3132* eSATA (250 MB/s*)',
+        'PCIe 1.1 x1* · EJ168A* USB3 (250 MB/s*)',
+        'On-Die / DMI x4 · ICH10R SATA II / Periph.',
+        'Internal SATA II 3Gbps Bays (300 MB/s*)',
+        'eSATA · RX415 (3G) / RX410 (1.5G) Shared'
+      ],
+      notes: [
+        { title: '1. Severe · RX415/RX410 Shares One eSATA Link (RX410 1.5Gbps) & SiI3132* x1*', text: 'Host SiI3132* is capped at PCIe 1.0 x1* (250 MB/s*); RX415 runs at 3Gbps (~62.5 MB/s/drive), legacy RX410 at 1.5Gbps (~37 MB/s/drive). Use separate pool.' },
+        { title: '2. Switched GbE · 4× 1GbE via 2× PEX8603*; No PCIe or M.2 Slots', text: 'Each GbE pair shares one PCIe 1.1 x1 (250 MB/s = 2× 125 MB/s simplex); official RAID 5 rated >330 MB/s read / >196 MB/s write; no 10GbE or M.2 upgrade.' },
+        { title: '3. All-SATA II 3Gbps & OS Cap · No AES-NI; DSM 7.1.1 Max (ext4 Only)', text: 'ICH10R native ports max out at SATA II 3Gbps (~280 MB/s cap for 2.5" SATA SSD cache); Atom D2700 lacks AES-NI; no DSM 7.2 or Btrfs support.' }
+      ],
+      ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Driver / IC' },
+      nodes: {
+        soc: {
+          title: 'Intel Atom D2700 + Intel ICH10R (82801JIR)',
+          meta: {
+            bdf: 'DSM Platform: cedarview (Linux 3.10 · Initial DSM 4.3 · Max Official DSM 7.1.1-42962 · ext4 Only)  |  Released 2014-01',
+            cap: '2C/4T @ 2.13GHz · 32nm · 1MB L2 · 10W TDP · No AES-NI  |  ICH10R 6× PCIe 1.1 + 6× SATA II',
+            sta: '1× DDR3 SO-DIMM (2GB std · 4GB official & D2700 IMC max Non-ECC)  |  4–6 / 6 PCIe 1.1 Lanes Allocated*',
+            detail: 'Launched Jan 14, 2014 in single-PSU RS814+ (200W) and redundant-PSU RS814RP+ (2× 250W) variants. Atom D2700 links via DMI x4 (1.00 GB/s) to the Intel ICH10R southbridge; headless iGPU, no AES-NI, and no PCIe or M.2 expansion slots.'
+          }
+        },
+        dev_pex1: {
+          bdf: 'PCIe Switch #1* + Dual GbE (Platform-Inferred)', title: 'PLX PEX8603* #1 + 2× WGI210AT*',
+          lines: ['ICH10R x1* → PEX8603* (3-Port Switch)', '2× Intel WGI210AT* (LAN 1–2)', 'Driver: igb* · Shared 250 MB/s*'],
+          badge: 'PCIe 1.1 x1* Shared (250 MB/s*)',
+          meta: {
+            bdf: 'PLX Technology PEX8603* #1 → Dual Intel WGI210AT* (inferred from RS2414+ / DS1513+ / DS1813+; BDF pending lspci)',
+            cap: 'Upstream ICH10R PCIe 1.1 x1* (250 MB/s) → PEX8603* fans out 2× downstream lanes to LAN 1 & LAN 2',
+            sta: '2× 1GbE simplex aggregate (250 MB/s) matches PCIe 1.1 x1 payload limit; direct 4× NIC routing* without switches is also within 6-lane budget',
+            driver: 'igb* / e1000e* (pending live lspci)',
+            warn: 'Under the contemporaneous RS2414+/DS1813+ PEX8603* switched design, LAN 1–2 share one PCIe 1.1 x1 (250 MB/s), matching simplex line rate with slight full-duplex overhead.'
+          }
+        },
+        dev_pex2: {
+          bdf: 'PCIe Switch #2* + Dual GbE (Platform-Inferred)', title: 'PLX PEX8603* #2 + 2× WGI210AT*',
+          lines: ['ICH10R x1* → PEX8603* (3-Port Switch)', '2× Intel WGI210AT* (LAN 3–4)', 'Driver: igb* · Shared 250 MB/s*'],
+          badge: 'PCIe 1.1 x1* Shared (250 MB/s*)',
+          meta: {
+            bdf: 'PLX Technology PEX8603* #2 → Dual Intel WGI210AT* (inferred from RS2414+ / DS1513+ / DS1813+; BDF pending lspci)',
+            cap: 'Upstream ICH10R PCIe 1.1 x1* (250 MB/s) → PEX8603* fans out 2× downstream lanes to LAN 3 & LAN 4',
+            sta: 'Pairs with PEX8603* #1 for 4× 1GbE RJ-45 ports (official RAID 5 LACP >330 MB/s read / >196 MB/s write)',
+            driver: 'igb* / e1000e* (pending live lspci)',
+            warn: 'Both 2× PEX8603* + 4× WGI210AT* (4/6 lanes) and 4× direct NICs* (6/6 lanes) fit within ICH10R\'s 6× PCIe 1.1 budget; exact topology awaits live lspci verification.'
+          }
+        },
+        dev_esata: {
+          bdf: 'Discrete eSATA IC* (Platform-Inferred)', title: 'Silicon Image SiI3132*',
+          lines: ['PCIe 1.0 x1* → eSATA 3Gbps', 'FIS PM for RX415 / RX410', 'Driver: sata_sil24*'],
+          badge: '⛔ PCIe 1.0 x1* (250 MB/s*)',
+          meta: {
+            bdf: 'Onboard eSATA Controller — Inferred Silicon Image SiI3132* (or SiI3531*; matching DS1513+/DS1813+/DS412+, BDF pending lspci)',
+            cap: 'PCIe 1.0 x1* (2.5GT/s, 8b/10b → 250 MB/s) · SATA II 3Gbps (FIS Port Multiplier)',
+            sta: 'Dedicated to rear locking eSATA port for 1× Synology RX415 (3Gbps) or RX410 (1.5Gbps); RX418 not supported',
+            driver: 'sata_sil24* (1095:3132*, pending live lspci / sysfs)',
+            crit: 'ICH10R native AHCI lacks FIS Port Multiplier support, so a discrete SiI3132* is inferred for eSATA. Concurrent RX415 load is capped at PCIe 1.0 x1* (~250 MB/s*), and legacy RX410 drops to 1.5Gbps (~150 MB/s).'
+          }
+        },
+        dev_usb3: {
+          bdf: 'Onboard USB 3.0 IC* (Platform-Inferred)', title: 'EtronTech EJ168A*',
+          lines: ['PCIe 2.0 IC on 1.1 x1* Link', '2× Rear USB 3.0 (5Gbps)', 'Driver: xhci_hcd / etxhci*'],
+          badge: '⚠ PCIe 1.1 x1* Cap (250 MB/s)',
+          meta: {
+            bdf: 'Onboard USB 3.0 Host Controller — Inferred EtronTech EJ168A* (matching RS2414+/DS1813+/RS814; BDF pending lspci)',
+            cap: 'PCIe 2.0 x1 silicon (500 MB/s), throttled by ICH10R to PCIe 1.1 x1* (2.5GT/s → 250 MB/s)',
+            sta: 'Provides 2× rear USB 3.0 Type-A ports (no external USB 2.0 or front USB ports on RS814+ / RS814RP+)',
+            driver: 'xhci_hcd / etxhci* (pending live lspci)',
+            warn: 'Although EJ168A is PCIe 2.0 x1 capable, ICH10R only provides PCIe 1.1 (2.5 GT/s), capping combined throughput across both USB 3.0 ports at ~250 MB/s.'
+          }
+        },
+        dev_sata: {
+          bdf: 'ICH10R Native AHCI* (4 Ports Active)', title: 'ICH10R Native SATA II*',
+          lines: ['6× Native SATA II 3Gbps Ports', '4 Internal Bays* (2 Unused*)', 'Driver: ahci (Zero PCIe Cost*)'],
+          badge: 'All-SATA II 3Gbps (300 MB/s)',
+          meta: {
+            bdf: 'Intel ICH10R (82801JIR) Native 6-Port SATA II AHCI (matching 4-bay DS412+; bay map pending syno_slot_mapping / sysfs)',
+            cap: '6× SATA II 3Gbps (300 MB/s/port · 4 active*, 2 unused*) · Linked via DMI x4 (1.00 GB/s) to Atom D2700',
+            sta: 'Drives the 1U 4-bay hot-swap backplane directly without consuming external PCIe lanes; lacks FIS PM for eSATA',
+            driver: 'ahci / ata_piix* (pending live syno_slot_mapping / sysfs)',
+            warn: 'All 4 internal bays are SATA II 3Gbps (300 MB/s); HDDs run at full speed, while 2.5" SATA SSD cache peaks at ~280 MB/s.'
+          }
+        },
+        dev_busA: {
+          bdf: 'RAM · Console · SKU Variants (Official)', title: 'RAM · Console · PSU SKUs',
+          lines: ['• 1× DDR3 SO-DIMM (2G / 4G max)', '• Rear DE-9 RS-232 Mfg Console', '• RS814+: 200W PSU (457.5mm)', '• RS814RP+: 2×250W RPS (591.8mm)'],
+          badge: '3× 40mm Fans · No Ext USB2',
+          meta: {
+            bdf: 'D2700 IMC (1× SO-DIMM) + ICH10R UART/USB2(DOM)/LPC + 3× 40mm Fans + 200W / 2×250W RPSU',
+            cap: '1× DDR3 SO-DIMM (2GB std; swap to 4GB module · 4GB official & CPU max Non-ECC) · 1× DE-9 RS-232 Console (mfg/service) · 3× 40×40×20mm fans',
+            sta: 'RS814+: 1× 200W PSU (44×430.5×457.5mm · 7.11kg · 49.8W/33.6W · 25.1dBA); RS814RP+: 2× 250W RPSU (591.8mm deep · 9.43kg · 57.5W/34.7W · 52.6dBA)',
+            driver: 'UART / ehci-pci (Internal DOM*) / LPC (IT8728F*)',
+            detail: 'Synology QSG specifies loosening 2 rear knobs to slide out the motherboard tray and swap the single 2GB SO-DIMM for a 4GB module. No external USB 2.0 ports (ICH10R USB 2.0 serves internal boot DOM* only); RS814RP+ adds dual RPS beep-off button.'
+          }
+        },
+        dev_lan1: {
+          bdf: 'Rear RJ-45 (Official)', title: '1GbE · LAN 1',
+          lines: ['Intel WGI210AT* #1', '1GbE Full-Duplex (125 MB/s)', 'Via PEX8603* #1'],
+          badge: '1GbE Line Rate (Shared #1*)',
+          meta: { bdf: 'Rear 1GbE LAN 1 (Inferred Intel WGI210AT* via PEX8603* #1; BDF pending lspci)', cap: '1000BASE-T Full-Duplex (125 MB/s)', sta: 'Supports 802.3ad Link Aggregation (LACP) & Failover', driver: 'igb* / e1000e* (pending lspci)', detail: 'Inferred to share PEX8603* #1 PCIe 1.1 x1 (250 MB/s) uplink with LAN 2.' }
+        },
+        dev_lan2: {
+          bdf: 'Rear RJ-45 (Official)', title: '1GbE · LAN 2',
+          lines: ['Intel WGI210AT* #2', '1GbE Full-Duplex (125 MB/s)', 'LACP / SHA High Availability'],
+          badge: '1GbE Line Rate (Shared #1*)',
+          meta: { bdf: 'Rear 1GbE LAN 2 (Inferred Intel WGI210AT* via PEX8603* #1; BDF pending lspci)', cap: '1000BASE-T Full-Duplex (125 MB/s)', sta: 'Supports LACP / Failover / Synology High Availability', driver: 'igb* / e1000e* (pending lspci)', detail: 'Simplex dual-port aggregate (250 MB/s) matches the PCIe 1.1 x1 uplink.' }
+        },
+        dev_lan3: {
+          bdf: 'Rear RJ-45 (Official)', title: '1GbE · LAN 3',
+          lines: ['Intel WGI210AT* #3', '1GbE Full-Duplex (125 MB/s)', 'Via PEX8603* #2'],
+          badge: '1GbE Line Rate (Shared #2*)',
+          meta: { bdf: 'Rear 1GbE LAN 3 (Inferred Intel WGI210AT* via PEX8603* #2; BDF pending lspci)', cap: '1000BASE-T Full-Duplex (125 MB/s)', sta: 'Supports LACP / VLAN isolation / iSCSI multipathing', driver: 'igb* / e1000e* (pending lspci)', detail: 'Inferred to share PEX8603* #2 PCIe 1.1 x1 (250 MB/s) uplink with LAN 4.' }
+        },
+        dev_lan4: {
+          bdf: 'Rear RJ-45 (Official)', title: '1GbE · LAN 4',
+          lines: ['Intel WGI210AT* #4', 'LACP >330R / >196W MB/s', 'No PCIe 10GbE Slot'],
+          badge: 'Quad 1GbE Ceiling (No 10G)',
+          meta: { bdf: 'Rear 1GbE LAN 4 (Inferred Intel WGI210AT* via PEX8603* #2; BDF pending lspci)', cap: '1000BASE-T Full-Duplex (125 MB/s)', sta: 'Official RAID 5 Link Aggregation >330 MB/s read, >196 MB/s write', driver: 'igb* / e1000e* (pending lspci)', warn: 'RS814+ / RS814RP+ has no PCIe expansion slot for 10GbE NICs; 4× 1GbE LACP is the hard network ceiling.' }
+        },
+        hdd_1: { bay: 'Internal Bay 1*', title: 'SATA Bay 1', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R SATA II*', '3Gbps · ext4 Only'], meta: { bdf: 'Internal Bay 1 (Inferred ICH10R Native SATA II*; exact ataX/hostY pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap · HDD / 2.5" SATA SSD Cache · ext4 Only)', detail: 'Supports 3.5" SATA HDDs and 2.5" SATA SSDs (official 2.5" SATA SSD read/write cache; no M.2 slot); capped at SATA II 3Gbps.' } },
+        hdd_2: { bay: 'Internal Bay 2*', title: 'SATA Bay 2', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R SATA II*', '3Gbps · ext4 Only'], meta: { bdf: 'Internal Bay 2 (Inferred ICH10R Native SATA II*; exact ataX/hostY pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap · SATA III Drives Downshift to 3G)', detail: 'Inferred direct connection to ICH10R native AHCI; exact port map pending live sysfs.' } },
+        hdd_3: { bay: 'Internal Bay 3*', title: 'SATA Bay 3', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R SATA II*', '3Gbps · ext4 Only'], meta: { bdf: 'Internal Bay 3 (Inferred ICH10R Native SATA II*; exact ataX/hostY pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap · ext4 Only · No Btrfs)', detail: 'Capped at ext4 file system on cedarview / DSM 7.1.1 (no Btrfs).' } },
+        hdd_4: { bay: 'Internal Bay 4*', title: 'SATA Bay 4', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R SATA II*', '3Gbps · ext4 Only'], meta: { bdf: 'Internal Bay 4 (Inferred ICH10R Native SATA II*; exact ataX/hostY pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap · Max Official DSM 7.1.1-42962)', detail: 'All 4 internal bays share the DMI x4 (1.00 GB/s) link from ICH10R to Atom D2700.' } },
+        dev_pm: {
+          bdf: 'RX415 (3G) / RX410 (1.5G) Port Multiplier (Inferred)', title: 'Silicon Image SiI3826* / PM* (1-to-4 SATA)',
+          lines: ['Splits Rear Locking eSATA into 4× SATA for 1U 4-Bay Expansion (Fits RX415 3Gbps / RX410 1.5Gbps)'],
+          badge: '⛔ Severe: 4-Bay Shared + Host PCIe 1.0 x1* (250 MB/s*)',
+          meta: {
+            bdf: 'SiI3132* Rear eSATA Port → Synology RX415 (3G) / RX410 (1.5G) Port Multiplier*',
+            cap: 'Upstream PCIe 1.0 x1* (250 MB/s*) + eSATA (RX415 3Gbps / RX410 1.5Gbps) | 4× Downstream SATA',
+            sta: 'FIS-based Port Multiplier (RS814+ / RS814RP+ supports 1× RX415 or RX410, up to 8 bays; RX418 not supported)',
+            crit: 'Concurrent RX415 load is bounded by host SiI3132* x1* (~250 MB/s*, ~62.5 MB/s/drive); legacy RX410 drops to SATA I 1.5Gbps (~150 MB/s, ~37 MB/s/drive). Keep an independent pool; never span RAID across enclosures.'
+          }
+        },
+        ext_1: { bay: 'RX415/410 · E1', title: 'Ext Bay 1', lines: ['3.5" / 2.5" SATA', 'Shared 150–250 MB/s*'], meta: { bdf: 'Expansion Bay 1 (Drive #5)', sta: 'Shared eSATA (RX415 3Gbps / RX410 1.5Gbps)', detail: 'Connected via RX415 / RX410 port multiplier; keep as an independent pool for backups or cold archives.' } },
+        ext_2: { bay: 'RX415/410 · E2', title: 'Ext Bay 2', lines: ['3.5" / 2.5" SATA', 'Shared 150–250 MB/s*'], meta: { bdf: 'Expansion Bay 2 (Drive #6)', sta: 'Shared eSATA (RX415 3Gbps / RX410 1.5Gbps)', detail: 'Shares the single eSATA cable with E1, E3, and E4.' } },
+        ext_3: { bay: 'RX415/410 · E3', title: 'Ext Bay 3', lines: ['3.5" / 2.5" SATA', 'Shared 150–250 MB/s*'], meta: { bdf: 'Expansion Bay 3 (Drive #7)', sta: 'Shared eSATA (RX415 3Gbps / RX410 1.5Gbps)', detail: 'Shares the single eSATA cable with E1, E2, and E4.' } },
+        ext_4: { bay: 'RX415/410 · E4', title: 'Ext Bay 4', lines: ['3.5" / 2.5" SATA', 'Shared 150–250 MB/s*'], meta: { bdf: 'Expansion Bay 4 (Drive #8)', sta: 'Shared eSATA (RX415 3Gbps / RX410 1.5Gbps)', detail: 'Brings total system capacity to 4 + 4 = 8 bays.' } }
+      }
+    }
+  };
+
+  const socPins = {
+    p_pex1:  { x: 196,  y: 176, color: COLORS.pcie1nic },
+    p_pex2:  { x: 520,  y: 176, color: COLORS.pcie1nic },
+    p_esata: { x: 788,  y: 176, color: COLORS.pcie1sata },
+    p_usb3:  { x: 1020, y: 176, color: COLORS.pcie1usb },
+    p_sata:  { x: 1262, y: 176, color: COLORS.internal },
+    p_busA:  { x: 1520, y: 176, color: COLORS.internal }
+  };
+
+  const nodes = [
+    { id: 'soc',       x: 40,   y: 70,  w: 1600, h: 106, type: 'soc' },
+
+    // Row 1: PCIe 1.1 controllers (left) + DMI/Native SATA & Bus (right)
+    { id: 'dev_pex1',  x: 40,   y: 266, w: 312, h: 126, type: 'chip', color: COLORS.pcie1nic,  badgeLevel: 'ok' },
+    { id: 'dev_pex2',  x: 364,  y: 266, w: 312, h: 126, type: 'chip', color: COLORS.pcie1nic,  badgeLevel: 'ok' },
+    { id: 'dev_esata', x: 690,  y: 266, w: 196, h: 126, type: 'chip', color: COLORS.pcie1sata, badgeLevel: 'crit' },
+    { id: 'dev_usb3',  x: 910,  y: 266, w: 220, h: 126, type: 'chip', color: COLORS.pcie1usb,  badgeLevel: 'warn' },
+    { id: 'dev_sata',  x: 1146, y: 266, w: 232, h: 126, type: 'chip', color: COLORS.internal,  badgeLevel: 'ok' },
+    { id: 'dev_busA',  x: 1400, y: 266, w: 240, h: 140, type: 'chip', color: COLORS.internal,  badgeLevel: 'ok' },
+
+    // Row 2 Left: Quad 1GbE RJ-45 ports under PEX8603* #1 & #2 (x=40..676, y=474..566)
+    { id: 'dev_lan1',  x: 40,   y: 474, w: 150, h: 92,  type: 'chip', color: COLORS.pcie1nic,  badgeLevel: 'ok' },
+    { id: 'dev_lan2',  x: 202,  y: 474, w: 150, h: 92,  type: 'chip', color: COLORS.pcie1nic,  badgeLevel: 'ok' },
+    { id: 'dev_lan3',  x: 364,  y: 474, w: 150, h: 92,  type: 'chip', color: COLORS.pcie1nic,  badgeLevel: 'ok' },
+    { id: 'dev_lan4',  x: 526,  y: 474, w: 150, h: 92,  type: 'chip', color: COLORS.pcie1nic,  badgeLevel: 'warn' },
+
+    // Row 2 Right: 1U Internal 4-Bay SATA Backplane (x=796..1640, y=488..646)
+    { id: 'hdd_1',     x: 816,  y: 496, w: 190, h: 106, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_2',     x: 1024, y: 496, w: 190, h: 106, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_3',     x: 1232, y: 496, w: 190, h: 106, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_4',     x: 1440, y: 496, w: 190, h: 106, type: 'hdd',  color: COLORS.sata },
+
+    // Expansion Unit: Synology RX415 / RX410 (1U 4-Bay, x=796..1640, y=696..988)
+    { id: 'dev_pm',    x: 948,  y: 738, w: 540, h: 86,  type: 'chip', color: COLORS.esata, badgeLevel: 'crit' },
+    { id: 'ext_1',     x: 825,  y: 890, w: 180, h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext_2',     x: 1027, y: 890, w: 180, h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext_3',     x: 1229, y: 890, w: 180, h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext_4',     x: 1431, y: 890, w: 180, h: 82,  type: 'ext_hdd', color: COLORS.esata }
+  ];
+
+  const links = [
+    // SoC to Row 1
+    { id: 'l_pex1',  specKey: 'l_pex1',  from: 'soc', pin: 'p_pex1',  to: 'dev_pex1',  color: COLORS.pcie1nic,  width: 3.2 },
+    { id: 'l_pex2',  specKey: 'l_pex2',  from: 'soc', pin: 'p_pex2',  to: 'dev_pex2',  color: COLORS.pcie1nic,  width: 3.2 },
+    { id: 'l_esata', specKey: 'l_esata', from: 'soc', pin: 'p_esata', to: 'dev_esata', color: COLORS.pcie1sata, width: 3.2 },
+    { id: 'l_usb3',  specKey: 'l_usb3',  from: 'soc', pin: 'p_usb3',  to: 'dev_usb3',  color: COLORS.pcie1usb,  width: 3.2 },
+    { id: 'l_sata',  specKey: 'l_sata',  from: 'soc', pin: 'p_sata',  to: 'dev_sata',  color: COLORS.internal,  width: 4.2, dashed: true },
+    { id: 'l_busA',  specKey: 'l_busA',  from: 'soc', pin: 'p_busA',  to: 'dev_busA',  color: COLORS.internal,  width: 4.2, dashed: true },
+
+    // PEX8603* #1 & #2 to Quad 1GbE RJ-45
+    { id: 'l_lan1', specKey: 'l_lan', from: 'dev_pex1', to: 'dev_lan1', color: COLORS.pcie1nic, width: 2.3, mode: 'lan_fan', srcX: 196, midY: 420, pillY: 446 },
+    { id: 'l_lan2', specKey: 'l_lan', from: 'dev_pex1', to: 'dev_lan2', color: COLORS.pcie1nic, width: 2.3, mode: 'lan_fan', srcX: 196, midY: 420, pillY: 446 },
+    { id: 'l_lan3', specKey: 'l_lan', from: 'dev_pex2', to: 'dev_lan3', color: COLORS.pcie1nic, width: 2.3, mode: 'lan_fan', srcX: 520, midY: 420, pillY: 446 },
+    { id: 'l_lan4', specKey: 'l_lan', from: 'dev_pex2', to: 'dev_lan4', color: COLORS.pcie1nic, width: 2.3, mode: 'lan_fan', srcX: 520, midY: 420, pillY: 446 },
+
+    // Internal 4 SATA drops from ICH10R Native SATA II (zero crossings; clears dev_busA at 406)
+    { id: 'l_hdd1', specKey: 'l_hdd', from: 'dev_sata', to: 'hdd_1', color: COLORS.sata, width: 2.4, mode: 'sata_drop', srcX: 1182, midY: 424, pillY: 470 },
+    { id: 'l_hdd2', specKey: 'l_hdd', from: 'dev_sata', to: 'hdd_2', color: COLORS.sata, width: 2.4, mode: 'sata_drop', srcX: 1234, midY: 440, pillY: 470 },
+    { id: 'l_hdd3', specKey: 'l_hdd', from: 'dev_sata', to: 'hdd_3', color: COLORS.sata, width: 2.4, mode: 'sata_drop', srcX: 1290, midY: 440, pillY: 470 },
+    { id: 'l_hdd4', specKey: 'l_hdd', from: 'dev_sata', to: 'hdd_4', color: COLORS.sata, width: 2.4, mode: 'sata_drop', srcX: 1342, midY: 424, pillY: 470 },
+
+    // Single eSATA route through center corridor (x=736) to RX415 / RX410
+    { id: 'l_exp', specKey: 'l_exp', from: 'dev_esata', to: 'dev_pm', color: COLORS.esata, width: 3.4, mode: 'exp_route', srcX: 736, exitY: 406, corridorX: 736, busY: 668, entryX: 860, pillX: 736, pillY: 576 },
+
+    // Expansion fanout (4 bays)
+    { id: 'l_ext1', specKey: 'l_ext', from: 'dev_pm', to: 'ext_1', color: COLORS.esata, width: 2.2, mode: 'pm_fan', midY: 842, pillY: 864 },
+    { id: 'l_ext2', specKey: 'l_ext', from: 'dev_pm', to: 'ext_2', color: COLORS.esata, width: 2.2, mode: 'pm_fan', midY: 842, pillY: 864 },
+    { id: 'l_ext3', specKey: 'l_ext', from: 'dev_pm', to: 'ext_3', color: COLORS.esata, width: 2.2, mode: 'pm_fan', midY: 842, pillY: 864 },
+    { id: 'l_ext4', specKey: 'l_ext', from: 'dev_pm', to: 'ext_4', color: COLORS.esata, width: 2.2, mode: 'pm_fan', midY: 842, pillY: 864 }
+  ];
+
+  function t() { return I18N[currentLang]; }
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  function getRelatedIds(nodeId) {
+    if (!nodeId || nodeId === 'soc') return null;
+    const set = new Set([nodeId]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (set.has(l.to) && !set.has(l.from)) { set.add(l.from); changed = true; }
+      }
+    }
+    const down = new Set([nodeId]);
+    changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (down.has(l.from) && !down.has(l.to)) { down.add(l.to); set.add(l.to); changed = true; }
+      }
+    }
+    return set;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawArrow(x, y, dir, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (dir === 'down') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y - 9); ctx.lineTo(x + 5, y - 9);
+    } else if (dir === 'right') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 9, y - 5); ctx.lineTo(x - 9, y + 5);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawGrid() {
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= LOGICAL_W; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGICAL_H); ctx.stroke();
+    }
+    for (let y = 0; y <= LOGICAL_H; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGICAL_W, y); ctx.stroke();
+    }
+  }
+
+  function drawHeader() {
+    const tr = t();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 20px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasTitle, 40, 34, 1600);
+
+    ctx.fillStyle = COLORS.textSub;
+    ctx.font = '12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasSub, 40, 54, 1600);
+  }
+
+  function drawEnclosures() {
+    const tr = t();
+    // Internal 4-bay backplane container (title placed below bays to avoid incoming SATA lines)
+    roundRect(796, 488, 844, 158, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.035)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 11px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.backplaneTitle, 816, 633, 810);
+
+    // RX415 / RX410 container (aligned with backplane: x=796..1640, y=696..988)
+    roundRect(796, 696, 844, 292, 14);
+    ctx.save();
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.04)';
+    ctx.fill();
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = 'rgba(251, 113, 133, 0.5)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#fda4af';
+    ctx.font = '700 12px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.rxTitle, 924, 720, 700);
+  }
+
+  function drawPortMarkers() {
+    const tr = t();
+    const cx = 860;
+    roundRect(cx - 38, 686, 76, 20, 4);
+    ctx.fillStyle = '#2a121d';
+    ctx.fill();
+    ctx.strokeStyle = COLORS.esata;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.fillStyle = '#fda4af';
+    ctx.font = '700 10px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(tr.expPort, cx, 699.5, 68);
+    ctx.textAlign = 'left';
+  }
+
+  function drawSoCNode(isHover) {
+    const tr = t();
+    const s = getNode('soc');
+    roundRect(s.x, s.y, s.w, s.h, 14);
+    ctx.fillStyle = COLORS.socBg;
+    ctx.fill();
+    ctx.lineWidth = isHover ? 2.2 : 1.7;
+    ctx.strokeStyle = isHover ? COLORS.nodeHover : 'rgba(59, 130, 246, 0.65)';
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+    roundRect(s.x + 1, s.y + 1, s.w - 2, 28, 12);
+    ctx.fill();
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socBanner, s.x + 16, s.y + 19.5, s.w - 32);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.4px ui-monospace, Menlo, "PingFang SC", sans-serif';
+    ctx.fillText(tr.socSummary, s.x + 16, s.y + 49, s.w - 32);
+
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(1132, s.y + 62);
+    ctx.lineTo(1132, s.y + s.h - 4);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#60a5fa';
+    ctx.font = '600 10.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socExtLabel, s.x + 16, s.y + 71, 1060);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText(tr.socIntLabel, 1146, s.y + 71, 480);
+
+    ctx.textAlign = 'center';
+    for (const key in socPins) {
+      const p = socPins[key];
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 10px ui-monospace, Menlo, "PingFang SC", sans-serif';
+      ctx.fillText(tr.pins[key], p.x, p.y - 10, 196);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0b111e';
+      ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawSpeedPill(cx, cy, bw, spec, color, compact = false, customW = null) {
+    const w = customW || (compact ? 88 : 138);
+    const h = compact ? 26 : 32;
+    roundRect(cx - w / 2, cy - h / 2, w, h, 5);
+    ctx.fillStyle = '#0d1526';
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = compact ? '700 9.6px ui-monospace, Menlo, sans-serif' : '700 10.8px ui-monospace, Menlo, sans-serif';
+    ctx.fillText(bw, cx, cy - 1.5, w - 8);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = compact ? '8.8px "Segoe UI", "PingFang SC", sans-serif' : '9.6px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(spec, cx, cy + 9.5, w - 8);
+    ctx.textAlign = 'left';
+  }
+
+  function drawLinks(activeSet) {
+    const specs = t().linkSpecs;
+    for (const l of links) {
+      const sp = specs[l.specKey];
+      const isActive = !activeSet || (activeSet.has(l.from) && activeSet.has(l.to));
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.16;
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = (isActive && activeSet) ? l.width + 1.2 : l.width;
+      if (l.dashed) ctx.setLineDash([6, 4]);
+
+      const dst = getNode(l.to);
+
+      if (l.pin) {
+        const p = socPins[l.pin];
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + 4);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill((p.x + x2) / 2, (p.y + y2) / 2, sp.bw, sp.spec, l.color);
+      } else if (l.mode === 'lan_fan') {
+        const src = getNode(l.from);
+        const x1 = l.srcX;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1, l.midY);
+        ctx.lineTo(x2, l.midY);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, 92);
+      } else if (l.mode === 'sata_drop') {
+        const src = getNode(l.from);
+        const x1 = l.srcX;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        if (Math.abs(x1 - x2) > 1) {
+          ctx.lineTo(x1, l.midY); ctx.lineTo(x2, l.midY);
+        }
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, 96);
+      } else if (l.mode === 'exp_route') {
+        const src = getNode(l.from);
+        const sx = l.srcX;
+        const sy = src.y + src.h;
+        const ty = dst.y + dst.h / 2;
+        const tx = dst.x;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx, l.exitY);
+        ctx.lineTo(l.corridorX, l.exitY);
+        ctx.lineTo(l.corridorX, l.busY);
+        ctx.lineTo(l.entryX, l.busY);
+        ctx.lineTo(l.entryX, ty);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+        drawArrow(tx, ty, 'right', l.color);
+        drawSpeedPill(l.pillX, l.pillY, sp.bw, sp.spec, l.color, true, 94);
+      } else if (l.mode === 'pm_fan') {
+        const src = getNode(l.from);
+        const x1 = src.x + src.w / 2;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1); ctx.lineTo(x1, l.midY); ctx.lineTo(x2, l.midY); ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, 96);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawNodes(activeSet) {
+    const trNodes = t().nodes;
+    drawSoCNode(hoveredNode && hoveredNode.id === 'soc');
+
+    for (const n of nodes) {
+      if (n.type === 'soc') continue;
+      const nt = trNodes[n.id];
+      const isHover = hoveredNode && hoveredNode.id === n.id;
+      const isActive = !activeSet || activeSet.has(n.id);
+      const innerMaxW = n.w - 16;
+
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.25;
+
+      roundRect(n.x, n.y, n.w, n.h, 8);
+      ctx.fillStyle = (n.type === 'hdd' || n.type === 'ext_hdd') ? '#111b2e' : COLORS.nodeBg;
+      ctx.fill();
+
+      ctx.lineWidth = isHover ? 2.2 : 1.3;
+      ctx.strokeStyle = isHover ? COLORS.nodeHover : (n.color || COLORS.nodeBorder);
+      ctx.stroke();
+
+      ctx.fillStyle = n.color;
+      roundRect(n.x + 1, n.y + 1, n.w - 2, 4, 2);
+      ctx.fill();
+
+      if (n.type === 'chip') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 9.8px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bdf, n.x + 8, n.y + 19, innerMaxW);
+
+        ctx.fillStyle = COLORS.textMain;
+        ctx.font = '700 12.2px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 8, n.y + 36, innerMaxW);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '10.3px "Segoe UI", "PingFang SC", sans-serif';
+        const lineStep = n.h <= 96 ? 13.5 : (nt.lines.length >= 4 ? 13.5 : 14.5);
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 8, n.y + 52 + idx * lineStep, innerMaxW);
+        });
+
+        if (nt.badge) {
+          const by = n.y + n.h - 22;
+          roundRect(n.x + 7, by, n.w - 14, 17, 4);
+          if (n.badgeLevel === 'crit') {
+            ctx.fillStyle = COLORS.critBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.critText;
+          } else if (n.badgeLevel === 'warn') {
+            ctx.fillStyle = COLORS.warnBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.warnText;
+          } else {
+            ctx.fillStyle = COLORS.okBg;
+            ctx.fill();
+            ctx.fillStyle = COLORS.okText;
+          }
+          ctx.font = '700 9.4px "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillText(nt.badge, n.x + 11, by + 11.8, n.w - 22);
+        }
+      } else if (n.type === 'hdd') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 9.8px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.bay, n.x + 10, n.y + 20, n.w - 20);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 12.4px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 39, n.w - 20);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10.2px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 10, n.y + 58 + idx * 15, n.w - 20);
+        });
+      } else if (n.type === 'ext_hdd') {
+        ctx.fillStyle = '#fda4af';
+        ctx.font = '700 9.8px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bay, n.x + 10, n.y + 21, n.w - 20);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 12.2px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 41, n.w - 20);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 10, n.y + 58 + idx * 14, n.w - 20);
+        });
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawInfoPanels() {
+    const tr = t();
+    // Panel 1: Architecture Overview (x=40..676, y=576..672)
+    roundRect(40, 576, 636, 96, 10);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 11.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel1Title, 52, 595, 612);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '10.3px "Segoe UI", "PingFang SC", sans-serif';
+    tr.panel1Lines.forEach((txt, i) => {
+      ctx.fillText(txt, 52, 615 + i * 19, 612);
+    });
+
+    // Panel 2: Legend & Bottleneck Guide (x=40..676, y=696..988)
+    roundRect(40, 696, 636, 292, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel2Title, 56, 722, 604);
+
+    const legendMeta = [
+      { color: COLORS.pcie1nic,  x: 56,  y: 750, maxW: 256 },
+      { color: COLORS.pcie1sata, x: 356, y: 750, maxW: 272 },
+      { color: COLORS.pcie1usb,  x: 56,  y: 774, maxW: 256 },
+      { color: COLORS.internal,  x: 356, y: 774, maxW: 272, dashed: true },
+      { color: COLORS.sata,      x: 56,  y: 798, maxW: 256 },
+      { color: COLORS.esata,     x: 356, y: 798, maxW: 272 }
+    ];
+
+    ctx.font = '600 10.8px "Segoe UI", "PingFang SC", sans-serif';
+    legendMeta.forEach((it, idx) => {
+      ctx.save();
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = 3.2;
+      if (it.dashed) ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(it.x, it.y - 4);
+      ctx.lineTo(it.x + 24, it.y - 4);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(tr.legend[idx], it.x + 32, it.y, it.maxW);
+    });
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(56, 818);
+    ctx.lineTo(660, 818);
+    ctx.stroke();
+
+    const noteColors = [COLORS.critText, COLORS.warnText, COLORS.warnText];
+    let ny = 846;
+    tr.notes.forEach((nt, idx) => {
+      ctx.fillStyle = noteColors[idx];
+      ctx.font = '700 11.4px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.title, 56, ny, 604);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10.8px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.text, 56, ny + 18, 604);
+      ny += 46;
+    });
+  }
+
+  const SOURCE_INFO = {
+    zh: {
+      badge: '拆解推算',
+      title: '数据来源：官方规格 + 同代平台拆解推算',
+      desc: '依据群晖官方文档（规格书 / 快速安装指南 / KB）、Intel ARK Atom D2700 规格及同代 cedarview 四千兆拆解资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      refHeading: '参考资料（官方优先 · 区分官方与社区资料）'
+    },
+    en: {
+      badge: 'Teardown + Spec',
+      title: 'Data Source: Official Spec + Platform Inference',
+      desc: 'Compiled from official Synology docs (Datasheet / QSG / KB), Intel ARK Atom D2700 specs, and cedarview quad-GbE sibling teardowns (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      refHeading: 'References (Official First · Official vs Community)'
+    },
+    refs: [
+      {
+        en: '[Official] Synology Support & Docs — RS814+ / RS814RP+',
+        zh: '[官方] 群晖官方下载中心与文档 — RS814+ / RS814RP+',
+        url: 'https://www.synology.com/en-global/support/download/RS814+#docs'
+      },
+      {
+        en: '[Official] Synology Data Sheet (PDF) — RS814+ / RS814RP+',
+        zh: '[官方] 群晖官方规格书 (PDF) — RS814+ / RS814RP+',
+        url: 'https://global.download.synology.com/download/Document/DataSheet/RackStation/14-year/RS814+/Synology_RS814+_Data_Sheet_enu.pdf'
+      },
+      {
+        en: '[Official] Synology Quick Installation Guide (PDF) — RS814+ / RS814RP+',
+        zh: '[官方] 群晖官方快速安装指南 (PDF) — RS814+ / RS814RP+',
+        url: 'https://global.download.synology.com/download/Document/HIG/RackStation/14-year/RS814+/Synology_RS814+_Plus_QI_enu.pdf'
+      },
+      {
+        en: '[Official] Synology KB — NAS CPU & Platform Architecture (cedarview)',
+        zh: '[官方] 群晖官方 KB — NAS 处理器与平台架构 (cedarview)',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        en: '[Official] Synology KB — Expansion Unit Compatibility (RX410 / RX415)',
+        zh: '[官方] 群晖官方 KB — 扩展柜支持列表 (RX410 / RX415)',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_DiskStation_RackStation_can_I_use_with_Synology_Expansion_Units'
+      },
+      {
+        en: '[Official] Intel ARK — Atom Processor D2700 Specifications',
+        zh: '[官方] Intel ARK — Atom D2700 处理器规格与内存/DMI 参数',
+        url: 'https://www.intel.com/content/www/us/en/products/sku/59683/intel-atom-processor-d2700-1m-cache-2-13-ghz/specifications.html'
+      },
+      {
+        en: '[Community] 007revad Wiki — Synology CPU & Platform List',
+        zh: '[社区资料] 007revad Wiki — Synology 处理器与平台汇总',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/CPU-information.md'
+      },
+      {
+        en: '[Community] 007revad Wiki — eSATA Expansion Unit Support (RX410 / RX415)',
+        zh: '[社区资料] 007revad Wiki — eSATA 扩展柜支持列表 (RX410 / RX415)',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/eSATA-Expansion-Unit-Support.md'
+      },
+      {
+        en: '[Community] 007revad Wiki — Models Supporting SSD Cache',
+        zh: '[社区资料] 007revad Wiki — SSD 缓存支持机型整理',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-that-support-SSD-Cache.md'
+      },
+      {
+        en: '[Community] WikiDevi — Synology DiskStation Devices',
+        zh: '[社区资料] WikiDevi — Synology 硬件与芯片汇总',
+        url: 'https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices'
+      }
+    ]
+  };
+
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
+  function syncToolbarUI() {
+    renderSourceBadge();
+    const tr = t();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = tr.pageTitle;
+    navHome.textContent = tr.navHome;
+    uiTitle.textContent = tr.toolbarTitle;
+    uiSubtitle.textContent = tr.toolbarSub;
+    btnExport.textContent = tr.exportBtn;
+    uiFooter.innerHTML = '<a href="https://github.com/Einsfier/synology-hardware-topology" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Einsfier/synology-hardware-topology</a>';
+    footerHome.textContent = tr.footerHome;
+    btnZh.classList.toggle('active', currentLang === 'zh');
+    btnEn.classList.toggle('active', currentLang === 'en');
+  }
+
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    drawGrid();
+    drawHeader();
+    drawEnclosures();
+    drawInfoPanels();
+
+    const activeNode = pinnedNode || hoveredNode;
+    const activeSet = activeNode ? getRelatedIds(activeNode.id) : null;
+    drawLinks(activeSet);
+    drawPortMarkers();
+    drawNodes(activeSet);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('github.com/Einsfier/synology-hardware-topology', LOGICAL_W - 40, LOGICAL_H - 13);
+    ctx.textAlign = 'left';
+  }
+
+  function setLang(lang) {
+    if (lang !== 'zh' && lang !== 'en') return;
+    currentLang = lang;
+    try { localStorage.setItem('syno_topo_lang', lang); } catch (_) {}
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    syncToolbarUI();
+    render();
+  }
+
+  function hitTest(mx, my) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h) return n;
+    }
+    return null;
+  }
+
+  function updateTooltip(node, clientX, clientY) {
+    if (!node) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const tr = t();
+    const nt = tr.nodes[node.id];
+    if (!nt || !nt.meta) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const m = nt.meta;
+    const k = tr.ttKeys;
+    let html = `<div class="tt-title">${nt.title}</div>`;
+    if (m.bdf) html += `<div class="tt-bdf">${m.bdf}</div>`;
+    if (m.cap) html += `<div class="tt-row"><span class="tt-key">${k.cap}</span><span class="tt-val">${m.cap}</span></div>`;
+    if (m.sta) html += `<div class="tt-row"><span class="tt-key">${k.sta}</span><span class="tt-val">${m.sta}</span></div>`;
+    if (m.driver) html += `<div class="tt-row"><span class="tt-key">${k.driver}</span><span class="tt-val">${m.driver}</span></div>`;
+    if (m.detail) html += `<div style="margin-top:6px;color:#cbd5e1;font-size:11.5px;">${m.detail}</div>`;
+    if (m.warn) html += `<div class="tt-warn">⚠ ${m.warn}</div>`;
+    if (m.crit) html += `<div class="tt-crit">⛔ ${m.crit}</div>`;
+
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+
+    const rect = wrap.getBoundingClientRect();
+    const ttW = tooltip.offsetWidth || 340;
+    const ttH = tooltip.offsetHeight || 180;
+    let left = clientX - rect.left + 16;
+    let top = clientY - rect.top + 16;
+    if (left + ttW + 10 > rect.width) left = clientX - rect.left - ttW - 16;
+    if (top + ttH + 10 > rect.height) top = clientY - rect.top - ttH - 16;
+    left = Math.max(8, Math.min(left, Math.max(8, rect.width - ttW - 8)));
+    top = Math.max(8, Math.min(top, Math.max(8, rect.height - ttH - 8)));
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function getLogicalCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      mx: (e.clientX - rect.left) * (LOGICAL_W / rect.width),
+      my: (e.clientY - rect.top) * (LOGICAL_H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    canvas.style.cursor = hit ? 'pointer' : 'default';
+    if (hit !== hoveredNode) {
+      hoveredNode = hit;
+      render();
+    }
+    updateTooltip(hit, e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    if (!hit) {
+      if (pinnedNode || hoveredNode) {
+        pinnedNode = null;
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+        render();
+      }
+      return;
+    }
+    if (pinnedNode && pinnedNode.id === hit.id) {
+      pinnedNode = null;
+      if (e.pointerType !== 'mouse') {
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+      }
+    } else {
+      pinnedNode = hit;
+      hoveredNode = hit;
+      updateTooltip(hit, e.clientX, e.clientY);
+    }
+    render();
+  });
+
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (pinnedNode && !wrap.contains(e.target)) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+      render();
+    }
+  });
+
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  btnExport.addEventListener('click', () => {
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+    const link = document.createElement('a');
+    link.download = t().exportName;
+    link.href = canvas.toDataURL('image/png', 1.0);
+    link.click();
+  });
+
+  window.addEventListener('resize', () => {
+    if (pinnedNode) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+    }
+    render();
+  });
+
+  syncToolbarUI();
+  render();
+})();
+</script>
+</body>
+</html>
