@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
+<title>Synology DS115 (Marvell Armada 375 88F6720) Hardware &amp; SATA / eSATA Topology | 群晖 DS115 硬件拓扑图</title>
+<meta name="description" content="Interactive hardware topology diagram for Synology DS115 (Value series, Marvell Armada 375 88F6720 ARMv7 Cortex-A9 2C/2T @ 800MHz): 512MB soldered DDR3, 1-bay native SATA II (ext4 only, 16TB max single volume), rear eSATA 3Gbps (DX213/DX513 independent volumes only), 1x 1GbE, 1x USB 3.0 + 1x USB 2.0, and no M.2 or external PCIe slots. 群晖 DS115 价值系列交互式硬件拓扑图，展示 Armada 375 ARMv7 片内直连架构、单盘位 SATA 与 eSATA 扩展柜瓶颈分析。" />
+<meta name="keywords" content="Synology DS115, Marvell Armada 375, 88F6720, armada375, ARMv7, Cortex-A9, 512MB DDR3, 1GbE, eSATA, DX213, DX513, USB 3.0, USB 2.0, ext4, Value series, 群晖DS115, 群晖硬件拓扑, 价值系列, 单盘位NAS, 扩展柜" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Synology DS115 (Marvell Armada 375 88F6720) Hardware &amp; eSATA Topology | 群晖 DS115 硬件拓扑图" />
+<meta property="og:description" content="Interactive ARMv7 SoC, 1-bay native SATA II, rear eSATA (DX213/DX513 independent volumes), and 1GbE hardware topology diagram for Synology DS115. 群晖 DS115 交互式硬件互联与 eSATA 扩展拓扑图。" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Synology DS115 Hardware &amp; eSATA Topology | 群晖 DS115 硬件拓扑图" />
+<meta name="twitter:description" content="Interactive Marvell Armada 375 88F6720 on-die SATA/eSATA/LAN/USB interconnect diagram for Synology DS115 | 群晖 DS115 硬件拓扑图。" />
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --panel: #111827;
+    --border: #24324d;
+    --text: #e6edf7;
+    --muted: #8fa3c4;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .nav-bar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .nav-left, .nav-models {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: #1b2840;
+  }
+  .nav-link.active {
+    color: #fff;
+    background: #1d4ed8;
+    border-color: #3b82f6;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-group h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #f8fafc;
+  }
+  .title-group p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #0d1526;
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-switch button.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .lang-switch button:not(.active):hover {
+    background: #1b2840;
+    color: #f8fafc;
+  }
+  button.action-btn {
+    background: #1b2840;
+    color: var(--text);
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.action-btn:hover {
+    background: #253859;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    background: #0b111e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: default;
+    touch-action: manipulation;
+  }
+  #tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    max-width: min(380px, calc(100% - 20px));
+    background: rgba(11, 17, 30, 0.97);
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    z-index: 20;
+  }
+  #tooltip .tt-title {
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+  #tooltip .tt-bdf {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #tooltip .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  #tooltip .tt-key { color: #94a3b8; white-space: nowrap; }
+  #tooltip .tt-val { color: #f8fafc; font-weight: 600; text-align: right; }
+  #tooltip .tt-warn { color: #fbbf24; margin-top: 6px; font-size: 11.5px; }
+  #tooltip .tt-crit { color: #f87171; margin-top: 6px; font-size: 11.5px; font-weight: 600; }
+  .seo-footer {
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 14px;
+    padding: 12px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .seo-footer a { color: var(--accent); text-decoration: none; }
+  .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(410px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar" aria-label="Breadcrumb">
+  <div class="nav-left">
+    <a class="nav-link" id="navHome" href="../index.html">← All Models</a>
+  </div>
+  <div class="nav-models">
+    <span class="nav-link active" aria-current="page">Synology DS115</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="title-group">
+    <h1 id="uiTitle"></h1>
+    <p id="uiSubtitle"></p>
+  </div>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language Switcher">
+      <button id="btnZh" type="button">中文</button>
+      <button id="btnEn" type="button">EN</button>
+    </div>
+    <button id="btnExport" class="action-btn" type="button"></button>
+  </div>
+</div>
+
+<div class="canvas-wrap" id="wrap">
+  <canvas id="topoCanvas" role="img" aria-label="Synology DS115 Hardware and SATA / eSATA Expansion Topology Diagram"></canvas>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<noscript>
+  <div class="seo-footer">JavaScript is required to render the interactive Synology DS115 (Marvell Armada 375 88F6720) hardware topology diagram.</div>
+</noscript>
+
+<footer class="seo-footer">
+  <span id="uiFooter"></span>
+</footer>
+
+<script>
+(() => {
+  const LOGICAL_W = 1680;
+  const LOGICAL_H = 1025;
+
+  const canvas = document.getElementById('topoCanvas');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  const wrap = document.getElementById('wrap');
+  const uiTitle = document.getElementById('uiTitle');
+  const uiSubtitle = document.getElementById('uiSubtitle');
+  const btnExport = document.getElementById('btnExport');
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  const navHome = document.getElementById('navHome');
+  const uiFooter = document.getElementById('uiFooter');
+
+  const COLORS = {
+    bg: '#0b111e',
+    grid: 'rgba(148, 163, 184, 0.045)',
+    socBg: '#101a2e',
+    nodeBg: '#131e33',
+    nodeBorder: '#293b5c',
+    nodeHover: '#38bdf8',
+    ram: '#a78bfa',       // Violet (On-Die DDR3 Memory Bus)
+    lan: '#22d3ee',       // Cyan (RGMII / SGMII · 1GbE)
+    internal: '#34d399',  // Emerald (On-Die Native Dual SATA II)
+    sata: '#38bdf8',      // Sky (SATA II 3Gbps)
+    esata: '#fb7185',     // Rose (eSATA 3Gbps Expansion)
+    usb: '#f59e0b',       // Amber (On-Die USB 3.0 + USB 2.0)
+    sys: '#60a5fa',       // Blue (SPI / UART / Fan / PSU)
+    warnBg: 'rgba(245, 158, 11, 0.16)',
+    warnText: '#fbbf24',
+    critBg: 'rgba(239, 68, 68, 0.18)',
+    critText: '#f87171',
+    okBg: 'rgba(52, 211, 153, 0.14)',
+    okText: '#34d399',
+    textMain: '#f1f5f9',
+    textSub: '#94a3b8'
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('syno_topo_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh' : 'en';
+  }
+
+  let currentLang = detectInitialLang();
+  let hoveredNode = null;
+  let pinnedNode = null;
+
+  const I18N = {
+    zh: {
+      navHome: '← 全部机型',
+      pageTitle: 'Synology DS115 (Marvell Armada 375 88F6720) 硬件架构与 SATA / eSATA 拓扑图',
+      toolbarTitle: 'Synology DS115 硬件互联与扩展拓扑图（价值系列 · Armada 375 88F6720 + 512MB DDR3 + DX213/DX513 独立卷）',
+      toolbarSub: '依据官方规格、QIG、KB 兼容表与 Armada 375 (armada375) 平台架构推算绘制（* 为平台推算项，待实机 lspci / syno_slot_mapping / sysfs 核验）｜ 悬停或点击节点查看详情',
+      exportBtn: '导出高清 PNG',
+      exportName: 'synology-ds115-topology-zh.png',
+      canvasTitle: 'SYNOLOGY DS115 硬件架构与 SATA / ESATA 扩展拓扑图（VALUE 价值系列）',
+      canvasSub: 'Marvell Armada 375 88F6720 (ARMv7 Cortex-A9 · 2C/2T @ 800MHz · 512MB DDR3 板载) ｜ 1× 内置 SATA II · 1× eSATA (DX213/DX513 独立卷) · 1× USB 3.0 + 1× USB 2.0 · 1× 1GbE',
+      socBanner: 'Marvell Armada 375 88F6720 SoC — armada375 平台（ARMv7 32-bit Cortex-A9 · Linux 3.2.101 · 最高 DSM 7.1.1 EOL · 无外置 PCIe 扩展槽）',
+      socSummary: '2C/2T Cortex-A9 @ 800MHz ｜ FPU + 硬件加密引擎 ｜ 内存：512MB DDR3 板载不可扩展 ｜ 无核显 ｜ 功耗：10.21W 存取 / 5.44W 休眠',
+      socZoneMem: '内存控制器域',
+      socZoneLan: '片内 GbE MAC 域',
+      socZoneSata: '片内原生双口 SATA II 域（1 内置 + 1 eSATA · 免外置桥芯片*）',
+      socZoneUsb: '片内 USB 控制器域',
+      socZoneSys: '引导与系统管理域',
+      boundsTitle: '1 盘位价值系列硬件边界',
+      boundsLines: [
+        '• 单盘无冗余：仅 Basic 无本地 RAID',
+        '• 512MB 固定：DDR3 焊死无扩展槽',
+        '• 非热插拔仓：拆壳固定，2.5" 需 C 架',
+        '• 32 位上限：仅 ext4 (单卷 16TB 封顶)',
+        '• 扩展柜受限：DX213/513 仅独立卷',
+        '• 无 M.2 / 止步 DSM 7.1.1 (EOL)'
+      ],
+      backplaneTitle: '内置单盘位固定硬盘仓（1× 3.5"/2.5" SATA II · 非热插拔 · 仅 ext4 / 16TB 上限）',
+      dxTitle: '扩展柜：Synology DX213 (2 盘) / DX513 (5 盘)（eSATA 3Gbps · 官方仅支持独立卷，不可跨机箱组 RAID）',
+      expPort: 'eSATA',
+      pins: {
+        p_ram:  'DDR3 内存总线',
+        p_lan:  'RGMII/SGMII*',
+        p_sata: '片内双 SATA II*',
+        p_usb:  'xHCI + EHCI 总线*',
+        p_sys:  'SPI / UART / PWM*'
+      },
+      linkSpecs: {
+        l_ram:     { bw: '板载直连',    spec: '512MB DDR3' },
+        l_lan:     { bw: '1 Gbps',      spec: 'RGMII · mvneta*' },
+        l_sata:    { bw: '片内直连',    spec: '2× SATA 3Gbps*' },
+        l_usb:     { bw: '片内直连',    spec: 'USB 3.0 + 2.0*' },
+        l_sys:     { bw: '板载总线',    spec: 'SPI / UART / PWM*' },
+        l_rj45:    { bw: '125 MB/s',    spec: '1000BASE-T' },
+        l_hdd:     { bw: '300 MB/s',    spec: 'SATA II 3Gbps' },
+        l_exp:     { bw: '300 MB/s*',   spec: 'eSATA 3Gbps' },
+        l_usbport: { bw: '5Gbps+480M',  spec: 'USB 3.0×1 + 2.0×1' },
+        l_chassis: { bw: '散热 / 供电', spec: '60mm + 36W DC' },
+        l_ext:     { bw: '3Gbps',       spec: '多盘共享' }
+      },
+      panel1Title: 'DS115 架构特征与数据溯源（官方规格 + KB 兼容表 vs 平台推算*）',
+      panel1Lines: [
+        '• 官方规格 (2015-01)：Marvell Armada 375 88F6720 (2C/2T @ 800MHz)、512MB DDR3、1× 3.5"/2.5" SATA、1× 1GbE (>110.56 / >93.47 MB/s)',
+        '• 扩展与接口确认：后置 1× eSATA + 1× USB 3.0 + 1× USB 2.0 + 1× 1GbE；官方 KB 支持 DX213 (2 盘) / DX513 (5 盘)，仅限独立卷',
+        '• 相较 DS114 演进：升级双核 Cortex-A9 并由 88F6720 片内原生提供 USB 3.0 + 2.0，省去外置 EJ168A PCIe 桥片；电源降至 36W (10.21W 存取)',
+        '• 平台控制器推算*：88F6720 片内原生 2× SATA II (3Gbps) 直出内置单盘与后置 eSATA*；GbE PHY 推算为 Marvell Alaska 系列*',
+        '• 待实机核验项*：内置盘位与 eSATA 的 ataX/hostY 映射、实际 SATA 协商速率、精确 DRAM/PHY 料号与 mvneta/sata 绑定待三命令核验'
+      ],
+      panel2Title: '链路图例与关键瓶颈分析',
+      legend: [
+        'SoC 片内集成总线（虚线）',
+        'SATA II 3Gbps (300 MB/s*)',
+        'eSATA 3Gbps (DX213/DX513 独立卷)',
+        'DDR3 内存总线 (512MB 封顶)',
+        'RGMII · 1GbE (125 MB/s)',
+        'USB 3.0+2.0 / 系统管理总线'
+      ],
+      notes: [
+        { title: '1. 核心上限 · 512MB 焊死内存 + 32 位 ext4 单卷 16 TB 封顶 (DSM 7.1.1 EOL)', text: '512MB DDR3 不可升级；armada375 (Linux 3.2.101) 仅支持 ext4 (无 Btrfs / SSD TRIM / Docker / VMM)，系统止步 DSM 7.1.1。' },
+        { title: '2. 扩展柜限制 · DX213 / DX513 仅限独立卷且共享单路 eSATA 3Gbps', text: '1 盘位主机不可跨机箱扩充内置卷；接 DX513 时 5 盘共享 ~300 MB/s 端口倍增带宽 (~60 MB/s/盘)，亦支持单盘 eSATA 外置盒。' },
+        { title: '3. 单千兆与片内 SATA II 边界 · 无外置 PCIe 槽 / 加密写入降速', text: '官方标称 >110.56 MB/s 读 / >93.47 MB/s 写；800MHz 32 位 SoC 开启共享文件夹 AES 加密后吞吐显著低于明文线速。' }
+      ],
+      ttKeys: { cap: '硬件规格', sta: '链路 / 角色', driver: '总线 / 驱动', note: '架构说明' },
+      nodes: {
+        soc: {
+          title: 'Marvell Armada 375 88F6720 SoC (ARMv7 Cortex-A9)',
+          meta: {
+            bdf: 'DSM 平台: armada375 (Linux 3.2.101 · 32-bit ARMv7 · 最高 DSM 7.1.1 EOL) ｜ 官方规格 + 平台推算',
+            cap: 'ARMv7 2C/2T @ 800 MHz · FPU + 硬件加密引擎 · 整机 10.21W(存取)/5.44W(休眠)',
+            sta: '512MB DDR3 板载不可扩 ｜ 无核显 ｜ 片内集成 2× SATA II + USB 3.0/2.0 + GbE MAC（无外置 PCIe 槽）',
+            detail: '88F6720 原生集成 2 路 SATA II (3Gbps) 与 xHCI/EHCI USB 控制器，恰好对应 DS115 的“1 内置盘位 + 1 后置 eSATA + 1× USB 3.0 + 1× USB 2.0”配置，整机无需外置 PCIe 桥接芯片。'
+          }
+        },
+        dev_ram: {
+          bdf: '主板板载焊接（不可扩展）', title: '512 MB DDR3 non-ECC',
+          lines: ['板载焊接 DDR3（官方确认）', '512MB 固定 · 无 SODIMM 槽', '32 位 ext4 单卷 16 TB 上限'],
+          badge: '⛔ 核心瓶颈: 512MB + 16TB',
+          meta: {
+            bdf: 'Onboard Soldered DDR3 (512 MB) — 官方规格确认（具体颗粒料号待实机拆解确认）',
+            cap: '512 MB DDR3 non-ECC（板载焊接，不可扩展）',
+            sta: '直连 88F6720 片内 DDR3 内存控制器',
+            crit: '全机首要瓶颈：512 MB 内存无法升级，多套件并发或照片索引易触发 Swap；结合 32 位 armada375 平台限制，不支持 Btrfs、Docker 与 VMM，单卷上限 16 TB。'
+          }
+        },
+        dev_phy: {
+          bdf: '片内 GMAC + 外置千兆 PHY*', title: 'Marvell Alaska GbE PHY*',
+          lines: ['SoC 片内 mvneta MAC 直连*', '单口 1000BASE-T (125 MB/s)', '官方实测 >110.56 读 / >93.47 写'],
+          badge: '⚠ 网络上限: 单口 1GbE',
+          meta: {
+            bdf: 'Armada 375 On-Die MAC → 板载千兆 PHY（参考同平台 DS215j 推算为 Marvell Alaska 系列*, 待核验）',
+            cap: 'RGMII / SGMII 接口 ｜ 10/100/1000 Mbps 全双工 (125 MB/s 理论线速)',
+            sta: '官方 Windows 顺序实测 >110.56 MB/s 读 / >93.47 MB/s 写（直连片内 MAC，零 PCIe 占用）',
+            driver: 'mvneta (armada375 平台*)',
+            warn: '单千兆网口无链路聚合，亦无 PCIe 万兆扩展槽；800MHz 32 位 SoC 开启 AES 共享文件夹加密后读写速率将显著下降。'
+          }
+        },
+        dev_sata: {
+          bdf: 'SoC 片内原生双口 SATA II (平台推算*)', title: 'Armada 375 原生双口 SATA II (3Gbps)*',
+          lines: ['片内原生 2× SATA II 3Gbps (300 MB/s*) · 免外置 PCIe-to-SATA 桥接芯片', 'Port 0 → 内置单盘位 · Port 1 → 后置 eSATA (支持 PMP 挂载 DX213 / DX513)*'],
+          badge: '片内双口直连 · 同时覆盖内置单盘 + 后置 eSATA*',
+          meta: {
+            bdf: 'Marvell Armada 375 Integrated Dual SATA II (待实机 lspci / syno_slot_mapping / sysfs 核验)',
+            cap: '2× 原生 SATA II 3Gbps (每口 300 MB/s；兼容 SATA III 盘；支持端口倍增 PMP*)',
+            sta: '88F6720 片内原生恰好集成 2 个 SATA II 端口，分别直出内置单盘位与后置 eSATA 口（在 lspci 中不可见）',
+            driver: 'sata_mv / ahci_mvebu (armada375 平台*)',
+            detail: '相比前代 DS114（Armada 370），DS115 的 88F6720 依然提供片内双路 SATA II 3Gbps 端口，一举满足内置盘位与后置 eSATA（支持 DX213/DX513）；精确端口与 ataX/hostY 映射待 /sys/block/sata* 核验。'
+          }
+        },
+        dev_usb: {
+          bdf: 'SoC 片内 xHCI + EHCI（后置×2）', title: 'Armada 375 混合 USB 控制器',
+          lines: ['片内 1× xHCI + 1× EHCI*', '直出背面 1× USB 3.0 + 1× 2.0', '免外置 EJ168A PCIe 桥芯片'],
+          badge: '片内集成 · 混合速率',
+          meta: {
+            bdf: 'Armada 375 On-Die xHCI (USB 3.0) + EHCI (USB 2.0) Host Controllers*',
+            cap: '1× USB 3.0 (5Gbps) + 1× USB 2.0 (480Mbps)，均位于机身后部',
+            sta: '支持 ext4 / ext3 / FAT / NTFS / HFS+(只读) 外置硬盘、USB 打印机与 UPS',
+            driver: 'xhci-plat / ehci-orion*',
+            detail: '与 DS114 需要外挂 Etron EJ168A 不同，88F6720 片内原生集成 USB 3.0 + 2.0；背面提供 1 个蓝色 USB 3.0 与 1 个 USB 2.0，前面板无 USB 口。'
+          }
+        },
+        dev_sys: {
+          bdf: '板载固件与散热供电', title: 'SPI 闪存 / MCU / 风扇供电',
+          lines: ['• SPI 引导闪存 (U-Boot)*', '• 电源管理 MCU + 6-pin UART', '• 60×60mm 后置风扇 (18.2 dB)', '• 36W 外置电源 (10.21W 存取)'],
+          badge: '10.21W 存取 / 5.44W 休眠',
+          meta: {
+            bdf: 'Onboard SPI Boot Flash + Power/Fan MCU + 6-pin 3.3V UART + 36W PSU',
+            cap: '36W 外置电源适配器 ｜ 60×60mm 后置排风扇 ｜ 噪音 18.2 dB(A)',
+            sta: '机身尺寸 166 × 71 × 224 mm · 净重 0.71 kg · 带 Kensington 防盗锁孔与 Reset 键',
+            driver: 'spi-orion / mv_cesa / synobios*',
+            detail: '板载 SPI NOR 闪存存放 U-Boot 与引导镜像（完整 DSM 安装于内置硬盘）；主板上留有 6-pin 3.3V 调试 UART 接口（Pin 2 GND / 4 TX / 6 RX）。'
+          }
+        },
+        port_lan: {
+          bdf: '机身后部网络接口', title: '1× RJ-45 1GbE LAN',
+          lines: ['1000BASE-T 全双工 (125 MB/s)', '官方实测 >110.56 读 / >93.47 写', '无链路聚合 / 无万兆扩展槽'],
+          badge: '单千兆（无冗余网口）',
+          meta: {
+            bdf: 'Rear Panel RJ-45 1GbE Port — 官方规格 & QIG 确认',
+            cap: '1× 1GbE (10/100/1000 Mbps) · 支持 Wake on LAN',
+            sta: 'Windows 顺序读 >110.56 MB/s、顺序写 >93.47 MB/s',
+            warn: '单千兆网口是局域网连续传输的物理天花板，不支持链路聚合或故障转移。'
+          }
+        },
+        hdd_1: {
+          bay: '内置盘位 1（主板直插 · 非热插拔）', title: 'SATA 盘位 1',
+          lines: ['3.5" SATA HDD / 2.5" 盘 (需选配 C 型支架)', 'SATA II 3Gbps (300 MB/s) · 88F6720 原生*', '仅 Basic 单盘模式 (无 RAID) · 仅 ext4 (16TB)'],
+          meta: {
+            bdf: 'Internal Bay 1 (推算归属 88F6720 原生 SATA II Port 0*, 待 sysfs 核验)',
+            cap: '1× 3.5" SATA HDD 或 2.5" SATA HDD/SSD（2.5" 需选配 C 型硬盘支架）',
+            sta: 'SATA II 3Gbps · 非热插拔（需滑开外壳螺丝固定）· 仅 ext4 (单卷上限 16 TB)',
+            detail: '兼容 SATA III 硬盘（向下协商于 SATA II 3Gbps，对单盘机械硬盘无速率瓶颈）；单盘无本地 RAID 冗余，精确盘位与 /sys/block/sata* 映射待 syno_slot_mapping 与 sysfs 核验。'
+          }
+        },
+        port_usb: {
+          bdf: '机身后部外设接口', title: '1× USB 3.0 + 1× USB 2.0',
+          lines: ['1× 后置 USB 3.0 (蓝色 · 5Gbps)', '1× 后置 USB 2.0 (480Mbps)', '无前置 USB 与一键拷贝键'],
+          badge: '混合速率 · 后置双口',
+          meta: {
+            bdf: 'Rear Panel 1× USB 3.0 + 1× USB 2.0 Type-A — 官方规格与 QIG 确认',
+            cap: '1× USB 3.0 (5Gbps) + 1× USB 2.0 (480Mbps)，均位于机身后部',
+            sta: 'USB 3.0 适合外置移动硬盘高速备份，USB 2.0 适合 UPS / 打印机等低速外设',
+            detail: '前面板仅保留电源键与 Status / LAN / Disk 指示灯，无前置 USB 接口；单盘机型建议配合后置 USB 3.0 或 eSATA 做定期冷备。'
+          }
+        },
+        port_chassis: {
+          bdf: '机身散热与供电', title: '60mm 风扇 & 36W 电源',
+          lines: ['1× 60×60mm 后置排风扇', '外置 36W 12V DC-in 电源', '166 × 71 × 224 mm · 0.71 kg'],
+          badge: '18.2 dB(A) 超静音运行',
+          meta: {
+            bdf: 'Rear 60mm Fan + 12V DC Jack + Kensington Slot — 官方规格与备件信息确认',
+            cap: '60×60mm 系统风扇 ｜ 36W 外置电源 ｜ 166 × 71 × 224 mm · 0.71 kg',
+            sta: '官方标称噪音 18.2 dB(A)，存取功耗 10.21 W / 硬盘休眠 5.44 W',
+            detail: '窄体单盘桌面机箱（宽仅 71 mm），相比 DS114 (48W 电源 / 16.25W 存取) 进一步降低整机功耗至 10.21W，适合全天候静音部署。'
+          }
+        },
+        dev_pm: {
+          bdf: 'DX213 / DX513 内置端口倍增器 (SiI3726 / SiI3826)', title: 'SATA 端口倍增芯片 (Port Multiplier)',
+          lines: ['后置 eSATA 3Gbps → 拆分 2 路 (DX213) 或 5 路 (DX513) SATA · 官方限定仅建独立卷（也可接单盘 eSATA 外置盒）'],
+          badge: '⛔ 严重限制: 仅独立卷 + 多盘共享 ~300 MB/s eSATA 3Gbps',
+          meta: {
+            bdf: 'Rear eSATA 3Gbps Port → Synology DX213 (2-Bay) / DX513 (5-Bay) Silicon Image SiI3726/SiI3826 PMP',
+            cap: '上行 1× eSATA 3Gbps (~300 MB/s) ｜ 下行 2× (DX213) 或 5× (DX513) SATA II',
+            sta: '官方限制：Independent Volumes Only（仅支持独立存储空间，不可扩充 DS115 内置存储池）',
+            crit: 'Synology 官方 KB 明确将 DS115 归类为“仅独立卷”机型：DX213/DX513 硬盘无法与内置单盘跨机箱组建 RAID，且全部扩展盘共享单路 eSATA 3Gbps (~300 MB/s，DX513 满载约 ~60 MB/s/盘)。后置 eSATA 口亦可直接外接单盘位 eSATA 硬盘盒（第三方多盘位 eSATA 端口倍增盒不受官方支持）。'
+          }
+        },
+        ext_1: { bay: 'DX213/DX513 · E1', title: '扩展盘 1', lines: ['3.5" / 2.5" SATA', '共享 300 MB/s · 独立卷'], meta: { bdf: 'Expansion Bay 1 (总第 2 盘)', sta: 'eSATA 3Gbps 共享 (独立卷 · ext4 16TB/卷)', detail: '接入 DX213 或 DX513 扩展柜 1 号盘位，必须在 DSM 中建立独立存储空间（不可跨机箱扩展内置卷）。' } },
+        ext_2: { bay: 'DX213/DX513 · E2', title: '扩展盘 2', lines: ['3.5" / 2.5" SATA', '共享 300 MB/s · 独立卷'], meta: { bdf: 'Expansion Bay 2 (总第 3 盘)', sta: 'eSATA 3Gbps 共享 (独立卷 · ext4 16TB/卷)', detail: '接入 DX213 或 DX513 扩展柜 2 号盘位；连接 DX213 时整机总计 1 + 2 = 3 盘位。' } },
+        ext_3: { bay: 'DX513 · E3', title: '扩展盘 3', lines: ['3.5" / 2.5" SATA', '5 盘共享 300 MB/s'], meta: { bdf: 'Expansion Bay 3 (DX513 专属 · 总第 4 盘)', sta: 'eSATA 3Gbps 共享 (独立卷 · ext4 16TB/卷)', detail: '仅在使用 5 盘位 DX513 扩展柜时可用，与其余扩展盘共享单路 eSATA 3Gbps 上行。' } },
+        ext_4: { bay: 'DX513 · E4', title: '扩展盘 4', lines: ['3.5" / 2.5" SATA', '5 盘共享 300 MB/s'], meta: { bdf: 'Expansion Bay 4 (DX513 专属 · 总第 5 盘)', sta: 'eSATA 3Gbps 共享 (独立卷 · ext4 16TB/卷)', detail: '仅在使用 5 盘位 DX513 扩展柜时可用，与其余扩展盘共享单路 eSATA 3Gbps 上行。' } },
+        ext_5: { bay: 'DX513 · E5', title: '扩展盘 5', lines: ['3.5" / 2.5" SATA', '5 盘共享 300 MB/s'], meta: { bdf: 'Expansion Bay 5 (DX513 专属 · 总第 6 盘)', sta: 'eSATA 3Gbps 共享 (独立卷 · ext4 16TB/卷)', detail: '接入 DX513 第 5 盘位时，整机最高扩展至 1 + 5 = 6 盘位（扩展柜均为独立卷）。' } }
+      }
+    },
+
+    en: {
+      navHome: '← All Models',
+      pageTitle: 'Synology DS115 (Marvell Armada 375 88F6720) Hardware & SATA / eSATA Topology',
+      toolbarTitle: 'Synology DS115 Hardware Topology (Value Series · Armada 375 88F6720 + 512MB DDR3 + DX213/DX513 Indep.)',
+      toolbarSub: 'Compiled from official specs, QIG, KB matrices & Armada 375 (armada375) architecture (* = platform-inferred; awaiting lspci / syno_slot_mapping / sysfs)  |  Hover or tap to inspect',
+      exportBtn: 'Export PNG',
+      exportName: 'synology-ds115-topology-en.png',
+      canvasTitle: 'SYNOLOGY DS115 HARDWARE & SATA / ESATA EXPANSION TOPOLOGY (VALUE SERIES)',
+      canvasSub: 'Marvell Armada 375 88F6720 (ARMv7 Cortex-A9 · 2C/2T @ 800MHz · 512MB Soldered DDR3)  |  1× Internal SATA II · 1× eSATA (DX213/DX513 Indep.) · 1× USB 3.0 + 1× USB 2.0 · 1× 1GbE',
+      socBanner: 'Marvell Armada 375 88F6720 SoC — armada375 Platform (ARMv7 32-bit Cortex-A9 · Linux 3.2.101 · Max DSM 7.1.1 EOL · No External PCIe Slots)',
+      socSummary: '2C/2T Cortex-A9 @ 800MHz | FPU & HW Crypto | RAM: 512MB Soldered DDR3 (Fixed) | No iGPU | Power: 10.21W Access / 5.44W Hibernation',
+      socZoneMem: 'Memory Ctrl',
+      socZoneLan: 'On-Die GbE MAC',
+      socZoneSata: 'On-Die Dual Native SATA II (Internal + eSATA · No External Bridge*)',
+      socZoneUsb: 'On-Die USB Ctrl',
+      socZoneSys: 'Boot & System Ctrl',
+      boundsTitle: '1-Bay Value Series Limits',
+      boundsLines: [
+        '• Single Bay: Basic only, no local RAID',
+        '• 512MB Fixed: Soldered DDR3, no SODIMM',
+        '• Non-Hot-Swap: Screw mount; 2.5" Type C',
+        '• 32-bit Cap: ext4 only (16TB max volume)',
+        '• DX Limit: DX213/513 indep. volumes only',
+        '• No M.2 / Capped at DSM 7.1.1 (EOL)'
+      ],
+      backplaneTitle: 'Internal 1-Bay Fixed Drive Cage (1× 3.5"/2.5" SATA II · Non-Hot-Swap · ext4 Only / 16TB Cap)',
+      dxTitle: 'Expansion Unit: Synology DX213 (2-Bay) / DX513 (5-Bay) (eSATA 3Gbps · Independent Volumes Only — No Cross-Unit RAID)',
+      expPort: 'eSATA',
+      pins: {
+        p_ram:  'DDR3 Memory Bus',
+        p_lan:  'RGMII/SGMII*',
+        p_sata: 'On-Die Dual SATA II*',
+        p_usb:  'xHCI + EHCI Bus*',
+        p_sys:  'SPI / UART / PWM*'
+      },
+      linkSpecs: {
+        l_ram:     { bw: 'Soldered',    spec: '512MB DDR3' },
+        l_lan:     { bw: '1 Gbps',      spec: 'RGMII · mvneta*' },
+        l_sata:    { bw: 'On-Die Bus',  spec: '2× SATA 3Gbps*' },
+        l_usb:     { bw: 'On-Die Bus',  spec: 'USB 3.0 + 2.0*' },
+        l_sys:     { bw: 'Board Bus',   spec: 'SPI / UART / PWM*' },
+        l_rj45:    { bw: '125 MB/s',    spec: '1000BASE-T' },
+        l_hdd:     { bw: '300 MB/s',    spec: 'SATA II 3Gbps' },
+        l_exp:     { bw: '300 MB/s*',   spec: 'eSATA 3Gbps' },
+        l_usbport: { bw: '5Gbps+480M',  spec: '1× USB 3.0 + 1× 2.0' },
+        l_chassis: { bw: 'Fan / PSU',   spec: '60mm + 36W DC' },
+        l_ext:     { bw: '3Gbps',       spec: 'Shared Link' }
+      },
+      panel1Title: 'DS115 Architecture Highlights & Provenance (Official Spec + KB Matrices vs Platform Inferred*)',
+      panel1Lines: [
+        '• Official Specs (2015-01): Marvell Armada 375 88F6720 (2C/2T @ 800MHz), 512MB DDR3, 1× 3.5"/2.5" SATA, 1× 1GbE (>110.56 / >93.47 MB/s)',
+        '• I/O & DX Support: Rear 1× eSATA + 1× USB 3.0 + 1× USB 2.0 + 1× 1GbE; Official KB confirms DX213 (2-bay) / DX513 (5-bay) Independent Volumes only',
+        '• Evolution vs DS114: Dual-core Cortex-A9 integrates native USB 3.0 + 2.0 on-die, removing the discrete EJ168A PCIe chip; PSU drops to 36W (10.21W)',
+        '• Platform Inference*: 88F6720 native dual SATA II (3Gbps) feeds the internal bay + rear eSATA*; GbE PHY inferred as Marvell Alaska family*',
+        '• Pending Live Check*: Bay & eSATA ataX/hostY mapping, negotiated SATA link speeds, exact DRAM/PHY parts & driver binding await live commands'
+      ],
+      panel2Title: 'Link Legend & Key Bottlenecks',
+      legend: [
+        'On-Die Integrated SoC Bus (Dashed)',
+        'SATA II 3Gbps (300 MB/s*)',
+        'eSATA 3Gbps (DX213/DX513 Indep.)',
+        'DDR3 Memory Bus (512MB Fixed)',
+        'RGMII · 1GbE (125 MB/s)',
+        'USB 3.0+2.0 / System Control Bus'
+      ],
+      notes: [
+        { title: '1. Primary Ceiling · 512MB Soldered DDR3 + 32-bit ext4 16 TB Cap (DSM 7.1.1 EOL)', text: 'Fixed 512MB RAM cannot be upgraded; armada375 (Linux 3.2.101) allows ext4 only (no Btrfs, SSD TRIM, Docker, or VMM), capped at DSM 7.1.1.' },
+        { title: '2. Expansion Limit · DX213/DX513 Independent Volumes Only on Shared eSATA 3Gbps', text: '1-bay host cannot span internal pools onto DX213/DX513; 5 bays on DX513 share ~300 MB/s (~60 MB/s/drive); also takes single-bay eSATA.' },
+        { title: '3. Single 1GbE & On-Die SATA II Bounds · No PCIe Slots / Encrypted Write Drop', text: 'Rated >110.56 MB/s read / >93.47 MB/s write; enabling AES shared folder encryption on the 800MHz 32-bit SoC drops throughput sharply.' }
+      ],
+      ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Bus / Driver', note: 'Notes' },
+      nodes: {
+        soc: {
+          title: 'Marvell Armada 375 88F6720 SoC (ARMv7 Cortex-A9)',
+          meta: {
+            bdf: 'DSM Platform: armada375 (Linux 3.2.101 · 32-bit ARMv7 · Max DSM 7.1.1 EOL)  |  Official Spec + Inferred',
+            cap: 'ARMv7 2C/2T @ 800 MHz · FPU + HW Crypto Engine · 10.21W Access / 5.44W Hibernation',
+            sta: '512MB Soldered DDR3 (Fixed) | No iGPU | On-Die 2× SATA II + USB 3.0/2.0 + GbE MAC (No External PCIe)',
+            detail: '88F6720 natively integrates dual SATA II (3Gbps) ports and xHCI/EHCI USB host controllers—matching DS115’s 1 internal bay + 1 rear eSATA + 1× USB 3.0 + 1× USB 2.0 layout without any external PCIe bridge chips.'
+          }
+        },
+        dev_ram: {
+          bdf: 'Onboard Soldered (Fixed)', title: '512 MB DDR3 non-ECC',
+          lines: ['Soldered DDR3 (Spec Confirmed)', '512MB Fixed · No SODIMM Slot', '32-bit 16 TB ext4 Volume Cap'],
+          badge: '⛔ Hard Cap: 512MB + 16TB',
+          meta: {
+            bdf: 'Onboard Soldered DDR3 (512 MB) — Official Spec Confirmed (exact IC part pending teardown)',
+            cap: '512 MB DDR3 non-ECC (Soldered, Fixed, Non-Expandable)',
+            sta: 'Direct to 88F6720 On-Die DDR3 Memory Controller',
+            crit: 'Primary system bottleneck: fixed 512 MB RAM swaps under multi-app or photo indexing loads. Paired with 32-bit armada375 bounds: no Btrfs, no Docker, no VMM, and 16 TB max single volume.'
+          }
+        },
+        dev_phy: {
+          bdf: 'On-Die GMAC + External PHY*', title: 'Marvell Alaska GbE PHY*',
+          lines: ['On-Die mvneta MAC Direct*', 'Single 1000BASE-T (125 MB/s)', 'Rated >110.56 R / >93.47 MB/s W'],
+          badge: '⚠ Network Cap: Single 1GbE',
+          meta: {
+            bdf: 'Armada 375 On-Die MAC → Onboard GbE PHY (Inferred Marvell Alaska family per DS215j*, pending check)',
+            cap: 'RGMII / SGMII Interface | 10/100/1000 Mbps Full-Duplex (125 MB/s wire rate)',
+            sta: 'Official Windows rated >110.56 MB/s read / >93.47 MB/s write (direct to SoC MAC, 0 PCIe lanes)',
+            driver: 'mvneta (armada375 platform*)',
+            warn: 'Single 1GbE port with no Link Aggregation or 10GbE PCIe expansion slot; encrypted shared folder transfers drop substantially on the 800 MHz 32-bit CPU.'
+          }
+        },
+        dev_sata: {
+          bdf: 'SoC On-Die Dual SATA II (Inferred*)', title: 'Armada 375 Dual Native SATA II (3Gbps)*',
+          lines: ['On-Die 2× SATA II 3Gbps (300 MB/s*) · No External PCIe-to-SATA Bridge IC', 'Port 0 → Internal Bay 1 · Port 1 → Rear eSATA (PMP Capable for DX213 / DX513)*'],
+          badge: 'On-Die Dual Direct · Feeds Internal Bay + Rear eSATA*',
+          meta: {
+            bdf: 'Marvell Armada 375 Integrated Dual SATA II (pending lspci / syno_slot_mapping / sysfs)',
+            cap: '2× Native SATA II 3Gbps (300 MB/s per port; SATA III compatible; PMP capable*)',
+            sta: '88F6720 natively provides exactly 2 SATA II ports—routed to the internal bay and rear eSATA (invisible to lspci)',
+            driver: 'sata_mv / ahci_mvebu (armada375 platform*)',
+            detail: 'Like DS114 (Armada 370), DS115 leverages both on-die SATA II 3Gbps channels for 1 internal bay + 1 rear eSATA (supporting DX213/DX513). Exact per-port ataX/hostY mapping awaits /sys/block/sata* verification.'
+          }
+        },
+        dev_usb: {
+          bdf: 'SoC On-Die xHCI + EHCI (2× Rear)', title: 'Armada 375 Dual USB Ctrl',
+          lines: ['On-Die 1× xHCI + 1× EHCI*', '1× Rear USB 3.0 + 1× Rear USB 2.0', 'No External EJ168A PCIe Bridge'],
+          badge: 'On-Die Mixed Speed · Rear Only',
+          meta: {
+            bdf: 'Armada 375 On-Die xHCI (USB 3.0) + EHCI (USB 2.0) Host Controllers*',
+            cap: '1× USB 3.0 (5Gbps) + 1× USB 2.0 (480Mbps), both rear-mounted',
+            sta: 'Supports ext4 / ext3 / FAT / NTFS / HFS+(RO) drives, USB printers & UPS',
+            driver: 'xhci-plat / ehci-orion*',
+            detail: 'Unlike DS114 (which required a discrete PCIe Etron EJ168A chip), 88F6720 integrates USB 3.0 and USB 2.0 natively on-die; rear-only ports with no front USB.'
+          }
+        },
+        dev_sys: {
+          bdf: 'Firmware, Cooling & Power', title: 'SPI Flash / MCU / Fan / PSU',
+          lines: ['• SPI Boot Flash (U-Boot)*', '• Ctrl MCU + 6-pin 3.3V UART', '• 60×60mm Rear Fan (18.2 dB)', '• 36W Ext. PSU (10.21W Access)'],
+          badge: '10.21W Access / 5.44W Idle',
+          meta: {
+            bdf: 'Onboard SPI Boot Flash + Power/Fan MCU + 6-pin 3.3V UART + 36W PSU',
+            cap: '36W External Adapter | 60×60mm Rear Exhaust Fan | 18.2 dB(A) Noise',
+            sta: '166 × 71 × 224 mm · 0.71 kg · Kensington Security Slot & Rear Reset Button',
+            driver: 'spi-orion / mv_cesa / synobios*',
+            detail: 'Onboard SPI NOR flash stores U-Boot and bootstrap firmware (full DSM resides on the internal drive); internal PCB carries a 6-pin 3.3V UART header (Pin 2 GND / 4 TX / 6 RX).'
+          }
+        },
+        port_lan: {
+          bdf: 'Rear Panel Network Port', title: '1× RJ-45 1GbE LAN',
+          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'Rated >110.56 R / >93.47 MB/s W', 'No LACP or 10GbE Upgrade Slot'],
+          badge: 'Single 1GbE (No Redundancy)',
+          meta: {
+            bdf: 'Rear Panel RJ-45 1GbE Port — Official Spec & QIG Confirmed',
+            cap: '1× 1GbE (10/100/1000 Mbps) · Wake on LAN',
+            sta: 'Windows sequential rated >110.56 MB/s read / >93.47 MB/s write',
+            warn: 'Single 1GbE interface caps LAN transfers at ~111 MB/s with no Link Aggregation or failover.'
+          }
+        },
+        hdd_1: {
+          bay: 'Internal Bay 1 (Mainboard · Non-Hot-Swap)', title: 'SATA Bay 1',
+          lines: ['3.5" SATA HDD / 2.5" (Opt. Type C Holder)', 'SATA II 3Gbps (300 MB/s) · 88F6720 Native*', 'Single Basic Vol (No RAID) · ext4 (16TB)'],
+          meta: {
+            bdf: 'Internal Bay 1 (Inferred on 88F6720 Native SATA II Port 0*; pending sysfs)',
+            cap: '1× 3.5" SATA HDD or 2.5" SATA HDD/SSD (optional Type C disk holder for 2.5")',
+            sta: 'SATA II 3Gbps · Non-hot-swappable (screw mount) · ext4 only (16 TB max volume)',
+            detail: 'Accepts SATA III drives (negotiates at SATA II 3Gbps, ample for mechanical HDDs); single-bay NAS has no local RAID redundancy. Exact bay-to-/sys/block/sata* mapping awaits syno_slot_mapping & sysfs.'
+          }
+        },
+        port_usb: {
+          bdf: 'Rear Panel External I/O', title: '1× USB 3.0 + 1× USB 2.0',
+          lines: ['1× Rear USB 3.0 (Blue · 5Gbps)', '1× Rear USB 2.0 (480Mbps)', 'No Front USB or Copy Button'],
+          badge: 'Mixed Speed · Rear Ports',
+          meta: {
+            bdf: 'Rear Panel 1× USB 3.0 + 1× USB 2.0 Type-A — Official Spec & QIG Confirmed',
+            cap: '1× USB 3.0 (5Gbps) + 1× USB 2.0 (480Mbps), both rear-mounted',
+            sta: 'USB 3.0 for fast external backup drives; USB 2.0 for UPS / printer peripherals',
+            detail: 'Front panel houses only Status/LAN/Disk LEDs and the power button (no front USB). Pair rear USB 3.0 or eSATA with external drives for regular backups.'
+          }
+        },
+        port_chassis: {
+          bdf: 'Chassis Cooling & Power', title: '60mm Fan & 36W PSU',
+          lines: ['1× 60×60mm Rear Fan', 'External 36W 12V DC-in PSU', '166 × 71 × 224 mm · 0.71 kg'],
+          badge: '18.2 dB(A) Quiet Operation',
+          meta: {
+            bdf: 'Rear 60mm Fan + 12V DC Jack + Kensington Slot — Official Spec & Spare Parts Confirmed',
+            cap: '60×60mm System Fan | 36W External PSU | 166 × 71 × 224 mm · 0.71 kg',
+            sta: '18.2 dB(A) rated noise · 10.21 W access / 5.44 W HDD hibernation',
+            detail: 'Slim 71mm-wide single-bay desktop chassis; drops power consumption to 10.21 W access with a 36W brick (vs 48W / 16.25 W on DS114) for quiet 24/7 operation.'
+          }
+        },
+        dev_pm: {
+          bdf: 'DX213 / DX513 Built-in Port Multiplier (SiI3726 / SiI3826)', title: 'SATA Port Multiplier (PMP)',
+          lines: ['Rear eSATA 3Gbps → 2× (DX213) or 5× (DX513) SATA Bays · Independent Volumes Only (Also Accepts Single eSATA Enclosure)'],
+          badge: '⛔ Severe Limit: Independent Volumes Only + ~300 MB/s Shared eSATA 3Gbps',
+          meta: {
+            bdf: 'Rear eSATA 3Gbps Port → Synology DX213 (2-Bay) / DX513 (5-Bay) Silicon Image SiI3726/SiI3826 PMP',
+            cap: 'Uplink 1× eSATA 3Gbps (~300 MB/s) | Downstream 2× (DX213) or 5× (DX513) SATA II',
+            sta: 'Official DSM Restriction: Independent Volumes Only (cannot expand DS115 internal drive)',
+            crit: 'Synology officially lists DS115 as an independent-volume model: DX213/DX513 drives cannot form a cross-unit RAID with the internal bay, and all expansion bays share a single ~300 MB/s eSATA 3Gbps link (~60 MB/s/drive on DX513). Also accepts single-bay eSATA backup drives (generic multi-bay PMP enclosures are unsupported).'
+          }
+        },
+        ext_1: { bay: 'DX213/DX513 · E1', title: 'Ext Bay 1', lines: ['3.5" / 2.5" SATA', 'Shared 300 MB/s · Indep.'], meta: { bdf: 'Expansion Bay 1 (Drive #2)', sta: 'eSATA 3Gbps Shared (Independent Vol · ext4 16TB/vol)', detail: 'Bay 1 on DX213 or DX513; must be initialized as an independent storage pool/volume in DSM.' } },
+        ext_2: { bay: 'DX213/DX513 · E2', title: 'Ext Bay 2', lines: ['3.5" / 2.5" SATA', 'Shared 300 MB/s · Indep.'], meta: { bdf: 'Expansion Bay 2 (Drive #3)', sta: 'eSATA 3Gbps Shared (Independent Vol · ext4 16TB/vol)', detail: 'Bay 2 on DX213 or DX513; brings total capacity with DX213 to 1 + 2 = 3 bays.' } },
+        ext_3: { bay: 'DX513 · E3', title: 'Ext Bay 3', lines: ['3.5" / 2.5" SATA', '5-Bay Shared 300 MB/s'], meta: { bdf: 'Expansion Bay 3 (DX513 Only · Drive #4)', sta: 'eSATA 3Gbps Shared (Independent Vol · ext4 16TB/vol)', detail: 'Available when paired with 5-bay DX513; shares the single eSATA 3Gbps uplink with E1–E2, E4–E5.' } },
+        ext_4: { bay: 'DX513 · E4', title: 'Ext Bay 4', lines: ['3.5" / 2.5" SATA', '5-Bay Shared 300 MB/s'], meta: { bdf: 'Expansion Bay 4 (DX513 Only · Drive #5)', sta: 'eSATA 3Gbps Shared (Independent Vol · ext4 16TB/vol)', detail: 'Available when paired with 5-bay DX513; shares the single eSATA 3Gbps uplink with E1–E3, E5.' } },
+        ext_5: { bay: 'DX513 · E5', title: 'Ext Bay 5', lines: ['3.5" / 2.5" SATA', '5-Bay Shared 300 MB/s'], meta: { bdf: 'Expansion Bay 5 (DX513 Only · Drive #6)', sta: 'eSATA 3Gbps Shared (Independent Vol · ext4 16TB/vol)', detail: 'Bay 5 on DX513 brings max system capacity to 1 + 5 = 6 bays (expansion unit as independent volumes).' } }
+      }
+    }
+  };
+
+  const socPins = {
+    p_ram:  { x: 155,  y: 180, color: COLORS.ram },
+    p_lan:  { x: 415,  y: 180, color: COLORS.lan },
+    p_sata: { x: 810,  y: 180, color: COLORS.internal },
+    p_usb:  { x: 1213, y: 180, color: COLORS.usb },
+    p_sys:  { x: 1503, y: 180, color: COLORS.sys }
+  };
+
+  const nodes = [
+    { id: 'soc',          x: 40,   y: 70,  w: 1600, h: 110, type: 'soc' },
+
+    // Row 1: Direct SoC / Onboard Controllers (y=268..408)
+    { id: 'dev_ram',      x: 40,   y: 268, w: 230,  h: 140, type: 'chip', color: COLORS.ram,      badgeLevel: 'crit' },
+    { id: 'dev_phy',      x: 290,  y: 268, w: 250,  h: 140, type: 'chip', color: COLORS.lan,      badgeLevel: 'warn' },
+    { id: 'dev_sata',     x: 560,  y: 268, w: 500,  h: 140, type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
+    { id: 'dev_usb',      x: 1080, y: 268, w: 266,  h: 140, type: 'chip', color: COLORS.usb,      badgeLevel: 'ok' },
+    { id: 'dev_sys',      x: 1366, y: 268, w: 274,  h: 140, type: 'chip', color: COLORS.sys,      badgeLevel: 'ok' },
+
+    // Row 2: Ports & Internal 1-Bay Drive Cage
+    { id: 'port_lan',     x: 290,  y: 496, w: 250,  h: 116, type: 'chip', color: COLORS.lan,      badgeLevel: 'warn' },
+    { id: 'hdd_1',        x: 578,  y: 496, w: 280,  h: 98,  type: 'hdd',  color: COLORS.sata },
+    { id: 'port_usb',     x: 1080, y: 496, w: 266,  h: 116, type: 'chip', color: COLORS.usb,      badgeLevel: 'ok' },
+    { id: 'port_chassis', x: 1366, y: 496, w: 274,  h: 116, type: 'chip', color: COLORS.sys,      badgeLevel: 'ok' },
+
+    // Row 3 Right: Expansion Unit DX213 / DX513 (x=740..1640, y=696..988)
+    { id: 'dev_pm',       x: 900,  y: 738, w: 560,  h: 86,  type: 'chip',    color: COLORS.esata, badgeLevel: 'crit' },
+    { id: 'ext_1',        x: 758,  y: 890, w: 160,  h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext_2',        x: 934,  y: 890, w: 160,  h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext_3',        x: 1110, y: 890, w: 160,  h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext_4',        x: 1286, y: 890, w: 160,  h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext_5',        x: 1462, y: 890, w: 160,  h: 82,  type: 'ext_hdd', color: COLORS.esata }
+  ];
+
+  const links = [
+    { id: 'l_ram',  specKey: 'l_ram',  from: 'soc', pin: 'p_ram',  to: 'dev_ram',  color: COLORS.ram,      width: 3.5, dashed: true },
+    { id: 'l_lan',  specKey: 'l_lan',  from: 'soc', pin: 'p_lan',  to: 'dev_phy',  color: COLORS.lan,      width: 3.5, dashed: true },
+    { id: 'l_sata', specKey: 'l_sata', from: 'soc', pin: 'p_sata', to: 'dev_sata', color: COLORS.internal, width: 4.2, dashed: true },
+    { id: 'l_usb',  specKey: 'l_usb',  from: 'soc', pin: 'p_usb',  to: 'dev_usb',  color: COLORS.usb,      width: 3.4, dashed: true },
+    { id: 'l_sys',  specKey: 'l_sys',  from: 'soc', pin: 'p_sys',  to: 'dev_sys',  color: COLORS.sys,      width: 3.0, dashed: true },
+
+    { id: 'l_rj45',    specKey: 'l_rj45',    from: 'dev_phy',  to: 'port_lan',     color: COLORS.lan,  width: 3.0, mode: 'straight', pillY: 452, pillW: 126 },
+    { id: 'l_hdd1',    specKey: 'l_hdd',     from: 'dev_sata', to: 'hdd_1',        color: COLORS.sata, width: 3.2, mode: 'drop',     srcX: 718, pillY: 452, pillW: 126 },
+    { id: 'l_usbport', specKey: 'l_usbport', from: 'dev_usb',  to: 'port_usb',     color: COLORS.usb,  width: 3.0, mode: 'straight', pillY: 452, pillW: 134 },
+    { id: 'l_chassis', specKey: 'l_chassis', from: 'dev_sys',  to: 'port_chassis', color: COLORS.sys,  width: 2.6, mode: 'straight', pillY: 452, pillW: 126, dashed: true },
+
+    // Rear eSATA route down open corridor (x=876..1080) -> y=656 -> x=720 -> DX213/DX513 left border
+    { id: 'l_exp', specKey: 'l_exp', from: 'dev_sata', to: 'dev_pm', color: COLORS.esata, width: 3.4, mode: 'exp_route', srcX: 975, exitY: 656, corridorX: 720, pillX: 975, pillY: 552 },
+
+    // DX213 / DX513 fanout
+    { id: 'l_ext1', specKey: 'l_ext', from: 'dev_pm', to: 'ext_1', color: COLORS.esata, width: 2.2, mode: 'pm_fan', midY: 842, pillY: 866 },
+    { id: 'l_ext2', specKey: 'l_ext', from: 'dev_pm', to: 'ext_2', color: COLORS.esata, width: 2.2, mode: 'pm_fan', midY: 842, pillY: 866 },
+    { id: 'l_ext3', specKey: 'l_ext', from: 'dev_pm', to: 'ext_3', color: COLORS.esata, width: 2.2, mode: 'pm_fan', midY: 842, pillY: 866 },
+    { id: 'l_ext4', specKey: 'l_ext', from: 'dev_pm', to: 'ext_4', color: COLORS.esata, width: 2.2, mode: 'pm_fan', midY: 842, pillY: 866 },
+    { id: 'l_ext5', specKey: 'l_ext', from: 'dev_pm', to: 'ext_5', color: COLORS.esata, width: 2.2, mode: 'pm_fan', midY: 842, pillY: 866 }
+  ];
+
+  function t() { return I18N[currentLang]; }
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  function getRelatedIds(nodeId) {
+    if (!nodeId || nodeId === 'soc') return null;
+    const set = new Set([nodeId]);
+    let changed = true;
+    const up = new Set([nodeId]);
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (up.has(l.to) && !up.has(l.from)) { up.add(l.from); set.add(l.from); changed = true; }
+      }
+    }
+    changed = true;
+    const down = new Set([nodeId]);
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (down.has(l.from) && !down.has(l.to)) { down.add(l.to); set.add(l.to); changed = true; }
+      }
+    }
+    return set;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawArrow(x, y, dir, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (dir === 'down') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y - 9); ctx.lineTo(x + 5, y - 9);
+    } else if (dir === 'right') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 9, y - 5); ctx.lineTo(x - 9, y + 5);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawGrid() {
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= LOGICAL_W; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGICAL_H); ctx.stroke();
+    }
+    for (let y = 0; y <= LOGICAL_H; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGICAL_W, y); ctx.stroke();
+    }
+  }
+
+  function drawHeader() {
+    const tr = t();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 20px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasTitle, 40, 34, 1600);
+
+    ctx.fillStyle = COLORS.textSub;
+    ctx.font = '12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasSub, 40, 54, 1600);
+  }
+
+  function drawEnclosures() {
+    const tr = t();
+
+    // Left Hardware Boundaries Card (x=40..270, y=446..612)
+    roundRect(40, 446, 230, 166, 10);
+    ctx.save();
+    ctx.fillStyle = 'rgba(245, 158, 11, 0.04)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = '700 11.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.boundsTitle, 52, 466, 206);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '10.2px "Segoe UI", "PingFang SC", sans-serif';
+    tr.boundsLines.forEach((line, idx) => {
+      ctx.fillText(line, 52, 488 + idx * 20.5, 206);
+    });
+
+    // Internal 1-Bay Fixed Drive Cage (x=560..876, y=484..620)
+    roundRect(560, 484, 316, 136, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.035)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.44)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 10.6px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.backplaneTitle, 574, 611, 288);
+
+    // DX213 / DX513 Expansion Unit container (x=740..1640, y=696..988)
+    roundRect(740, 696, 900, 292, 14);
+    ctx.save();
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.04)';
+    ctx.fill();
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = 'rgba(251, 113, 133, 0.5)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#fda4af';
+    ctx.font = '700 12px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.dxTitle, 760, 720, 860);
+  }
+
+  function drawPortMarkers() {
+    const tr = t();
+    const cx = 740;
+    const cy = 781;
+    roundRect(cx - 32, cy - 10, 64, 20, 4);
+    ctx.fillStyle = '#2a121d';
+    ctx.fill();
+    ctx.strokeStyle = COLORS.esata;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.fillStyle = '#fda4af';
+    ctx.font = '700 10px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(tr.expPort, cx, cy + 3.5, 56);
+    ctx.textAlign = 'left';
+  }
+
+  function drawSoCNode(isHover) {
+    const tr = t();
+    const s = getNode('soc');
+    roundRect(s.x, s.y, s.w, s.h, 14);
+    ctx.fillStyle = COLORS.socBg;
+    ctx.fill();
+    ctx.lineWidth = isHover ? 2.2 : 1.7;
+    ctx.strokeStyle = isHover ? COLORS.nodeHover : 'rgba(59, 130, 246, 0.65)';
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+    roundRect(s.x + 1, s.y + 1, s.w - 2, 28, 12);
+    ctx.fill();
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socBanner, s.x + 16, s.y + 19.5, s.w - 32);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.4px ui-monospace, Menlo, "PingFang SC", sans-serif';
+    ctx.fillText(tr.socSummary, s.x + 16, s.y + 49, s.w - 32);
+
+    const dividers = [280, 550, 1070, 1356];
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.26)';
+    ctx.lineWidth = 1.2;
+    dividers.forEach(dx => {
+      ctx.beginPath();
+      ctx.moveTo(dx, s.y + 62);
+      ctx.lineTo(dx, s.y + s.h - 4);
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    ctx.font = '600 10.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillStyle = COLORS.ram;
+    ctx.fillText(tr.socZoneMem, s.x + 16, s.y + 71, 210);
+    ctx.fillStyle = COLORS.lan;
+    ctx.fillText(tr.socZoneLan, 294, s.y + 71, 242);
+    ctx.fillStyle = COLORS.internal;
+    ctx.fillText(tr.socZoneSata, 566, s.y + 71, 490);
+    ctx.fillStyle = COLORS.usb;
+    ctx.fillText(tr.socZoneUsb, 1086, s.y + 71, 256);
+    ctx.fillStyle = COLORS.sys;
+    ctx.fillText(tr.socZoneSys, 1372, s.y + 71, 254);
+
+    ctx.textAlign = 'center';
+    for (const key in socPins) {
+      const p = socPins[key];
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 10.2px ui-monospace, Menlo, "PingFang SC", sans-serif';
+      ctx.fillText(tr.pins[key], p.x, p.y - 10, 195);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0b111e';
+      ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawSpeedPill(cx, cy, bw, spec, color, compact = false, customW = null) {
+    const w = customW || (compact ? 94 : 148);
+    const h = compact ? 26 : 32;
+    roundRect(cx - w / 2, cy - h / 2, w, h, 5);
+    ctx.fillStyle = '#0d1526';
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = compact ? '700 9.6px ui-monospace, Menlo, sans-serif' : '700 10.8px ui-monospace, Menlo, sans-serif';
+    ctx.fillText(bw, cx, cy - 1.5, w - 8);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = compact ? '8.8px "Segoe UI", "PingFang SC", sans-serif' : '9.6px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(spec, cx, cy + 9.5, w - 8);
+    ctx.textAlign = 'left';
+  }
+
+  function drawLinks(activeSet) {
+    const specs = t().linkSpecs;
+    for (const l of links) {
+      const sp = specs[l.specKey];
+      const isActive = !activeSet || (activeSet.has(l.from) && activeSet.has(l.to));
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.16;
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = (isActive && activeSet) ? l.width + 1.2 : l.width;
+      if (l.dashed) ctx.setLineDash([6, 4]);
+
+      const dst = getNode(l.to);
+
+      if (l.pin) {
+        const p = socPins[l.pin];
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + 4);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill((p.x + x2) / 2, (p.y + y2) / 2, sp.bw, sp.spec, l.color);
+      } else if (l.mode === 'straight' || l.mode === 'drop') {
+        const src = getNode(l.from);
+        const x1 = l.srcX || (src.x + src.w / 2);
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY || (y1 + y2) / 2, sp.bw, sp.spec, l.color, false, l.pillW || 134);
+      } else if (l.mode === 'exp_route') {
+        const src = getNode(l.from);
+        const sx = l.srcX;
+        const sy = src.y + src.h;
+        const ty = dst.y + dst.h / 2;
+        const tx = dst.x;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx, l.exitY);
+        ctx.lineTo(l.corridorX, l.exitY);
+        ctx.lineTo(l.corridorX, ty);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+        drawArrow(tx, ty, 'right', l.color);
+        drawSpeedPill(l.pillX, l.pillY, sp.bw, sp.spec, l.color, false, 114);
+      } else if (l.mode === 'pm_fan') {
+        const src = getNode(l.from);
+        const x1 = src.x + src.w / 2;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1, l.midY);
+        ctx.lineTo(x2, l.midY);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, 94);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawNodes(activeSet) {
+    const trNodes = t().nodes;
+    drawSoCNode(hoveredNode && hoveredNode.id === 'soc');
+
+    for (const n of nodes) {
+      if (n.type === 'soc') continue;
+      const nt = trNodes[n.id];
+      const isHover = hoveredNode && hoveredNode.id === n.id;
+      const isActive = !activeSet || activeSet.has(n.id);
+      const innerMaxW = n.w - 18;
+
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.25;
+
+      roundRect(n.x, n.y, n.w, n.h, 8);
+      ctx.fillStyle = (n.type === 'hdd' || n.type === 'ext_hdd') ? '#111b2e' : COLORS.nodeBg;
+      ctx.fill();
+
+      ctx.lineWidth = isHover ? 2.2 : 1.3;
+      ctx.strokeStyle = isHover ? COLORS.nodeHover : (n.color || COLORS.nodeBorder);
+      ctx.stroke();
+
+      ctx.fillStyle = n.color;
+      roundRect(n.x + 1, n.y + 1, n.w - 2, 4, 2);
+      ctx.fill();
+
+      if (n.type === 'chip') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 10px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bdf, n.x + 9, n.y + 20, innerMaxW);
+
+        ctx.fillStyle = COLORS.textMain;
+        ctx.font = '700 12.6px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 9, n.y + 38, innerMaxW);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '10.4px "Segoe UI", "PingFang SC", sans-serif';
+        const lineGap = nt.lines.length >= 4 ? 14.5 : 15.8;
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 9, n.y + 56 + idx * lineGap, innerMaxW);
+        });
+
+        if (nt.badge) {
+          const by = n.y + n.h - 24;
+          roundRect(n.x + 8, by, n.w - 16, 18, 4);
+          if (n.badgeLevel === 'crit') {
+            ctx.fillStyle = COLORS.critBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.critText;
+          } else if (n.badgeLevel === 'warn') {
+            ctx.fillStyle = COLORS.warnBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.warnText;
+          } else {
+            ctx.fillStyle = COLORS.okBg;
+            ctx.fill();
+            ctx.fillStyle = COLORS.okText;
+          }
+          ctx.font = '700 9.8px "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillText(nt.badge, n.x + 12, by + 12.5, n.w - 24);
+        }
+      } else if (n.type === 'hdd') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 10px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.bay, n.x + 10, n.y + 21, n.w - 20);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 13.5px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 40, n.w - 20);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10.4px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 10, n.y + 59 + idx * 15.5, n.w - 20);
+        });
+      } else if (n.type === 'ext_hdd') {
+        ctx.fillStyle = '#fda4af';
+        ctx.font = '700 9.8px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bay, n.x + 10, n.y + 21, n.w - 20);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 12.2px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 41, n.w - 20);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 10, n.y + 58 + idx * 14, n.w - 20);
+        });
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawInfoPanels() {
+    const tr = t();
+
+    // Bottom Left Panel 1: Architecture & Provenance (x=40..694, y=630..802)
+    roundRect(40, 630, 654, 172, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 12.2px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel1Title, 56, 652, 622);
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(56, 662);
+    ctx.lineTo(678, 662);
+    ctx.stroke();
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '10.6px "Segoe UI", "PingFang SC", sans-serif';
+    tr.panel1Lines.forEach((txt, i) => {
+      ctx.fillText(txt, 56, 684 + i * 25.5, 622);
+    });
+
+    // Bottom Left Panel 2: Legend & Key Bottlenecks (x=40..694, y=814..988)
+    roundRect(40, 814, 654, 174, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 12.2px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel2Title, 56, 836, 622);
+
+    const legendMeta = [
+      { color: COLORS.internal, x: 56,  y: 856, maxW: 172, dashed: true },
+      { color: COLORS.sata,     x: 266, y: 856, maxW: 172 },
+      { color: COLORS.esata,    x: 476, y: 856, maxW: 172 },
+      { color: COLORS.ram,      x: 56,  y: 874, maxW: 172, dashed: true },
+      { color: COLORS.lan,      x: 266, y: 874, maxW: 172, dashed: true },
+      { color: COLORS.usb,      x: 476, y: 874, maxW: 172 }
+    ];
+
+    ctx.font = '600 10.2px "Segoe UI", "PingFang SC", sans-serif';
+    legendMeta.forEach((it, idx) => {
+      ctx.save();
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = 3.0;
+      if (it.dashed) ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(it.x, it.y - 4);
+      ctx.lineTo(it.x + 22, it.y - 4);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(tr.legend[idx], it.x + 28, it.y, it.maxW);
+    });
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(56, 885);
+    ctx.lineTo(678, 885);
+    ctx.stroke();
+
+    const noteColors = [COLORS.critText, COLORS.critText, COLORS.warnText];
+    let ny = 905;
+    tr.notes.forEach((nt, idx) => {
+      ctx.fillStyle = noteColors[idx];
+      ctx.font = '700 10.6px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.title, 56, ny, 622);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10.2px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.text, 56, ny + 14, 622);
+      ny += 31;
+    });
+  }
+
+  const SOURCE_INFO = {
+    zh: {
+      badge: '拆解推算',
+      title: '数据来源：拆解推算',
+      desc: '依据群晖官方规格与 KB 兼容文档、armada375 平台/SoC 架构及社区 Wiki 资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      refHeading: '参考资料（官方优先 · 点击在新窗口打开）'
+    },
+    en: {
+      badge: 'Teardown + Spec',
+      title: 'Data Source: Teardown + Spec (Inferred)',
+      desc: 'Compiled from official Synology specs, QIG & KB compatibility matrices, armada375 SoC architecture, and community wikis (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      refHeading: 'References (Official First · opens in new tab)'
+    },
+    refs: [
+      {
+        en: 'Official · Synology Docs & Manuals — DS115',
+        zh: '官方文档 · 群晖支持中心与手册 — DS115',
+        url: 'https://www.synology.com/en-global/support/download/DS115#docs'
+      },
+      {
+        en: 'Official · Synology KB — NAS CPU & Platform (armada375)',
+        zh: '官方知识库 · Synology NAS 处理器与平台架构 (armada375)',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        en: 'Official · Synology KB — Expansion Units (DX213/DX513 Independent Volumes)',
+        zh: '官方知识库 · 扩充设备兼容性（DX213 / DX513 独立卷支持）',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_DiskStation_RackStation_can_I_use_with_Synology_Expansion_Units'
+      },
+      {
+        en: 'Official · Synology KB — Single Volume Size Limit (16 TB)',
+        zh: '官方知识库 · 单一存储空间容量上限 (16 TB)',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Why_does_my_Synology_NAS_have_a_single_volume_size_limitation'
+      },
+      {
+        en: 'Community Wiki · 007revad — CPU & Platform Information',
+        zh: '社区 Wiki · 007revad — CPU 与平台架构整理',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/CPU-information.md'
+      },
+      {
+        en: 'Community Wiki · 007revad — eSATA Expansion Unit Support (DX213/DX513)',
+        zh: '社区 Wiki · 007revad — eSATA 扩展柜支持整理 (DX213/DX513)',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/eSATA-Expansion-Unit-Support.md'
+      },
+      {
+        en: 'Community Wiki · 007revad — Linux Kernel by Platform (Linux 3.2.101)',
+        zh: '社区 Wiki · 007revad — 各平台 Linux 内核版本 (Linux 3.2.101)',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Linux-Kernel-in-each-platform-arch.md'
+      },
+      {
+        en: 'Community Hardware DB · WikiDevi — Synology DiskStation Devices',
+        zh: '社区硬件库 · WikiDevi — Synology 机型硬件汇总',
+        url: 'https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices'
+      }
+    ]
+  };
+
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
+  function syncToolbarUI() {
+    renderSourceBadge();
+    const tr = t();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = tr.pageTitle;
+    navHome.textContent = tr.navHome;
+    uiTitle.textContent = tr.toolbarTitle;
+    uiSubtitle.textContent = tr.toolbarSub;
+    btnExport.textContent = tr.exportBtn;
+    uiFooter.innerHTML = '<a href="https://github.com/Einsfier/synology-hardware-topology" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Einsfier/synology-hardware-topology</a>';
+    btnZh.classList.toggle('active', currentLang === 'zh');
+    btnEn.classList.toggle('active', currentLang === 'en');
+  }
+
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    drawGrid();
+    drawHeader();
+    drawEnclosures();
+    drawInfoPanels();
+
+    const activeNode = pinnedNode || hoveredNode;
+    const activeSet = activeNode ? getRelatedIds(activeNode.id) : null;
+    drawLinks(activeSet);
+    drawPortMarkers();
+    drawNodes(activeSet);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('github.com/Einsfier/synology-hardware-topology', LOGICAL_W - 40, LOGICAL_H - 13);
+    ctx.textAlign = 'left';
+  }
+
+  function setLang(lang) {
+    if (lang !== 'zh' && lang !== 'en') return;
+    currentLang = lang;
+    try { localStorage.setItem('syno_topo_lang', lang); } catch (_) {}
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    syncToolbarUI();
+    render();
+  }
+
+  function hitTest(mx, my) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h) return n;
+    }
+    return null;
+  }
+
+  function updateTooltip(node, clientX, clientY) {
+    if (!node) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const tr = t();
+    const nt = tr.nodes[node.id];
+    if (!nt || !nt.meta) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const m = nt.meta;
+    const k = tr.ttKeys;
+    let html = `<div class="tt-title">${nt.title}</div>`;
+    if (m.bdf) html += `<div class="tt-bdf">${m.bdf}</div>`;
+    if (m.cap) html += `<div class="tt-row"><span class="tt-key">${k.cap}</span><span class="tt-val">${m.cap}</span></div>`;
+    if (m.sta) html += `<div class="tt-row"><span class="tt-key">${k.sta}</span><span class="tt-val">${m.sta}</span></div>`;
+    if (m.driver) html += `<div class="tt-row"><span class="tt-key">${k.driver}</span><span class="tt-val">${m.driver}</span></div>`;
+    if (m.detail) html += `<div style="margin-top:6px;color:#cbd5e1;font-size:11.5px;">${m.detail}</div>`;
+    if (m.warn) html += `<div class="tt-warn">⚠ ${m.warn}</div>`;
+    if (m.crit) html += `<div class="tt-crit">⛔ ${m.crit}</div>`;
+
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+
+    const rect = wrap.getBoundingClientRect();
+    const ttW = tooltip.offsetWidth || 350;
+    const ttH = tooltip.offsetHeight || 180;
+    let left = clientX - rect.left + 16;
+    let top = clientY - rect.top + 16;
+    if (left + ttW + 10 > rect.width) left = clientX - rect.left - ttW - 16;
+    if (top + ttH + 10 > rect.height) top = clientY - rect.top - ttH - 16;
+    left = Math.max(8, Math.min(left, Math.max(8, rect.width - ttW - 8)));
+    top = Math.max(8, Math.min(top, Math.max(8, rect.height - ttH - 8)));
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function getLogicalCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      mx: (e.clientX - rect.left) * (LOGICAL_W / rect.width),
+      my: (e.clientY - rect.top) * (LOGICAL_H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    canvas.style.cursor = hit ? 'pointer' : 'default';
+    if (hit !== hoveredNode) {
+      hoveredNode = hit;
+      render();
+    }
+    updateTooltip(hit, e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    if (!hit) {
+      if (pinnedNode || hoveredNode) {
+        pinnedNode = null;
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+        render();
+      }
+      return;
+    }
+    if (pinnedNode && pinnedNode.id === hit.id) {
+      pinnedNode = null;
+      if (e.pointerType !== 'mouse') {
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+      }
+    } else {
+      pinnedNode = hit;
+      hoveredNode = hit;
+      updateTooltip(hit, e.clientX, e.clientY);
+    }
+    render();
+  });
+
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (pinnedNode && !wrap.contains(e.target)) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+      render();
+    }
+  });
+
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  btnExport.addEventListener('click', () => {
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+    const link = document.createElement('a');
+    link.download = t().exportName;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+
+  window.addEventListener('resize', render);
+  syncToolbarUI();
+  render();
+})();
+</script>
+</body>
+</html>
