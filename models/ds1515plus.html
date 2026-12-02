@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
+<title>Synology DS1515+ (Intel Atom C2538) Hardware &amp; 15-Bay PCIe/SATA Topology | 群晖 DS1515+ 硬件拓扑图</title>
+<meta name="description" content="Interactive hardware topology diagram for Synology DS1515+ (Intel Atom C2538 Avoton/Rangeley): 5-bay DiskStation NAS, 16 PCIe 2.0 lanes (2 allocated, no PCIe/M.2 slots), quad 1GbE via Marvell 88E1543, native 2× 6G + 3× 3G SATA, Etron EJ188H USB 3.0, Silicon Image SiI3132 dual eSATA 3Gbps, AVR54 note, and dual DX513 expansion up to 15 bays. 群晖 DS1515+ 5 盘位桌面 NAS 硬件互联与 15 盘位 PCIe/SATA 拓扑图。" />
+<meta name="keywords" content="Synology DS1515+, Intel Atom C2538, avoton, Rangeley, 5-bay NAS, 15-bay NAS, PCIe topology, SATA topology, I354, Marvell 88E1543, Etron EJ188H, Silicon Image SiI3132, SiI3826, DX513, DX213, eSATA 3Gbps, DDR3, AVR54, 群晖DS1515+, 群晖硬件拓扑" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Synology DS1515+ Hardware &amp; 15-Bay PCIe/SATA Topology | 群晖 DS1515+ 硬件拓扑图" />
+<meta property="og:description" content="Interactive PCIe, SATA, Marvell 88E1543, Etron EJ188H, Silicon Image SiI3132, AVR54, and dual DX513 eSATA 3Gbps topology diagram for Synology DS1515+. 群晖 DS1515+ 交互式硬件互联与 15 盘位拓扑图。" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Synology DS1515+ Hardware Topology | 群晖 DS1515+ 硬件拓扑图" />
+<meta name="twitter:description" content="Interactive 15-bay PCIe/SATA/eSATA topology diagram for Synology DS1515+ (Intel Atom C2538) | 群晖 DS1515+ 硬件拓扑图。" />
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --panel: #111827;
+    --border: #24324d;
+    --text: #e6edf7;
+    --muted: #8fa3c4;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .nav-bar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .nav-left, .nav-models {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: #1b2840;
+  }
+  .nav-link.active {
+    color: #fff;
+    background: #1d4ed8;
+    border-color: #3b82f6;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-group h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #f8fafc;
+  }
+  .title-group p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #0d1526;
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-switch button.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .lang-switch button:not(.active):hover {
+    background: #1b2840;
+    color: #f8fafc;
+  }
+  button.action-btn {
+    background: #1b2840;
+    color: var(--text);
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.action-btn:hover {
+    background: #253859;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    background: #0b111e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: default;
+    touch-action: manipulation;
+  }
+  #tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    max-width: min(385px, calc(100% - 20px));
+    background: rgba(11, 17, 30, 0.97);
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    z-index: 20;
+  }
+  #tooltip .tt-title {
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+  #tooltip .tt-bdf {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #tooltip .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  #tooltip .tt-key { color: #94a3b8; white-space: nowrap; }
+  #tooltip .tt-val { color: #f8fafc; font-weight: 600; text-align: right; }
+  #tooltip .tt-warn { color: #fbbf24; margin-top: 6px; font-size: 11.5px; }
+  #tooltip .tt-crit { color: #f87171; margin-top: 6px; font-size: 11.5px; font-weight: 600; }
+  .seo-footer {
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 14px;
+    padding: 12px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .seo-footer a { color: var(--accent); text-decoration: none; }
+  .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(410px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar" aria-label="Breadcrumb">
+  <div class="nav-left">
+    <a class="nav-link" id="navHome" href="../index.html">← All Models</a>
+  </div>
+  <div class="nav-models">
+    <span class="nav-link active" aria-current="page">Synology DS1515+</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="title-group">
+    <h1 id="uiTitle"></h1>
+    <p id="uiSubtitle"></p>
+  </div>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language Switcher">
+      <button id="btnZh" type="button">中文</button>
+      <button id="btnEn" type="button">EN</button>
+    </div>
+    <button id="btnExport" class="action-btn" type="button"></button>
+  </div>
+</div>
+
+<div class="canvas-wrap" id="wrap">
+  <canvas id="topoCanvas" role="img" aria-label="Synology DS1515+ Hardware and 15-Bay PCIe/SATA Topology Diagram"></canvas>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<noscript>
+  <div class="seo-footer">JavaScript is required to render the interactive Synology DS1515+ (Intel Atom C2538) 15-bay PCIe/SATA/eSATA topology diagram.</div>
+</noscript>
+
+<footer class="seo-footer">
+  <span id="uiFooter"></span>
+  <a id="footerHome" href="../index.html">Synology Hardware Topology</a>
+</footer>
+
+<script>
+(() => {
+  const LOGICAL_W = 1680;
+  const LOGICAL_H = 1025;
+
+  const canvas = document.getElementById('topoCanvas');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  const wrap = document.getElementById('wrap');
+  const uiTitle = document.getElementById('uiTitle');
+  const uiSubtitle = document.getElementById('uiSubtitle');
+  const btnExport = document.getElementById('btnExport');
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  const navHome = document.getElementById('navHome');
+  const uiFooter = document.getElementById('uiFooter');
+  const footerHome = document.getElementById('footerHome');
+
+  const COLORS = {
+    bg: '#0b111e',
+    grid: 'rgba(148, 163, 184, 0.045)',
+    socBg: '#101a2e',
+    nodeBg: '#131e33',
+    nodeBorder: '#293b5c',
+    nodeHover: '#38bdf8',
+    pcie2x1: '#f59e0b',   // Amber (EtronTech EJ188H PCIe 2.0 x1 USB 3.0)
+    pcie1sata: '#fbbf24', // Gold-Amber (Silicon Image SiI3132* PCIe 1.0 x1 eSATA)
+    sata3g: '#60a5fa',    // Blue (C2538 Native SATA II 3Gbps*)
+    nicPort: '#a78bfa',   // Violet (Quad 1GbE RJ-45 Ports)
+    internal: '#34d399',  // Emerald (On-Die I354* + 88E1543 / Native 2× 6G SATA / DOM+AVR54)
+    esata: '#fb7185',     // Rose (Dual eSATA 3Gbps / 2× DX513)
+    warnBg: 'rgba(245, 158, 11, 0.16)',
+    warnText: '#fbbf24',
+    critBg: 'rgba(239, 68, 68, 0.18)',
+    critText: '#f87171',
+    okBg: 'rgba(52, 211, 153, 0.14)',
+    okText: '#34d399',
+    textMain: '#f1f5f9',
+    textSub: '#94a3b8'
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('syno_topo_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh' : 'en';
+  }
+
+  let currentLang = detectInitialLang();
+  let hoveredNode = null;
+  let pinnedNode = null;
+
+  const I18N = {
+    zh: {
+      navHome: '← 全部机型',
+      footerHome: '返回 Synology Hardware Topology 首页',
+      pageTitle: 'Synology DS1515+ (Intel Atom C2538) 硬件架构与 15 盘位 PCIe/SATA 拓扑图',
+      toolbarTitle: 'Synology DS1515+ 硬件互联与 15 盘位拓扑图（5× 内置 SATA + 2× DX513 = 15 盘位）',
+      toolbarSub: '数据来源：拆解推算（官方确认 C2538 / 无 PCIe 与 M.2 槽 / 4× 1GbE / 4× 后置 USB3 / 双 eSATA；eTeknix·TechPowerUp 拆解确认 88E1543 / EJ188H / SST39VF010 / DOM；SiI3132 与盘位映射*待实机核验）｜ 悬停或点击节点查看详情',
+      exportBtn: '导出高清 PNG',
+      exportName: 'synology-ds1515plus-15bay-topology-zh.png',
+      canvasTitle: 'SYNOLOGY DS1515+ 硬件架构与 15 盘位扩展拓扑图',
+      canvasSub: 'Intel Atom C2538 (Avoton / Rangeley · 4C/4T · 2.4GHz · 16× PCIe 2.0) ｜ 2014-11 发布 · 无 PCIe/M.2 槽 · 4× 1GbE · 4× 后置 USB 3.0 · 双 eSATA 3Gbps (2× DX513)',
+      socBanner: 'Intel Atom C2538 SoC — avoton 平台 / Linux 3.10（16× 外置 PCIe 2.0 + 片内 4× GbE MAC [I354*] + 原生 6× SATA [2×6G + 4×3G] + USB 2.0）',
+      socSummary: '内存：2× DDR3/DDR3L-1600 SO-DIMM (标配 2GB · 官方上限 6GB · 社区实测 16GB 非ECC) ｜ 无核显 ｜ 无 PCIe/M.2 槽 ｜ PCIe 预算：x1(EJ188H) + x1*(SiI3132*) = 2 / 16 Lanes',
+      socBusLabel: '片内直连总线（I354* 四口千兆 SGMII + 内存/DOM/CPLD/AVR54 + 原生 2×6G/3×3G* SATA）与外置 PCIe 通道（2 / 16 Lanes 已分配：EJ188H x1 + SiI3132* 1.0 x1）',
+      backplaneTitle: '内置 5 盘位热插拔背板（混速设计：推算盘位 1–2* 直连原生 6Gbps，盘位 3–5* 直连原生 3Gbps*，1 口原生 3G 闲置）',
+      dx1Title: '扩展柜 #1：Synology DX513（eSATA 3Gbps · 5 盘位）',
+      dx2Title: '扩展柜 #2：Synology DX513（eSATA 3Gbps · 5 盘位）',
+      expPort1: 'eSATA #1',
+      expPort2: 'eSATA #2',
+      pins: {
+        p_nic:  '片内 I354* (4× 1GbE)',
+        p_usb3: 'PCIe 2.0 x1 (EJ188H)',
+        p_busA: '片内总线 / DOM / AVR54',
+        p_sata: '原生 SATA (2×6G + 3×3G*)',
+        p_sil:  'PCIe 1.0 x1* (SiI3132*)'
+      },
+      linkSpecs: {
+        l_nic:   { bw: '片内 SGMII*',  spec: '4× 1GbE MAC→PHY' },
+        l_usb3:  { bw: '500 MB/s',     spec: 'PCIe 2.0 x1 · 5GT/s' },
+        l_busA:  { bw: '片内直连',      spec: 'DDR3 / DOM / 风扇' },
+        l_sata:  { bw: '2×6G + 3×3G*', spec: 'C2538 原生 AHCI' },
+        l_sil:   { bw: '250 MB/s*',    spec: 'PCIe 1.0 x1* · 2.5GT/s' },
+        l_lan:   { bw: '125 MB/s',     spec: '1GbE 独立端口' },
+        l_hdd6:  { bw: '600 MB/s*',    spec: '原生 SATA 6G*' },
+        l_hdd3:  { bw: '300 MB/s*',    spec: '原生 SATA 3G*' },
+        l_exp1:  { bw: '300 MB/s',     spec: 'eSATA #1' },
+        l_exp2:  { bw: '300 MB/s',     spec: 'eSATA #2' },
+        l_ext:   { bw: '3Gbps',        spec: '5盘共享' }
+      },
+      panel1Title: 'DS1515+ 拆解核实与推算边界（数据来源：拆解推算 ｜ 5 内置 + 2× DX513 = 15 盘位）',
+      panel1Lines: [
+        '• 官方与拆解确认：Atom C2538、2GB DDR3-1600 (Samsung K4B2G0846Q + 空槽，官方 6GB / 实测 16GB)、Delta 250W 电源 (DPS-250AB)、双 80mm 风扇、无 PCIe/M.2 槽',
+        '• 主板芯片 (eTeknix / TPU 拆解)：Marvell 88E1543 (4× 1GbE PHY)、Etron EJ188H (4× 后置 USB 3.0)、Phison 2251+Samsung DOM、SST39VF010 Flash、Altera 5M80Z CPLD*',
+        '• 盘位与 eSATA 核验：内置 5 盘可直连 C2538 原生 2×6G+3×3G* (1口闲置)；双 eSATA 推算经 SiI3132* (FIS PM)；精确 BDF 与映射*待 lspci / syno_slot_mapping / sysfs'
+      ],
+      panel2Title: '链路图例与关键瓶颈分析',
+      legend: [
+        'PCIe 2.0 x1 · EJ188H USB3 (500 MB/s)',
+        'PCIe 1.0 x1* · SiI3132* eSATA (250 MB/s)',
+        '片内直连 · I354*+88E1543 / 原生 6G SATA',
+        '原生 SATA II 3Gbps* (300 MB/s*)',
+        '4× 1GbE RJ-45 独立口 (125 MB/s)',
+        'eSATA 3Gbps · 双 DX513 共享 250 MB/s*'
+      ],
+      notes: [
+        { title: '1. 极强瓶颈 · 双 DX513 (10盘) 共享单颗 SiI3132* (PCIe 1.0 x1 · 250 MB/s*)', text: '两台 DX513 (SiI3826 PM) 各受限 eSATA 3Gbps，且共用主机端 250 MB/s* 上行 (~25 MB/s/盘)；务必各自独立建池，勿跨箱组 RAID。' },
+        { title: '2. 混速背板 · 盘位 1–2* 原生 6G，盘位 3–5* 原生 3G*（无桥片竞争）', text: '相比 DS1815+ 无需额外 SATA 芯片分担内置盘，5 盘全部直连 C2538 原生 AHCI；若装 2.5" SATA SSD 请用 sysfs 确认 6G 盘位*。' },
+        { title: '3. AVR54 警示与无扩展槽 · 留意 C2000 时钟缺陷；无 10G/M.2，止步 DSM 7.1.1', text: '早期 C2538 易发 AVR54 蓝灯闪烁不启动 (常见 100Ω 电阻+CR1220 修复)；无 PCIe/M.2 槽，四千兆聚合上限 ~450 MB/s，固件止于 DSM 7.1.1。' }
+      ],
+      ttKeys: { cap: '硬件规格', sta: '链路状态', driver: '驱动 / 芯片' },
+      nodes: {
+        soc: {
+          title: 'Intel Atom C2538 SoC (Avoton / Rangeley)',
+          meta: {
+            bdf: 'DSM Platform: avoton (Linux 3.10 · 初始 DSM 5.1 · 官方止步 DSM 7.1.1-42962) ｜ 2014-11-18 发布',
+            cap: '4C/4T @ 2.4GHz · 22nm · 2MB L2 · 15W TDP · 16× PCIe 2.0 · 无核显 · AES-NI',
+            sta: '2× DDR3/DDR3L-1600 SO-DIMM (标配 2GB · 官方上限 6GB · 社区实测 16GB 非 ECC) ｜ 已分配 2 / 16 PCIe Lanes',
+            detail: '2014 年 11 月 18 日与 DS1815+ 同步发布的 5 盘位桌面 Plus 主力机型，配备 Delta 250W 内置电源与双 80×80mm 风扇。内置 5 盘可直接由 C2538 原生 6 口 AHCI 驱动；因原生 AHCI 不支持 FIS PM，双 eSATA 推算由独立 SiI3132* 提供（直至 2017 年 DS1517+ 才新增 PCIe 槽并升级 DX517 6Gbps）。'
+          }
+        },
+        dev_nic: {
+          bdf: '片内 MAC* + 外置四口 PHY (拆解确认)', title: 'I354* + Marvell 88E1543',
+          lines: ['C2538 片内四口千兆 MAC*', 'Marvell Alaska 88E1543 四口 PHY', '驱动: igb* (不占外置 PCIe)'],
+          badge: '片内 SGMII* · 0 PCIe 通道消耗',
+          meta: {
+            bdf: 'On-Die Intel I354* Quad GbE MACs + Marvell 88E1543 Quad PHY (eTeknix / TechPowerUp 拆解确认 88E1543)',
+            cap: '4× 1GbE MAC (SGMII) + Marvell 88E1543 四口千兆 PHY（支持 LACP、故障转移与 EEE）',
+            sta: '直出后置 4× 1GbE RJ-45，不占用 C2538 的 16 条外置 PCIe 2.0 通道',
+            driver: 'igb* (精确 BDF 待实机 lspci 核验)',
+            detail: 'eTeknix 与 TechPowerUp 拆解均确认主板焊载 Marvell Alaska 88E1543 四口千兆物理层收发器（PHY），配合 Atom C2538 片内四路千兆 MAC（I354*）驱动全部 4 个后置 1GbE 网口。'
+          }
+        },
+        dev_usb3: {
+          bdf: '主板焊载 (eTeknix 拆解确认)', title: 'EtronTech EJ188H (USB 3.0)',
+          lines: ['PCIe 2.0 x1 → 4× 后置 USB 3.0', '5Gbps · 补齐 C2538 无原生 USB3', '驱动: xhci_hcd / etxhci*'],
+          badge: 'PCIe 2.0 x1 (500 MB/s · 仅后置 4 口)',
+          meta: {
+            bdf: 'Onboard USB 3.0 Host Controller — EtronTech EJ188H (eTeknix 拆解确认，精确 BDF 待 lspci)',
+            cap: 'PCIe 2.0 x1 (5GT/s → 500 MB/s) · 4× USB 3.0 Type-A (全部后置 · 无前置 USB 口)',
+            sta: '4 个 USB 3.0 接口全部位于机身背部（外接备份盘 / UPS），前置面板无 USB 接口；四口并发共享 500 MB/s 上行',
+            driver: 'xhci_hcd / etxhci* (待实机 lspci 核验)',
+            detail: 'Intel Atom C2538 片内仅原生集成 USB 2.0 控制器，Synology 在 DS1515+ 主板上焊载单颗 4 口主控 EtronTech EJ188H（PCIe 2.0 x1 上行），提供全部 4 个后置 USB 3.0 接口。'
+          }
+        },
+        dev_busA: {
+          bdf: '片内外设 · DOM · 供电 · AVR54 (拆解确认)', title: '片内总线 · 内存 · DOM · AVR54',
+          lines: ['• 2× DDR3 SO-DIMM (官方 6GB/实测 16G)', '• Phison 2251 USB DOM + SST39VF010', '• Delta 250W 电源 · 双 80mm 风扇', '• ⚠ Atom C2000 AVR54 时钟缺陷'],
+          badge: '⚠ 需留意 AVR54 100Ω 电阻修复',
+          meta: {
+            bdf: '2× DDR3 SO-DIMM + Phison 2251/Samsung DOM + SST39VF010 Flash + Altera 5M80Z CPLD* + Delta DPS-250AB (拆解)',
+            cap: '2× DDR3/DDR3L-1600 SO-DIMM (主槽标配 2GB Samsung K4B2G0846Q + 易拆扩展槽) + USB 2.0 DOM',
+            sta: 'Delta 250W 内置电源 ｜ 双 80×80mm 风扇 (访问 38.8W / 休眠 21.63W · 22.3 dB(A)) ｜ 157×248×233mm (4.17kg)',
+            driver: 'ehci-pci (USB DOM) / LPC / SPI / CPLD',
+            warn: 'Intel 勘误 AVR54：早期 C2538 (B0 步进) 长期运行易出现 LPC 时钟退化导致蓝灯闪烁无法开机（官方延保已过期）；二手或长期服役机建议核实是否已做 100Ω 电阻跨接修复并检查 CR1220 电池。'
+          }
+        },
+        dev_sata: {
+          bdf: 'SoC 片内原生 AHCI (平台/规格推算)', title: 'Intel C2538 原生 SATA',
+          lines: ['启用 5 / 6 口原生 AHCI SATA', '2× 6Gbps (1–2*) + 3× 3Gbps* (3–5*)', '驱动: ahci (不支持 DX513 FIS PM)'],
+          badge: '片内直连 · 2×6G + 3×3G* 混速',
+          meta: {
+            bdf: 'On-Die Intel C2538 Native AHCI SATA (8086:1f32* 2×6G + 8086:1f22* 4×3G [启用3口*]；精确映射待 sysfs)',
+            cap: '片内原生 2× SATA III 6Gbps (600 MB/s) + 4× SATA II 3Gbps (300 MB/s · 1口闲置*)',
+            sta: '经主板定制 PCIe 样式插槽直连背板全部 5 个内置盘位（无需第三方桥片）；因原生 AHCI 不支持 FIS PM，未用于 eSATA',
+            driver: 'ahci (待实机 lspci / syno_slot_mapping / sysfs 核验)',
+            detail: 'C2538 原生共提供 6 个 AHCI SATA 端口（2 口 6Gbps + 4 口 3Gbps），正好完整覆盖 DS1515+ 的 5 个内置热插拔盘位（尚余 1 口 3Gbps 闲置）。机械盘无性能差异，若安装 2.5" SATA SSD 请用 sysfs 确认并优先放入 6Gbps 盘位*。'
+          }
+        },
+        dev_sil: {
+          bdf: '独立双口 eSATA 控制器* (同平台推算)', title: 'Silicon Image SiI3132*',
+          lines: ['PCIe 1.0 x1* → 2× eSATA 3Gbps', '专供双 DX513 (支持 FIS PM)', '驱动: sata_sil24* · 后置子卡双口'],
+          badge: '⛔ PCIe 1.0 x1* (250 MB/s* · 双口共享)',
+          meta: {
+            bdf: 'Discrete Dual eSATA Controller — Silicon Image SiI3132* (参考 DS1815+/DS415+ 与 C2538 架构推算；BDF 待 lspci)',
+            cap: 'PCIe 1.0 x1 (2.5GT/s, 8b/10b → 250 MB/s) · 2× eSATA 3Gbps (支持 FIS Port Multiplier)',
+            sta: '经独立后置 I/O 子卡引出 eSATA #1 与 eSATA #2，最多可挂接 2 台 DX513 (共 10 块扩展盘)',
+            driver: 'sata_sil24* (1095:3132*，待实机 lspci / sysfs 核验)',
+            crit: 'C2538 原生 AHCI 不支持 FIS PM，因此双 eSATA 需经独立 SiI3132* 控制器引出；同时接满 2 台 DX513 时，全部 10 块扩展盘共挤这 1 条 PCIe 1.0 x1 上行（理论上限仅 250 MB/s*，并发均值 ~25 MB/s/盘），仅适合冷备份与归档。'
+          }
+        },
+        dev_lan1: {
+          bdf: '后置 RJ-45 (官方确认)', title: '1GbE · LAN 1',
+          lines: ['Marvell 88E1543 PHY', '千兆全双工 (125 MB/s)'],
+          badge: '1GbE 满速无瓶颈',
+          meta: { bdf: 'Onboard 1GbE LAN 1 (I354* + 88E1543 PHY，精确 BDF 待 lspci 核验)', cap: '1000BASE-T 全双工 (125 MB/s)', sta: '支持 802.3ad 链路聚合 (LACP) / 故障转移 / WOL', driver: 'igb* (待 lspci 核验)', detail: '片内 MAC + Marvell 88E1543 PHY 直出，单口千兆满速无瓶颈。' }
+        },
+        dev_lan2: {
+          bdf: '后置 RJ-45 (官方确认)', title: '1GbE · LAN 2',
+          lines: ['Marvell 88E1543 PHY', '千兆全双工 (125 MB/s)'],
+          badge: '1GbE 满速无瓶颈',
+          meta: { bdf: 'Onboard 1GbE LAN 2 (I354* + 88E1543 PHY，精确 BDF 待 lspci 核验)', cap: '1000BASE-T 全双工 (125 MB/s)', sta: '支持 802.3ad 链路聚合 / SMB 多通道', driver: 'igb* (待 lspci 核验)', detail: '官方 RAID 5 四口链路聚合实测读 ~450 MB/s、写 ~396 MB/s（AES-NI 加密读 ~442 MB/s、写 ~187 MB/s）。' }
+        },
+        dev_lan3: {
+          bdf: '后置 RJ-45 (官方确认)', title: '1GbE · LAN 3',
+          lines: ['Marvell 88E1543 PHY', '千兆全双工 (125 MB/s)'],
+          badge: '1GbE 满速无瓶颈',
+          meta: { bdf: 'Onboard 1GbE LAN 3 (I354* + 88E1543 PHY，精确 BDF 待 lspci 核验)', cap: '1000BASE-T 全双工 (125 MB/s)', sta: '支持 802.3ad 链路聚合 / 故障转移', driver: 'igb* (待 lspci 核验)', detail: '适合独立 VLAN、iSCSI 多路径或 Docker/虚拟机桥接隔离。' }
+        },
+        dev_lan4: {
+          bdf: '后置 RJ-45 (官方确认)', title: '1GbE · LAN 4',
+          lines: ['Marvell 88E1543 PHY', '无 PCIe 万兆槽'],
+          badge: '四千兆封顶 (无 10G)',
+          meta: { bdf: 'Onboard 1GbE LAN 4 (I354* + 88E1543 PHY，精确 BDF 待 lspci 核验)', cap: '1000BASE-T 全双工 (125 MB/s)', sta: '支持 802.3ad 链路聚合 / 故障转移', driver: 'igb* (待 lspci 核验)', warn: 'DS1515+ 未配备 PCIe 扩展槽，无法加装 10GbE 网卡（需下一代 DS1517+ 才新增 PCIe 槽）；4× 1GbE 聚合为整机网络上限。' }
+        },
+        hdd_1: { bay: '盘位 1*', title: 'SATA 盘位 1', lines: ['3.5" / 2.5" 热插拔', '原生 6Gbps*', '建议装 SSD'], meta: { bdf: 'Internal Bay 1 (推算直连 C2538 原生 6Gbps*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA III 6Gbps (热插拔)', detail: '推算直连 Intel C2538 原生 SATA III (6Gbps) 端口，无第三方桥片争抢；装 2.5" SATA SSD 缓存或高速卷首选。' } },
+        hdd_2: { bay: '盘位 2*', title: 'SATA 盘位 2', lines: ['3.5" / 2.5" 热插拔', '原生 6Gbps*', '建议装 SSD'], meta: { bdf: 'Internal Bay 2 (推算直连 C2538 原生 6Gbps*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA III 6Gbps (热插拔)', detail: '推算直连 Intel C2538 原生 SATA III (6Gbps) 端口，可享受独立 600 MB/s 满速通路；精确端口映射待实机 sysfs 核验。' } },
+        hdd_3: { bay: '盘位 3*', title: 'SATA 盘位 3', lines: ['3.5" / 2.5" 热插拔', '原生 3Gbps*', 'C2538 3G*'], meta: { bdf: 'Internal Bay 3 (推算直连 C2538 原生 3Gbps*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '推算直连 C2538 原生 SATA II (3Gbps) 端口；机械盘无性能损失，SATA SSD 峰值受限于 ~300 MB/s。' } },
+        hdd_4: { bay: '盘位 4*', title: 'SATA 盘位 4', lines: ['3.5" / 2.5" 热插拔', '原生 3Gbps*', 'C2538 3G*'], meta: { bdf: 'Internal Bay 4 (推算直连 C2538 原生 3Gbps*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '推算直连 C2538 原生 SATA II (3Gbps) 端口；支持 3.5" SATA HDD 与 2.5" SATA SSD。' } },
+        hdd_5: { bay: '盘位 5*', title: 'SATA 盘位 5', lines: ['3.5" / 2.5" 热插拔', '原生 3Gbps*', 'C2538 3G*'], meta: { bdf: 'Internal Bay 5 (推算直连 C2538 原生 3Gbps*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '推算直连 C2538 原生 SATA II (3Gbps) 端口；精确 6G/3G 盘位对应关系待实机 syno_slot_mapping / sysfs 核验。' } },
+        dev_pm1: {
+          bdf: 'DX513 #1 内置端口倍增芯片 (TechPowerUp 拆解确认)', title: 'Silicon Image SiI3826 (1转5 PM) #1',
+          lines: ['eSATA #1 (3Gbps) → 拆分 5 路 SATA II 供 DX513 #1（兼容 DX213/DX517）'],
+          badge: '⛔ 极强瓶颈: 5盘共享 3G eSATA 且与 DX2 共挤 250 MB/s*',
+          meta: {
+            bdf: 'SiI3132* eSATA Port 1 → DX513 #1 Silicon Image SiI3826CLUC',
+            cap: '单口 eSATA 3Gbps (~300 MB/s) ｜ 下行 5× SATA II 3Gbps',
+            sta: 'FIS-based Port Multiplier 复用（兼容 DX513 / DX213 / 向下兼容 DX517）',
+            crit: 'DX513 #1 的 5 块扩展盘不仅共享单条 eSATA 3Gbps 链路，更与 DX513 #2 共用主机端同一颗 SiI3132* 的 PCIe 1.0 x1 (250 MB/s*) 总线！务必建立独立存储池。'
+          }
+        },
+        dev_pm2: {
+          bdf: 'DX513 #2 内置端口倍增芯片 (TechPowerUp 拆解确认)', title: 'Silicon Image SiI3826 (1转5 PM) #2',
+          lines: ['eSATA #2 (3Gbps) → 拆分 5 路 SATA II 供 DX513 #2（兼容 DX213/DX517）'],
+          badge: '⛔ 极强瓶颈: 双 DX513 10盘共挤单颗 SiI3132* (250 MB/s*)',
+          meta: {
+            bdf: 'SiI3132* eSATA Port 2 → DX513 #2 Silicon Image SiI3826CLUC',
+            cap: '单口 eSATA 3Gbps (~300 MB/s) ｜ 下行 5× SATA II 3Gbps',
+            sta: 'FIS-based Port Multiplier 复用（兼容 DX513 / DX213 / 向下兼容 DX517）',
+            crit: 'DS1515+ 的两台 DX513 同挂在主机的双 eSATA 口上，10 块扩展盘并发上限受限于单颗 SiI3132* (250 MB/s*，约 ~25 MB/s/盘)；每台扩展柜应单独建池，严禁跨机箱组 RAID。'
+          }
+        },
+        ext1_1: { bay: 'DX1 · E1', title: '扩展盘 1', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #1 Bay 1 (总第 6 盘)', sta: 'SATA II 3Gbps (与全部扩展盘共享 250MB/s*)', detail: '经 DX513 #1 SiI3826 端口倍增器接入，建议独立建池用于备份或归档。' } },
+        ext1_2: { bay: 'DX1 · E2', title: '扩展盘 2', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #1 Bay 2 (总第 7 盘)', sta: 'SATA II 3Gbps (与全部扩展盘共享 250MB/s*)', detail: '经 DX513 #1 接入；若改接 2 盘位 DX213 则止于此盘。' } },
+        ext1_3: { bay: 'DX1 · E3', title: '扩展盘 3', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #1 Bay 3 (总第 8 盘)', sta: 'SATA II 3Gbps (与全部扩展盘共享 250MB/s*)', detail: '经 DX513 #1 接入，与 E1–E2/E4–E5 共享 eSATA #1 3Gbps 上行。' } },
+        ext1_4: { bay: 'DX1 · E4', title: '扩展盘 4', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #1 Bay 4 (总第 9 盘)', sta: 'SATA II 3Gbps (与全部扩展盘共享 250MB/s*)', detail: '经 DX513 #1 接入，与其余扩展盘共享 SiI3132* 上行。' } },
+        ext1_5: { bay: 'DX1 · E5', title: '扩展盘 5', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #1 Bay 5 (总第 10 盘)', sta: 'SATA II 3Gbps (与全部扩展盘共享 250MB/s*)', detail: '经 DX513 #1 接入，单台 DX513 合计 10 盘位。' } },
+        ext2_1: { bay: 'DX2 · E6', title: '扩展盘 6', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #2 Bay 1 (总第 11 盘)', sta: 'SATA II 3Gbps (与全部扩展盘共享 250MB/s*)', detail: '经 DX513 #2 SiI3826 接入，建议与 DX513 #1 分开建池。' } },
+        ext2_2: { bay: 'DX2 · E7', title: '扩展盘 7', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #2 Bay 2 (总第 12 盘)', sta: 'SATA II 3Gbps (与全部扩展盘共享 250MB/s*)', detail: '经 DX513 #2 接入，与 DX513 #1 共享同一颗 SiI3132* 上行。' } },
+        ext2_3: { bay: 'DX2 · E8', title: '扩展盘 8', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #2 Bay 3 (总第 13 盘)', sta: 'SATA II 3Gbps (与全部扩展盘共享 250MB/s*)', detail: '经 DX513 #2 接入，10 盘并发总上限约 250 MB/s*。' } },
+        ext2_4: { bay: 'DX2 · E9', title: '扩展盘 9', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #2 Bay 4 (总第 14 盘)', sta: 'SATA II 3Gbps (与全部扩展盘共享 250MB/s*)', detail: '经 DX513 #2 接入，适合冷数据归档或 Snapshot Replication 目标池。' } },
+        ext2_5: { bay: 'DX2 · E10', title: '扩展盘 10', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #2 Bay 5 (总第 15 盘)', sta: 'SATA II 3Gbps (与全部扩展盘共享 250MB/s*)', detail: '经 DX513 #2 接入，全系统最高扩展至 5 + 5 + 5 = 15 盘位。' } }
+      }
+    },
+
+    en: {
+      navHome: '← All Models',
+      footerHome: 'Back to Synology Hardware Topology',
+      pageTitle: 'Synology DS1515+ (Intel Atom C2538) Hardware & 15-Bay PCIe/SATA Topology',
+      toolbarTitle: 'Synology DS1515+ Hardware Topology (5× Internal SATA + 2× DX513 = 15 Bays)',
+      toolbarSub: 'Source: Teardown + Spec (Official C2538 / No PCIe or M.2 Slot / 4× 1GbE / 4× Rear USB 3.0 / Dual eSATA; eTeknix & TechPowerUp teardowns confirm 88E1543 / EJ188H / SST39VF010 / DOM; SiI3132* & bay map* pending live check)  |  Hover or tap to inspect',
+      exportBtn: 'Export PNG',
+      exportName: 'synology-ds1515plus-15bay-topology-en.png',
+      canvasTitle: 'SYNOLOGY DS1515+ HARDWARE & 15-BAY EXPANSION TOPOLOGY',
+      canvasSub: 'Intel Atom C2538 (Avoton / Rangeley · 4C/4T · 2.4GHz · 16× PCIe 2.0)  |  Released 2014-11 · No PCIe/M.2 Slot · 4× 1GbE · 4× Rear USB 3.0 · Dual eSATA 3Gbps (2× DX513)',
+      socBanner: 'Intel Atom C2538 SoC — avoton Platform / Linux 3.10 (16× External PCIe 2.0 + On-Die 4× GbE MACs [I354*] + Native 6× SATA [2×6G + 4×3G] + USB 2.0)',
+      socSummary: 'RAM: 2× DDR3/DDR3L-1600 SO-DIMM (2GB std · 6GB official max · 16GB community Non-ECC) | Headless | No PCIe/M.2 Slot | PCIe Budget: x1(EJ188H) + x1*(SiI3132*) = 2 / 16 Lanes',
+      socBusLabel: 'On-Die Direct Buses (I354* Quad GbE SGMII + RAM/DOM/CPLD/AVR54 + Native 2×6G/3×3G* SATA) & External PCIe Lanes (2 / 16 Allocated: EJ188H x1 + SiI3132* 1.0 x1)',
+      backplaneTitle: 'Internal 5-Bay Hot-Swap Backplane (Mixed Speeds: Inferred Bays 1–2* via Native 6Gbps, Bays 3–5* via Native 3Gbps*, 1 Native 3G Port Unused)',
+      dx1Title: 'Expansion #1: Synology DX513 (eSATA 3Gbps · 5 Bays)',
+      dx2Title: 'Expansion #2: Synology DX513 (eSATA 3Gbps · 5 Bays)',
+      expPort1: 'eSATA #1',
+      expPort2: 'eSATA #2',
+      pins: {
+        p_nic:  'On-Die I354* (4× GbE)',
+        p_usb3: 'PCIe 2.0 x1 (EJ188H)',
+        p_busA: 'On-Die Bus / DOM / AVR54',
+        p_sata: 'Native SATA (2×6G+3×3G*)',
+        p_sil:  'PCIe 1.0 x1* (SiI3132*)'
+      },
+      linkSpecs: {
+        l_nic:   { bw: 'On-Die SGMII*', spec: '4× 1GbE MAC→PHY' },
+        l_usb3:  { bw: '500 MB/s',      spec: 'PCIe 2.0 x1 · 5GT/s' },
+        l_busA:  { bw: 'On-Die Bus',    spec: 'DDR3 / DOM / Fans' },
+        l_sata:  { bw: '2×6G + 3×3G*',  spec: 'C2538 Native AHCI' },
+        l_sil:   { bw: '250 MB/s*',     spec: 'PCIe 1.0 x1* · 2.5GT/s' },
+        l_lan:   { bw: '125 MB/s',      spec: '1GbE Dedicated' },
+        l_hdd6:  { bw: '600 MB/s*',     spec: 'Native SATA 6G*' },
+        l_hdd3:  { bw: '300 MB/s*',     spec: 'Native SATA 3G*' },
+        l_exp1:  { bw: '300 MB/s',      spec: 'eSATA #1' },
+        l_exp2:  { bw: '300 MB/s',      spec: 'eSATA #2' },
+        l_ext:   { bw: '3Gbps',         spec: '5-Bay Shared' }
+      },
+      panel1Title: 'DS1515+ Teardown & Platform Boundaries (Teardown + Spec | 5 Internal + 2× DX513 = 15 Bays)',
+      panel1Lines: [
+        '• Official & Teardown: Atom C2538, 2GB DDR3-1600 (Samsung K4B2G0846Q + open slot; 6GB official / 16GB community), Delta 250W PSU (DPS-250AB), dual 80mm fans, no PCIe/M.2',
+        '• Board ICs (eTeknix / TPU Teardown): Marvell 88E1543 (4× 1GbE PHY), Etron EJ188H (4× Rear USB 3.0), Phison 2251+Samsung DOM, SST39VF010 Flash, Altera 5M80Z CPLD*',
+        '• Bay & eSATA Routing: All 5 internal bays fit C2538 native 2×6G+3×3G* (1 port unused); 2× eSATA inferred via SiI3132* (FIS PM); BDFs & bay map* pending lspci / syno_slot_mapping / sysfs'
+      ],
+      panel2Title: 'Link Legend & Key Bottlenecks',
+      legend: [
+        'PCIe 2.0 x1 · EJ188H USB3 (500 MB/s)',
+        'PCIe 1.0 x1* · SiI3132* eSATA (250 MB/s)',
+        'On-Die Direct · I354*+88E1543 / Native 6G SATA',
+        'Native SATA II 3Gbps* (300 MB/s*)',
+        '4× 1GbE RJ-45 Dedicated (125 MB/s)',
+        'eSATA 3Gbps · Dual DX513 Share 250 MB/s*'
+      ],
+      notes: [
+        { title: '1. Severe · Dual DX513 (10 Drives) Share One SiI3132* (PCIe 1.0 x1 · 250 MB/s*)', text: 'Each DX513 (SiI3826 PM) is capped at eSATA 3Gbps and both share a single 250 MB/s* host uplink (~25 MB/s/drive); keep each unit on its own pool.' },
+        { title: '2. Mixed-Speed Native Bays · Bays 1–2* Native 6G, Bays 3–5* Native 3G*', text: 'Unlike DS1815+, all 5 internal bays fit directly on C2538 native AHCI with zero PCIe bridge contention; verify 6G bays* via sysfs if fitting SATA SSDs.' },
+        { title: '3. AVR54 Errata & No Expansion Slots · Check C2000 Fix; Quad 1GbE & DSM 7.1.1 Cap', text: 'Early C2538 units risk AVR54 LPC clock failure (100Ω resistor + CR1220 fix). No PCIe/M.2 slots (4× 1GbE ~450 MB/s max); official OS ends at DSM 7.1.1.' }
+      ],
+      ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Driver / IC' },
+      nodes: {
+        soc: {
+          title: 'Intel Atom C2538 SoC (Avoton / Rangeley)',
+          meta: {
+            bdf: 'DSM Platform: avoton (Linux 3.10 · Initial DSM 5.1 · Final Official DSM 7.1.1-42962)  |  Released 2014-11-18',
+            cap: '4C/4T @ 2.4GHz · 22nm · 2MB L2 · 15W TDP · 16× PCIe 2.0 Lanes · Headless · AES-NI',
+            sta: '2× DDR3/DDR3L-1600 SO-DIMM (2GB std · 6GB official max · 16GB community Non-ECC) | 2 / 16 PCIe Lanes Allocated',
+            detail: 'Launched Nov 18, 2014 alongside DS1815+ as Synology\'s 5-bay DiskStation Plus NAS with an internal Delta 250W PSU and dual 80×80mm fans. All 5 internal bays fit natively within C2538\'s 6 AHCI SATA ports, while dual eSATA requires a discrete FIS-PM-capable SiI3132* controller (successor DS1517+ later added a PCIe slot and 6Gbps DX517 support).'
+          }
+        },
+        dev_nic: {
+          bdf: 'On-Die MACs* + Quad PHY (Teardown Verified)', title: 'I354* + Marvell 88E1543',
+          lines: ['C2538 Integrated Quad GbE MACs*', 'Marvell Alaska 88E1543 Quad PHY', 'Driver: igb* (Zero PCIe Lane Cost)'],
+          badge: 'On-Die SGMII* · 0 PCIe Lanes',
+          meta: {
+            bdf: 'On-Die Intel I354* Quad GbE MACs + Marvell 88E1543 Quad PHY (eTeknix & TechPowerUp Verified)',
+            cap: '4× 1GbE MACs (SGMII) + Marvell 88E1543 Quad GbE PHY (LACP, Failover & EEE)',
+            sta: 'Drives 4× rear 1GbE RJ-45 ports without consuming any of the 16 external PCIe 2.0 lanes',
+            driver: 'igb* (exact BDF pending live lspci)',
+            detail: 'Both eTeknix and TechPowerUp teardowns confirm a Marvell Alaska 88E1543 quad-port Gigabit Ethernet PHY paired with C2538\'s integrated quad GbE MACs (I354*) to deliver the four rear 1GbE RJ-45 ports.'
+          }
+        },
+        dev_usb3: {
+          bdf: 'Onboard IC (eTeknix Verified)', title: 'EtronTech EJ188H (USB 3.0)',
+          lines: ['PCIe 2.0 x1 → 4× Rear USB 3.0', '5Gbps · Adds USB 3.0 Missing on SoC', 'Driver: xhci_hcd / etxhci*'],
+          badge: 'PCIe 2.0 x1 (500 MB/s · 4 Rear Ports)',
+          meta: {
+            bdf: 'Onboard USB 3.0 Host Controller — EtronTech EJ188H (eTeknix Teardown Verified; BDF pending lspci)',
+            cap: 'PCIe 2.0 x1 (5GT/s → 500 MB/s) · 4× USB 3.0 Type-A (All Rear · No Front USB Port)',
+            sta: 'Drives all 4 rear USB 3.0 ports for external backup drives or UPS; front panel has no USB port',
+            driver: 'xhci_hcd / etxhci* (pending live lspci)',
+            detail: 'Atom C2538 only integrates USB 2.0 natively, so Synology placed a 4-port EtronTech EJ188H PCIe 2.0 x1 host controller on the DS1515+ mainboard to drive all four rear USB 3.0 ports.'
+          }
+        },
+        dev_busA: {
+          bdf: 'On-Die Bus · DOM · PSU · AVR54 (Teardown)', title: 'On-Die Bus · RAM · DOM · AVR54',
+          lines: ['• 2× DDR3 SO-DIMM (6GB off. / 16GB comm.)', '• Phison 2251 USB DOM + SST39VF010', '• Delta 250W PSU · Dual 80mm Fans', '• ⚠ Atom C2000 AVR54 Clock Errata'],
+          badge: '⚠ Check AVR54 100Ω Resistor Fix',
+          meta: {
+            bdf: '2× DDR3 SO-DIMM + Phison 2251/Samsung DOM + SST39VF010 Flash + Altera 5M80Z CPLD* + Delta DPS-250AB (Teardown)',
+            cap: '2× DDR3/DDR3L-1600 SO-DIMM (2GB Samsung K4B2G0846Q in inner slot + accessible expansion slot) + USB 2.0 DOM',
+            sta: 'Delta 250W internal PSU | Dual 80×80mm fans (38.8W access / 21.63W hibernation · 22.3 dB(A)) | 157×248×233mm (4.17kg)',
+            driver: 'ehci-pci (USB DOM) / LPC / SPI / CPLD',
+            warn: 'Intel Erratum AVR54: Early C2538 (B0 stepping) units suffer from LPC clock degradation causing blinking blue LED / no-boot failures (official extended warranty expired); verify 100Ω resistor fix and CR1220 battery on used units.'
+          }
+        },
+        dev_sata: {
+          bdf: 'SoC On-Die AHCI (Platform / Spec)', title: 'Intel C2538 Native SATA',
+          lines: ['5 of 6 Native AHCI Ports Active', '2× 6Gbps (1–2*) + 3× 3Gbps* (3–5*)', 'Driver: ahci (No DX513 FIS PM)'],
+          badge: 'On-Die Direct · 2×6G + 3×3G* Mixed',
+          meta: {
+            bdf: 'On-Die Intel C2538 Native AHCI SATA (8086:1f32* 2×6G + 8086:1f22* 4×3G [3 active*]; bay map pending sysfs)',
+            cap: '2× Native SATA III 6Gbps (600 MB/s) + 4× Native SATA II 3Gbps (300 MB/s · 1 unused*)',
+            sta: 'Directly feeds all 5 internal bays via custom PCIe-style backplane connector with zero bridge contention; lacks FIS PM for eSATA',
+            driver: 'ahci (pending live lspci / syno_slot_mapping / sysfs)',
+            detail: 'C2538 integrates 6 native AHCI SATA ports (2 at 6Gbps, 4 at 3Gbps), easily covering all 5 internal bays of the DS1515+ (leaving 1× 3Gbps port unused). Mechanical HDDs are unaffected, while 2.5" SATA SSDs should be verified via sysfs and placed in the 6Gbps bays*.'
+          }
+        },
+        dev_sil: {
+          bdf: 'Discrete Dual eSATA IC* (Platform-Inferred)', title: 'Silicon Image SiI3132*',
+          lines: ['PCIe 1.0 x1* → 2× eSATA 3Gbps', 'Drives Dual DX513 (FIS PM)', 'Driver: sata_sil24* · Rear I/O Board'],
+          badge: '⛔ PCIe 1.0 x1* (250 MB/s* · Both Ports)',
+          meta: {
+            bdf: 'Discrete Dual eSATA Controller — Silicon Image SiI3132* (inferred from DS1815+/DS415+ & C2538 platform; BDF pending lspci)',
+            cap: 'PCIe 1.0 x1 (2.5GT/s, 8b/10b → 250 MB/s) · 2× eSATA 3Gbps (FIS Port Multiplier support)',
+            sta: 'Single controller feeds BOTH rear eSATA #1 and eSATA #2 on the rear I/O daughterboard for up to two DX513 units (10 external bays total)',
+            driver: 'sata_sil24* (1095:3132*, pending live lspci / sysfs)',
+            crit: 'Because C2538 native AHCI lacks FIS PM support, both eSATA ports rely on a discrete SiI3132* controller. With two DX513 units attached, all 10 expansion drives contend for this single PCIe 1.0 x1 uplink (~250 MB/s* total, ~25 MB/s/drive); use strictly for independent backup/archive pools.'
+          }
+        },
+        dev_lan1: {
+          bdf: 'Rear RJ-45 (Official)', title: '1GbE · LAN 1',
+          lines: ['Marvell 88E1543 PHY', '1GbE Full-Duplex (125 MB/s)'],
+          badge: '1GbE Full Line Rate',
+          meta: { bdf: 'Onboard 1GbE LAN 1 (I354* + 88E1543 PHY; exact BDF pending live lspci)', cap: '1000BASE-T Full-Duplex (125 MB/s)', sta: 'Supports 802.3ad Link Aggregation (LACP), Failover & WOL', driver: 'igb* (pending lspci)', detail: 'On-die MAC + Marvell 88E1543 PHY delivers full gigabit line rate.' }
+        },
+        dev_lan2: {
+          bdf: 'Rear RJ-45 (Official)', title: '1GbE · LAN 2',
+          lines: ['Marvell 88E1543 PHY', '1GbE Full-Duplex (125 MB/s)'],
+          badge: '1GbE Full Line Rate',
+          meta: { bdf: 'Onboard 1GbE LAN 2 (I354* + 88E1543 PHY; exact BDF pending live lspci)', cap: '1000BASE-T Full-Duplex (125 MB/s)', sta: 'Supports LACP / SMB Multichannel', driver: 'igb* (pending lspci)', detail: 'Official 4× 1GbE LACP RAID 5 ratings: ~450 MB/s read, ~396 MB/s write (AES-NI encrypted ~442 MB/s read, ~187 MB/s write).' }
+        },
+        dev_lan3: {
+          bdf: 'Rear RJ-45 (Official)', title: '1GbE · LAN 3',
+          lines: ['Marvell 88E1543 PHY', '1GbE Full-Duplex (125 MB/s)'],
+          badge: '1GbE Full Line Rate',
+          meta: { bdf: 'Onboard 1GbE LAN 3 (I354* + 88E1543 PHY; exact BDF pending live lspci)', cap: '1000BASE-T Full-Duplex (125 MB/s)', sta: 'Supports LACP / Failover', driver: 'igb* (pending lspci)', detail: 'Ideal for VLAN isolation, dedicated iSCSI paths, or Docker/VM bridges.' }
+        },
+        dev_lan4: {
+          bdf: 'Rear RJ-45 (Official)', title: '1GbE · LAN 4',
+          lines: ['Marvell 88E1543 PHY', 'No PCIe 10GbE Slot'],
+          badge: 'Quad 1GbE Ceiling (No 10G)',
+          meta: { bdf: 'Onboard 1GbE LAN 4 (I354* + 88E1543 PHY; exact BDF pending live lspci)', cap: '1000BASE-T Full-Duplex (125 MB/s)', sta: 'Supports LACP / Failover', driver: 'igb* (pending lspci)', warn: 'DS1515+ lacks a PCIe expansion slot (added on successor DS1517+), so 4× 1GbE LACP (~450 MB/s) is the hard network ceiling.' }
+        },
+        hdd_1: { bay: 'Bay 1*', title: 'SATA Bay 1', lines: ['3.5" / 2.5" Hot-Swap', 'Native 6Gbps*', 'Best for SSD'], meta: { bdf: 'Internal Bay 1 (Inferred C2538 Native 6Gbps*; pending syno_slot_mapping / sysfs)', sta: 'SATA III 6Gbps (Hot-Swap)', detail: 'Inferred direct attachment to C2538 native SATA III (6Gbps) with zero PCIe bridge contention; ideal for 2.5" SATA SSD cache or volume.' } },
+        hdd_2: { bay: 'Bay 2*', title: 'SATA Bay 2', lines: ['3.5" / 2.5" Hot-Swap', 'Native 6Gbps*', 'Best for SSD'], meta: { bdf: 'Internal Bay 2 (Inferred C2538 Native 6Gbps*; pending syno_slot_mapping / sysfs)', sta: 'SATA III 6Gbps (Hot-Swap)', detail: 'Inferred direct attachment to C2538 native SATA III (6Gbps); unshared 600 MB/s path. Exact port order pending live sysfs.' } },
+        hdd_3: { bay: 'Bay 3*', title: 'SATA Bay 3', lines: ['3.5" / 2.5" Hot-Swap', 'Native 3Gbps*', 'C2538 3G*'], meta: { bdf: 'Internal Bay 3 (Inferred C2538 Native 3Gbps*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Inferred direct attachment to C2538 native SATA II (3Gbps); full speed for HDDs, caps SATA SSDs at ~300 MB/s.' } },
+        hdd_4: { bay: 'Bay 4*', title: 'SATA Bay 4', lines: ['3.5" / 2.5" Hot-Swap', 'Native 3Gbps*', 'C2538 3G*'], meta: { bdf: 'Internal Bay 4 (Inferred C2538 Native 3Gbps*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Inferred direct attachment to C2538 native SATA II (3Gbps); supports 3.5" SATA HDD and 2.5" SATA SSD.' } },
+        hdd_5: { bay: 'Bay 5*', title: 'SATA Bay 5', lines: ['3.5" / 2.5" Hot-Swap', 'Native 3Gbps*', 'C2538 3G*'], meta: { bdf: 'Internal Bay 5 (Inferred C2538 Native 3Gbps*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Inferred direct attachment to C2538 native SATA II (3Gbps); exact 6G/3G bay order pending live syno_slot_mapping / sysfs.' } },
+        dev_pm1: {
+          bdf: 'DX513 #1 Built-in SATA Port Multiplier (TechPowerUp Verified)', title: 'Silicon Image SiI3826 (1-to-5 PM) #1',
+          lines: ['Splits eSATA #1 (3Gbps) into 5× SATA II for DX513 #1 (fits DX213/DX517)'],
+          badge: '⛔ Severe: 5 Bays Share 3G eSATA + Share 250 MB/s* w/ DX2',
+          meta: {
+            bdf: 'SiI3132* eSATA Port 1 → DX513 #1 Silicon Image SiI3826CLUC',
+            cap: 'Uplink 1× eSATA 3Gbps (~300 MB/s) | 5× Downstream SATA II 3Gbps',
+            sta: 'FIS-based Port Multiplier (DX513 / DX213 / DX517 at 3Gbps)',
+            crit: 'All 5 drives share one eSATA 3Gbps cable AND share the host\'s single SiI3132* PCIe 1.0 x1 (250 MB/s*) uplink with DX513 #2. Keep DX513 #1 on an independent storage pool.'
+          }
+        },
+        dev_pm2: {
+          bdf: 'DX513 #2 Built-in SATA Port Multiplier (TechPowerUp Verified)', title: 'Silicon Image SiI3826 (1-to-5 PM) #2',
+          lines: ['Splits eSATA #2 (3Gbps) into 5× SATA II for DX513 #2 (fits DX213/DX517)'],
+          badge: '⛔ Severe: 10 Bays Across Dual DX513 Share 250 MB/s*',
+          meta: {
+            bdf: 'SiI3132* eSATA Port 2 → DX513 #2 Silicon Image SiI3826CLUC',
+            cap: 'Uplink 1× eSATA 3Gbps (~300 MB/s) | 5× Downstream SATA II 3Gbps',
+            sta: 'FIS-based Port Multiplier (DX513 / DX213 / DX517 at 3Gbps)',
+            crit: 'Both DX513 units hang off the same host SiI3132* controller (250 MB/s* total ceiling across 10 external bays, ~25 MB/s/drive). Never span RAID across enclosures.'
+          }
+        },
+        ext1_1: { bay: 'DX1 · E1', title: 'Ext Bay 1', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #1 Bay 1 (Drive #6)', sta: 'SATA II 3Gbps (Shares 250 MB/s* w/ All Ext)', detail: 'DX513 #1 Bay 1 via SiI3826 port multiplier; best kept as an independent pool.' } },
+        ext1_2: { bay: 'DX1 · E2', title: 'Ext Bay 2', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #1 Bay 2 (Drive #7)', sta: 'SATA II 3Gbps (Shares 250 MB/s* w/ All Ext)', detail: 'DX513 #1 Bay 2 (also the 2-bay limit when connecting a DX213).' } },
+        ext1_3: { bay: 'DX1 · E3', title: 'Ext Bay 3', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #1 Bay 3 (Drive #8)', sta: 'SATA II 3Gbps (Shares 250 MB/s* w/ All Ext)', detail: 'DX513 #1 Bay 3; shares eSATA #1 3Gbps uplink with E1–E2, E4–E5.' } },
+        ext1_4: { bay: 'DX1 · E4', title: 'Ext Bay 4', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #1 Bay 4 (Drive #9)', sta: 'SATA II 3Gbps (Shares 250 MB/s* w/ All Ext)', detail: 'DX513 #1 Bay 4; shares SiI3132* host uplink with all expansion drives.' } },
+        ext1_5: { bay: 'DX1 · E5', title: 'Ext Bay 5', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #1 Bay 5 (Drive #10)', sta: 'SATA II 3Gbps (Shares 250 MB/s* w/ All Ext)', detail: 'DX513 #1 Bay 5; brings total capacity to 10 bays with one DX513.' } },
+        ext2_1: { bay: 'DX2 · E6', title: 'Ext Bay 6', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #2 Bay 1 (Drive #11)', sta: 'SATA II 3Gbps (Shares 250 MB/s* w/ All Ext)', detail: 'DX513 #2 Bay 1 via SiI3826 port multiplier; keep separate from DX513 #1 pool.' } },
+        ext2_2: { bay: 'DX2 · E7', title: 'Ext Bay 7', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #2 Bay 2 (Drive #12)', sta: 'SATA II 3Gbps (Shares 250 MB/s* w/ All Ext)', detail: 'DX513 #2 Bay 2; shares host SiI3132* PCIe 1.0 x1 with DX513 #1.' } },
+        ext2_3: { bay: 'DX2 · E8', title: 'Ext Bay 8', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #2 Bay 3 (Drive #13)', sta: 'SATA II 3Gbps (Shares 250 MB/s* w/ All Ext)', detail: 'DX513 #2 Bay 3; 10 external bays share ~250 MB/s* total host ceiling.' } },
+        ext2_4: { bay: 'DX2 · E9', title: 'Ext Bay 9', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #2 Bay 4 (Drive #14)', sta: 'SATA II 3Gbps (Shares 250 MB/s* w/ All Ext)', detail: 'DX513 #2 Bay 4; suitable for cold archives or Snapshot Replication targets.' } },
+        ext2_5: { bay: 'DX2 · E10', title: 'Ext Bay 10', lines: ['SATA 3Gbps'], meta: { bdf: 'DX513 #2 Bay 5 (Drive #15)', sta: 'SATA II 3Gbps (Shares 250 MB/s* w/ All Ext)', detail: 'DX513 #2 Bay 5; brings total capacity to 5 + 5 + 5 = 15 bays.' } }
+      }
+    }
+  };
+
+  const socPins = {
+    p_nic:  { x: 188,  y: 176, color: COLORS.internal },
+    p_usb3: { x: 500,  y: 176, color: COLORS.pcie2x1 },
+    p_busA: { x: 820,  y: 176, color: COLORS.internal },
+    p_sata: { x: 1154, y: 176, color: COLORS.internal },
+    p_sil:  { x: 1486, y: 176, color: COLORS.pcie1sata }
+  };
+
+  const nodes = [
+    { id: 'soc',      x: 40,   y: 70,  w: 1600, h: 106, type: 'soc' },
+
+    // Row 1: Direct SoC devices & controllers (y=266..392)
+    { id: 'dev_nic',  x: 40,   y: 266, w: 296,  h: 126, type: 'chip', color: COLORS.internal,  badgeLevel: 'ok' },
+    { id: 'dev_usb3', x: 356,  y: 266, w: 288,  h: 126, type: 'chip', color: COLORS.pcie2x1,   badgeLevel: 'ok' },
+    { id: 'dev_busA', x: 664,  y: 266, w: 312,  h: 126, type: 'chip', color: COLORS.internal,  badgeLevel: 'warn' },
+    { id: 'dev_sata', x: 996,  y: 266, w: 316,  h: 126, type: 'chip', color: COLORS.internal,  badgeLevel: 'ok' },
+    { id: 'dev_sil',  x: 1332, y: 266, w: 308,  h: 126, type: 'chip', color: COLORS.pcie1sata, badgeLevel: 'crit' },
+
+    // Row 2 Left: Quad 1GbE RJ-45 ports under I354* + Marvell 88E1543 (x=40..676, y=474..566)
+    { id: 'dev_lan1', x: 40,   y: 474, w: 150,  h: 92,  type: 'chip', color: COLORS.nicPort,   badgeLevel: 'ok' },
+    { id: 'dev_lan2', x: 202,  y: 474, w: 150,  h: 92,  type: 'chip', color: COLORS.nicPort,   badgeLevel: 'ok' },
+    { id: 'dev_lan3', x: 364,  y: 474, w: 150,  h: 92,  type: 'chip', color: COLORS.nicPort,   badgeLevel: 'ok' },
+    { id: 'dev_lan4', x: 526,  y: 474, w: 150,  h: 92,  type: 'chip', color: COLORS.nicPort,   badgeLevel: 'warn' },
+
+    // Row 2 Right: Internal 5-Bay SATA Backplane (container x=796..1470, y=488..646)
+    { id: 'hdd_1',    x: 812,  y: 496, w: 118,  h: 106, type: 'hdd',  color: COLORS.internal },
+    { id: 'hdd_2',    x: 943,  y: 496, w: 118,  h: 106, type: 'hdd',  color: COLORS.internal },
+    { id: 'hdd_3',    x: 1074, y: 496, w: 118,  h: 106, type: 'hdd',  color: COLORS.sata3g },
+    { id: 'hdd_4',    x: 1205, y: 496, w: 118,  h: 106, type: 'hdd',  color: COLORS.sata3g },
+    { id: 'hdd_5',    x: 1336, y: 496, w: 118,  h: 106, type: 'hdd',  color: COLORS.sata3g },
+
+    // Expansion Unit #1 (DX513 #1)
+    { id: 'dev_pm1',  x: 652,  y: 738, w: 340,  h: 88,  type: 'chip', color: COLORS.esata, badgeLevel: 'crit' },
+    { id: 'ext1_1',   x: 570,  y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext1_2',   x: 672,  y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext1_3',   x: 774,  y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext1_4',   x: 876,  y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext1_5',   x: 978,  y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+
+    // Expansion Unit #2 (DX513 #2)
+    { id: 'dev_pm2',  x: 1204, y: 738, w: 340,  h: 88,  type: 'chip', color: COLORS.esata, badgeLevel: 'crit' },
+    { id: 'ext2_1',   x: 1122, y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext2_2',   x: 1224, y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext2_3',   x: 1326, y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext2_4',   x: 1428, y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata },
+    { id: 'ext2_5',   x: 1530, y: 890, w: 94,   h: 82,  type: 'ext_hdd', color: COLORS.esata }
+  ];
+
+  const links = [
+    // SoC to Row 1
+    { id: 'l_nic',  specKey: 'l_nic',  from: 'soc', pin: 'p_nic',  to: 'dev_nic',  color: COLORS.internal,  width: 4.2, dashed: true },
+    { id: 'l_usb3', specKey: 'l_usb3', from: 'soc', pin: 'p_usb3', to: 'dev_usb3', color: COLORS.pcie2x1,   width: 3.2 },
+    { id: 'l_busA', specKey: 'l_busA', from: 'soc', pin: 'p_busA', to: 'dev_busA', color: COLORS.internal,  width: 3.5, dashed: true },
+    { id: 'l_sata', specKey: 'l_sata', from: 'soc', pin: 'p_sata', to: 'dev_sata', color: COLORS.internal,  width: 4.5, dashed: true },
+    { id: 'l_sil',  specKey: 'l_sil',  from: 'soc', pin: 'p_sil',  to: 'dev_sil',  color: COLORS.pcie1sata, width: 3.4 },
+
+    // On-Die I354* + 88E1543 to Quad 1GbE RJ-45
+    { id: 'l_lan1', specKey: 'l_lan', from: 'dev_nic', to: 'dev_lan1', color: COLORS.nicPort, width: 2.3, mode: 'lan_fan', srcX: 188, midY: 420, pillY: 446 },
+    { id: 'l_lan2', specKey: 'l_lan', from: 'dev_nic', to: 'dev_lan2', color: COLORS.nicPort, width: 2.3, mode: 'lan_fan', srcX: 188, midY: 420, pillY: 446 },
+    { id: 'l_lan3', specKey: 'l_lan', from: 'dev_nic', to: 'dev_lan3', color: COLORS.nicPort, width: 2.3, mode: 'lan_fan', srcX: 188, midY: 420, pillY: 446 },
+    { id: 'l_lan4', specKey: 'l_lan', from: 'dev_nic', to: 'dev_lan4', color: COLORS.nicPort, width: 2.3, mode: 'lan_fan', srcX: 188, midY: 420, pillY: 446 },
+
+    // Dual eSATA routes down the clear right-side corridor (x=1515 & x=1588) to DX513 #1 & #2
+    { id: 'l_exp1', specKey: 'l_exp1', from: 'dev_sil', to: 'dev_pm1', color: COLORS.esata, width: 3.2, mode: 'right_exp_route', srcX: 1515, busY: 664, entryX: 596,  pillX: 1515, pillY: 535 },
+    { id: 'l_exp2', specKey: 'l_exp2', from: 'dev_sil', to: 'dev_pm2', color: COLORS.esata, width: 3.2, mode: 'right_exp_route', srcX: 1588, busY: 678, entryX: 1148, pillX: 1588, pillY: 585 },
+
+    // Internal 5 SATA drops: Native 2× 6G (Bays 1–2*) + Native 3× 3G* (Bays 3–5*)
+    { id: 'l_hdd1', specKey: 'l_hdd6', from: 'dev_sata', to: 'hdd_1', color: COLORS.internal, width: 2.3, mode: 'sata_drop', srcX: 1030, midY: 426, pillY: 470 },
+    { id: 'l_hdd2', specKey: 'l_hdd6', from: 'dev_sata', to: 'hdd_2', color: COLORS.internal, width: 2.3, mode: 'sata_drop', srcX: 1090, midY: 435, pillY: 470 },
+    { id: 'l_hdd3', specKey: 'l_hdd3', from: 'dev_sata', to: 'hdd_3', color: COLORS.sata3g,   width: 2.3, mode: 'sata_drop', srcX: 1154, midY: 444, pillY: 470 },
+    { id: 'l_hdd4', specKey: 'l_hdd3', from: 'dev_sata', to: 'hdd_4', color: COLORS.sata3g,   width: 2.3, mode: 'sata_drop', srcX: 1220, midY: 435, pillY: 470 },
+    { id: 'l_hdd5', specKey: 'l_hdd3', from: 'dev_sata', to: 'hdd_5', color: COLORS.sata3g,   width: 2.3, mode: 'sata_drop', srcX: 1284, midY: 426, pillY: 470 },
+
+    // DX513 #1 fanout
+    { id: 'l_ext1_1', specKey: 'l_ext', from: 'dev_pm1', to: 'ext1_1', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext1_2', specKey: 'l_ext', from: 'dev_pm1', to: 'ext1_2', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext1_3', specKey: 'l_ext', from: 'dev_pm1', to: 'ext1_3', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext1_4', specKey: 'l_ext', from: 'dev_pm1', to: 'ext1_4', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext1_5', specKey: 'l_ext', from: 'dev_pm1', to: 'ext1_5', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+
+    // DX513 #2 fanout
+    { id: 'l_ext2_1', specKey: 'l_ext', from: 'dev_pm2', to: 'ext2_1', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext2_2', specKey: 'l_ext', from: 'dev_pm2', to: 'ext2_2', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext2_3', specKey: 'l_ext', from: 'dev_pm2', to: 'ext2_3', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext2_4', specKey: 'l_ext', from: 'dev_pm2', to: 'ext2_4', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 },
+    { id: 'l_ext2_5', specKey: 'l_ext', from: 'dev_pm2', to: 'ext2_5', color: COLORS.esata, width: 2.1, mode: 'pm_fan', midY: 844, pillY: 864 }
+  ];
+
+  function t() { return I18N[currentLang]; }
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  function getRelatedIds(nodeId) {
+    if (!nodeId || nodeId === 'soc') return null;
+    const set = new Set([nodeId]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (set.has(l.to) && !set.has(l.from)) { set.add(l.from); changed = true; }
+      }
+    }
+    const down = new Set([nodeId]);
+    changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (down.has(l.from) && !down.has(l.to)) { down.add(l.to); set.add(l.to); changed = true; }
+      }
+    }
+    return set;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawArrow(x, y, dir, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (dir === 'down') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y - 9); ctx.lineTo(x + 5, y - 9);
+    } else if (dir === 'right') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 9, y - 5); ctx.lineTo(x - 9, y + 5);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawGrid() {
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= LOGICAL_W; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGICAL_H); ctx.stroke();
+    }
+    for (let y = 0; y <= LOGICAL_H; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGICAL_W, y); ctx.stroke();
+    }
+  }
+
+  function drawHeader() {
+    const tr = t();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 20px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasTitle, 40, 34, 1600);
+
+    ctx.fillStyle = COLORS.textSub;
+    ctx.font = '12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasSub, 40, 54, 1600);
+  }
+
+  function drawEnclosures() {
+    const tr = t();
+    // Internal 5-bay backplane container (x=796..1470, y=488..646)
+    roundRect(796, 488, 674, 158, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.035)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 11px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.backplaneTitle, 812, 633, 642);
+
+    // DX513 #1 container
+    roundRect(556, 700, 532, 288, 14);
+    ctx.save();
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.04)';
+    ctx.fill();
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = 'rgba(251, 113, 133, 0.5)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#fda4af';
+    ctx.font = '700 12px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.dx1Title, 652, 722, 422);
+
+    // DX513 #2 container
+    roundRect(1108, 700, 532, 288, 14);
+    ctx.save();
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.04)';
+    ctx.fill();
+    ctx.setLineDash([7, 5]);
+    ctx.strokeStyle = 'rgba(251, 113, 133, 0.5)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#fda4af';
+    ctx.font = '700 12px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.dx2Title, 1204, 722, 422);
+  }
+
+  function drawPortMarkers() {
+    const tr = t();
+    const markers = [
+      { cx: 596,  label: tr.expPort1 },
+      { cx: 1148, label: tr.expPort2 }
+    ];
+    for (const m of markers) {
+      roundRect(m.cx - 38, 690, 76, 20, 4);
+      ctx.fillStyle = '#2a121d';
+      ctx.fill();
+      ctx.strokeStyle = COLORS.esata;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = '#fda4af';
+      ctx.font = '700 10px ui-monospace, Menlo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(m.label, m.cx, 703.5, 68);
+      ctx.textAlign = 'left';
+    }
+  }
+
+  function drawSoCNode(isHover) {
+    const tr = t();
+    const s = getNode('soc');
+    roundRect(s.x, s.y, s.w, s.h, 14);
+    ctx.fillStyle = COLORS.socBg;
+    ctx.fill();
+    ctx.lineWidth = isHover ? 2.2 : 1.7;
+    ctx.strokeStyle = isHover ? COLORS.nodeHover : 'rgba(59, 130, 246, 0.65)';
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+    roundRect(s.x + 1, s.y + 1, s.w - 2, 28, 12);
+    ctx.fill();
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socBanner, s.x + 16, s.y + 19.5, s.w - 32);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.4px ui-monospace, Menlo, "PingFang SC", sans-serif';
+    ctx.fillText(tr.socSummary, s.x + 16, s.y + 49, s.w - 32);
+
+    ctx.fillStyle = '#60a5fa';
+    ctx.font = '600 10.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socBusLabel, s.x + 16, s.y + 71, s.w - 32);
+
+    ctx.textAlign = 'center';
+    for (const key in socPins) {
+      const p = socPins[key];
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 10px ui-monospace, Menlo, "PingFang SC", sans-serif';
+      ctx.fillText(tr.pins[key], p.x, p.y - 10, 240);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0b111e';
+      ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawSpeedPill(cx, cy, bw, spec, color, compact = false, customW = null) {
+    const w = customW || (compact ? 88 : 140);
+    const h = compact ? 26 : 32;
+    roundRect(cx - w / 2, cy - h / 2, w, h, 5);
+    ctx.fillStyle = '#0d1526';
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = compact ? '700 9.6px ui-monospace, Menlo, sans-serif' : '700 10.8px ui-monospace, Menlo, sans-serif';
+    ctx.fillText(bw, cx, cy - 1.5, w - 8);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = compact ? '8.8px "Segoe UI", "PingFang SC", sans-serif' : '9.6px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(spec, cx, cy + 9.5, w - 8);
+    ctx.textAlign = 'left';
+  }
+
+  function drawLinks(activeSet) {
+    const specs = t().linkSpecs;
+    for (const l of links) {
+      const sp = specs[l.specKey];
+      const isActive = !activeSet || (activeSet.has(l.from) && activeSet.has(l.to));
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.16;
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = (isActive && activeSet) ? l.width + 1.2 : l.width;
+      if (l.dashed) ctx.setLineDash([6, 4]);
+
+      const dst = getNode(l.to);
+
+      if (l.pin) {
+        const p = socPins[l.pin];
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + 4);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill((p.x + x2) / 2, (p.y + y2) / 2, sp.bw, sp.spec, l.color);
+      } else if (l.mode === 'lan_fan') {
+        const src = getNode(l.from);
+        const x1 = l.srcX;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1, l.midY);
+        ctx.lineTo(x2, l.midY);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, 92);
+      } else if (l.mode === 'sata_drop') {
+        const src = getNode(l.from);
+        const x1 = l.srcX;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        if (Math.abs(x1 - x2) > 1) {
+          ctx.lineTo(x1, l.midY); ctx.lineTo(x2, l.midY);
+        }
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, 92);
+      } else if (l.mode === 'right_exp_route') {
+        const src = getNode(l.from);
+        const sx = l.srcX;
+        const sy = src.y + src.h;
+        const ty = dst.y + dst.h / 2;
+        const tx = dst.x;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx, l.busY);
+        ctx.lineTo(l.entryX, l.busY);
+        ctx.lineTo(l.entryX, ty);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+        drawArrow(tx, ty, 'right', l.color);
+        drawSpeedPill(l.pillX, l.pillY, sp.bw, sp.spec, l.color, true, 84);
+      } else if (l.mode === 'pm_fan') {
+        const src = getNode(l.from);
+        const x1 = src.x + src.w / 2;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1); ctx.lineTo(x1, l.midY); ctx.lineTo(x2, l.midY); ctx.lineTo(x2, y2);
+        ctx.stroke();
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, 78);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawNodes(activeSet) {
+    const trNodes = t().nodes;
+    drawSoCNode(hoveredNode && hoveredNode.id === 'soc');
+
+    for (const n of nodes) {
+      if (n.type === 'soc') continue;
+      const nt = trNodes[n.id];
+      const isHover = hoveredNode && hoveredNode.id === n.id;
+      const isActive = !activeSet || activeSet.has(n.id);
+      const innerMaxW = n.w - 16;
+
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.25;
+
+      roundRect(n.x, n.y, n.w, n.h, 8);
+      ctx.fillStyle = (n.type === 'hdd' || n.type === 'ext_hdd') ? '#111b2e' : COLORS.nodeBg;
+      ctx.fill();
+
+      ctx.lineWidth = isHover ? 2.2 : 1.3;
+      ctx.strokeStyle = isHover ? COLORS.nodeHover : (n.color || COLORS.nodeBorder);
+      ctx.stroke();
+
+      ctx.fillStyle = n.color;
+      roundRect(n.x + 1, n.y + 1, n.w - 2, 4, 2);
+      ctx.fill();
+
+      if (n.type === 'chip') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 9.8px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bdf, n.x + 8, n.y + 19, innerMaxW);
+
+        ctx.fillStyle = COLORS.textMain;
+        ctx.font = '700 12.2px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 8, n.y + 36, innerMaxW);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '10.3px "Segoe UI", "PingFang SC", sans-serif';
+        const lineStep = n.h <= 96 ? 13.5 : (nt.lines.length >= 4 ? 13.0 : 14.5);
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 8, n.y + 52 + idx * lineStep, innerMaxW);
+        });
+
+        if (nt.badge) {
+          const by = n.y + n.h - 22;
+          roundRect(n.x + 7, by, n.w - 14, 17, 4);
+          if (n.badgeLevel === 'crit') {
+            ctx.fillStyle = COLORS.critBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.critText;
+          } else if (n.badgeLevel === 'warn') {
+            ctx.fillStyle = COLORS.warnBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.warnText;
+          } else {
+            ctx.fillStyle = COLORS.okBg;
+            ctx.fill();
+            ctx.fillStyle = COLORS.okText;
+          }
+          ctx.font = '700 9.4px "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillText(nt.badge, n.x + 11, by + 11.8, n.w - 22);
+        }
+      } else if (n.type === 'hdd') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 9.6px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.bay, n.x + 8, n.y + 20, innerMaxW);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 12px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 8, n.y + 39, innerMaxW);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '9.8px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 8, n.y + 57 + idx * 15, innerMaxW);
+        });
+      } else if (n.type === 'ext_hdd') {
+        ctx.fillStyle = '#fda4af';
+        ctx.font = '700 9.5px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bay, n.x + 8, n.y + 21, n.w - 16);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 12px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 8, n.y + 42, n.w - 16);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.lines[0], n.x + 8, n.y + 62, n.w - 16);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawInfoPanels() {
+    const tr = t();
+    // Panel 1: Architecture Overview (x=40..676, y=576..654)
+    roundRect(40, 576, 636, 78, 10);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 11.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel1Title, 52, 594, 612);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '10.2px "Segoe UI", "PingFang SC", sans-serif';
+    tr.panel1Lines.forEach((txt, i) => {
+      ctx.fillText(txt, 52, 612 + i * 16.5, 612);
+    });
+
+    // Panel 2: Legend & Bottleneck Guide (x=40..536, y=700..988)
+    roundRect(40, 700, 496, 288, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel2Title, 56, 726, 464);
+
+    const legendMeta = [
+      { color: COLORS.pcie2x1,   x: 56,  y: 754, maxW: 195 },
+      { color: COLORS.pcie1sata, x: 288, y: 754, maxW: 205 },
+      { color: COLORS.internal,  x: 56,  y: 778, maxW: 195, dashed: true },
+      { color: COLORS.sata3g,    x: 288, y: 778, maxW: 205 },
+      { color: COLORS.nicPort,   x: 56,  y: 802, maxW: 195 },
+      { color: COLORS.esata,     x: 288, y: 802, maxW: 205 }
+    ];
+
+    ctx.font = '600 10.6px "Segoe UI", "PingFang SC", sans-serif';
+    legendMeta.forEach((it, idx) => {
+      ctx.save();
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = 3.2;
+      if (it.dashed) ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(it.x, it.y - 4);
+      ctx.lineTo(it.x + 24, it.y - 4);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(tr.legend[idx], it.x + 32, it.y, it.maxW);
+    });
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(56, 822);
+    ctx.lineTo(520, 822);
+    ctx.stroke();
+
+    const noteColors = [COLORS.critText, COLORS.warnText, COLORS.warnText];
+    let ny = 848;
+    tr.notes.forEach((nt, idx) => {
+      ctx.fillStyle = noteColors[idx];
+      ctx.font = '700 11.2px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.title, 56, ny, 464);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10.6px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.text, 56, ny + 17, 464);
+      ny += 45;
+    });
+  }
+
+  const SOURCE_INFO = {
+    zh: {
+      badge: '拆解推算',
+      title: '数据来源：拆解推算',
+      desc: '依据群晖 DS1515+ 官方文档、Intel Atom C2538 官方规格、eTeknix 与 TechPowerUp 主板拆解（确认 88E1543 / EJ188H / SST39VF010 / Phison 2251 DOM / Delta 250W PSU）及社区硬件库整理绘制（SiI3132* 等带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      refHeading: '参考资料（官方优先 · 点击在新窗口打开）'
+    },
+    en: {
+      badge: 'Teardown + Spec',
+      title: 'Data Source: Teardown + Spec (Inferred)',
+      desc: 'Compiled from official Synology DS1515+ docs, Intel Atom C2538 ARK specs, eTeknix & TechPowerUp teardowns (88E1543 / EJ188H / SST39VF010 / Phison 2251 DOM / Delta 250W PSU), and community wikis (* marks items like SiI3132* pending live lspci, syno_slot_mapping & sysfs verification).',
+      refHeading: 'References (Official First · opens in new tab)'
+    },
+    refs: [
+      {
+        en: 'Synology Official Docs — DS1515+ Datasheet & Support',
+        zh: '群晖官方支持文档与规格书 — DS1515+',
+        url: 'https://www.synology.com/en-global/support/download/DS1515+#docs'
+      },
+      {
+        en: 'Synology Official KB — NAS CPU & Platform Architecture (avoton)',
+        zh: '群晖官方 KB — NAS 处理器与平台架构 (avoton)',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        en: 'Intel Official ARK — Atom Processor C2538 Specifications',
+        zh: 'Intel 官方 ARK — Atom C2538 规格与 SATA/PCIe 参数',
+        url: 'https://www.intel.com/content/www/us/en/products/sku/77981/intel-atom-processor-c2538-2m-cache-2-40-ghz/specifications.html'
+      },
+      {
+        en: 'Third-Party Teardown Review — eTeknix DS1515+ (88E1543 / EJ188H / SST39VF010 / DOM)',
+        zh: '第三方主板拆解评测 — eTeknix DS1515+ (88E1543 / EJ188H / SST39VF010 / DOM)',
+        url: 'https://www.eteknix.com/synology-ds1515-5-bay-smb-nas-review/'
+      },
+      {
+        en: 'Third-Party Review — TechPowerUp DS1515+ & DX513 (Delta PSU / K4B2G0846Q / SiI3826)',
+        zh: '第三方拆解评测 — TechPowerUp DS1515+ & DX513 (Delta 电源 / K4B2G0846Q / SiI3826)',
+        url: 'https://www.techpowerup.com/review/synology-ds1515plus/'
+      },
+      {
+        en: 'Community Wiki (007revad) — CPU Information',
+        zh: '社区 Wiki (007revad) — Synology 处理器与平台整理',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/CPU-information.md'
+      },
+      {
+        en: 'Community Wiki (007revad) — eSATA Expansion Unit Support',
+        zh: '社区 Wiki (007revad) — eSATA 扩展柜支持整理 (DX513 / DX213)',
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/eSATA-Expansion-Unit-Support.md'
+      },
+      {
+        en: 'Community Hardware Wiki (WikiDevi) — Synology DiskStation Devices',
+        zh: '社区硬件库 (WikiDevi) — Synology 硬件与芯片汇总',
+        url: 'https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices'
+      }
+    ]
+  };
+
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
+  function syncToolbarUI() {
+    renderSourceBadge();
+    const tr = t();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = tr.pageTitle;
+    navHome.textContent = tr.navHome;
+    uiTitle.textContent = tr.toolbarTitle;
+    uiSubtitle.textContent = tr.toolbarSub;
+    btnExport.textContent = tr.exportBtn;
+    uiFooter.innerHTML = '<a href="https://github.com/Einsfier/synology-hardware-topology" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Einsfier/synology-hardware-topology</a>';
+    footerHome.textContent = tr.footerHome;
+    btnZh.classList.toggle('active', currentLang === 'zh');
+    btnEn.classList.toggle('active', currentLang === 'en');
+  }
+
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    drawGrid();
+    drawHeader();
+    drawEnclosures();
+    drawInfoPanels();
+
+    const activeNode = pinnedNode || hoveredNode;
+    const activeSet = activeNode ? getRelatedIds(activeNode.id) : null;
+    drawLinks(activeSet);
+    drawPortMarkers();
+    drawNodes(activeSet);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('github.com/Einsfier/synology-hardware-topology', LOGICAL_W - 40, LOGICAL_H - 13);
+    ctx.textAlign = 'left';
+  }
+
+  function setLang(lang) {
+    if (lang !== 'zh' && lang !== 'en') return;
+    currentLang = lang;
+    try { localStorage.setItem('syno_topo_lang', lang); } catch (_) {}
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    syncToolbarUI();
+    render();
+  }
+
+  function hitTest(mx, my) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h) return n;
+    }
+    return null;
+  }
+
+  function updateTooltip(node, clientX, clientY) {
+    if (!node) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const tr = t();
+    const nt = tr.nodes[node.id];
+    if (!nt || !nt.meta) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const m = nt.meta;
+    const k = tr.ttKeys;
+    let html = `<div class="tt-title">${nt.title}</div>`;
+    if (m.bdf) html += `<div class="tt-bdf">${m.bdf}</div>`;
+    if (m.cap) html += `<div class="tt-row"><span class="tt-key">${k.cap}</span><span class="tt-val">${m.cap}</span></div>`;
+    if (m.sta) html += `<div class="tt-row"><span class="tt-key">${k.sta}</span><span class="tt-val">${m.sta}</span></div>`;
+    if (m.driver) html += `<div class="tt-row"><span class="tt-key">${k.driver}</span><span class="tt-val">${m.driver}</span></div>`;
+    if (m.detail) html += `<div style="margin-top:6px;color:#cbd5e1;font-size:11.5px;">${m.detail}</div>`;
+    if (m.warn) html += `<div class="tt-warn">⚠ ${m.warn}</div>`;
+    if (m.crit) html += `<div class="tt-crit">⛔ ${m.crit}</div>`;
+
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+
+    const rect = wrap.getBoundingClientRect();
+    const ttW = tooltip.offsetWidth || 340;
+    const ttH = tooltip.offsetHeight || 180;
+    let left = clientX - rect.left + 16;
+    let top = clientY - rect.top + 16;
+    if (left + ttW + 10 > rect.width) left = clientX - rect.left - ttW - 16;
+    if (top + ttH + 10 > rect.height) top = clientY - rect.top - ttH - 16;
+    left = Math.max(8, Math.min(left, Math.max(8, rect.width - ttW - 8)));
+    top = Math.max(8, Math.min(top, Math.max(8, rect.height - ttH - 8)));
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function getLogicalCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      mx: (e.clientX - rect.left) * (LOGICAL_W / rect.width),
+      my: (e.clientY - rect.top) * (LOGICAL_H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    canvas.style.cursor = hit ? 'pointer' : 'default';
+    if (hit !== hoveredNode) {
+      hoveredNode = hit;
+      render();
+    }
+    updateTooltip(hit, e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    if (!hit) {
+      if (pinnedNode || hoveredNode) {
+        pinnedNode = null;
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+        render();
+      }
+      return;
+    }
+    if (pinnedNode && pinnedNode.id === hit.id) {
+      pinnedNode = null;
+      if (e.pointerType !== 'mouse') {
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+      }
+    } else {
+      pinnedNode = hit;
+      hoveredNode = hit;
+      updateTooltip(hit, e.clientX, e.clientY);
+    }
+    render();
+  });
+
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (pinnedNode && !wrap.contains(e.target)) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+      render();
+    }
+  });
+
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  btnExport.addEventListener('click', () => {
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+    const link = document.createElement('a');
+    link.download = t().exportName;
+    link.href = canvas.toDataURL('image/png', 1.0);
+    link.click();
+  });
+
+  window.addEventListener('resize', () => {
+    if (pinnedNode) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+    }
+    render();
+  });
+
+  syncToolbarUI();
+  render();
+})();
+</script>
+</body>
+</html>
