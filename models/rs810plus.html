@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
+<title>Synology RS810+ (Intel Atom D510) Hardware &amp; 1U 4-Bay PCIe/SATA Topology | 群晖 RS810+ 硬件拓扑图</title>
+<meta name="description" content="Interactive hardware topology diagram for Synology RS810+ / RS810RP+ (Intel Atom D510 Pineview + Intel ICH9R): 1U 4-bay hot-swap RackStation, DDR2-800 SO-DIMM (1GB std, 3GB official max), dual 1GbE via 2x Intel 82574L*, ICH9R native SATA II, Silicon Image SiI3132* rear eSATA 3Gbps with RX410 expansion up to 8 bays, 3/6 ICH9R PCIe 1.1 lanes allocated (no PCIe slot, M.2, or USB 3.0). 群晖 RS810+ 1U 4 盘位机架式 NAS 硬件互联与 8 盘位 PCIe/SATA 拓扑图。" />
+<meta name="keywords" content="Synology RS810+, RS810RP+, RS810plus, RackStation, Intel Atom D510, Pineview, x86_64, Intel ICH9R, 82801IR, 1U NAS, 4-bay NAS, PCIe topology, SATA topology, Intel 82574L, Silicon Image SiI3132, RX410, eSATA 3Gbps, DDR2, 群晖RS810+, 群晖硬件拓扑" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Synology RS810+ Hardware &amp; 1U 4-Bay PCIe/SATA Topology | 群晖 RS810+ 硬件拓扑图" />
+<meta property="og:description" content="Interactive PCIe 1.1, SATA II, dual 1GbE, SiI3132 eSATA and RX410 expansion topology diagram for Synology RS810+ (Intel Atom D510 + ICH9R). 群晖 RS810+ 交互式硬件互联拓扑图。" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Synology RS810+ Hardware Topology | 群晖 RS810+ 硬件拓扑图" />
+<meta name="twitter:description" content="Interactive 1U 4-bay PCIe/SATA topology diagram for Synology RS810+ (Intel Atom D510 + ICH9R) | 群晖 RS810+ 硬件拓扑图。" />
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --panel: #111827;
+    --border: #24324d;
+    --text: #e6edf7;
+    --muted: #8fa3c4;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .nav-bar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .nav-left, .nav-models {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: #1b2840;
+  }
+  .nav-link.active {
+    color: #fff;
+    background: #1d4ed8;
+    border-color: #3b82f6;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-group h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #f8fafc;
+  }
+  .title-group p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #0d1526;
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-switch button.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .lang-switch button:not(.active):hover {
+    background: #1b2840;
+    color: #f8fafc;
+  }
+  button.action-btn {
+    background: #1b2840;
+    color: var(--text);
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.action-btn:hover {
+    background: #253859;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    background: #0b111e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: default;
+    touch-action: manipulation;
+  }
+  #tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    max-width: min(390px, calc(100% - 20px));
+    background: rgba(11, 17, 30, 0.97);
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    z-index: 20;
+  }
+  #tooltip .tt-title {
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+  #tooltip .tt-bdf {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #tooltip .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  #tooltip .tt-key { color: #94a3b8; white-space: nowrap; }
+  #tooltip .tt-val { color: #f8fafc; font-weight: 600; text-align: right; }
+  #tooltip .tt-warn { color: #fbbf24; margin-top: 6px; font-size: 11.5px; }
+  #tooltip .tt-crit { color: #f87171; margin-top: 6px; font-size: 11.5px; font-weight: 600; }
+  .seo-footer {
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 14px;
+    padding: 12px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .seo-footer a { color: var(--accent); text-decoration: none; }
+  .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(420px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar" aria-label="Breadcrumb">
+  <div class="nav-left">
+    <a class="nav-link" id="navHome" href="../index.html">← All Models</a>
+  </div>
+  <div class="nav-models">
+    <span class="nav-link active" aria-current="page">Synology RS810+</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="title-group">
+    <h1 id="uiTitle"></h1>
+    <p id="uiSubtitle"></p>
+  </div>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language Switcher">
+      <button id="btnZh" type="button">中文</button>
+      <button id="btnEn" type="button">EN</button>
+    </div>
+    <button id="btnExport" class="action-btn" type="button"></button>
+  </div>
+</div>
+
+<div class="canvas-wrap" id="wrap">
+  <canvas id="topoCanvas" role="img" aria-label="Synology RS810+ Hardware and 1U 4-Bay PCIe/SATA Topology Diagram"></canvas>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<noscript>
+  <div class="seo-footer">JavaScript is required to render the interactive Synology RS810+ (Intel Atom D510 + ICH9R) 1U 4-bay PCIe/SATA topology diagram.</div>
+</noscript>
+
+<footer class="seo-footer">
+  <span id="uiFooter"></span>
+  <a id="footerHome" href="../index.html">Synology Hardware Topology</a>
+</footer>
+
+<script>
+(() => {
+  const LOGICAL_W = 1680;
+  const LOGICAL_H = 1025;
+
+  const canvas = document.getElementById('topoCanvas');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  const wrap = document.getElementById('wrap');
+  const uiTitle = document.getElementById('uiTitle');
+  const uiSubtitle = document.getElementById('uiSubtitle');
+  const btnExport = document.getElementById('btnExport');
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  const navHome = document.getElementById('navHome');
+  const uiFooter = document.getElementById('uiFooter');
+  const footerHome = document.getElementById('footerHome');
+
+  const COLORS = {
+    bg: '#0b111e',
+    grid: 'rgba(148, 163, 184, 0.045)',
+    socBg: '#101a2e',
+    nodeBg: '#131e33',
+    nodeBorder: '#293b5c',
+    nodeHover: '#38bdf8',
+    ram: '#38bdf8',       // Sky (D510 IMC DDR2-800 SO-DIMM)
+    pcie1sata: '#fbbf24', // Gold-Amber (SiI3132 PCIe 1.1 x1 eSATA, inferred)
+    pcie1nic: '#a78bfa',  // Violet (ICH9R PCIe 1.1 x1 — Intel WG82574L 1GbE)
+    sata: '#60a5fa',      // Blue (ICH9R Native SATA II 3Gbps Bays + eSATA)
+    internal: '#34d399',  // Emerald (DMI 1.0 x4 / ICH9R AHCI / USB DOM / BIOS / MCU)
+    usb: '#f59e0b',       // Amber (ICH9R Native USB 2.0 EHCI)
+    warnBg: 'rgba(245, 158, 11, 0.16)',
+    warnText: '#fbbf24',
+    critBg: 'rgba(239, 68, 68, 0.18)',
+    critText: '#f87171',
+    okBg: 'rgba(52, 211, 153, 0.14)',
+    okText: '#34d399',
+    textMain: '#f1f5f9',
+    textSub: '#94a3b8'
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('syno_topo_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh' : 'en';
+  }
+
+  let currentLang = detectInitialLang();
+  let hoveredNode = null;
+  let pinnedNode = null;
+
+  const I18N = {
+    zh: {
+  "navHome": "← 全部机型",
+  "footerHome": "返回 Synology Hardware Topology 首页",
+  "pageTitle": "Synology RS810+ (Intel Atom D510) 硬件架构与 1U 4 盘位 PCIe/SATA 拓扑图",
+  "toolbarTitle": "Synology RS810+ 硬件互联与 1U 4 盘位拓扑图（Plus 机架 · Atom D510 + ICH9R + 1GB DDR2 + 2× 1GbE + eSATA/RX410）",
+  "toolbarSub": "数据来源：拆解推算（官方规格确认 D510 / 1GB DDR2 / 2× 1GbE / 2× USB2 / 1× eSATA / 热插拔 4 盘位；同平台 DS1010+ 拆解推算 82574L / SiI3132；*待实机核验）｜ 悬停或点击节点查看详情",
+  "exportBtn": "导出高清 PNG",
+  "exportName": "synology-rs810plus-1u-4bay-topology-zh.png",
+  "canvasTitle": "SYNOLOGY RS810+ 硬件架构与 1U 4 盘位内部互联拓扑图（PLUS 机架 · 2010-07*；RS810RP+ 为冗余电源版）",
+  "canvasSub": "Intel Atom D510 (Pineview · 2C/4T · 1.66GHz) + Intel ICH9R (82801IR · 6× PCIe 1.1) ｜ 热插拔 4 盘位 · 2× 1GbE · 后置 eSATA 接 RX410 扩展至 8 盘 · 无 PCIe 槽/M.2/USB3",
+  "socBanner": "Intel Atom D510 (x86_64 · x86 平台) + Intel ICH9R (82801IR 南桥 · DMI 1.0 x4 1.00 GB/s 互联)",
+  "socSummary": "内存：DDR2-800 SO-DIMM (标配 1GB · 官方上限 3GB · D510 IMC 上限 4GB 非ECC) ｜ 无 AES-NI ｜ ICH9R PCIe 1.1：3 / 6 Lanes 已分配* (2× 82574L + SiI3132 · 无开放槽)",
+  "socMemLabel": "DDR2 内存域",
+  "socSysLabel": "DOM / BIOS / LPC*",
+  "socPcieLabel": "PCIe 1.1 (2× 网卡*)",
+  "socSataLabel": "DMI 1.0 x4 → ICH9R 原生 SATA II 3Gbps（4 内置盘*）",
+  "socSiiLabel": "PCIe 1.1 x1 eSATA*",
+  "socUsb2Label": "ICH9R USB 2.0*",
+  "backplaneTitle": "1U 内置 4 盘位热插拔背板（前置托架 · 4× 3.5\"/2.5\" SATA II 3Gbps）",
+  "limitPanelTitle": "RS810+ 定位与硬件边界",
+  "limitPanelLines": [
+    "• 机型：1U 机架 · RS810+ 单电源 / RS810RP+ 冗余电源",
+    "• 盘位：4× 3.5\"/2.5\" 热插拔 SATA II",
+    "• 内存：DDR2 SO-DIMM 标配 1GB (官方上限 3GB)",
+    "• 网络：2× 1GbE (82574L*) · 支持故障转移/链路聚合",
+    "• 扩展：1× 后置 eSATA 3Gbps → RX410 (共 8 盘)",
+    "• 外设：2× USB 2.0 (无 USB 3.0 / 无 M.2 / 无 PCIe 槽)"
+  ],
+  "pins": {
+    "p_ram": "64-bit DDR2-800",
+    "p_sys": "DOM / SPI / LPC*",
+    "p_nic": "PCIe 1.1 x1 ×2 (82574L*)",
+    "p_sata": "ICH9R 原生 SATA II*",
+    "p_sii": "PCIe 1.1 x1 (SiI3132*)",
+    "p_usb2": "ICH9R 原生 EHCI 2.0*"
+  },
+  "linkSpecs": {
+    "l_ram": {
+      "bw": "片内直连",
+      "spec": "DDR2-800 SO-DIMM"
+    },
+    "l_sys": {
+      "bw": "DMI / LPC",
+      "spec": "DOM / BIOS*"
+    },
+    "l_nic": {
+      "bw": "2× 250 MB/s*",
+      "spec": "PCIe 1.1 x1 ×2"
+    },
+    "l_sata": {
+      "bw": "4 SATA II*",
+      "spec": "ICH9R DMI x4"
+    },
+    "l_sii": {
+      "bw": "250 MB/s*",
+      "spec": "PCIe 1.1 x1"
+    },
+    "l_usb2": {
+      "bw": "480 Mbps",
+      "spec": "ICH9R EHCI 2.0*"
+    },
+    "l_lan": {
+      "bw": "2× 125 MB/s",
+      "spec": "1GbE 全双工"
+    },
+    "l_hdd": {
+      "bw": "300 MB/s*",
+      "spec": "ICH9R 3G*"
+    },
+    "l_esata": {
+      "bw": "300 MB/s*",
+      "spec": "eSATA / RX410*"
+    },
+    "l_usb2port": {
+      "bw": "480 Mbps",
+      "spec": "2× USB 2.0"
+    }
+  },
+  "panel1Title": "RS810+ 核实边界与架构溯源（官方规格 + 同平台推算）",
+  "panel1Lines": [
+    "• 官方规格已确认：Atom D510 (2C/4T 1.66GHz)、1GB DDR2 (上限 3GB)、4× SATA II 热插拔、2× 1GbE、2× USB 2.0、1× eSATA；RS810RP+ 为冗余电源变体",
+    "• 同平台推算*：RS810+ 与 DS1010+ 同为 D510 + ICH9R；网口按 2× Intel 82574L、eSATA 按 SiI3132 (PCIe 1.1 x1) 推算，未见 RS810+ 专属拆解",
+    "• 通道推算*：D510 经 DMI 1.0 x4 连 ICH9R；2× 82574L + SiI3132 共占 3/6 PCIe 1.1；4 内置盘走 ICH9R 原生 SATA II；eSATA 经 SiI3132 以支持 RX410 端口倍增",
+    "• 扩展：官方文档列 RX410 (4 盘) 经 eSATA 扩展，总计 8 盘；DX510 是否兼容待核实",
+    "• * 待实机核验项：82574L / SiI3132 精确 BDF、eSATA 控制器归属、4 盘位 ataX 映射，以及 DSM 上限，待 lspci / syno_slot_mapping / sysfs 确认"
+  ],
+  "panel2Title": "链路图例与关键瓶颈分析",
+  "legend": [
+    "PCIe 1.1 x1 ×2 · Intel 82574L* (2× 250 MB/s)",
+    "DDR2-800 内存总线 (SO-DIMM)",
+    "ICH9R 原生 SATA II 3Gbps*",
+    "DMI 1.0 x4 / DOM / BIOS (虚线)",
+    "ICH9R USB 2.0 EHCI (480 Mbps · 虚线)",
+    "PCIe 1.1 x1 · SiI3132* → eSATA"
+  ],
+  "notes": [
+    {
+      "title": "1. 网络上限 · 2× 1GbE，支持故障转移与链路聚合",
+      "text": "双千兆网口各经独立 PCIe 1.1 x1 (250 MB/s) 推算，单口不构成瓶颈；无万兆升级槽，D510 无 AES-NI。"
+    },
+    {
+      "title": "2. 扩展与外设限制 · eSATA 3Gbps 为 RX410 唯一扩展通道，无 USB 3.0",
+      "text": "RX410 共用单条 eSATA 链路 (300 MB/s)，扩展盘合计带宽受限；仅 2× USB 2.0；无 PCIe 槽，无 M.2。"
+    },
+    {
+      "title": "3. 全盘 SATA II 3Gbps · 内置 4 盘原生直连*，余 3/6 PCIe 通道未用",
+      "text": "内置 4 盘推算直连 ICH9R 原生 AHCI*，机械盘无瓶颈、SATA SSD 约封顶 280 MB/s；ICH9R 剩余 3 条 PCIe 1.1 通道未引出。"
+    }
+  ],
+  "ttKeys": {
+    "cap": "硬件规格",
+    "sta": "链路 / 角色",
+    "driver": "总线 / 驱动"
+  },
+  "nodes": {
+    "soc": {
+      "title": "Intel Atom D510 + Intel ICH9R (82801IR)",
+      "meta": {
+        "bdf": "DSM Platform: x86 (x86_64 · Pineview) ｜ RS810+ / RS810RP+ ｜ 发布 2010-07*",
+        "cap": "2C/4T @ 1.66GHz · 45nm · 1MB L2 · 13W TDP · 无 AES-NI ｜ ICH9R 6× PCIe 1.1 + 6× SATA II + 12× USB 2.0",
+        "sta": "DDR2-800 SO-DIMM (标配 1GB · 官方上限 3GB) ｜ 3 / 6 PCIe 1.1 Lanes 已分配*",
+        "detail": "1U 4 盘位机架式 Plus 机型，另有冗余电源版 RS810RP+。Atom D510 经 DMI 1.0 x4 (1.00 GB/s 单向) 连接 Intel ICH9R (82801IR) 南桥；无 PCIe 槽、M.2、USB 3.0。"
+      }
+    },
+    "dev_ram": {
+      "bdf": "DDR2-800 SO-DIMM (官方规格)",
+      "title": "DDR2-800 SO-DIMM",
+      "lines": [
+        "标配 1GB DDR2-800",
+        "官方上限 3GB",
+        "Non-ECC · D510 IMC"
+      ],
+      "badge": "标配 1GB · 官方上限 3GB",
+      "meta": {
+        "bdf": "DDR2-800 (PC2-6400 Non-ECC) SO-DIMM — D510 On-Die IMC",
+        "cap": "标配 1 GB DDR2；官方文档标注最大支持 3 GB",
+        "sta": "Atom D510 单通道 IMC 支持 DDR2-667/800 Non-ECC（技术上限 4GB）",
+        "driver": "D510 Single-Channel IMC",
+        "warn": "插槽数量与布局未经 RS810+ 拆解核实，升级前请参考官方兼容内存列表。"
+      }
+    },
+    "dev_sys": {
+      "bdf": "引导 · 固件 (平台推算*)",
+      "title": "DOM · BIOS · LPC*",
+      "lines": [
+        "• 内部引导 DOM*",
+        "• BIOS 闪存 + 前面板 MCU*",
+        "• 机架风扇 + 电源 (推算)",
+        "• RS810RP+ 为冗余电源"
+      ],
+      "badge": "1U 机架 · 单电源 / 冗余 RP",
+      "meta": {
+        "bdf": "Internal boot DOM / BIOS Flash / front-panel MCU (同平台 DS1010+/DS411+ 推算)",
+        "cap": "1U 机箱 44 × 430.5 × 457.5 mm (RS810RP+ 深 570.5 mm)",
+        "sta": "RS810+ 单电源；RS810RP+ 冗余电源 (Redundant Power)",
+        "driver": "usb-storage (DOM) / LPC / synobios*",
+        "detail": "引导介质、风扇与电源规格未见 RS810+ 专属拆解，按同 D510 平台推算，待实机核验。"
+      }
+    },
+    "dev_nic": {
+      "bdf": "主板 PCIe 1.1 x1 ×2 (同平台推算*)",
+      "title": "2× Intel 82574L*",
+      "lines": [
+        "2× 独立 PCIe 1.1 x1 千兆控制器",
+        "占用 ICH9R 2/6 PCIe 通道*",
+        "驱动: e1000e* · 故障转移 / 聚合"
+      ],
+      "badge": "2× PCIe 1.1 x1 (2× 250 MB/s)",
+      "meta": {
+        "bdf": "Onboard Discrete GbE ×2 — Intel 82574L* (同平台 DS1010+ 推算；精确 BDF 待 lspci -PPvv 核验)",
+        "cap": "2× PCIe 1.1 x1 (2.5GT/s, 8b/10b → 250 MB/s) → 2× 1000BASE-T (125 MB/s)",
+        "sta": "占用 ICH9R 6 条 PCIe 1.1 通道中的 2 条*，每口 2× 余量",
+        "driver": "e1000e (待实机 lspci 核验)",
+        "detail": "官方规格确认 2× Gigabit LAN 并支持故障转移与链路聚合；控制器型号按同平台 DS1010+ 推算为 82574L。"
+      }
+    },
+    "dev_sata": {
+      "bdf": "ICH9R 原生 AHCI (平台推算*)",
+      "title": "Intel ICH9R 原生 SATA II*",
+      "lines": [
+        "南桥集成 6 口 SATA II 3Gbps (DMI 1.0 x4)",
+        "4 口直连内置盘位背板*",
+        "驱动: ahci* · 余口未启用*"
+      ],
+      "badge": "DMI 直连 · 4 口启用* (零 PCIe 争抢)",
+      "meta": {
+        "bdf": "Intel ICH9R (82801IR) Native 6-Port SATA II AHCI (平台推算；精确端口映射待 lspci / syno_slot_mapping / sysfs 核验)",
+        "cap": "6× SATA II 3Gbps (单口 300 MB/s；4 内置*) · 经 DMI 1.0 x4 (1.00 GB/s) 连至 D510",
+        "sta": "免消耗 ICH9R 外置 PCIe 通道即可直连 4 个内置盘位*",
+        "driver": "ahci (待实机 lspci / syno_slot_mapping / sysfs 核验)",
+        "detail": "4 个内置盘位推算由 ICH9R 原生 SATA II 承担；eSATA 为支持 RX410 端口倍增，参照 DS1010+ 推算由独立 SiI3132 提供。"
+      }
+    },
+    "dev_sii": {
+      "bdf": "PCIe 1.1 x1 (同平台推算*)",
+      "title": "Silicon Image SiI3132*",
+      "lines": [
+        "PCIe 1.1 x1 → 2× SATA",
+        "1 口引出后置 eSATA*",
+        "支持 FIS 端口倍增 (RX410)"
+      ],
+      "badge": "占 ICH9R 1/6 PCIe*",
+      "meta": {
+        "bdf": "Silicon Image SiI3132 PCIe-to-SATA II Host Controller* (参照 DS1010+ / RS814+ 推算；待 lspci 核验)",
+        "cap": "PCIe 1.1 x1 (250 MB/s) → eSATA 3Gbps (300 MB/s)",
+        "sta": "占用 ICH9R 6 条 PCIe 1.1 通道中的 1 条*，承担 RX410 端口倍增",
+        "driver": "sata_sil24* (待实机核验)",
+        "warn": "该控制器为同平台推算，RS810+ 实际 eSATA 控制器归属待 lspci 确认。"
+      }
+    },
+    "dev_usb2": {
+      "bdf": "ICH9R 原生 USB 2.0 (官方确认)",
+      "title": "ICH9R 原生 USB 2.0*",
+      "lines": [
+        "南桥集成 EHCI / UHCI 控制器",
+        "引出 2× USB 2.0 接口",
+        "无 USB 3.0"
+      ],
+      "badge": "⚠ 封顶 USB 2.0 (480 Mbps)",
+      "meta": {
+        "bdf": "Intel ICH9R Integrated USB 2.0 EHCI / UHCI Host Controllers (精确 BDF 待 lspci 核验)",
+        "cap": "USB 2.0 High-Speed (480 Mbps / 实测 ~30–38 MB/s)",
+        "sta": "驱动机身的 2 个 USB 2.0 Type-A 接口",
+        "driver": "ehci-pci / uhci_hcd",
+        "warn": "无 USB 3.0 控制器；高速外置备份建议使用 eSATA。"
+      }
+    },
+    "port_lan": {
+      "bdf": "后置 RJ-45 ×2 (官方确认)",
+      "title": "2× 后置 1GbE (LAN)",
+      "lines": [
+        "Intel 82574L* (2× 125 MB/s)",
+        "故障转移 / 链路聚合",
+        "无 10GbE 扩展槽"
+      ],
+      "badge": "双千兆 (无 10G 升级)",
+      "meta": {
+        "bdf": "Rear 2× Gigabit RJ-45 Ports (82574L*；精确 BDF 待 lspci 核验)",
+        "cap": "2× 1000BASE-T 全双工 (125 MB/s 每口) · 支持 Link Aggregation / Failover",
+        "sta": "聚合后理论 250 MB/s，需交换机支持 LACP",
+        "driver": "e1000e (待实机 lspci 核验)",
+        "warn": "无万兆升级路径；单会话仍受 1GbE 限制。"
+      }
+    },
+    "port_esata": {
+      "bdf": "后置 eSATA 接口 (官方确认)",
+      "title": "1× 后置 eSATA (3Gbps)",
+      "lines": [
+        "推算经 SiI3132*",
+        "连接 RX410 扩展至 8 盘",
+        "亦可接外置单盘"
+      ],
+      "badge": "RX410 扩展通道 · 300 MB/s",
+      "meta": {
+        "bdf": "Rear 1× eSATA 3Gbps Port (官方确认；控制器归属待 lspci / sysfs 核验)",
+        "cap": "1× eSATA 3Gbps (300 MB/s)",
+        "sta": "官方文档列 RX410 经此口扩展，总计 8 盘；DX510 兼容性待核实",
+        "driver": "sata_sil24* (若为 SiI3132)",
+        "warn": "RX410 全部盘位共享单条 eSATA 3Gbps 链路带宽。"
+      }
+    },
+    "port_usb2": {
+      "bdf": "后置 2× USB 2.0 (官方确认)",
+      "title": "2× USB 2.0",
+      "lines": [
+        "双 Type-A (480Mbps)",
+        "无 USB 3.0",
+        "外接盘 / UPS / 打印机"
+      ],
+      "badge": "480 Mbps 总线",
+      "meta": {
+        "bdf": "2× USB 2.0 Type-A Ports (ICH9R Native EHCI/UHCI)",
+        "cap": "2× USB 2.0 (480 Mbps / 实测约 30–38 MB/s)",
+        "sta": "官方规格列 2× USB 2.0",
+        "driver": "ehci-pci / uhci_hcd / usb-storage",
+        "detail": "适合 USB UPS、打印机或低速外接盘；大容量备份建议优先使用 eSATA。"
+      }
+    },
+    "hdd_1": {
+      "bay": "盘位 1 (热插拔 · ICH9R*)",
+      "title": "SATA 盘位 1",
+      "lines": [
+        "3.5\"/2.5\" 前置托架",
+        "原生 SATA II 3Gbps*",
+        "热插拔 · 机架前面板"
+      ],
+      "meta": {
+        "bdf": "Front Bay 1 (Backplane → ICH9R Native SATA II*, 待 syno_slot_mapping / sysfs 核验)",
+        "cap": "3.5\" / 2.5\" SATA HDD / SSD（SATA III 盘降速至 SATA II 3Gbps）",
+        "sta": "SATA II 3Gbps (300 MB/s) · 官方规格为热插拔托架",
+        "detail": "推算经背板直连 ICH9R 原生 AHCI 端口；精确 ataX 映射待 sysfs 核验。"
+      }
+    },
+    "hdd_2": {
+      "bay": "盘位 2 (热插拔 · ICH9R*)",
+      "title": "SATA 盘位 2",
+      "lines": [
+        "3.5\"/2.5\" 前置托架",
+        "原生 SATA II 3Gbps*",
+        "热插拔 · 机架前面板"
+      ],
+      "meta": {
+        "bdf": "Front Bay 2 (Backplane → ICH9R Native SATA II*, 待 syno_slot_mapping / sysfs 核验)",
+        "cap": "3.5\" / 2.5\" SATA HDD / SSD（SATA III 盘降速至 SATA II 3Gbps）",
+        "sta": "SATA II 3Gbps (300 MB/s) · 官方规格为热插拔托架",
+        "detail": "推算经背板直连 ICH9R 原生 AHCI 端口；精确 ataX 映射待 sysfs 核验。"
+      }
+    },
+    "hdd_3": {
+      "bay": "盘位 3 (热插拔 · ICH9R*)",
+      "title": "SATA 盘位 3",
+      "lines": [
+        "3.5\"/2.5\" 前置托架",
+        "原生 SATA II 3Gbps*",
+        "热插拔 · 机架前面板"
+      ],
+      "meta": {
+        "bdf": "Front Bay 3 (Backplane → ICH9R Native SATA II*, 待 syno_slot_mapping / sysfs 核验)",
+        "cap": "3.5\" / 2.5\" SATA HDD / SSD（SATA III 盘降速至 SATA II 3Gbps）",
+        "sta": "SATA II 3Gbps (300 MB/s) · 官方规格为热插拔托架",
+        "detail": "推算经背板直连 ICH9R 原生 AHCI 端口；精确 ataX 映射待 sysfs 核验。"
+      }
+    },
+    "hdd_4": {
+      "bay": "盘位 4 (热插拔 · ICH9R*)",
+      "title": "SATA 盘位 4",
+      "lines": [
+        "3.5\"/2.5\" 前置托架",
+        "原生 SATA II 3Gbps*",
+        "热插拔 · 机架前面板"
+      ],
+      "meta": {
+        "bdf": "Front Bay 4 (Backplane → ICH9R Native SATA II*, 待 syno_slot_mapping / sysfs 核验)",
+        "cap": "3.5\" / 2.5\" SATA HDD / SSD（SATA III 盘降速至 SATA II 3Gbps）",
+        "sta": "SATA II 3Gbps (300 MB/s) · 官方规格为热插拔托架",
+        "detail": "推算经背板直连 ICH9R 原生 AHCI 端口；精确 ataX 映射待 sysfs 核验。整机内置上限 4 盘，扩展需 RX410。"
+      }
+    }
+  }
+},
+    en: {
+  "navHome": "← All Models",
+  "footerHome": "Back to Synology Hardware Topology",
+  "pageTitle": "Synology RS810+ (Intel Atom D510) Hardware & 1U 4-Bay PCIe/SATA Topology",
+  "toolbarTitle": "Synology RS810+ Hardware Topology (Plus Rack · Atom D510 + ICH9R + 1GB DDR2 + 2× 1GbE + eSATA/RX410)",
+  "toolbarSub": "Source: Teardown + Spec (Official D510 / 1GB DDR2 / 2× 1GbE / 2× USB2 / 1× eSATA / hot-swap 4-bay; 82574L / SiI3132 inferred from sibling DS1010+; *pending live check)  |  Hover or tap to inspect",
+  "exportBtn": "Export PNG",
+  "exportName": "synology-rs810plus-1u-4bay-topology-en.png",
+  "canvasTitle": "SYNOLOGY RS810+ HARDWARE & 1U 4-BAY INTERNAL TOPOLOGY (PLUS RACK · 2010-07*; RS810RP+ = REDUNDANT PSU)",
+  "canvasSub": "Intel Atom D510 (Pineview · 2C/4T · 1.66GHz) + Intel ICH9R (82801IR · 6× PCIe 1.1)  |  Hot-Swap 4-Bay · 2× 1GbE · Rear eSATA to RX410 (8 Bays) · No PCIe Slot/M.2/USB3",
+  "socBanner": "Intel Atom D510 (x86_64 · x86 Platform) + Intel ICH9R (82801IR Southbridge · DMI 1.0 x4 1.00 GB/s Link)",
+  "socSummary": "RAM: DDR2-800 SO-DIMM (1GB std · 3GB official max · 4GB D510 IMC max Non-ECC) | No AES-NI | ICH9R PCIe 1.1: 3 / 6 Lanes Allocated* (2× 82574L + SiI3132 · No Open Slot)",
+  "socMemLabel": "DDR2 Memory",
+  "socSysLabel": "DOM / BIOS / LPC*",
+  "socPcieLabel": "PCIe 1.1 (2× NIC*)",
+  "socSataLabel": "DMI 1.0 x4 → ICH9R Native SATA II 3Gbps (4 Internal Bays*)",
+  "socSiiLabel": "PCIe 1.1 x1 eSATA*",
+  "socUsb2Label": "ICH9R USB 2.0*",
+  "backplaneTitle": "1U Internal 4-Bay Hot-Swap Backplane (Front Trays · 4× 3.5\"/2.5\" SATA II 3Gbps)",
+  "limitPanelTitle": "RS810+ Positioning & Limits",
+  "limitPanelLines": [
+    "• Form: 1U rack · RS810+ single PSU / RS810RP+ redundant PSU",
+    "• Bays: 4× 3.5\"/2.5\" hot-swap SATA II",
+    "• RAM: DDR2 SO-DIMM, 1GB std (3GB official max)",
+    "• NIC: 2× 1GbE (82574L*) · failover / link aggregation",
+    "• Expansion: 1× rear eSATA 3Gbps → RX410 (8 bays total)",
+    "• I/O: 2× USB 2.0 (No USB 3.0 / No M.2 / No PCIe slot)"
+  ],
+  "pins": {
+    "p_ram": "64-bit DDR2-800",
+    "p_sys": "DOM / SPI / LPC*",
+    "p_nic": "PCIe 1.1 x1 ×2 (82574L*)",
+    "p_sata": "ICH9R Native SATA II*",
+    "p_sii": "PCIe 1.1 x1 (SiI3132*)",
+    "p_usb2": "ICH9R Native EHCI 2.0*"
+  },
+  "linkSpecs": {
+    "l_ram": {
+      "bw": "On-Die Bus",
+      "spec": "DDR2-800 SO-DIMM"
+    },
+    "l_sys": {
+      "bw": "DMI / LPC",
+      "spec": "DOM / BIOS*"
+    },
+    "l_nic": {
+      "bw": "2× 250 MB/s*",
+      "spec": "PCIe 1.1 x1 ×2"
+    },
+    "l_sata": {
+      "bw": "4 SATA II*",
+      "spec": "ICH9R DMI x4"
+    },
+    "l_sii": {
+      "bw": "250 MB/s*",
+      "spec": "PCIe 1.1 x1"
+    },
+    "l_usb2": {
+      "bw": "480 Mbps",
+      "spec": "ICH9R EHCI 2.0*"
+    },
+    "l_lan": {
+      "bw": "2× 125 MB/s",
+      "spec": "1GbE Full-Duplex"
+    },
+    "l_hdd": {
+      "bw": "300 MB/s*",
+      "spec": "ICH9R 3G*"
+    },
+    "l_esata": {
+      "bw": "300 MB/s*",
+      "spec": "eSATA / RX410*"
+    },
+    "l_usb2port": {
+      "bw": "480 Mbps",
+      "spec": "2× USB 2.0"
+    }
+  },
+  "panel1Title": "RS810+ Verification Boundaries & Provenance (Official Spec + Sibling-Platform Inference)",
+  "panel1Lines": [
+    "• Confirmed Official Specs: Atom D510 (2C/4T 1.66GHz), 1GB DDR2 (3GB max), 4× hot-swap SATA II, 2× 1GbE, 2× USB 2.0, 1× eSATA; RS810RP+ is the redundant-PSU variant",
+    "• Sibling Inference*: RS810+ shares D510 + ICH9R with DS1010+; 2× Intel 82574L and a SiI3132 (PCIe 1.1 x1) for eSATA are inferred; no RS810+-specific teardown found",
+    "• Lane Inference*: D510 links via DMI 1.0 x4 to ICH9R; 2× 82574L + SiI3132 use 3/6 PCIe 1.1; 4 bays on ICH9R native SATA II; eSATA via SiI3132 for RX410 port multiplication",
+    "• Expansion: official docs list RX410 (4 bays) over eSATA for 8 bays total; DX510 compatibility unverified",
+    "• * Pending Live Check: exact 82574L / SiI3132 BDFs, eSATA controller ownership, bay ataX map and max DSM via lspci / syno_slot_mapping / sysfs"
+  ],
+  "panel2Title": "Link Legend & Key Bottlenecks",
+  "legend": [
+    "PCIe 1.1 x1 ×2 · Intel 82574L* (2× 250 MB/s)",
+    "DDR2-800 Memory Bus (SO-DIMM)",
+    "ICH9R Native SATA II 3Gbps*",
+    "DMI 1.0 x4 / DOM / BIOS (Dashed)",
+    "ICH9R USB 2.0 EHCI (480 Mbps · Dashed)",
+    "PCIe 1.1 x1 · SiI3132* → eSATA"
+  ],
+  "notes": [
+    {
+      "title": "1. Networking Cap · 2× 1GbE with Failover & Link Aggregation",
+      "text": "Each GbE port is inferred on its own PCIe 1.1 x1 (250 MB/s), so no single-port bottleneck; no 10GbE upgrade slot and D510 lacks AES-NI."
+    },
+    {
+      "title": "2. Expansion & I/O Limits · eSATA 3Gbps Is the Only RX410 Path, No USB 3.0",
+      "text": "All RX410 bays share one eSATA link (300 MB/s); only 2× USB 2.0; no PCIe slot and no M.2."
+    },
+    {
+      "title": "3. All-SATA II 3Gbps · 4 Internal Bays Native*, 3/6 PCIe Lanes Unused",
+      "text": "Internal bays are inferred direct on ICH9R native AHCI* (HDDs unconstrained, SATA SSDs cap ~280 MB/s); 3 spare ICH9R PCIe 1.1 lanes are not brought out."
+    }
+  ],
+  "ttKeys": {
+    "cap": "Spec",
+    "sta": "Link / Role",
+    "driver": "Bus / Driver"
+  },
+  "nodes": {
+    "soc": {
+      "title": "Intel Atom D510 + Intel ICH9R (82801IR)",
+      "meta": {
+        "bdf": "DSM Platform: x86 (x86_64 · Pineview)  |  RS810+ / RS810RP+  |  Released 2010-07*",
+        "cap": "2C/4T @ 1.66GHz · 45nm · 1MB L2 · 13W TDP · No AES-NI | ICH9R 6× PCIe 1.1 + 6× SATA II + 12× USB 2.0",
+        "sta": "DDR2-800 SO-DIMM (1GB std · 3GB official max) | 3 / 6 PCIe 1.1 Lanes Allocated*",
+        "detail": "1U 4-bay Plus-series RackStation with a redundant-PSU variant (RS810RP+). Atom D510 links via DMI 1.0 x4 (1.00 GB/s simplex) to Intel ICH9R (82801IR); no PCIe slot, M.2 or USB 3.0."
+      }
+    },
+    "dev_ram": {
+      "bdf": "DDR2-800 SO-DIMM (Official Spec)",
+      "title": "DDR2-800 SO-DIMM",
+      "lines": [
+        "1GB DDR2-800 Std",
+        "3GB Official Max",
+        "Non-ECC · D510 IMC"
+      ],
+      "badge": "1GB Std · 3GB Official Max",
+      "meta": {
+        "bdf": "DDR2-800 (PC2-6400 Non-ECC) SO-DIMM — D510 On-Die IMC",
+        "cap": "1 GB DDR2 pre-installed; official docs list 3 GB maximum",
+        "sta": "Atom D510 single-channel IMC supports DDR2-667/800 Non-ECC (4GB technical max)",
+        "driver": "D510 Single-Channel IMC",
+        "warn": "Slot count and layout are not verified by an RS810+ teardown; check the official compatible-memory list before upgrading."
+      }
+    },
+    "dev_sys": {
+      "bdf": "Boot · Firmware (Platform Inferred*)",
+      "title": "DOM · BIOS · LPC*",
+      "lines": [
+        "• Internal Boot DOM*",
+        "• BIOS Flash + Front-Panel MCU*",
+        "• Rack Fans + PSU (inferred)",
+        "• RS810RP+ Redundant PSU"
+      ],
+      "badge": "1U Rack · Single PSU / RP Redundant",
+      "meta": {
+        "bdf": "Internal boot DOM / BIOS Flash / front-panel MCU (inferred from sibling DS1010+/DS411+)",
+        "cap": "1U chassis 44 × 430.5 × 457.5 mm (RS810RP+ 570.5 mm deep)",
+        "sta": "RS810+ single PSU; RS810RP+ Redundant Power",
+        "driver": "usb-storage (DOM) / LPC / synobios*",
+        "detail": "Boot media, fan and PSU details have no RS810+-specific teardown and are inferred from the same D510 platform; pending live verification."
+      }
+    },
+    "dev_nic": {
+      "bdf": "Onboard PCIe 1.1 x1 ×2 (Sibling Inferred*)",
+      "title": "2× Intel 82574L*",
+      "lines": [
+        "2× Discrete PCIe 1.1 x1 GbE ICs",
+        "Uses 2/6 ICH9R PCIe Lanes*",
+        "Driver: e1000e* · Failover / LAG"
+      ],
+      "badge": "2× PCIe 1.1 x1 (2× 250 MB/s)",
+      "meta": {
+        "bdf": "Onboard Discrete GbE ×2 — Intel 82574L* (inferred from DS1010+; exact BDF pending live lspci -PPvv)",
+        "cap": "2× PCIe 1.1 x1 (2.5GT/s, 8b/10b → 250 MB/s) → 2× 1000BASE-T (125 MB/s)",
+        "sta": "Consumes 2 of ICH9R's 6 PCIe 1.1 lanes*, 2× headroom per port",
+        "driver": "e1000e (pending live lspci)",
+        "detail": "Official specs confirm 2× Gigabit LAN with failover and link aggregation; the 82574L part is inferred from the sibling DS1010+."
+      }
+    },
+    "dev_sata": {
+      "bdf": "ICH9R Native AHCI (Platform Inferred*)",
+      "title": "Intel ICH9R Native SATA II*",
+      "lines": [
+        "Southbridge 6-Port SATA II 3Gbps (DMI 1.0 x4)",
+        "4 Ports to Internal Backplane*",
+        "Driver: ahci* · Spare Ports Unused*"
+      ],
+      "badge": "DMI Direct · 4 Ports Active* (Zero PCIe Cost)",
+      "meta": {
+        "bdf": "Intel ICH9R (82801IR) Native 6-Port SATA II AHCI (platform inferred; exact port map pending lspci / syno_slot_mapping / sysfs)",
+        "cap": "6× SATA II 3Gbps (300 MB/s ea; 4 internal*) · Linked via DMI 1.0 x4 (1.00 GB/s)",
+        "sta": "Feeds all 4 internal bays* with zero PCIe lane cost",
+        "driver": "ahci (pending live lspci / syno_slot_mapping / sysfs)",
+        "detail": "The 4 internal bays are inferred on ICH9R native SATA II; to support RX410 port multiplication the eSATA is inferred on a discrete SiI3132, following DS1010+."
+      }
+    },
+    "dev_sii": {
+      "bdf": "PCIe 1.1 x1 (Sibling Inferred*)",
+      "title": "Silicon Image SiI3132*",
+      "lines": [
+        "PCIe 1.1 x1 → 2× SATA",
+        "1 Port to Rear eSATA*",
+        "FIS Port Multiplier (RX410)"
+      ],
+      "badge": "Uses 1/6 ICH9R PCIe*",
+      "meta": {
+        "bdf": "Silicon Image SiI3132 PCIe-to-SATA II Host Controller* (inferred from DS1010+ / RS814+; pending lspci)",
+        "cap": "PCIe 1.1 x1 (250 MB/s) → eSATA 3Gbps (300 MB/s)",
+        "sta": "Consumes 1 of ICH9R's 6 PCIe 1.1 lanes*, handles RX410 port multiplication",
+        "driver": "sata_sil24* (pending live check)",
+        "warn": "Controller is sibling-inferred; the actual RS810+ eSATA controller awaits lspci confirmation."
+      }
+    },
+    "dev_usb2": {
+      "bdf": "ICH9R Native USB 2.0 (Official)",
+      "title": "ICH9R Native USB 2.0*",
+      "lines": [
+        "Integrated EHCI / UHCI Host",
+        "Drives 2× USB 2.0 Ports",
+        "No USB 3.0"
+      ],
+      "badge": "⚠ USB 2.0 Cap (480 Mbps)",
+      "meta": {
+        "bdf": "Intel ICH9R Integrated USB 2.0 EHCI / UHCI Host Controllers (exact BDF pending lspci)",
+        "cap": "USB 2.0 High-Speed (480 Mbps / ~30–38 MB/s real-world)",
+        "sta": "Feeds the 2× USB 2.0 Type-A ports",
+        "driver": "ehci-pci / uhci_hcd",
+        "warn": "No USB 3.0 controller; prefer eSATA for fast external backups."
+      }
+    },
+    "port_lan": {
+      "bdf": "Rear RJ-45 ×2 (Official Spec)",
+      "title": "2× Rear 1GbE (LAN)",
+      "lines": [
+        "Intel 82574L* (2× 125 MB/s)",
+        "Failover / Link Aggregation",
+        "No 10GbE Slot"
+      ],
+      "badge": "Dual 1GbE (No 10G Upgrade)",
+      "meta": {
+        "bdf": "Rear 2× Gigabit RJ-45 Ports (82574L*; exact BDF pending lspci)",
+        "cap": "2× 1000BASE-T Full-Duplex (125 MB/s each) · Link Aggregation / Failover",
+        "sta": "250 MB/s aggregate in theory; requires LACP switch support",
+        "driver": "e1000e (pending live lspci)",
+        "warn": "No 10GbE path; a single session remains limited to 1GbE."
+      }
+    },
+    "port_esata": {
+      "bdf": "Rear eSATA Port (Official Spec)",
+      "title": "1× Rear eSATA (3Gbps)",
+      "lines": [
+        "Inferred via SiI3132*",
+        "RX410 Expansion to 8 Bays",
+        "Single External Drive OK"
+      ],
+      "badge": "RX410 Path · 300 MB/s",
+      "meta": {
+        "bdf": "Rear 1× eSATA 3Gbps Port (Official Spec; controller ownership pending lspci / sysfs)",
+        "cap": "1× eSATA 3Gbps (300 MB/s)",
+        "sta": "Official docs list RX410 over this port for 8 bays total; DX510 compatibility unverified",
+        "driver": "sata_sil24* (if SiI3132)",
+        "warn": "All RX410 bays share a single eSATA 3Gbps link."
+      }
+    },
+    "port_usb2": {
+      "bdf": "Rear 2× USB 2.0 (Official Spec)",
+      "title": "2× USB 2.0",
+      "lines": [
+        "2× Type-A (480Mbps)",
+        "No USB 3.0",
+        "Ext Drive / UPS / Printer"
+      ],
+      "badge": "480 Mbps Bus",
+      "meta": {
+        "bdf": "2× USB 2.0 Type-A Ports (ICH9R Native EHCI/UHCI)",
+        "cap": "2× USB 2.0 (480 Mbps / ~30–38 MB/s real-world)",
+        "sta": "Official spec lists 2× USB 2.0",
+        "driver": "ehci-pci / uhci_hcd / usb-storage",
+        "detail": "Suitable for USB UPS, printers or light external drives; prefer eSATA for large backups."
+      }
+    },
+    "hdd_1": {
+      "bay": "Bay 1 (Hot-Swap · ICH9R*)",
+      "title": "SATA Bay 1",
+      "lines": [
+        "3.5\"/2.5\" Front Tray",
+        "Native SATA II 3Gbps*",
+        "Hot-Swap · Front Panel"
+      ],
+      "meta": {
+        "bdf": "Front Bay 1 (Backplane → ICH9R Native SATA II*, Pending syno_slot_mapping / sysfs)",
+        "cap": "3.5\" / 2.5\" SATA HDD / SSD (SATA III drives down-clock to SATA II 3Gbps)",
+        "sta": "SATA II 3Gbps (300 MB/s) · Hot-swap trays per official spec",
+        "detail": "Inferred direct to an ICH9R native AHCI port via the backplane; exact ataX map awaits sysfs verification."
+      }
+    },
+    "hdd_2": {
+      "bay": "Bay 2 (Hot-Swap · ICH9R*)",
+      "title": "SATA Bay 2",
+      "lines": [
+        "3.5\"/2.5\" Front Tray",
+        "Native SATA II 3Gbps*",
+        "Hot-Swap · Front Panel"
+      ],
+      "meta": {
+        "bdf": "Front Bay 2 (Backplane → ICH9R Native SATA II*, Pending syno_slot_mapping / sysfs)",
+        "cap": "3.5\" / 2.5\" SATA HDD / SSD (SATA III drives down-clock to SATA II 3Gbps)",
+        "sta": "SATA II 3Gbps (300 MB/s) · Hot-swap trays per official spec",
+        "detail": "Inferred direct to an ICH9R native AHCI port via the backplane; exact ataX map awaits sysfs verification."
+      }
+    },
+    "hdd_3": {
+      "bay": "Bay 3 (Hot-Swap · ICH9R*)",
+      "title": "SATA Bay 3",
+      "lines": [
+        "3.5\"/2.5\" Front Tray",
+        "Native SATA II 3Gbps*",
+        "Hot-Swap · Front Panel"
+      ],
+      "meta": {
+        "bdf": "Front Bay 3 (Backplane → ICH9R Native SATA II*, Pending syno_slot_mapping / sysfs)",
+        "cap": "3.5\" / 2.5\" SATA HDD / SSD (SATA III drives down-clock to SATA II 3Gbps)",
+        "sta": "SATA II 3Gbps (300 MB/s) · Hot-swap trays per official spec",
+        "detail": "Inferred direct to an ICH9R native AHCI port via the backplane; exact ataX map awaits sysfs verification."
+      }
+    },
+    "hdd_4": {
+      "bay": "Bay 4 (Hot-Swap · ICH9R*)",
+      "title": "SATA Bay 4",
+      "lines": [
+        "3.5\"/2.5\" Front Tray",
+        "Native SATA II 3Gbps*",
+        "Hot-Swap · Front Panel"
+      ],
+      "meta": {
+        "bdf": "Front Bay 4 (Backplane → ICH9R Native SATA II*, Pending syno_slot_mapping / sysfs)",
+        "cap": "3.5\" / 2.5\" SATA HDD / SSD (SATA III drives down-clock to SATA II 3Gbps)",
+        "sta": "SATA II 3Gbps (300 MB/s) · Hot-swap trays per official spec",
+        "detail": "Inferred direct to an ICH9R native AHCI port via the backplane; exact ataX map awaits sysfs verification. 4 internal bays max; expand with RX410."
+      }
+    }
+  }
+}
+  };
+
+  const socPins = {
+    p_ram:  { x: 134,  y: 192, color: COLORS.ram },
+    p_sys:  { x: 350,  y: 192, color: COLORS.internal },
+    p_nic:  { x: 564,  y: 192, color: COLORS.pcie1nic },
+    p_sata: { x: 962,  y: 192, color: COLORS.internal },
+    p_sii:  { x: 1358, y: 192, color: COLORS.pcie1sata },
+    p_usb2: { x: 1552, y: 192, color: COLORS.usb }
+  };
+
+  const nodes = [
+    { id: 'soc',        x: 40,   y: 74,  w: 1600, h: 118, type: 'soc' },
+    { id: 'dev_ram',    x: 40,   y: 298, w: 188,  h: 148, type: 'chip', color: COLORS.ram,      badgeLevel: 'ok' },
+    { id: 'dev_sys',    x: 244,  y: 298, w: 212,  h: 148, type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
+    { id: 'dev_nic',    x: 472,  y: 298, w: 184,  h: 148, type: 'chip', color: COLORS.pcie1nic, badgeLevel: 'ok' },
+    { id: 'dev_sata',   x: 672,  y: 298, w: 580,  h: 148, type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
+    { id: 'dev_sii',    x: 1268, y: 298, w: 180,  h: 148, type: 'chip', color: COLORS.pcie1sata, badgeLevel: 'warn' },
+    { id: 'dev_usb2',   x: 1464, y: 298, w: 176,  h: 148, type: 'chip', color: COLORS.usb,      badgeLevel: 'warn' },
+    { id: 'port_lan',   x: 472,  y: 544, w: 184,  h: 120, type: 'chip', color: COLORS.pcie1nic, badgeLevel: 'warn' },
+    { id: 'hdd_1',      x: 682,  y: 544, w: 132,  h: 116, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_2',      x: 824,  y: 544, w: 132,  h: 116, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_3',      x: 966,  y: 544, w: 132,  h: 116, type: 'hdd',  color: COLORS.sata },
+    { id: 'hdd_4',      x: 1108, y: 544, w: 132,  h: 116, type: 'hdd',  color: COLORS.sata },
+    { id: 'port_esata', x: 1268, y: 544, w: 180,  h: 120, type: 'chip', color: COLORS.pcie1sata, badgeLevel: 'warn' },
+    { id: 'port_usb2',  x: 1464, y: 544, w: 176,  h: 120, type: 'chip', color: COLORS.usb,      badgeLevel: 'ok' }
+  ];
+
+  const links = [
+    { id: 'l_ram',      specKey: 'l_ram',      from: 'soc',      pin: 'p_ram',  to: 'dev_ram',    color: COLORS.ram,      width: 3.4, dashed: true },
+    { id: 'l_sys',      specKey: 'l_sys',      from: 'soc',      pin: 'p_sys',  to: 'dev_sys',    color: COLORS.internal, width: 3.4, dashed: true },
+    { id: 'l_nic',      specKey: 'l_nic',      from: 'soc',      pin: 'p_nic',  to: 'dev_nic',    color: COLORS.pcie1nic, width: 3.4 },
+    { id: 'l_sata',     specKey: 'l_sata',     from: 'soc',      pin: 'p_sata', to: 'dev_sata',   color: COLORS.internal, width: 3.4, dashed: true },
+    { id: 'l_sii',       specKey: 'l_sii',       from: 'soc',      pin: 'p_sii',  to: 'dev_sii',    color: COLORS.pcie1sata, width: 3.4 },
+    { id: 'l_usb2',     specKey: 'l_usb2',     from: 'soc',      pin: 'p_usb2', to: 'dev_usb2',   color: COLORS.usb,      width: 3.4, dashed: true },
+    { id: 'l_lan',      specKey: 'l_lan',      from: 'dev_nic',  to: 'port_lan',   color: COLORS.pcie1nic, width: 3.0, mode: 'sata_drop', srcX: 564,  midY: 472, pillY: 501, pillW: 112 },
+    { id: 'l_hdd1',     specKey: 'l_hdd',      from: 'dev_sata', to: 'hdd_1',      color: COLORS.sata,     width: 2.6, mode: 'sata_drop', srcX: 748,  midY: 472, pillY: 501, pillW: 100 },
+    { id: 'l_hdd2',     specKey: 'l_hdd',      from: 'dev_sata', to: 'hdd_2',      color: COLORS.sata,     width: 2.6, mode: 'sata_drop', srcX: 890,  midY: 472, pillY: 501, pillW: 100 },
+    { id: 'l_hdd3',     specKey: 'l_hdd',      from: 'dev_sata', to: 'hdd_3',      color: COLORS.sata,     width: 2.6, mode: 'sata_drop', srcX: 1032, midY: 472, pillY: 501, pillW: 100 },
+    { id: 'l_hdd4',     specKey: 'l_hdd',      from: 'dev_sata', to: 'hdd_4',      color: COLORS.sata,     width: 2.6, mode: 'sata_drop', srcX: 1174, midY: 472, pillY: 501, pillW: 100 },
+    { id: 'l_esata',    specKey: 'l_esata',    from: 'dev_sii',  to: 'port_esata', color: COLORS.pcie1sata, width: 3.0, mode: 'sata_drop', srcX: 1358, midY: 472, pillY: 501, pillW: 120 },
+    { id: 'l_usb2port', specKey: 'l_usb2port', from: 'dev_usb2', to: 'port_usb2',  color: COLORS.usb,      width: 3.0, mode: 'sata_drop', srcX: 1552, midY: 472, pillY: 501, pillW: 116 }
+  ];
+
+  function t() { return I18N[currentLang]; }
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  function getRelatedIds(nodeId) {
+    if (!nodeId || nodeId === 'soc') return null;
+    const set = new Set([nodeId]);
+    let changed = true;
+    const up = new Set([nodeId]);
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (up.has(l.to) && !up.has(l.from)) { up.add(l.from); set.add(l.from); changed = true; }
+      }
+    }
+    changed = true;
+    const down = new Set([nodeId]);
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (down.has(l.from) && !down.has(l.to)) { down.add(l.to); set.add(l.to); changed = true; }
+      }
+    }
+    return set;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawArrow(x, y, dir, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (dir === 'down') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y - 9); ctx.lineTo(x + 5, y - 9);
+    } else if (dir === 'right') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 9, y - 5); ctx.lineTo(x - 9, y + 5);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawGrid() {
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= LOGICAL_W; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGICAL_H); ctx.stroke();
+    }
+    for (let y = 0; y <= LOGICAL_H; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGICAL_W, y); ctx.stroke();
+    }
+  }
+
+  function drawHeader() {
+    const tr = t();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 20px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasTitle, 40, 36, 1600);
+
+    ctx.fillStyle = COLORS.textSub;
+    ctx.font = '12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasSub, 40, 56, 1600);
+  }
+
+  function drawEnclosures() {
+    const tr = t();
+    roundRect(672, 526, 580, 170, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.035)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.44)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 11px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.backplaneTitle, 686, 684, 552);
+  }
+
+  function drawSoCNode(isHover) {
+    const tr = t();
+    const s = getNode('soc');
+    roundRect(s.x, s.y, s.w, s.h, 14);
+    ctx.fillStyle = COLORS.socBg;
+    ctx.fill();
+    ctx.lineWidth = isHover ? 2.2 : 1.7;
+    ctx.strokeStyle = isHover ? COLORS.nodeHover : 'rgba(59, 130, 246, 0.65)';
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+    roundRect(s.x + 1, s.y + 1, s.w - 2, 30, 12);
+    ctx.fill();
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socBanner, s.x + 16, s.y + 21, s.w - 32);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.4px ui-monospace, Menlo, "PingFang SC", sans-serif';
+    ctx.fillText(tr.socSummary, s.x + 16, s.y + 53, s.w - 32);
+
+    const dividers = [236, 464, 664, 1260, 1456];
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+    ctx.lineWidth = 1.2;
+    dividers.forEach(dx => {
+      ctx.beginPath();
+      ctx.moveTo(dx, s.y + 66);
+      ctx.lineTo(dx, s.y + s.h - 4);
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    ctx.font = '600 10.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillStyle = COLORS.ram;
+    ctx.fillText(tr.socMemLabel, s.x + 16, s.y + 77, 174);
+    ctx.fillStyle = COLORS.internal;
+    ctx.fillText(tr.socSysLabel, 250, s.y + 77, 200);
+    ctx.fillStyle = COLORS.pcie1nic;
+    ctx.fillText(tr.socPcieLabel, 478, s.y + 77, 172);
+    ctx.fillStyle = COLORS.internal;
+    ctx.fillText(tr.socSataLabel, 678, s.y + 77, 570);
+    ctx.fillStyle = COLORS.pcie1sata;
+    ctx.fillText(tr.socSiiLabel, 1266, s.y + 77, 188);
+    ctx.fillStyle = COLORS.usb;
+    ctx.fillText(tr.socUsb2Label, 1470, s.y + 77, 156);
+
+    ctx.textAlign = 'center';
+    for (const key in socPins) {
+      const p = socPins[key];
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 10.2px ui-monospace, Menlo, "PingFang SC", sans-serif';
+      ctx.fillText(tr.pins[key], p.x, p.y - 11, 180);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0b111e';
+      ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawSpeedPill(cx, cy, bw, spec, color, compact = false, customW = null) {
+    const w = customW || (compact ? 100 : 144);
+    const h = compact ? 28 : 34;
+    roundRect(cx - w / 2, cy - h / 2, w, h, 5);
+    ctx.fillStyle = '#0d1526';
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = compact ? '700 10px ui-monospace, Menlo, sans-serif' : '700 11px ui-monospace, Menlo, sans-serif';
+    ctx.fillText(bw, cx, cy - 1.5, w - 8);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = compact ? '9.3px "Segoe UI", "PingFang SC", sans-serif' : '10px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(spec, cx, cy + 10.5, w - 8);
+    ctx.textAlign = 'left';
+  }
+
+  function drawLinks(activeSet) {
+    const specs = t().linkSpecs;
+    for (const l of links) {
+      const sp = specs[l.specKey];
+      const isActive = !activeSet || (activeSet.has(l.from) && activeSet.has(l.to));
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.16;
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = (isActive && activeSet) ? l.width + 1.2 : l.width;
+      if (l.dashed) ctx.setLineDash([6, 4]);
+
+      const dst = getNode(l.to);
+
+      if (l.pin) {
+        const p = socPins[l.pin];
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + 4);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill((p.x + x2) / 2, (p.y + y2) / 2, sp.bw, sp.spec, l.color);
+      } else if (l.mode === 'sata_drop') {
+        const src = getNode(l.from);
+        const x1 = l.srcX;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        if (Math.abs(x1 - x2) > 1) {
+          ctx.lineTo(x1, l.midY);
+          ctx.lineTo(x2, l.midY);
+        }
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        drawSpeedPill(x2, l.pillY, sp.bw, sp.spec, l.color, true, l.pillW || 100);
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawNodes(activeSet) {
+    const trNodes = t().nodes;
+    drawSoCNode(hoveredNode && hoveredNode.id === 'soc');
+
+    for (const n of nodes) {
+      if (n.type === 'soc') continue;
+      const nt = trNodes[n.id];
+      const isHover = hoveredNode && hoveredNode.id === n.id;
+      const isActive = !activeSet || activeSet.has(n.id);
+      const innerMaxW = n.w - 16;
+
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.25;
+
+      roundRect(n.x, n.y, n.w, n.h, 8);
+      ctx.fillStyle = n.type === 'hdd' ? '#111b2e' : COLORS.nodeBg;
+      ctx.fill();
+
+      ctx.lineWidth = isHover ? 2.2 : 1.3;
+      ctx.strokeStyle = isHover ? COLORS.nodeHover : (n.color || COLORS.nodeBorder);
+      ctx.stroke();
+
+      ctx.fillStyle = n.color;
+      roundRect(n.x + 1, n.y + 1, n.w - 2, 4, 2);
+      ctx.fill();
+
+      if (n.type === 'chip') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 9.8px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bdf, n.x + 8, n.y + 20, innerMaxW);
+
+        ctx.fillStyle = COLORS.textMain;
+        ctx.font = '700 12.6px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 8, n.y + 39, innerMaxW);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '10.4px "Segoe UI", "PingFang SC", sans-serif';
+        const lineGap = n.h <= 122 ? 14.5 : (nt.lines.length >= 4 ? 15 : 16.5);
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 8, n.y + 57 + idx * lineGap, innerMaxW);
+        });
+
+        if (nt.badge) {
+          const by = n.y + n.h - 24;
+          roundRect(n.x + 7, by, n.w - 14, 18, 4);
+          if (n.badgeLevel === 'crit') {
+            ctx.fillStyle = COLORS.critBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.critText;
+          } else if (n.badgeLevel === 'warn') {
+            ctx.fillStyle = COLORS.warnBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.warnText;
+          } else {
+            ctx.fillStyle = COLORS.okBg;
+            ctx.fill();
+            ctx.fillStyle = COLORS.okText;
+          }
+          ctx.font = '700 9.6px "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillText(nt.badge, n.x + 11, by + 12.5, n.w - 22);
+        }
+      } else if (n.type === 'hdd') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 9.6px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.bay, n.x + 8, n.y + 21, innerMaxW);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 8, n.y + 41, innerMaxW);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 8, n.y + 61 + idx * 17, innerMaxW);
+        });
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawInfoPanels() {
+    const tr = t();
+
+    // Left Mid Card: RS810+ Positioning & Limits (x=40..456, y=526..696)
+    roundRect(40, 526, 416, 170, 10);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = '700 12.4px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.limitPanelTitle, 54, 549, 388);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '10.8px "Segoe UI", "PingFang SC", sans-serif';
+    tr.limitPanelLines.forEach((txt, i) => {
+      ctx.fillText(txt, 54, 574 + i * 20.5, 388);
+    });
+
+    // Bottom Left Panel 1: Architecture & Provenance (x=40..816, y=722..988)
+    roundRect(40, 722, 776, 266, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel1Title, 56, 750, 744);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.3px "Segoe UI", "PingFang SC", sans-serif';
+    tr.panel1Lines.forEach((txt, i) => {
+      ctx.fillText(txt, 56, 782 + i * 38, 744);
+    });
+
+    // Bottom Right Panel 2: Legend & Bottlenecks (x=844..1640, y=722..988)
+    roundRect(844, 722, 796, 266, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel2Title, 860, 750, 764);
+
+    const legendMeta = [
+      { color: COLORS.pcie1nic, x: 860,  y: 774, maxW: 335 },
+      { color: COLORS.ram,      x: 1244, y: 774, maxW: 345, dashed: true },
+      { color: COLORS.sata,     x: 860,  y: 794, maxW: 335 },
+      { color: COLORS.internal, x: 1244, y: 794, maxW: 345, dashed: true },
+      { color: COLORS.usb,      x: 860,  y: 814, maxW: 335, dashed: true },
+      { color: COLORS.pcie1sata, x: 1244, y: 814, maxW: 345 }
+    ];
+
+    ctx.font = '600 11px "Segoe UI", "PingFang SC", sans-serif';
+    legendMeta.forEach((it, idx) => {
+      ctx.save();
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = 3.2;
+      if (it.dashed) ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(it.x, it.y - 4);
+      ctx.lineTo(it.x + 24, it.y - 4);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(tr.legend[idx], it.x + 32, it.y, it.maxW);
+    });
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(860, 833);
+    ctx.lineTo(1624, 833);
+    ctx.stroke();
+
+    const noteColors = [COLORS.critText, COLORS.warnText, COLORS.okText];
+    let ny = 857;
+    tr.notes.forEach((nt, idx) => {
+      ctx.fillStyle = noteColors[idx];
+      ctx.font = '700 11.5px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.title, 860, ny, 764);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.text, 860, ny + 18, 764);
+      ny += 43;
+    });
+  }
+
+  const SOURCE_INFO = {
+    zh: {
+      badge: '拆解推算',
+      title: '数据来源：官方规格 + 评测拆解推算',
+      desc: '依据群晖 RS810+ / RS810RP+ 官方规格与文档、Intel Atom D510 规格，并参照同 D510 + ICH9R 平台 DS1010+ 的拆解评测推算（82574L / SiI3132 / 3/6 PCIe 分配为推算；发布年月 2010-07 待进一步核实；带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      refHeading: '参考资料（官方优先 · 区分官方与社区/第三方）'
+    },
+    en: {
+      badge: 'Teardown + Spec',
+      title: 'Data Source: Official Spec + Teardown (Inferred)',
+      desc: 'Compiled from official Synology RS810+ / RS810RP+ specs & docs and Intel Atom D510 specs, with the sibling DS1010+ (same D510 + ICH9R platform) review/teardown used for inference (82574L / SiI3132 / 3-of-6 PCIe allocation are inferred; 2010-07 release month needs further confirmation; * marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      refHeading: 'References (Official First · Official vs Community/Third-Party)'
+    },
+    refs: [
+      {
+        en: "[Official] Synology Support & Docs — RS810+ / RS810RP+ Datasheet & Hardware Installation Guide",
+        zh: "[官方] 群晖官方下载中心与文档 — RS810+ 规格书与硬件安装指南",
+        url: 'https://www.synology.com/en-global/support/download/RS810+#docs'
+      },
+      {
+        en: "[Official] Synology Support & Docs — RX410 Expansion Unit (eSATA, 4-Bay)",
+        zh: "[官方] 群晖官方下载中心与文档 — RX410 扩展柜 (eSATA 4 盘位)",
+        url: 'https://www.synology.com/en-global/support/download/RX410'
+      },
+      {
+        en: "[Official] Synology KB — NAS CPU & Platform Architecture (x86 / x86_64)",
+        zh: "[官方] 群晖官方 KB — NAS 处理器与平台架构 (x86 / x86_64)",
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        en: "[Official] Synology KB — Expansion Unit Compatibility (RackStation)",
+        zh: "[官方] 群晖官方 KB — 扩展柜兼容性列表 (RackStation)",
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_DiskStation_RackStation_can_I_use_with_Synology_Expansion_Units'
+      },
+      {
+        en: "[Official] Intel ARK — Atom Processor D510 Specifications (1M Cache, 1.66 GHz)",
+        zh: "[官方] Intel ARK — Atom D510 处理器规格与内存/DMI 参数",
+        url: 'https://www.intel.com/content/www/us/en/products/sku/43098/intel-atom-processor-d510-1m-cache-1-66-ghz/specifications.html'
+      },
+      {
+        en: "[Review / Teardown] SmallNetBuilder — Synology DS1010+ (sibling D510 + ICH9R platform: 82574L / SiI3132)",
+        zh: "[第三方拆解] SmallNetBuilder — DS1010+ 评测与拆解 (同 D510 + ICH9R 平台: 82574L / SiI3132)",
+        url: 'https://www.smallnetbuilder.com/nas/nas-reviews/new-to-the-charts-synology-ds1010/'
+      },
+      {
+        en: "[Community] 007revad Wiki — Synology CPU & Platform List (RS810+ / D510)",
+        zh: "[社区资料] 007revad Wiki — Synology 处理器与平台汇总 (RS810+ / D510)",
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/CPU-information.md'
+      },
+      {
+        en: "[Community] 007revad Wiki — eSATA Expansion Unit Support",
+        zh: "[社区资料] 007revad Wiki — eSATA 扩展柜支持整理",
+        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/eSATA-Expansion-Unit-Support.md'
+      }
+    ]
+  };
+
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
+  function syncToolbarUI() {
+    renderSourceBadge();
+    const tr = t();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = tr.pageTitle;
+    navHome.textContent = tr.navHome;
+    uiTitle.textContent = tr.toolbarTitle;
+    uiSubtitle.textContent = tr.toolbarSub;
+    btnExport.textContent = tr.exportBtn;
+    uiFooter.innerHTML = '<a href="https://github.com/Einsfier/synology-hardware-topology" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Einsfier/synology-hardware-topology</a>';
+    footerHome.textContent = tr.footerHome;
+    btnZh.classList.toggle('active', currentLang === 'zh');
+    btnEn.classList.toggle('active', currentLang === 'en');
+  }
+
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    drawGrid();
+    drawHeader();
+    drawEnclosures();
+    drawInfoPanels();
+
+    const activeNode = pinnedNode || hoveredNode;
+    const activeSet = activeNode ? getRelatedIds(activeNode.id) : null;
+    drawLinks(activeSet);
+    drawNodes(activeSet);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('github.com/Einsfier/synology-hardware-topology', LOGICAL_W - 40, LOGICAL_H - 13);
+    ctx.textAlign = 'left';
+  }
+
+  function setLang(lang) {
+    if (lang !== 'zh' && lang !== 'en') return;
+    currentLang = lang;
+    try { localStorage.setItem('syno_topo_lang', lang); } catch (_) {}
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    syncToolbarUI();
+    render();
+  }
+
+  function hitTest(mx, my) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h) return n;
+    }
+    return null;
+  }
+
+  function updateTooltip(node, clientX, clientY) {
+    if (!node) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const tr = t();
+    const nt = tr.nodes[node.id];
+    if (!nt || !nt.meta) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const m = nt.meta;
+    const k = tr.ttKeys;
+    let html = `<div class="tt-title">${nt.title}</div>`;
+    if (m.bdf) html += `<div class="tt-bdf">${m.bdf}</div>`;
+    if (m.cap) html += `<div class="tt-row"><span class="tt-key">${k.cap}</span><span class="tt-val">${m.cap}</span></div>`;
+    if (m.sta) html += `<div class="tt-row"><span class="tt-key">${k.sta}</span><span class="tt-val">${m.sta}</span></div>`;
+    if (m.driver) html += `<div class="tt-row"><span class="tt-key">${k.driver}</span><span class="tt-val">${m.driver}</span></div>`;
+    if (m.detail) html += `<div style="margin-top:6px;color:#cbd5e1;font-size:11.5px;">${m.detail}</div>`;
+    if (m.warn) html += `<div class="tt-warn">⚠ ${m.warn}</div>`;
+    if (m.crit) html += `<div class="tt-crit">⛔ ${m.crit}</div>`;
+
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+
+    const rect = wrap.getBoundingClientRect();
+    const ttW = tooltip.offsetWidth || 340;
+    const ttH = tooltip.offsetHeight || 180;
+    let left = clientX - rect.left + 16;
+    let top = clientY - rect.top + 16;
+    if (left + ttW + 10 > rect.width) left = clientX - rect.left - ttW - 16;
+    if (top + ttH + 10 > rect.height) top = clientY - rect.top - ttH - 16;
+    left = Math.max(8, Math.min(left, Math.max(8, rect.width - ttW - 8)));
+    top = Math.max(8, Math.min(top, Math.max(8, rect.height - ttH - 8)));
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function getLogicalCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      mx: (e.clientX - rect.left) * (LOGICAL_W / rect.width),
+      my: (e.clientY - rect.top) * (LOGICAL_H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    canvas.style.cursor = hit ? 'pointer' : 'default';
+    if (hit !== hoveredNode) {
+      hoveredNode = hit;
+      render();
+    }
+    updateTooltip(hit, e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    if (!hit) {
+      if (pinnedNode || hoveredNode) {
+        pinnedNode = null;
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+        render();
+      }
+      return;
+    }
+    if (pinnedNode && pinnedNode.id === hit.id) {
+      pinnedNode = null;
+      if (e.pointerType !== 'mouse') {
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+      }
+    } else {
+      pinnedNode = hit;
+      hoveredNode = hit;
+      updateTooltip(hit, e.clientX, e.clientY);
+    }
+    render();
+  });
+
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (pinnedNode && !wrap.contains(e.target)) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+      render();
+    }
+  });
+
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  btnExport.addEventListener('click', () => {
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+    const link = document.createElement('a');
+    link.download = t().exportName;
+    link.href = canvas.toDataURL('image/png', 1.0);
+    link.click();
+  });
+
+  window.addEventListener('resize', () => {
+    if (pinnedNode) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+    }
+    render();
+  });
+
+  syncToolbarUI();
+  render();
+})();
+</script>
+</body>
+</html>
