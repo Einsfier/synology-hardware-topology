@@ -12,7 +12,7 @@ Browse the full list of supported models (filterable by verification status, off
 
 ## Highlights
 
-- **Interactive Path Inspection**: Hover (desktop) or tap (touchscreen) any controller, NIC, or drive bay to highlight its full upstream/downstream path and inspect link speeds, drivers, and bottlenecks (hardware-verified models additionally include PCI BDF and MPS/MRRS register details).
+- **Interactive Path Inspection**: Hover (desktop) or tap (touchscreen) any controller, NIC, or drive bay to highlight its full upstream/downstream path and inspect link speeds, drivers, and bottlenecks (hardware-verified models additionally include PCI BDF details).
 - **Clear Bottleneck Analysis**: Highlights real-world bandwidth ceilings across PCIe lane downgrades, SATA controllers, M.2 slots, and shared expansion uplinks.
 - **Bilingual (EN / 中文)**: Seamless English and Simplified Chinese switching across all pages.
 - **High-Res PNG Export**: One-click export of crisp HiDPI topology diagrams.
@@ -21,7 +21,7 @@ Browse the full list of supported models (filterable by verification status, off
 
 Own a Synology NAS listed as **Teardown + Spec** or a model not yet covered? You can help in two ways:
 
-1. **Submit Real-Hardware Data (No Coding Needed)**: Run three read-only SSH commands (`lspci -PPvv`, `syno_slot_mapping`, `ls -al /sys/block/sata*`) as `root` (none output your Synology host serial number) and paste them into a [Hardware Calibration Issue](https://github.com/Einsfier/synology-hardware-topology/issues/new?template=hardware-calibration.yml).
+1. **Submit Real-Hardware Data (No Coding Needed)**: Run three read-only SSH commands (`lspci -PPvv`, `syno_slot_mapping`, `ls -al /sys/block/`) as `root` (none output your Synology host serial number) and paste them into a [Hardware Calibration Issue](https://github.com/Einsfier/synology-hardware-topology/issues/new?template=hardware-calibration.yml).
 2. **Submit a Pull Request**: See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines and a ready-to-use AI Agent prompt template to generate new model diagrams.
 
 ## License

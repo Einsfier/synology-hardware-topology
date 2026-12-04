@@ -13,10 +13,12 @@ body:
         ```bash
         lspci -PPvv
         syno_slot_mapping
-        ls -al /sys/block/sata*
-        # Optional if NVMe drives are installed / 若装有 NVMe 可选附带：
-        ls -al /sys/block/nvme*
+        ls -al /sys/block/
         ```
+
+        Paste `lspci -PPvv` **in full** (do not trim `LnkCap` / `LnkSta`; keep `DevCtl` if present). If `syno_slot_mapping` is unavailable, leave it blank and note that below; bay → PCI location can be read from the `ls -al /sys/block/` link paths. Optionally add `ls -l /sys/class/net/` (NIC → PCI location). Physical bay / front-panel LAN numbers must be stated separately, otherwise they are not inferred.
+
+        请**完整粘贴** `lspci -PPvv`（勿删减 `LnkCap` / `LnkSta`，若有 `DevCtl` 请保留）。若 `syno_slot_mapping` 不可用，该项留空并在下方说明，盘位对应的 PCI 位置可从 `ls -al /sys/block/` 的链接路径读取；可选附带 `ls -l /sys/class/net/`（网口 → PCI 位置）。物理盘位号、面板 LAN 编号须另行说明，否则不作推定。
 
   - type: input
     id: model
@@ -51,16 +53,9 @@ body:
     id: lspci
     attributes:
       label: Output of `lspci -PPvv`
-      description: Paste the full output between ```text and ``` (keep the <details> tags so the long output stays collapsed) / 请将完整输出粘贴在 ```text 与 ``` 之间，保留外层 <details> 标签以保持折叠
-      value: |
-        <details>
-        <summary>Click to expand `lspci -PPvv` output</summary>
-
-        ```text
-        Paste lspci -PPvv output here
-        ```
-
-        </details>
+      description: Paste the full output / 请粘贴完整输出
+      placeholder: "Paste output here..."
+      render: text
     validations:
       required: true
 
@@ -68,16 +63,16 @@ body:
     id: slot_mapping
     attributes:
       label: Output of `syno_slot_mapping`
-      description: Full output of `syno_slot_mapping`
+      description: Full output of `syno_slot_mapping` (leave blank and explain if unavailable) / 不可用时留空并说明
       placeholder: "Paste output here..."
       render: text
     validations:
-      required: true
+      required: false
 
   - type: textarea
     id: sys_block
     attributes:
-      label: Output of `ls -al /sys/block/sata*` (and optional `nvme*`)
+      label: Output of `ls -al /sys/block/` (includes `sata*` / `nvme*`)
       description: Full output showing PCI BDF and ATA/NVMe controller mapping
       placeholder: "Paste output here..."
       render: text
