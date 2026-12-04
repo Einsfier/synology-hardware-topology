@@ -463,7 +463,7 @@
       },
       panel1Title: "RS820+ 实机核验范围（DSM 7.2.1-69057 Update 14 · 2 SSD + 2 HDD · RX418 未连接）",
       panel1Lines: [
-        "• lspci：板载 X553 1GbE / ixgbe；88SE9170 2.0 x1 / ahci；扩展槽根端口 LnkCap 为 8GT/s x4",
+        "• lspci：板载 X553 1GbE / ixgbe；88SE9170 2.0 x1 / ahci；扩展槽根端口能力 PCIe 3.0 x4 (8GT/s)",
         "• sysfs：sda → 00:14.0 / ata4 / host3；sdb → 00:14.0 / ata3 / host2；sdc → 00:13.0 / ata2 / host1；sdd → 00:13.0 / ata1 / host0",
         "• syno_slot_mapping 不可用；物理盘位与 LAN 编号待核验；RX418 的芯片、链路与盘位均保留推算标记*"
       ],
@@ -513,7 +513,7 @@
           "meta": {
             "bdf": "0000:00:09.0 (8086:19a4) · 扩展槽根端口",
             "cap": "官方: 物理 x8 / 电气 PCIe 3.0 x4 (~3.94 GB/s)",
-            "sta": "LnkCap: 8GT/s, Width x4",
+            "sta": "PCIe 3.0 x4 (8GT/s, ~3.94 GB/s)",
             "driver": "pcieport",
             "detail": "页面展示 RS820+ 本身的扩展槽，不列入用户加装设备。实际扩展卡会按自身能力协商链路，不能以单个样本的协商速率替代插槽规格。无板载 M.2；PCIe M.2 扩展卡在官方固件中用于 SSD 缓存。"
           }
@@ -546,7 +546,7 @@
           "badge": "2.0 x1 · 500 MB/s",
           "meta": {
             "bdf": "0000:00:11.0 → 0000:07:00.0 (1b4b:9170)",
-            "cap": "PCIe 2.0 x1 · LnkCap / LnkSta: 5GT/s x1",
+            "cap": "PCIe 2.0 x1 (5GT/s, ~500 MB/s)",
             "sta": "芯片、BDF、驱动及 PCIe 链路已核验；后置 eSATA 布线与 RX418 路径保留推算*",
             "driver": "ahci",
             "warn": "本次未接 RX418，未实测扩展柜。500 MB/s 为控制器 PCIe 单向编码后上限，非传输测速。"
@@ -768,7 +768,7 @@
       },
       panel1Title: "RS820+ Live Verification (DSM 7.2.1-69057 Update 14 · 2 SSD + 2 HDD · RX418 Not Attached)",
       panel1Lines: [
-        "• lspci: Onboard X553 1GbE / ixgbe; 88SE9170 2.0 x1 / ahci; expansion-slot root port LnkCap is 8GT/s x4",
+        "• lspci: Onboard X553 1GbE / ixgbe; 88SE9170 2.0 x1 / ahci; expansion-slot root port capability is PCIe 3.0 x4 (8GT/s)",
         "• sysfs: sda → 00:14.0 / ata4 / host3; sdb → 00:14.0 / ata3 / host2; sdc → 00:13.0 / ata2 / host1; sdd → 00:13.0 / ata1 / host0",
         "• syno_slot_mapping unavailable; physical bay / LAN numbering pending; RX418 silicon, links and bays remain inferred*"
       ],
@@ -818,7 +818,7 @@
           "meta": {
             "bdf": "0000:00:09.0 (8086:19a4) · Expansion Slot Root Port",
             "cap": "Official: Physical x8 / Electrical PCIe 3.0 x4 (~3.94 GB/s)",
-            "sta": "LnkCap: 8GT/s, Width x4",
+            "sta": "PCIe 3.0 x4 (8GT/s, ~3.94 GB/s)",
             "driver": "pcieport",
             "detail": "This page shows the RS820+ slot without user-installed devices. An add-in card negotiates its own link; one sample’s negotiated rate does not replace the slot specification. There are no onboard M.2 slots; PCIe M.2 expansion cards are used for SSD cache in official firmware."
           }
@@ -851,7 +851,7 @@
           "badge": "2.0 x1 · 500 MB/s",
           "meta": {
             "bdf": "0000:00:11.0 → 0000:07:00.0 (1b4b:9170)",
-            "cap": "PCIe 2.0 x1 · LnkCap / LnkSta: 5GT/s x1",
+            "cap": "PCIe 2.0 x1 (5GT/s, ~500 MB/s)",
             "sta": "Silicon, BDF, driver and PCIe link verified; rear eSATA wiring and RX418 path remain inferred*",
             "driver": "ahci",
             "warn": "RX418 was not attached or tested. 500 MB/s is the encoding-adjusted PCIe ceiling, not measured transfer speed."
