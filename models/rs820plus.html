@@ -1554,65 +1554,60 @@
   }
 
   const SOURCE_INFO = {
-    "zh": {
-      "badge": "实机核验",
-      "title": "数据来源：实机 PCI / sysfs 核验",
-      "desc": "RS820+，DSM 7.2.1-69057 Update 14；内置 2 SSD + 2 HDD，未连接 RX418。依据实机 lspci -PPvv 与 sysfs（ls -al /sys/block）校准。syno_slot_mapping 在该系统不可用；物理盘位与 LAN 编号未核验，以磁盘名称和端口 A–D 展示。后置 eSATA 用途及 RX418 路径保留推算*。",
-      "refHeading": "参考资料（点击在新窗口打开）"
-    },
-    "en": {
-      "badge": "Hardware Verified",
-      "title": "Data Source: Live PCI / sysfs Verification",
-      "desc": "RS820+, DSM 7.2.1-69057 Update 14; 2 SSDs + 2 HDDs, no RX418. Calibrated from live lspci -PPvv and sysfs (ls -al /sys/block). syno_slot_mapping is unavailable. Physical bay / LAN numbering remains unverified; disks use system names and ports A–D. Rear eSATA role and RX418 paths remain inferred*.",
-      "refHeading": "References (opens in new tab)"
-    },
-    "refs": [
-      {
-        "en": "Synology Official Docs — RS820+",
-        "zh": "群晖官方文档与规格书 — RS820+",
-        "url": "https://www.synology.com/en-global/support/download/RS820+#docs"
+      "zh": {
+          "badge": "实机核验",
+          "title": "数据来源：实机 PCI / sysfs 核验",
+          "desc": "RS820+，DSM 7.2.1-69057 Update 14；内置 2 SSD + 2 HDD，未连接 RX418。依据实机 lspci -PPvv 与 sysfs（ls -al /sys/block）校准。syno_slot_mapping 在该系统不可用；物理盘位与 LAN 编号未核验，以磁盘名称和端口 A–D 展示。后置 eSATA 用途及 RX418 路径保留推算*。",
+          "refHeading": "官方参考资料（点击在新窗口打开）"
       },
-      {
-        "en": "Synology Official KB — NAS CPU & Platform",
-        "zh": "群晖官方 KB — NAS 处理器与平台架构",
-        "url": "https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have"
+      "en": {
+          "badge": "Hardware Verified",
+          "title": "Data Source: Live PCI / sysfs Verification",
+          "desc": "RS820+, DSM 7.2.1-69057 Update 14; 2 SSDs + 2 HDDs, no RX418. Calibrated from live lspci -PPvv and sysfs (ls -al /sys/block). syno_slot_mapping is unavailable. Physical bay / LAN numbering remains unverified; disks use system names and ports A–D. Rear eSATA role and RX418 paths remain inferred*.",
+          "refHeading": "Official References (opens in new tab)"
       },
-      {
-        "zh": "Intel 官方 — C3538 PCIe 与片内网口规格",
-        "en": "Intel Official — C3538 PCIe & Integrated LAN Specifications",
-        "url": "https://www.intel.com/content/www/us/en/products/sku/97929/intel-atom-processor-c3538-8m-cache-up-to-2-10-ghz/specifications.html"
-      },
-      {
-        "zh": "Intel 官方驱动 — X553 1GbE PCI ID（15e4 / 15e5）",
-        "en": "Intel Official Driver — X553 1GbE PCI IDs (15e4 / 15e5)",
-        "url": "https://github.com/intel/ethernet-linux-ixgbe/blob/main/pci.updates"
-      },
-      {
-        "zh": "Marvell 官方 — 88SE9170 PCIe 2.0 x1 / SATA 规格",
-        "en": "Marvell Official — 88SE9170 PCIe 2.0 x1 / SATA Specifications",
-        "url": "https://www.marvell.com/content/dam/marvell/en/public-collateral/storage/marvell-storage-88se91xx-product-brief-2016-05.pdf"
-      },
-      {
-        "en": "Community Wiki (007revad) — PCIe Slot Summary",
-        "zh": "社区 Wiki (007revad) — PCIe 扩展槽汇总",
-        "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-with-PCIe-slots.md"
-      },
-      {
-        "en": "Community Wiki (007revad) — PCIe M.2 Card Support",
-        "zh": "社区 Wiki (007revad) — PCIe M.2 扩展卡支持整理",
-        "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/Models-that-support-PCIe-M.2-cards.md"
-      },
-      {
-        "en": "Community Wiki (007revad) — eSATA Expansion Unit Support",
-        "zh": "社区 Wiki (007revad) — eSATA 扩展柜兼容整理",
-        "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/eSATA-Expansion-Unit-Support.md"
-      },
-      {
-        "en": "Community Wiki (WikiDevi) — Synology Hardware & SoC List",
-        "zh": "社区 Wiki (WikiDevi) — Synology 硬件与芯片汇总",
-        "url": "https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices"
-      }
-    ]
+      "refs": [
+          {
+              "zh": "官方文档 · 群晖下载中心与文档页 — RS820+",
+              "en": "Official · Synology Download Center & Docs — RS820+",
+              "url": "https://www.synology.com/en-global/support/download/RS820%2B#docs"
+          },
+          {
+              "zh": "官方规格书 · Synology RS820+ Product Specifications PDF",
+              "en": "Official · Synology RS820+ Product Specifications PDF",
+              "url": "https://global.download.synology.com/download/Document/Hardware/ProductSpec/RackStation/20-year/RS820+/enu/Product_Spec_RS820+_enu.pdf"
+          },
+          {
+              "zh": "官方产品简介 · Synology RS820+/RS820RP+ Datasheet PDF",
+              "en": "Official · Synology RS820+/RS820RP+ Datasheet PDF",
+              "url": "https://global.download.synology.com/download/Document/Hardware/DataSheet/RackStation/20-year/RS820+/enu/Synology_RS820_RP__Plus_Data_Sheet_enu.pdf"
+          },
+          {
+              "zh": "官方安装指南 · Synology RS820+/RS820RP+ Hardware Installation Guide PDF",
+              "en": "Official · Synology RS820+/RS820RP+ Hardware Installation Guide PDF",
+              "url": "https://global.download.synology.com/download/Document/Hardware/HIG/RackStation/20-year/RS820+/enu/Syno_HIG_RS820_Plus_RS820RP_Plus_enu.pdf"
+          },
+          {
+              "zh": "官方知识库 · Synology NAS 处理器与平台架构对照表",
+              "en": "Official · Synology KB — NAS CPU & Platform Architecture",
+              "url": "https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have"
+          },
+          {
+              "zh": "Intel 官方 · Atom C3538 处理器 PCIe 与片内网口规格",
+              "en": "Official · Intel Atom C3538 PCIe & Integrated LAN Specifications",
+              "url": "https://www.intel.com/content/www/us/en/products/sku/97929/intel-atom-processor-c3538-8m-cache-up-to-2-10-ghz/specifications.html"
+          },
+          {
+              "zh": "Intel 官方驱动 · X553 1GbE PCI IDs（15e4 / 15e5）",
+              "en": "Official · Intel ixgbe Driver — X553 1GbE PCI IDs (15e4 / 15e5)",
+              "url": "https://github.com/intel/ethernet-linux-ixgbe/blob/main/pci.updates"
+          },
+          {
+              "zh": "Marvell 官方 · 88SE91xx（含 88SE9170）SATA 控制器规格简报 PDF",
+              "en": "Official · Marvell 88SE91xx (incl. 88SE9170) Product Brief PDF",
+              "url": "https://www.marvell.com/content/dam/marvell/en/public-collateral/storage/marvell-storage-88se91xx-product-brief-2016-05.pdf"
+          }
+      ]
   };
 
   const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');

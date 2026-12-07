@@ -425,7 +425,7 @@
       canvasTitle: 'SYNOLOGY RS2414+ / RS2414RP+ 硬件架构与 24 盘位扩展拓扑图',
       canvasSub: 'Intel Atom D2700 (Cedarview · 2C/4T · 2.13GHz) + Intel ICH10R (82801JIR · 6× PCIe 1.1) ｜ 2013-10 发布 · 2U 12 盘位 · 无 PCIe/M.2 槽 · 4× 1GbE · InfiniBand (RX1214/RP)',
       socBanner: 'Intel Atom D2700 (x86_64 · cedarview 平台 / Linux 3.10) + Intel ICH10R (82801JIR 南桥 · DMI x4 1.00 GB/s 互联)',
-      socSummary: '内存：2× DDR3 SO-DIMM (标配 2GB · 上限 4GB 非ECC) ｜ GMA 3650 无输出 · 无 AES-NI ｜ ICH10R PCIe 1.1：5–6 / 6 Lanes 已分配 (无开放扩展槽 / 无 M.2)',
+      socSummary: '内存：板载 2GB + 1× 空置 DDR3 SO-DIMM (上限 4GB 非ECC) ｜ GMA 3650 无输出 · 无 AES-NI ｜ ICH10R PCIe 1.1：5–6 / 6 Lanes 已分配 (无开放扩展槽 / 无 M.2)',
       socExtLabel: 'ICH10R 外置 PCIe 1.1 通道（2.5 GT/s · 8b/10b · 共 6 Lanes，无开放槽：EJ168A + 2× PEX8603 + 88SE9235 + 88SX7042）',
       socIntLabel: 'DMI x4 / ICH10R 原生 SATA II (6× 3G) & 片内外设 (USB2 / Console / DOM)',
       backplaneTitle: '2U 内置 12 盘位热插拔背板（12× 3.5"/2.5" SATA · 拆解确认 ICH10R 南桥原生 + Marvell 88SX7042 共供内部 SATA II 3G*；精确归属待 sysfs 核验）',
@@ -456,7 +456,7 @@
       panel1Title: 'RS2414+ / RS2414RP+ 拆解核实与推算边界（拆解推算 ｜ 12 内置 + 1× RX1214/RP = 24 盘位）',
       panel1Lines: [
         '• 拆解已确认：Atom D2700 (2C/4T 2.13GHz)、2× PLX PEX8603 + 4× Intel WGI210AT、Etron EJ168A (USB3)、Marvell 88SX7042 + 88SE9235、IT8728F',
-        '• 平台与系统：cedarview / Linux 3.10；2× DDR3 SO-DIMM (标配 2GB/上限 4GB)；官方最高 DSM 7.1.1-42962 (不支持 DSM 7.2 与 Btrfs，仅 ext4)',
+        '• 平台与系统：cedarview / Linux 3.10；板载 2GB + 1× 空置 DDR3 SO-DIMM (上限 4GB)；官方最高 DSM 7.1.1-42962 (不支持 DSM 7.2；支持 Btrfs 与 ext4)',
         '• * 待实机核验：88SX7042 颗数 (1 或 2 颗*)、南桥原生与 88SX7042 12 盘位映射、88SE9235 链路宽度与 BDF 待运行 lspci / syno_slot_mapping / sysfs 确认'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
@@ -480,7 +480,7 @@
           meta: {
             bdf: 'DSM Platform: cedarview (Linux 3.10) ｜ 2013-10 发布 · 官方最高 DSM 7.1.1-42962 (无 7.2 / 无 Btrfs)',
             cap: '2C/4T @ 2.13GHz · 32nm · 1MB L2 · 10W TDP · 无 AES-NI ｜ ICH10R 6× PCIe 1.1 + 6× SATA II',
-            sta: '2× DDR3 SO-DIMM (标配 2GB / 官方与 IMC 上限 4GB · 非ECC) ｜ 5–6 / 6 PCIe 1.1 Lanes 已分配',
+            sta: '板载 2GB + 1× 空置 DDR3 SO-DIMM (上限 4GB · 非ECC) ｜ 5–6 / 6 PCIe 1.1 Lanes 已分配',
             detail: '2013 年 10 月发布的 2U 12 盘位 x86_64 机架式 Plus 机型（RS2414+ 单 500W Seasonic 80+ 铜牌 ATX 电源，12.2 kg；RS2414RP+ 双 400W 冗余电源，14.2 kg）。Atom D2700 经 DMI x4 (1.00 GB/s) 互联 ICH10R 南桥，无核显输出、无 AES-NI。'
           }
         },
@@ -694,7 +694,7 @@
       panel1Title: 'RS2414+ / RS2414RP+ Teardown Verification & Boundaries (Teardown + Spec | 12 Internal + 1× RX1214/RP = 24 Bays)',
       panel1Lines: [
         '• Teardown Verified: Atom D2700 (2C/4T 2.13GHz), 2× PLX PEX8603 + 4× Intel WGI210AT, Etron EJ168A (USB3), Marvell 88SX7042 + 88SE9235, IT8728F',
-        '• Platform & OS: cedarview / Linux 3.10; 2× DDR3 SO-DIMM (2GB std / 4GB max); max official DSM 7.1.1-42962 (no DSM 7.2, no Btrfs — ext4 only)',
+        '• Platform & OS: cedarview / Linux 3.10; 2× DDR3 SO-DIMM (2GB std / 4GB max); max official DSM 7.1.1-42962 (no DSM 7.2, supports Btrfs & ext4)',
         '• * Pending Live Check: 88SX7042 chip count (1 or 2*), exact ICH10R vs 88SX7042 12-bay split, 88SE9235 width & BDFs via lspci / syno_slot_mapping / sysfs'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
@@ -1486,7 +1486,7 @@
       {
         en: '[Official] Synology Support & Docs — RS2414+ / RS2414RP+',
         zh: '[官方] 群晖官方下载中心与文档 — RS2414+ / RS2414RP+',
-        url: 'https://www.synology.com/en-global/support/download/RS2414+#docs'
+        url: 'https://www.synology.com/en-global/support/download/RS2414%2B#docs'
       },
       {
         en: '[Official] Synology Data Sheet (PDF) — RS2414+ / RS2414RP+',
@@ -1531,7 +1531,6 @@
       {
         en: '[Community] WikiDevi — Synology Hardware & SoC List',
         zh: '[社区资料] WikiDevi — Synology 硬件与芯片汇总',
-        url: 'https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices'
       }
     ]
   };

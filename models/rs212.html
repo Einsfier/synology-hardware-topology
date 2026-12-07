@@ -516,7 +516,7 @@
           badge: '双 1GbE LACP · 无万兆槽',
           meta: {
             bdf: '88F6282 On-Die GbE MAC ×2 → 2× Marvell Alaska GbE PHY (HWP 拆解标注 88E111GR / 同代 88E1116R*)',
-            cap: '2× 1GbE 全双工 (125 MB/s ×2) · RGMII · 支持 Link Aggregation、Failover 与 WOL',
+            cap: '2× 1GbE 全双工 (125 MB/s ×2) · RGMII · 支持 Link Aggregation 与 Failover（不支持 WOL）',
             sta: '官方 Windows RAID 1 实测：108.13 MB/s 读取 / 53.48 MB/s 写入（直连片内 MAC，零 PCIe 占用）',
             driver: 'mv643xx_eth (88f628x 平台)',
             detail: 'HWP 拆解确认主板配备两颗 Marvell Alaska 千兆 PHY（丝印标注 88E111GR*）直连 88F6282 片内双 GMAC，不占用外置 PCIe 通道；实际吞吐天花板由 1.6 GHz 单核 CPU 与 256MB 内存决定（写入约 53.48 MB/s）。'
@@ -576,7 +576,7 @@
           badge: '双 1GbE 前置 · LACP / 冗余',
           meta: {
             bdf: 'Front Panel 2× RJ-45 1GbE Ports (LAN 1 & LAN 2) — 官方规格 & HIG 确认',
-            cap: '2× 1GbE (10/100/1000 Mbps)，支持 Wake on LAN/WAN、链路聚合与故障转移',
+            cap: '2× 1GbE (10/100/1000 Mbps)，支持链路聚合与故障转移（不支持 WOL）',
             sta: '官方 Windows RAID 1 实测 108.13 MB/s 读 / 53.48 MB/s 写',
             detail: '所有网络与数据端口均集成在前面板，便于安装于壁挂式或双柱式浅机柜后直接插拔网线。'
           }
@@ -735,7 +735,7 @@
           badge: 'Dual 1GbE LACP · No 10GbE',
           meta: {
             bdf: '88F6282 On-Die GbE MAC ×2 → 2× Marvell Alaska GbE PHY (HWP teardown notes 88E111GR / sibling 88E1116R*)',
-            cap: '2× 1GbE Full-Duplex (125 MB/s ×2) · RGMII · Link Aggregation, Failover & WOL',
+            cap: '2× 1GbE Full-Duplex (125 MB/s ×2) · RGMII · Link Aggregation & Failover (No WOL)',
             sta: 'Official Windows RAID 1 rated 108.13 MB/s read / 53.48 MB/s write (direct MAC, zero PCIe overhead)',
             driver: 'mv643xx_eth (88f628x platform)',
             detail: 'HWP teardown confirms two Marvell Alaska Gigabit PHYs (marked 88E111GR*) wired directly to the 88F6282 dual GbE MACs without consuming PCIe lanes; throughput is CPU/RAM-bound at ~53.48 MB/s on writes.'
@@ -795,7 +795,7 @@
           badge: 'Front Dual 1GbE · LACP / Failover',
           meta: {
             bdf: 'Front Panel 2× RJ-45 1GbE Ports (LAN 1 & LAN 2) — Official Spec & HIG Confirmed',
-            cap: '2× 1GbE (10/100/1000 Mbps) with Wake on LAN/WAN, Link Aggregation & Failover',
+            cap: '2× 1GbE (10/100/1000 Mbps) with Link Aggregation & Failover (No WOL)',
             sta: 'Official Windows RAID 1 rated 108.13 MB/s read / 53.48 MB/s write',
             detail: 'All network and data I/O ports sit on the front bezel for effortless cabling inside shallow 2-post and wall-mount cabinets.'
           }

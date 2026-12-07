@@ -444,7 +444,7 @@
         p_soc_io:    'SPI / UART / I2C'
       },
       linkSpecs: {
-        l_ram:       { bw: '板载直连',  spec: '512MB DDR3 (32b)' },
+        l_ram:       { bw: '板载直连',  spec: '512MB DDR3 (16b)' },
         l_lan:       { bw: '2× 1Gbps',  spec: 'RGMII · mvneta' },
         l_pcie_usb:  { bw: '500 MB/s',  spec: 'PCIe 2.0 x1 · 5GT/s*' },
         l_pcie_sata: { bw: '250 MB/s*', spec: 'PCIe 1.0 x1 · 2.5GT/s*' },
@@ -495,7 +495,7 @@
         },
         dev_ram: {
           bdf: '主板板载焊接 (2× K4B2G0846Q-BCK0)', title: '512MB DDR3 (不可扩展)',
-          lines: ['2× Samsung 256MB DDR3L', '32-bit 总线 · 无 SODIMM 槽', '32 位 ext4 单卷 16 TB 上限'],
+          lines: ['2× Samsung 256MB DDR3L', '16-bit 总线 · 无 SODIMM 槽', '32 位 ext4 单卷 16 TB 上限'],
           badge: '⛔ 核心瓶颈: 512MB 不可升级',
           meta: {
             bdf: 'Onboard Soldered 512 MiB DDR3 (2× Samsung K4B2G0846Q-BCK0) — TechInfoDepot 拆解确认',
@@ -630,7 +630,7 @@
         p_soc_io:    'SPI / UART / I2C'
       },
       linkSpecs: {
-        l_ram:       { bw: 'Soldered',      spec: '512MB DDR3 (32b)' },
+        l_ram:       { bw: 'Soldered',      spec: '512MB DDR3 (16b)' },
         l_lan:       { bw: '2× 1Gbps',      spec: 'RGMII · mvneta' },
         l_pcie_usb:  { bw: '500 MB/s',      spec: 'PCIe 2.0 x1 · 5GT/s*' },
         l_pcie_sata: { bw: '250 MB/s*',     spec: 'PCIe 1.0 x1 · 2.5GT/s*' },
@@ -681,7 +681,7 @@
         },
         dev_ram: {
           bdf: 'Onboard Soldered (2× K4B2G0846Q-BCK0)', title: '512MB DDR3 (Fixed)',
-          lines: ['2× Samsung 256MB DDR3L', '32-bit Bus · No SODIMM Slot', '32-bit ext4 16 TB Volume Cap'],
+          lines: ['2× Samsung 256MB DDR3L', '16-bit Bus · No SODIMM Slot', '32-bit ext4 16 TB Volume Cap'],
           badge: '⛔ Hard Cap: 512MB Non-Upgradeable',
           meta: {
             bdf: 'Onboard Soldered 512 MiB DDR3 (2× Samsung K4B2G0846Q-BCK0) — TechInfoDepot Teardown Confirmed',
@@ -1378,7 +1378,6 @@
       {
         en: 'Community Wiki · WikiDevi — Synology DiskStation Devices',
         zh: '社区 Wiki · WikiDevi — Synology 硬件与芯片汇总',
-        url: 'https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices'
       }
     ]
   };

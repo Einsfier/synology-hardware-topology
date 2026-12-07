@@ -425,7 +425,7 @@
       exportBtn: '导出高清 PNG',
       exportName: 'synology-rs816-8bay-topology-zh.png',
       canvasTitle: 'SYNOLOGY RS816 硬件架构与 8 盘位扩展拓扑图（1U VALUE 价值系列）',
-      canvasSub: 'Marvell Armada 385 88F6820 (ARMv7 Cortex-A9 · 2C/2T @ 1.8GHz · 1GB 板载 DDR3) ｜ 1U 短机身 (295.5mm) · 仅 ext4 (16TB 上限) · 2× 1GbE · 无 M.2 / 无开放槽 · eSATA (RX415 / RX418)',
+      canvasSub: 'Marvell Armada 385 88F6820 (ARMv7 Cortex-A9 · 2C/2T @ 1.8GHz · 1GB 板载 DDR3) ｜ 1U 短机身 (290mm) · 仅 ext4 (16TB 上限) · 2× 1GbE · 无 M.2 / 无开放槽 · eSATA (RX415 / RX418)',
       socBanner: 'Marvell Armada 385 88F6820 SoC — armada38x 平台（ARMv7 32-bit Cortex-A9 2C/2T @ 1.8GHz · Linux 3.10 BSP · 无核显）',
       socSummary: '内存：1GB DDR3 板载 (2× H5TQ4G63CFR 不可扩) ｜ 硬件加密 + XOR 引擎 ｜ 功耗：27.9W 存取 / 12.4W 休眠 ｜ 6× 复用 SerDes 通道（板载固定 1/1 外置 PCIe*，无开放槽）',
       socMemLabel: 'DDR3 内存控制器',
@@ -454,7 +454,7 @@
       },
       diffPanelTitle: 'RS816 定位与硬件边界（与后继 RS819 的关键代际差异）',
       diffPanelLines: [
-        '• 1U 短机身 (295.5mm 深 · Delta 100W 单电) ＋ 1GB 板载 DDR3 不可扩，32 位 armada38x 平台仅支持 ext4（单卷上限 16 TB）',
+        '• 1U 短机身 (290mm 深 · Delta 100W 单电) ＋ 1GB 板载 DDR3 不可扩，32 位 armada38x 平台仅支持 ext4（单卷上限 16 TB）',
         '• 与后继 RS819 (RTD1296 64位 · 2GB DDR4 · 支持 Btrfs 108TB) 相比：RS816 不支持 Btrfs、Docker、VMM 与 SSD TRIM',
         '• 板载芯片拆解已确认：主板 FRM41L2 V1.2 搭载 Marvell 88SE9215 4口 SATA、2× Marvell 88E1514 千兆 PHY 与 5M80Z CPLD'
       ],
@@ -545,7 +545,7 @@
           meta: {
             bdf: '88F6820 xHCI/UART + Micron N25Q64 + Altera 5M80ZE64C5N + PIC16F1829 + Delta DPS-100AP-13A',
             cap: '2× 后置 USB 3.0 + RS-232 Console (SP3232EC) + 3× Sunon MB40201V2 40mm 风扇 + 100W PSU',
-            sta: '1U 短机身 (44 × 430.5 × 295.5 mm · 4.34 kg · 28.9 dB(A))；前面板无 USB 口',
+            sta: '1U 短机身 (44 × 430.5 × 290 mm · 4.34 kg · 28.9 dB(A))；前面板无 USB 口',
             driver: 'xhci-plat / mv_cesa / synobios',
             detail: '主板 P/N 08-04FRM4112 (FRM41L2 V1.2) 配备 Altera MAX V CPLD、Microchip PIC16F1829 管理 MCU 与 8MB SPI NOR Flash (U-Boot)，采用内置台达 DPS-100AP-13A 100W 开放式单电源与 3 颗 Sunon 40mm 风扇。'
           }
@@ -613,7 +613,7 @@
       exportBtn: 'Export PNG',
       exportName: 'synology-rs816-8bay-topology-en.png',
       canvasTitle: 'SYNOLOGY RS816 HARDWARE & 8-BAY EXPANSION TOPOLOGY (1U VALUE SERIES)',
-      canvasSub: 'Marvell Armada 385 88F6820 (ARMv7 Cortex-A9 · 2C/2T @ 1.8GHz · 1GB Soldered DDR3)  |  1U Short-Depth (295.5mm) · ext4 Only (16TB Cap) · 2× 1GbE · No M.2 / Open Slots · eSATA (RX415 / RX418)',
+      canvasSub: 'Marvell Armada 385 88F6820 (ARMv7 Cortex-A9 · 2C/2T @ 1.8GHz · 1GB Soldered DDR3)  |  1U Short-Depth (290mm) · ext4 Only (16TB Cap) · 2× 1GbE · No M.2 / Open Slots · eSATA (RX415 / RX418)',
       socBanner: 'Marvell Armada 385 88F6820 SoC — armada38x Platform (ARMv7 32-bit Cortex-A9 2C/2T @ 1.8GHz · Linux 3.10 BSP · No iGPU)',
       socSummary: 'RAM: 1GB Soldered DDR3 (2× H5TQ4G63CFR, Fixed) | HW Crypto & XOR | 27.9W Access / 12.4W Idle | 6× Muxed SerDes Lanes (1/1 Ext PCIe*, No Open Slots)',
       socMemLabel: 'DDR3 Memory Ctrl',
@@ -642,7 +642,7 @@
       },
       diffPanelTitle: 'RS816 Positioning & Hardware Bounds (vs. Successor RS819)',
       diffPanelLines: [
-        '• 1U short-depth chassis (295.5mm · Delta 100W single PSU) + 1GB soldered DDR3; 32-bit armada38x limits volumes to ext4 (16 TB max)',
+        '• 1U short-depth chassis (290mm · Delta 100W single PSU) + 1GB soldered DDR3; 32-bit armada38x limits volumes to ext4 (16 TB max)',
         '• vs. RS819 (64-bit RTD1296 · 2GB DDR4 · Btrfs 108TB): RS816 lacks Btrfs snapshots, Docker, VMM, and SSD TRIM support',
         '• Board teardown confirmed (FRM41L2 V1.2): Marvell 88SE9215 4-port SATA, 2× Marvell 88E1514 GbE PHY, and Altera 5M80Z CPLD'
       ],
@@ -733,7 +733,7 @@
           meta: {
             bdf: '88F6820 xHCI/UART + Micron N25Q64 + Altera 5M80ZE64C5N + PIC16F1829 + Delta DPS-100AP-13A',
             cap: '2× Rear USB 3.0 + RS-232 Console (SP3232EC) + 3× Sunon MB40201V2 40mm Fans + 100W PSU',
-            sta: '1U short-depth chassis (44 × 430.5 × 295.5 mm · 4.34 kg · 28.9 dB(A)); no front USB',
+            sta: '1U short-depth chassis (44 × 430.5 × 290 mm · 4.34 kg · 28.9 dB(A)); no front USB',
             driver: 'xhci-plat / mv_cesa / synobios',
             detail: 'Board P/N 08-04FRM4112 (FRM41L2 V1.2) pairs an Altera MAX V CPLD, Microchip PIC16F1829 MCU, and 8MB SPI NOR boot flash (U-Boot) with an internal Delta DPS-100AP-13A 100W open-frame PSU and three Sunon 40mm fans.'
           }
