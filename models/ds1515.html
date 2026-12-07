@@ -453,7 +453,7 @@
         '• 官方规格确认 (2015-04)：AL-314 (ARMv7 4C/4T @ 1.4GHz, alpine / Linux 3.10-bsp)、2GB DDR3 (官方不可扩)、FPU + 硬件加密、无核显',
         '• 拆解 IC 确认 (TechSpot)：4× Realtek RTL8211DN (4× 1GbE PHY)、Marvell 88SE9170 (2× eSATA 6Gbps)、EtronTech EJ168A (2× USB 3.0)',
         '• 网络与性能确认：4× 1GbE RJ-45 (LACP RAID 5 读 403.77 / 写 421.85 MB/s；加密读 296.54 / 写 150.04 MB/s)；无 10GbE / 无开放 PCIe 槽',
-        '• 存储与机箱确认：5× SATA III 热插拔 + 2× eSATA (2× DX513/DX213，最多 15 盘；仅 ext4 单卷 108TB)、无 M.2、双 80mm 风扇、250W 电源',
+        '• 存储与机箱确认：5× SATA III 热插拔 + 2× eSATA (2× DX513/DX213，最多 15 盘；仅 ext4 单卷 108TB)、无 M.2、双 80mm 风扇、200W 电源',
         '• * 平台推算边界：5 内置盘的精确 SATA 控制器分组、BDF 与 PCIe 通道宽度待实机 lspci / syno_slot_mapping / sysfs 核验'
       ],
       panel2Title: '链路图例与关键架构/瓶颈分析',
@@ -517,10 +517,10 @@
         },
         dev_io: {
           bdf: 'EJ168A + 片内加密 + 供电散热', title: 'USB 3.0 / 加密 / 散热电源',
-          lines: ['• EtronTech EJ168A (2× 后置 USB 3.0)', '• 硬件加密引擎 (读 296.5 MB/s)', '• 双 80×80mm 风扇 PWM 调速', '• 250W 内置 PSU · 存取 32.3W'],
+          lines: ['• EtronTech EJ168A (2× 后置 USB 3.0)', '• 硬件加密引擎 (读 296.5 MB/s)', '• 双 80×80mm 风扇 PWM 调速', '• 200W 内置 PSU · 存取 32.3W'],
           badge: '存取 32.3W / 休眠 18.2W',
           meta: {
-            bdf: 'EtronTech EJ168A USB 3.0 (拆解确认) + AL-314 Crypto Engine + 250W PSU / Dual 80mm Fans',
+            bdf: 'EtronTech EJ168A USB 3.0 (拆解确认) + AL-314 Crypto Engine + 200W PSU / Dual 80mm Fans',
             cap: '2× 后置 USB 3.0 (EJ168A, 5Gbps) · 250W 内置电源 · 双 80×80×20mm 风扇',
             sta: '官方标称典型存取功耗 32.3W / 硬盘休眠 18.2W（157×248×233mm · 4.15kg）',
             driver: 'xhci_hcd (EJ168A) / al_crypto',
@@ -608,7 +608,7 @@
         '• Official Specs (2015-04): AL-314 (ARMv7 4C/4T @ 1.4GHz, alpine / Linux 3.10-bsp), 2GB DDR3 (officially fixed), FPU + HW crypto, headless',
         '• Teardown ICs (TechSpot): 4× Realtek RTL8211DN (4× 1GbE PHYs), Marvell 88SE9170 (dual eSATA 6Gbps), EtronTech EJ168A (2× USB 3.0)',
         '• Networking & Perf: 4× 1GbE RJ-45 (LACP RAID 5: 403.77 MB/s read / 421.85 MB/s write; encrypted: 296.54 / 150.04 MB/s); no 10GbE / PCIe slot',
-        '• Storage & Chassis: 5× SATA III bays + 2× eSATA (2× DX513/DX213, max 15 bays; ext4 108TB max vol), no M.2, dual 80mm fans, 250W PSU',
+        '• Storage & Chassis: 5× SATA III bays + 2× eSATA (2× DX513/DX213, max 15 bays; ext4 108TB max vol), no M.2, dual 80mm fans, 200W PSU',
         '• * Inferred Boundaries: Exact internal SATA controller grouping, BDFs, and PCIe lane widths await lspci / syno_slot_mapping / sysfs'
       ],
       panel2Title: 'Link Legend & Key Architecture / Bottleneck Analysis',
@@ -672,11 +672,11 @@
         },
         dev_io: {
           bdf: 'EJ168A + On-Die Crypto + Thermal/PSU', title: 'USB 3.0 / Crypto / Thermal',
-          lines: ['• EtronTech EJ168A (2× Rear USB 3.0)', '• HW Crypto (296.5 MB/s Read)', '• Dual 80×80mm PWM Fans', '• 250W PSU · 32.3W Access'],
+          lines: ['• EtronTech EJ168A (2× Rear USB 3.0)', '• HW Crypto (296.5 MB/s Read)', '• Dual 80×80mm PWM Fans', '• 200W PSU · 32.3W Access'],
           badge: '32.3W Access / 18.2W Hibernation',
           meta: {
-            bdf: 'EtronTech EJ168A USB 3.0 (Teardown) + AL-314 Crypto Engine + 250W PSU / Dual 80mm Fans',
-            cap: '2× Rear USB 3.0 (EJ168A, 5Gbps) · Internal 250W PSU · Dual 80×80×20mm Fans',
+            bdf: 'EtronTech EJ168A USB 3.0 (Teardown) + AL-314 Crypto Engine + 200W PSU / Dual 80mm Fans',
+            cap: '2× Rear USB 3.0 (EJ168A, 5Gbps) · Internal 200W PSU · Dual 80×80×20mm Fans',
             sta: 'Rated 32.3W typical access / 18.2W HDD hibernation (157×248×233mm · 4.15kg)',
             driver: 'xhci_hcd (EJ168A) / al_crypto',
             detail: 'Because AL-314 lacks native USB 3.0, Synology added an EtronTech EJ168A host controller for the two rear USB 3.0 ports (no front USB); dual 80mm rear fans cool the 5 bays and passive SoC heatsink.'

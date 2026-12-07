@@ -455,7 +455,7 @@
       panel1Lines: [
         '• 拆解与官方确认：Atom C2538、2× DDR3L SO-DIMM (2GB/最高16GB)、PCIe 2.0 x8(x4) 槽 (支持 10GbE 或 M2D18/M2D17 仅 SATA M.2 缓存)、2× USB 3.0',
         '• 主板控制器 (3DNews 拆解)：Marvell 88E1543 (4× 1GbE PHY)、88SE9235 (x2→4× SATA III)、88SE9170 (x1→eSATA)、Etron EJ168A (x1→USB3)',
-        '• 型号差异与待核验：RS818+ (单 150W / 3×40mm 扇)；RS818RP+ (2×150W 冗余 / 2×40mm 扇)；BDF 与盘位顺序*待 lspci / syno_slot_mapping / sysfs 核验'
+        '• 型号差异与待核验：RS818+ (单 100W / 3×40mm 扇)；RS818RP+ (2×100W 冗余 / 2×40mm 扇)；BDF 与盘位顺序*待 lspci / syno_slot_mapping / sysfs 核验'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
       legend: [
@@ -544,12 +544,12 @@
         },
         dev_busA: {
           bdf: 'SoC 保留端口与机箱差异 (官方确认)', title: '片内保留总线 · 机箱对比',
-          lines: ['• 原生 6× SATA 闲置* (2×6G+4×3G)', '• 维护 Console 口 / 引导闪存', '• RS818+: 单 150W · 3× 40mm 扇', '• RS818RP+: 2×150W 冗余 · 2×40mm'],
+          lines: ['• 原生 6× SATA 闲置* (2×6G+4×3G)', '• 维护 Console 口 / 引导闪存', '• RS818+: 单 100W · 3× 40mm 扇', '• RS818RP+: 2×100W 冗余 · 2×40mm'],
           badge: 'RS818+ / RS818RP+ 同主板',
           meta: {
             bdf: 'On-Die Native SATA (Reserved*) + Manufacturing Console + Chassis Variants (官方规格确认)',
             cap: '原生 SATA 6 口保留/未接盘位* · 1× 制造维护用 Console 口 · AC 100–240V',
-            sta: 'RS818+ (150W 单电 · 3× 40×40×20mm 风扇 · 457.6mm 深)；RS818RP+ (2× 150W 冗余 · 2× 40×40×20mm 风扇 · 483.6mm 深)',
+            sta: 'RS818+ (100W 单电 · 3× 40×40×20mm 风扇 · 457.6mm 深)；RS818RP+ (2× 100W 冗余 · 2× 40×40×20mm 风扇 · 483.6mm 深)',
             driver: 'ahci (原生控制器保留*) / UART',
             warn: 'C2538 属 Atom C2000 家族（早期 B0 步进存在 AVR54 LPC 时钟退化缺陷，2018 年投产批次通常已改用 C0 步进或板级电阻抑制；选购二手仍建议核查维修/改造记录）。'
           }
@@ -641,7 +641,7 @@
       panel1Lines: [
         '• Official & Wiki: Atom C2538, 2× DDR3L SO-DIMM (2GB/16GB max), PCIe 2.0 x8(x4) slot (10GbE or M2D18/M2D17 SATA M.2 cache only), 2× USB 3.0',
         '• Board Controllers (3DNews Teardown): Marvell 88E1543 (4× 1GbE PHY), 88SE9235 (x2→4× SATA III), 88SE9170 (x1→eSATA), Etron EJ168A (x1→USB3)',
-        '• SKU Diff & Live Check: RS818+ (1× 150W / 3×40mm fans); RS818RP+ (2×150W RPS / 2×40mm fans); BDFs & bay order* pending lspci / syno_slot_mapping / sysfs'
+        '• SKU Diff & Live Check: RS818+ (1× 100W / 3×40mm fans); RS818RP+ (2×150W RPS / 2×40mm fans); BDFs & bay order* pending lspci / syno_slot_mapping / sysfs'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
       legend: [
@@ -735,7 +735,7 @@
           meta: {
             bdf: 'On-Die Native SATA (Reserved*) + Manufacturing Console + Chassis Variants (Official Specs)',
             cap: '6× Native SATA Reserved/Unused* · 1× Service Console (Mfg Use) · AC 100–240V',
-            sta: 'RS818+ (150W PSU · 3× 40×40×20mm fans · 457.6mm depth); RS818RP+ (2× 150W RPS · 2× 40×40×20mm fans · 483.6mm depth)',
+            sta: 'RS818+ (100W PSU · 3× 40×40×20mm fans · 457.6mm depth); RS818RP+ (2× 100W RPS · 2× 40×40×20mm fans · 483.6mm depth)',
             driver: 'ahci (Native Reserve*) / UART',
             warn: 'C2538 belongs to the Atom C2000 family (early B0 stepping suffered from AVR54 LPC clock degradation; 2018-built units typically incorporate C0 stepping or board mitigation, though used buyers should verify revision/history).'
           }
@@ -1332,7 +1332,7 @@
       refHeading: 'References (Official First · opens in new tab)'
     },
     refs: [
-      { en: 'Synology Official Docs — RS818+ / RS818RP+', zh: '群晖官方文档与规格书 — RS818+ / RS818RP+', url: 'https://www.synology.com/en-global/support/download/RS818+#docs' },
+      { en: 'Synology Official Docs — RS818+ / RS818RP+', zh: '群晖官方文档与规格书 — RS818+ / RS818RP+', url: 'https://www.synology.com/en-global/support/download/RS818%2B#docs' },
       { en: 'Synology Official KB — NAS CPU & Platform', zh: '群晖官方 KB — NAS 处理器与平台架构', url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have' },
       { en: 'Intel Official ARK — Atom Processor C2538', zh: 'Intel 官方 ARK — Atom C2538 规格参数', url: 'https://www.intel.com/content/www/us/en/products/sku/77981/intel-atom-processor-c2538-2m-cache-2-40-ghz/specifications.html' },
       { en: 'Third-Party Review & PCB Teardown (3DNews) — RS818+', zh: '第三方评测与主板拆解 (3DNews) — Synology RS818+', url: 'https://3dnews.ru/967508/page-1.html' },

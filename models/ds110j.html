@@ -545,14 +545,14 @@
           meta: {
             bdf: '4 MiB SPI NOR Boot Flash + Onboard Power/RTC Control* + Rear Fan*',
             cap: '外置电源适配器* ｜ 后置排风扇* (具体规格待实机核验)',
-            sta: '4 MiB SPI NOR 闪存存放 U-Boot 与引导内核（完整 DSM 系统安装于硬盘）；支持定时开关机、WOL 与硬盘休眠',
+            sta: '4 MiB SPI NOR 闪存存放 U-Boot 与引导内核（完整 DSM 系统安装于硬盘）；支持定时开关机与硬盘休眠（不支持 WOL）',
             driver: 'spi-orion / mv_cesa (AES 硬件加密)*',
             detail: '受限于 4 MiB SPI 容量，主板仅存放引导加载程序与初始化镜像；具体 Flash 型号、RTC 及温控芯片丝印待实机拆解或 sysfs 进一步核验。'
           }
         },
         port_lan: {
           bdf: '机身后部网络接口', title: '1× RJ-45 1GbE LAN',
-          lines: ['1000BASE-T 全双工 (125 MB/s)', '实际吞吐受 CPU 限制*', '支持 WOL · 无链路聚合/冗余'],
+          lines: ['1000BASE-T 全双工 (125 MB/s)', '实际吞吐受 CPU 限制*', '不支持 WOL · 无链路聚合/冗余'],
           badge: '单千兆（实际受 CPU 限制）',
           meta: {
             bdf: 'Rear Panel RJ-45 Port (Marvell 88E1116R RGMII PHY) — 官方规格确认',
@@ -727,7 +727,7 @@
           meta: {
             bdf: '4 MiB SPI NOR Boot Flash + Onboard Power/RTC Control* + Rear Fan*',
             cap: 'External PSU* | Rear Exhaust Fan* (exact specs pending verification)',
-            sta: '4 MiB SPI NOR flash stores U-Boot & bootstrap kernel (full DSM resides on internal drives); scheduled power on/off, WOL & HDD hibernation supported',
+            sta: '4 MiB SPI NOR flash stores U-Boot & bootstrap kernel (full DSM resides on internal drives); scheduled power on/off & HDD hibernation (No WOL) supported',
             driver: 'spi-orion / mv_cesa (AES HW Crypto)*',
             detail: 'Compact 4 MiB SPI NOR stores only bootloader and rescue initrd; exact Flash, RTC, and fan controller IC markings await physical board inspection or sysfs verification.'
           }
