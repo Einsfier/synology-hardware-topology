@@ -544,7 +544,7 @@
           meta: {
             bdf: 'D2700 IMC + ICH10R USB 2.0 / LPC + Boot DOM + 250W FlexATX PSU (Delta / Seasonic)',
             cap: '2× DDR3 SO-DIMM (出厂 2GB，左侧板可方便扩展至上限 4GB) + 4× 后置 USB 2.0 + 内部引导 DOM',
-            sta: '250W 内置 FlexATX 电源 (Delta DPS-250AB-44B / Seasonic SS-250SU) ｜ 双 120×120mm 可拆换模块风扇 ｜ 访问 75.19W / 休眠 30.8W · 24.1 dB(A) ｜ 157×340×233mm (5.21kg)',
+            sta: '250W 内置 FlexATX 电源 (Delta DPS-250AB-44B / Seasonic SS-250SU) ｜ 双 120×120mm 可拆换模块风扇 ｜ 访问 75.19W / 休眠 34.12W · 24.1 dB(A) ｜ 157×340×233mm (5.21kg)',
             driver: 'ehci-pci / LPC / SuperIO*',
             detail: '官方及拆解确认无前置 USB 口、无视频输出口；Atom D2700 内存控制器及群晖官方均限定最高 4GB DDR3 非 ECC；后置双 120mm 系统风扇采用模块化面板，无需拆机即可快速更换。'
           }
@@ -624,7 +624,7 @@
           meta: {
             bdf: 'SiI3132 #2 eSATA Port 1 → DX513 #1 Silicon Image SiI3826CLUC',
             cap: '单口 eSATA 3Gbps (~300 MB/s) ｜ 下行 5× SATA II 3Gbps',
-            sta: 'FIS-based Port Multiplier 复用（兼容 DX513 / DX213 / DX510 / 向下兼容 DX517 @ 3G）',
+            sta: 'FIS-based Port Multiplier 复用（官方支持 DX513 / DX213 / DX510）',
             crit: 'DX513 #1 的 5 块扩展盘不仅共享单条 eSATA 3Gbps 链路，更与 DX513 #2 共用主机端同一颗 SiI3132 #2 的 PCIe 1.1 x1 (250 MB/s) 总线！务必建立独立存储池。'
           }
         },
@@ -635,7 +635,7 @@
           meta: {
             bdf: 'SiI3132 #2 eSATA Port 2 → DX513 #2 Silicon Image SiI3826CLUC',
             cap: '单口 eSATA 3Gbps (~300 MB/s) ｜ 下行 5× SATA II 3Gbps',
-            sta: 'FIS-based Port Multiplier 复用（兼容 DX513 / DX213 / DX510 / 向下兼容 DX517 @ 3G）',
+            sta: 'FIS-based Port Multiplier 复用（官方支持 DX513 / DX213 / DX510）',
             crit: 'DS1813+ 的两台 DX513 同挂在一颗 SiI3132 #2 上，10 块扩展盘并发上限合计仅 ~250 MB/s (~25 MB/s/盘)；每台扩展柜应单独建池，严禁跨机箱组 RAID。'
           }
         },
@@ -782,7 +782,7 @@
           meta: {
             bdf: 'D2700 IMC + ICH10R USB 2.0 / LPC + Boot DOM + 250W FlexATX PSU (Delta / Seasonic)',
             cap: '2× DDR3 SO-DIMM (2GB std; left-side accessible slot up to 4GB max) + 4× Rear USB 2.0 + Internal Boot DOM',
-            sta: '250W internal FlexATX PSU (Delta DPS-250AB-44B / Seasonic SS-250SU) | Dual 120×120mm modular fans | 75.19W access / 30.8W sleep · 24.1 dB(A) | 157×340×233mm (5.21kg)',
+            sta: '250W internal FlexATX PSU (Delta DPS-250AB-44B / Seasonic SS-250SU) | Dual 120×120mm modular fans | 75.19W access / 34.12W sleep · 24.1 dB(A) | 157×340×233mm (5.21kg)',
             driver: 'ehci-pci / LPC / SuperIO*',
             detail: 'Official docs and teardowns confirm no front USB ports and no display output; both D2700 IMC and Synology cap RAM at 4GB DDR3 Non-ECC. Rear dual 120mm fans mount on a quick-swap panel.'
           }
@@ -862,7 +862,7 @@
           meta: {
             bdf: 'SiI3132 #2 eSATA Port 1 → DX513 #1 Silicon Image SiI3826CLUC',
             cap: 'Uplink 1× eSATA 3Gbps (~300 MB/s) | 5× Downstream SATA II 3Gbps',
-            sta: 'FIS-based Port Multiplier (DX513 / DX213 / DX510 / DX517 at 3Gbps)',
+            sta: 'FIS-based Port Multiplier (Officially supports DX513 / DX213 / DX510)',
             crit: 'All 5 drives share one eSATA 3Gbps cable AND share the host\'s single SiI3132 #2 PCIe 1.1 x1 (250 MB/s) uplink with DX513 #2. Keep DX513 #1 on an independent storage pool.'
           }
         },
@@ -873,7 +873,7 @@
           meta: {
             bdf: 'SiI3132 #2 eSATA Port 2 → DX513 #2 Silicon Image SiI3826CLUC',
             cap: 'Uplink 1× eSATA 3Gbps (~300 MB/s) | 5× Downstream SATA II 3Gbps',
-            sta: 'FIS-based Port Multiplier (DX513 / DX213 / DX510 / DX517 at 3Gbps)',
+            sta: 'FIS-based Port Multiplier (Officially supports DX513 / DX213 / DX510)',
             crit: 'Both DX513 units hang off the same SiI3132 #2 controller (250 MB/s total ceiling across 10 external bays, ~25 MB/s/drive). Never span RAID across enclosures.'
           }
         },
@@ -1493,6 +1493,11 @@
         en: '[Official] Intel ARK — Atom Processor D2700 Specifications',
         zh: '[官方] Intel ARK — Atom D2700 处理器规格与内存/DMI 参数',
         url: 'https://www.intel.com/content/www/us/en/products/sku/59683/intel-atom-processor-d2700-1m-cache-2-13-ghz/specifications.html'
+      },
+      {
+        en: '[Teardown] SmallNetBuilder — Synology DS1813+ Hardware Breakdown & Benchmarks',
+        zh: '[第三方拆解] SmallNetBuilder — Synology DS1813+ 主板拆解与芯片实测',
+        url: 'https://www.smallnetbuilder.com/nas/nas-reviews/synology-ds1813-diskstation-reviewed/'
       },
       {
         en: '[Community] 007revad Wiki — Synology CPU & Platform List',
