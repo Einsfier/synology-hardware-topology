@@ -511,7 +511,7 @@
           badge: '双 1GbE LACP · 无万兆槽',
           meta: {
             bdf: 'MV78230 On-Die GbE MAC ×2 + 2× Marvell Alaska 88E1512 PHY (拆解确认)',
-            cap: '2× 1GbE 全双工 (125 MB/s ×2) · RGMII · 支持 Link Aggregation 与 Failover',
+            cap: '2× 1GbE 全双工 (125 MB/s ×2) · RGMII · 支持 Link Aggregation、Failover 与 Wake on LAN/WAN',
             sta: '官方 RAID 1 (LACP) 实测：读 >208 MB/s、写 >153 MB/s（直连 SoC MAC，零 PCIe 占用）',
             driver: 'mvneta (armadaxp 平台)',
             detail: 'TechInfoDepot 拆解确认主板配备两颗 Marvell Alaska 88E1512 千兆 PHY，对接 MV78230 片内双路 GbE MAC（与同平台 DS414 DTS 一致，不占用外置 PCIe 通道）；无 2.5G 或 10GbE 升级槽。'
@@ -698,7 +698,7 @@
           badge: 'Dual 1GbE LACP · No 10GbE',
           meta: {
             bdf: 'MV78230 On-Die GbE MAC ×2 + 2× Marvell Alaska 88E1512 PHY (Teardown Confirmed)',
-            cap: '2× 1GbE Full-Duplex (125 MB/s ×2) · RGMII · Link Aggregation & Failover',
+            cap: '2× 1GbE Full-Duplex (125 MB/s ×2) · RGMII · Link Aggregation, Failover & Wake on LAN/WAN',
             sta: 'Official RAID 1 (LACP) rated: >208 MB/s read, >153 MB/s write (direct to SoC MAC, zero PCIe lanes)',
             driver: 'mvneta (armadaxp platform)',
             detail: 'TechInfoDepot confirms two Marvell Alaska 88E1512 GbE PHYs wired to MV78230 on-die dual GbE MACs (matching DS414 DTS, zero external PCIe lanes used); no 2.5GbE or 10GbE upgrade slot.'
@@ -1345,9 +1345,14 @@
         url: 'https://www.synology.com/en-global/support/download/DS214%2B#docs'
       },
       {
+        en: 'Official · Synology DS214+ Data Sheet (PDF)',
+        zh: '官方规格书 · Synology DS214+ Data Sheet (PDF)',
+        url: 'https://global.download.synology.com/download/Document/Hardware/DataSheet/DiskStation/14-year/DS214+/enu/Synology_DS214_Plus_Data_Sheet_enu.pdf'
+      },
+      {
         en: 'Official · Synology DS214+ Quick Installation Guide (PDF)',
         zh: '官方安装指南 · Synology DS214+ 硬件安装与接口说明 (PDF)',
-        url: 'https://global.download.synology.com/download/Document/QIG/DS214+/13/Synology_QIG_DS214+_20130828.pdf'
+        url: 'https://global.download.synology.com/download/Document/Hardware/HIG/DiskStation/14-year/DS214+/enu/Syno_QIG_DS214_Plus_enu.pdf'
       },
       {
         en: 'Official · Synology KB — NAS CPU & Platform (armadaxp)',
