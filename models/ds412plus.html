@@ -454,7 +454,7 @@
         '• 拆解已确认：Atom D2700 (2C/4T 2.13GHz)、Intel ICH10R (82801JIR)、1GB DDR3-1066 (Hynix H5TQ1G83DFR)',
         '• 独立控制器：2× Intel WG82574L (双千兆)、I/O 副卡 NEC μPD720200AF1 (2× USB 3.0) + SiI3531 (eSATA)',
         '• 主板支持芯片：IT8728F 监控、PIC16F883 MCU、Lattice LC4064V CPLD、128MB DOM (UT165-L46 + 三星NAND)',
-        '• 扩展与系统：DX513 (5盘)/DX213 (2盘) 仅限独立卷；官方止于 DSM 6.2.4 (2024-10 EOL)，仅 ext4 (无 Btrfs)',
+        '• 扩展与系统：DX513 (5盘)/DX213 (2盘) 仅限独立卷；官方止于 DSM 6.2.4 (2024-10 EOL)，支持 Btrfs / ext4',
         '• * 待实机核验：精确 BDF、SATA 端口与 4 盘位映射待实机 lspci / syno_slot_mapping / sysfs 输出确认'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
@@ -469,7 +469,7 @@
       notes: [
         { title: '1. 强瓶颈 · DX513 5 盘共享 SiI3531 (PCIe 1.0 x1) 与 eSATA 3Gbps', text: '上行仅 250 MB/s (PCIe 1.0 x1) 且 eSATA 仅 3Gbps (300 MB/s)，5 盘并发均值 ~50 MB/s/盘；官方仅限独立卷。' },
         { title: '2. PCIe 1.1 限速 · μPD720200 USB 3.0 受 ICH10R 250 MB/s 通道约束', text: 'ICH10R 南桥仅提供 PCIe 1.1 x1 (2.5 GT/s = 250 MB/s)，使 PCIe 2.0 规格的 USB 3.0 控制器上行降速至 ~250 MB/s。' },
-        { title: '3. 平台上限 · 全盘 SATA II 3G、无 AES-NI 与仅 ext4 / DSM 6.2.4 EOL', text: '无 PCIe/M.2 槽且无 SATA III 6G；D2700 无 AES-NI 硬件加密，官方止步于 DSM 6.2.4 (仅支持 ext4)。' }
+        { title: '3. 平台上限 · 全盘 SATA II 3G、无 AES-NI 与 DSM 6.2.4 EOL', text: '无 PCIe/M.2 槽且无 SATA III 6G；D2700 无 AES-NI 硬件加密，官方止步于 DSM 6.2.4 (支持 Btrfs / ext4)。' }
       ],
       ttKeys: { cap: '硬件规格', sta: '链路状态', driver: '驱动 / 芯片' },
       nodes: {
@@ -546,7 +546,7 @@
           bdf: '后置 RJ-45 (官方确认 · 无板载指示灯)', title: '1GbE · LAN 1',
           lines: ['Intel WG82574L #1', '千兆全双工 (125 MB/s)', '支持 LACP / 故障转移'],
           badge: '1GbE 满速无瓶颈',
-          meta: { bdf: 'Onboard 1GbE LAN 1 (Intel WG82574L，精确 BDF 待实机 lspci 确认)', cap: 'PCIe 1.1 x1 (250 MB/s) → 1000BASE-T 全双工 (125 MB/s)', sta: '支持 802.3ad 链路聚合 (LACP) 与故障转移', driver: 'e1000e (待 lspci 核验)', detail: '由独立 Intel WG82574L 控制器驱动，千兆单口满速无瓶颈。' }
+          meta: { bdf: 'Onboard 1GbE LAN 1 (Intel WG82574L，精确 BDF 待实机 lspci 确认)', cap: 'PCIe 1.1 x1 (250 MB/s) → 1000BASE-T 全双工 (125 MB/s)', sta: '支持 802.3ad 链路聚合 (LACP)、故障转移与网络唤醒 (WOL)', driver: 'e1000e (待 lspci 核验)', detail: '由独立 Intel WG82574L 控制器驱动，千兆单口满速无瓶颈。' }
         },
         dev_lan2: {
           bdf: '后置 RJ-45 (官方确认 · 无板载指示灯)', title: '1GbE · LAN 2',
@@ -557,7 +557,7 @@
         hdd_1: { bay: '内置盘位 1 (推算)', title: 'SATA 盘位 1', lines: ['3.5" / 2.5" 热插拔', 'ICH10R 原生 SATA II', '3Gbps (300 MB/s)'], meta: { bdf: 'Internal Bay 1 (直连 ICH10R 原生 SATA II，精确端口映射待 syno_slot_mapping / sysfs)', sta: '原生 SATA II 3Gbps (300 MB/s · 热插拔)', detail: '经主板专用背板插槽直连 ICH10R 原生 AHCI 控制器，精确 ata 端口对应关系待实机 sysfs 核验。' } },
         hdd_2: { bay: '内置盘位 2 (推算)', title: 'SATA 盘位 2', lines: ['3.5" / 2.5" 热插拔', 'ICH10R 原生 SATA II', '3Gbps (300 MB/s)'], meta: { bdf: 'Internal Bay 2 (直连 ICH10R 原生 SATA II，精确端口映射待 syno_slot_mapping / sysfs)', sta: '原生 SATA II 3Gbps (300 MB/s · 热插拔)', detail: '直连 ICH10R 原生 AHCI 控制器，支持 3.5" HDD 与 2.5" SATA SSD（无独立 M.2 缓存槽）。' } },
         hdd_3: { bay: '内置盘位 3 (推算)', title: 'SATA 盘位 3', lines: ['3.5" / 2.5" 热插拔', 'ICH10R 原生 SATA II', '3Gbps (300 MB/s)'], meta: { bdf: 'Internal Bay 3 (直连 ICH10R 原生 SATA II，精确端口映射待 syno_slot_mapping / sysfs)', sta: '原生 SATA II 3Gbps (300 MB/s · 热插拔)', detail: '直连 ICH10R 原生 AHCI 控制器，与其余内置盘位共享 DMI x4 (1.00 GB/s) 至 Atom D2700。' } },
-        hdd_4: { bay: '内置盘位 4 (推算)', title: 'SATA 盘位 4', lines: ['3.5" / 2.5" 热插拔', 'ICH10R 原生 SATA II', '3Gbps (300 MB/s)'], meta: { bdf: 'Internal Bay 4 (直连 ICH10R 原生 SATA II，精确端口映射待 syno_slot_mapping / sysfs)', sta: '原生 SATA II 3Gbps (300 MB/s · 热插拔)', detail: '直连 ICH10R 原生 AHCI 控制器，官方止步 DSM 6.2.4 且仅支持 ext4 文件系统。' } },
+        hdd_4: { bay: '内置盘位 4 (推算)', title: 'SATA 盘位 4', lines: ['3.5" / 2.5" 热插拔', 'ICH10R 原生 SATA II', '3Gbps (300 MB/s)'], meta: { bdf: 'Internal Bay 4 (直连 ICH10R 原生 SATA II，精确端口映射待 syno_slot_mapping / sysfs)', sta: '原生 SATA II 3Gbps (300 MB/s · 热插拔)', detail: '直连 ICH10R 原生 AHCI 控制器，官方止步 DSM 6.2.4，支持 Btrfs 与 ext4 文件系统。' } },
         dev_pm: {
           bdf: 'DX513 内置端口倍增芯片 (TechPowerUp 拆解确认)', title: 'Silicon Image SiI3826 (1转5 SATA II PM)',
           lines: ['将单路 eSATA 3Gbps 拆分为 5 路 SATA 3Gbps 供 DX513（亦兼容 2 盘位 DX213）'],
@@ -617,7 +617,7 @@
         '• Teardown Verified: Atom D2700 (2C/4T 2.13GHz), Intel ICH10R (82801JIR), 1GB DDR3-1066 (Hynix H5TQ1G83DFR)',
         '• Discrete PCIe ICs: 2× Intel WG82574L (2× 1GbE), I/O riser NEC uPD720200AF1 (2× USB 3.0) + SiI3531 (eSATA)',
         '• Board Support ICs: IT8728F monitor, PIC16F883 MCU, Lattice LC4064V CPLD, 128MB DOM (UT165-L46 + Samsung NAND)',
-        '• Expansion & OS: DX513/DX213 Independent Volume Only; max DSM 6.2.4 (EOL Oct 2024), ext4 only (no Btrfs)',
+        '• Expansion & OS: DX513/DX213 Independent Volume Only; max DSM 6.2.4 (EOL Oct 2024), supports Btrfs / ext4',
         '• * Pending Live Check: Exact BDFs & bay-to-port mapping await live lspci / syno_slot_mapping / sysfs output'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
@@ -632,7 +632,7 @@
       notes: [
         { title: '1. Severe · DX513 5 Bays Share SiI3531 (PCIe 1.0 x1) & eSATA 3Gbps', text: '250 MB/s PCIe 1.0 x1 uplink + 300 MB/s eSATA yields ~50 MB/s/drive across 5 bays; independent volume only.' },
         { title: '2. PCIe 1.1 Cap · uPD720200 USB 3.0 Bottlenecked to 250 MB/s by ICH10R', text: 'ICH10R only exposes PCIe 1.1 x1 (2.5 GT/s = 250 MB/s), throttling the PCIe 2.0 USB 3.0 host IC to ~250 MB/s.' },
-        { title: '3. Platform Limits · All SATA II 3G, No AES-NI & ext4 / DSM 6.2.4 EOL', text: 'No PCIe/M.2 slots or SATA III 6G; Atom D2700 lacks AES-NI, capped at DSM 6.2.4 (ext4 only, EOL Oct 2024).' }
+        { title: '3. Platform Limits · All SATA II 3G, No AES-NI & DSM 6.2.4 EOL', text: 'No PCIe/M.2 slots or SATA III 6G; Atom D2700 lacks AES-NI, capped at DSM 6.2.4 (Btrfs / ext4, EOL Oct 2024).' }
       ],
       ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Driver / IC' },
       nodes: {
@@ -709,7 +709,7 @@
           bdf: 'Rear RJ-45 (Official · No Port LEDs)', title: '1GbE · LAN 1',
           lines: ['Intel WG82574L #1', '1GbE Full-Duplex (125 MB/s)', 'LACP / Failover'],
           badge: '1GbE Full Line Rate',
-          meta: { bdf: 'Onboard 1GbE LAN 1 (Intel WG82574L; exact BDF pending live lspci)', cap: 'PCIe 1.1 x1 (250 MB/s) → 1000BASE-T Full-Duplex (125 MB/s)', sta: 'Supports 802.3ad Link Aggregation (LACP) & Failover', driver: 'e1000e (pending lspci)', detail: 'Driven by dedicated Intel WG82574L controller at full gigabit line rate.' }
+          meta: { bdf: 'Onboard 1GbE LAN 1 (Intel WG82574L; exact BDF pending live lspci)', cap: 'PCIe 1.1 x1 (250 MB/s) → 1000BASE-T Full-Duplex (125 MB/s)', sta: 'Supports 802.3ad Link Aggregation (LACP), Failover & Wake-on-LAN (WOL)', driver: 'e1000e (pending lspci)', detail: 'Driven by dedicated Intel WG82574L controller at full gigabit line rate.' }
         },
         dev_lan2: {
           bdf: 'Rear RJ-45 (Official · No Port LEDs)', title: '1GbE · LAN 2',
@@ -720,7 +720,7 @@
         hdd_1: { bay: 'Internal Bay 1 (Inferred)', title: 'SATA Bay 1', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R Native SATA II', '3Gbps (300 MB/s)'], meta: { bdf: 'Internal Bay 1 (ICH10R Native SATA II; port mapping pending syno_slot_mapping / sysfs)', sta: 'Native SATA II 3Gbps (300 MB/s · Hot-Swap)', detail: 'Connected via the proprietary backplane riser directly to ICH10R native AHCI; exact ata port mapping awaits live sysfs.' } },
         hdd_2: { bay: 'Internal Bay 2 (Inferred)', title: 'SATA Bay 2', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R Native SATA II', '3Gbps (300 MB/s)'], meta: { bdf: 'Internal Bay 2 (ICH10R Native SATA II; port mapping pending syno_slot_mapping / sysfs)', sta: 'Native SATA II 3Gbps (300 MB/s · Hot-Swap)', detail: 'Direct to ICH10R native AHCI; supports 3.5" HDD and 2.5" SATA SSD (no onboard M.2 cache).' } },
         hdd_3: { bay: 'Internal Bay 3 (Inferred)', title: 'SATA Bay 3', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R Native SATA II', '3Gbps (300 MB/s)'], meta: { bdf: 'Internal Bay 3 (ICH10R Native SATA II; port mapping pending syno_slot_mapping / sysfs)', sta: 'Native SATA II 3Gbps (300 MB/s · Hot-Swap)', detail: 'Direct to ICH10R native AHCI; shares DMI x4 (1.00 GB/s) link with other internal bays to Atom D2700.' } },
-        hdd_4: { bay: 'Internal Bay 4 (Inferred)', title: 'SATA Bay 4', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R Native SATA II', '3Gbps (300 MB/s)'], meta: { bdf: 'Internal Bay 4 (ICH10R Native SATA II; port mapping pending syno_slot_mapping / sysfs)', sta: 'Native SATA II 3Gbps (300 MB/s · Hot-Swap)', detail: 'Direct to ICH10R native AHCI; capped at DSM 6.2.4 with ext4 filesystem only.' } },
+        hdd_4: { bay: 'Internal Bay 4 (Inferred)', title: 'SATA Bay 4', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R Native SATA II', '3Gbps (300 MB/s)'], meta: { bdf: 'Internal Bay 4 (ICH10R Native SATA II; port mapping pending syno_slot_mapping / sysfs)', sta: 'Native SATA II 3Gbps (300 MB/s · Hot-Swap)', detail: 'Direct to ICH10R native AHCI; capped at DSM 6.2.4, supporting Btrfs and ext4 filesystems.' } },
         dev_pm: {
           bdf: 'DX513 Built-in Port Multiplier (TechPowerUp Verified)', title: 'Silicon Image SiI3826 (1-to-5 SATA II PM)',
           lines: ['Splits 1× eSATA 3Gbps into 5× SATA 3Gbps for DX513 (also supports 2-bay DX213)'],

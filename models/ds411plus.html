@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
 <title>Synology DS411+ (Intel Atom D510) Hardware &amp; 4-Bay PCIe/SATA Topology | 群晖 DS411+ 硬件拓扑图</title>
-<meta name="description" content="Interactive hardware topology diagram for Synology DS411+ (Intel Atom D510 Pineview + Intel ICH9R): 4-bay non-hot-swap DiskStation NAS, 1x DDR2-800 SO-DIMM (1GB official, community 2GB/4GB), 1/6 ICH9R PCIe 1.1 lanes allocated (no PCIe, M.2, or USB 3.0), 1x 1GbE via Intel WG82574L, ICH9R native 6x SATA II (4 internal bays + 1x rear eSATA backup only, no DX expansion), and 2x rear USB 2.0. 群晖 DS411+ 4 盘位桌面 NAS 硬件互联与 PCIe/SATA 拓扑图。" />
-<meta name="keywords" content="Synology DS411+, DS411plus, Intel Atom D510, Pineview, x86, x86_64, Intel ICH9R, 82801IR, 4-bay NAS, non-hot-swap, PCIe topology, SATA topology, Intel WG82574L, 82574L, 1GbE, eSATA 3Gbps, DDR2 SO-DIMM, USB 2.0, ext4, DSM 6.2.4, 群晖DS411+, 群晖硬件拓扑" />
+<meta name="description" content="Interactive hardware topology diagram for Synology DS411+ (Intel Atom D510 Pineview + Intel ICH9R): 4-bay non-hot-swap DiskStation NAS, 1x DDR2-800 SO-DIMM (1GB official, community 2GB/4GB), 2/6 ICH9R PCIe 1.1 lanes allocated (Intel WG82574L 1GbE + Silicon Image SiI 3531 eSATA; no PCIe slot, M.2, or USB 3.0), ICH9R native 6x SATA II (4 internal bays), 1x rear eSATA backup only (no DX expansion), and 2x rear USB 2.0. 群晖 DS411+ 4 盘位桌面 NAS 硬件互联与 PCIe/SATA 拓扑图。" />
+<meta name="keywords" content="Synology DS411+, DS411plus, Intel Atom D510, Pineview, x86, x86_64, Intel ICH9R, 82801IR, 4-bay NAS, non-hot-swap, PCIe topology, SATA topology, Intel WG82574L, 82574L, Silicon Image SiI 3531, sata_sil24, 1GbE, eSATA 3Gbps, DDR2 SO-DIMM, USB 2.0, ext4, DSM 6.2.4, 群晖DS411+, 群晖硬件拓扑" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Synology DS411+ Hardware &amp; 4-Bay PCIe/SATA Topology | 群晖 DS411+ 硬件拓扑图" />
@@ -386,6 +386,7 @@
     nodeHover: '#38bdf8',
     ram: '#38bdf8',       // Sky (D510 IMC DDR2-800 SO-DIMM)
     pcie1nic: '#a78bfa',  // Violet (ICH9R PCIe 1.1 x1 — Intel WG82574L 1GbE)
+    pcie1sata: '#818cf8', // Indigo (ICH9R PCIe 1.1 x1 — Silicon Image SiI 3531 eSATA)
     sata: '#60a5fa',      // Blue (ICH9R Native SATA II 3Gbps Bays + eSATA)
     internal: '#34d399',  // Emerald (DMI 1.0 x4 / ICH9R AHCI / USB DOM / BIOS / MCU)
     usb: '#f59e0b',       // Amber (ICH9R Native USB 2.0 EHCI)
@@ -418,17 +419,18 @@
       footerHome: '返回 Synology Hardware Topology 首页',
       pageTitle: 'Synology DS411+ (Intel Atom D510) 硬件架构与 4 盘位 PCIe/SATA 拓扑图',
       toolbarTitle: 'Synology DS411+ 硬件互联与 4 盘位拓扑图（Plus 系列 · Atom D510 + ICH9R + 1GB DDR2 + 1× 1GbE + eSATA）',
-      toolbarSub: '数据来源：拆解推算（官方规格确认 D510 / 1GB DDR2 / 1× 1GbE / 2× 后置 USB2 / 1× eSATA；SmallNetBuilder 拆解确认 82574L / DOM / MCU；平台推算 ICH9R；*待实机核验）｜ 悬停或点击节点查看详情',
+      toolbarSub: '数据来源：拆解与内核资料推算（官方确认 D510 / 1GB DDR2 / 1× 1GbE / 2× USB2 / 1× eSATA；SNB 拆解确认 82574L / DOM / MCU；LKML 确认 ICH9R + SiI 3531；*待实机核验）｜ 悬停或点击节点查看详情',
       exportBtn: '导出高清 PNG',
       exportName: 'synology-ds411plus-4bay-topology-zh.png',
       canvasTitle: 'SYNOLOGY DS411+ 硬件架构与 4 盘位内部互联拓扑图（PLUS 系列 · 2010-07）',
       canvasSub: 'Intel Atom D510 (Pineview · 2C/4T · 1.66GHz) + Intel ICH9R (82801IR · 6× PCIe 1.1) ｜ 非热插拔 4 盘位 · 仅 ext4 · 1× 1GbE · 无 PCIe/M.2/USB3 · eSATA 仅外接单盘（不支持 DX）',
       socBanner: 'Intel Atom D510 (x86_64 · x86 平台 / Linux 3.10.105) + Intel ICH9R (82801IR 南桥 · DMI 1.0 x4 1.00 GB/s 互联)',
-      socSummary: '内存：1× DDR2-800 SO-DIMM (标配 1GB · 官方不可扩 · 拆机可升 2/4GB*) ｜ GMA 3150 无输出 · 无 AES-NI ｜ ICH9R PCIe 1.1：1 / 6 Lanes 已分配* (5 空闲 · 无开放槽)',
+      socSummary: '内存：1× DDR2-800 SO-DIMM (标配 1GB · 官方不可扩 · 拆机可升 2/4GB*) ｜ GMA 3150 无输出 · 无 AES-NI ｜ ICH9R PCIe 1.1：2 / 6 Lanes 已分配 (82574L + SiI 3531 · 4 空闲 · 无开放槽)',
       socMemLabel: 'DDR2 内存域',
       socSysLabel: 'USB DOM / BIOS / LPC',
-      socPcieLabel: 'PCIe 1.1 (1/6 已分配*)',
-      socSataLabel: 'DMI 1.0 x4 → ICH9R 原生 6× SATA II 3Gbps（4 内置盘 + 1 后置 eSATA*，1 口闲置*）',
+      socPcieLabel: 'PCIe 1.1 x1 (1GbE)',
+      socSataLabel: 'DMI 1.0 x4 → ICH9R 原生 6× SATA II 3Gbps（4 内置盘，2 口闲置*）',
+      socEsataLabel: 'PCIe 1.1 x1 (eSATA)',
       socUsb2Label: 'ICH9R USB 2.0*',
       backplaneTitle: '内置 4 盘位机内背板（非热插拔 · 需断电拆外壳与盘架换盘 · 4× 3.5"/2.5" SATA II 3Gbps · 仅 ext4）',
       limitPanelTitle: 'DS411+ 定位与硬件边界',
@@ -445,6 +447,7 @@
         p_sys:  'USB DOM / SPI / LPC',
         p_nic:  'PCIe 1.1 x1 (82574L)',
         p_sata: 'ICH9R 原生 6× SATA II*',
+        p_esata: 'PCIe 1.1 x1 (SiI 3531)',
         p_usb2: 'ICH9R 原生 EHCI 2.0*'
       },
       linkSpecs: {
@@ -455,22 +458,23 @@
         l_usb2:     { bw: '480 Mbps',    spec: 'ICH9R EHCI 2.0*' },
         l_lan:      { bw: '125 MB/s',    spec: '1GbE 全双工' },
         l_hdd:      { bw: '300 MB/s*',   spec: 'ICH9R 3G*' },
-        l_esata:    { bw: '300 MB/s*',   spec: 'eSATA 备份*' },
+        l_esata_pcie: { bw: '250 MB/s',  spec: 'PCIe 1.1 x1 · 2.5GT/s' },
+        l_esata:    { bw: '300 MB/s',    spec: 'SiI 3531 3Gbps' },
         l_usb2port: { bw: '480 Mbps',    spec: '2× 后置 USB 2.0' }
       },
       panel1Title: 'DS411+ 核实边界与架构溯源（官方规格 + 评测拆解 vs 平台推算）',
       panel1Lines: [
         '• 官方规格已确认 (2010-07)：Atom D510 (2C/4T 1.66GHz)、1GB DDR2、4× 3.5"/2.5" SATA II (非热插拔)、1× 1GbE、2× 后置 USB 2.0、1× 后置 eSATA',
-        '• 实机拆解与社区确认 (SmallNetBuilder / 维修拆解)：Intel WG82574L 千兆、1× 200-pin DDR2 SO-DIMM 槽、128MB USB DOM、PIC16F883 MCU、686 AMIBIOS',
-        '• 南桥与通道推算*：D510 经 DMI 1.0 x4 连 ICH9R (82801IR)；82574L 占 1/6 PCIe 1.1*；ICH9R 原生 6× SATA II 驱动 4 内置盘 + 推算直出 1× eSATA* (无 DX)',
-        '• 物理与系统周期：双 80×20mm 排风扇 (22.5 dB(A))、100W 外置电源 (60W 访问/20W 休眠)；x86 平台 Linux 3.10.105，止步 DSM 6.2.4 (EOL · 仅 ext4)',
-        '• * 待实机核验项：ICH9R 根端口与 82574L 精确 BDF、eSATA 是否直连 ICH9R 第 5 口*（或独立控制器）及 4 盘位 ataX 映射待 lspci / syno_slot_mapping / sysfs 确认'
+        '• 实机拆解与内核确认 (SNB / LKML)：Intel ICH9R (82801IR, 00:1f.0)、SiI 3531 eSATA (02:00.0)、WG82574L 千兆 (03:00.0)、1× DDR2 槽、128MB USB DOM、PIC16F883 MCU',
+        '• 芯片组与通道分布：D510 经 DMI 1.0 x4 连 ICH9R；WG82574L 与 SiI 3531 各占 1 条 PCIe 1.1 (2/6 已分配)；ICH9R 原生 SATA II 驱动 4 内置盘 (2 口闲置*)',
+        '• 物理与系统周期：双 80×20mm 排风扇 (22.5 dB(A))、100W 外置电源 (60W 访问/20W 休眠)；x86 平台 Linux 3.10.105，止步 DSM 6.2.4 (2024-10 EOL · 仅 ext4)',
+        '• * 待实机核验项：ICH9R 根端口 LnkCap/LnkSta 链路细节及 4 内置盘位与 ataX 端口映射待完整 lspci -PPvv / syno_slot_mapping / sysfs 输出确认'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
       legend: [
         'PCIe 1.1 x1 · Intel WG82574L (250 MB/s)',
         'DDR2-800 内存总线 (单 SO-DIMM 槽)',
-        'ICH9R 原生 SATA II / eSATA 3Gbps*',
+        'ICH9R 原生 SATA II / SiI 3531 eSATA',
         'DMI 1.0 x4 / 引导 DOM / BIOS / MCU (虚线)',
         'ICH9R USB 2.0 EHCI (480 Mbps · 虚线)',
         '无 PCIe 槽 / 无 M.2 / 无 USB 3.0 / 无 DX'
@@ -478,7 +482,7 @@
       notes: [
         { title: '1. 网络与系统上限 · 单 1GbE (113.0R/103.1W MB/s)，止步 DSM 6.2.4', text: '仅 1× 1GbE 网口（无 LACP 聚合也无万兆槽），D510 无 AES-NI 且官方内存标称 1GB；最高仅支持 DSM 6.2.4 (EOL) 且仅支持 ext4。' },
         { title: '2. 维护与外设限制 · 非热插拔盘架、无 USB 3.0 与不支持 DX 扩展柜', text: '换盘需关机拆后盖与内部金属支架；无 USB 3.0（仅 2× 后置 USB 2.0），eSATA 仅支持外接单盘备份，不支持 DX510/DX513。' },
-        { title: '3. 全盘 SATA II 3Gbps · 5 口原生直连*，仅内存可拆机小幅升级', text: '内置 4 盘推算直连 ICH9R 原生 AHCI*（机械盘无瓶颈，SSD 封顶 ~280 MB/s）；完全拆机后单槽可换 2GB/4GB* DDR2-800 SO-DIMM。' }
+        { title: '3. 全盘 SATA II 3Gbps · 4 内置原生 + SiI 3531 eSATA，仅内存可拆机升级', text: '内置 4 盘直连 ICH9R 原生 AHCI*（机械盘无瓶颈，SSD 封顶 ~280 MB/s），eSATA 由 SiI 3531 独立控制；拆机后单槽可换 2GB/4GB* DDR2-800 SO-DIMM。' }
       ],
       ttKeys: { cap: '硬件规格', sta: '链路 / 角色', driver: '总线 / 驱动' },
       nodes: {
@@ -487,7 +491,7 @@
           meta: {
             bdf: 'DSM Platform: x86 (x86_64 · Pineview · Linux 3.10.105 · 初始 DSM 2.3/3.0 · 官方最高 DSM 6.2.4 EOL · 仅 ext4) ｜ 2010-07-16 发布',
             cap: '2C/4T @ 1.66GHz (官方标称 1.67GHz) · 45nm · 1MB L2 · 13W TDP · 无 AES-NI ｜ ICH9R 6× PCIe 1.1 + 6× SATA II + 12× USB 2.0',
-            sta: '1× DDR2-800 SO-DIMM (标配 1GB · 官方不可扩 · 拆机可升 2/4GB*) ｜ GMA 3150 无输出 ｜ 1 / 6 PCIe 1.1 Lanes 已分配*',
+            sta: '1× DDR2-800 SO-DIMM (标配 1GB · 官方不可扩 · 拆机可升 2/4GB*) ｜ GMA 3150 无输出 ｜ 2 / 6 PCIe 1.1 Lanes 已分配 (82574L + SiI 3531)',
             detail: '2010 年 7 月 16 日发布的 4 盘位桌面 Plus 机型（后由 DS411+II 以 D525 接替）。Atom D510 经 DMI 1.0 x4 (1.00 GB/s 单向) 连接 Intel ICH9R (82801IR) 南桥；GMA 3150 核显未接输出；无 PCIe/M.2 扩展槽，无 USB 3.0，无 DX 扩展柜支持。'
           }
         },
@@ -516,27 +520,39 @@
           }
         },
         dev_nic: {
-          bdf: '主板 PCIe 1.1 x1 (SNB 拆解确认)', title: 'Intel WG82574L',
-          lines: ['独立 PCIe 1.1 x1 千兆控制器', '占用 ICH9R 1/6 PCIe 通道*', '驱动: e1000e* · 支持 WOL'],
+          bdf: '03:00.0 · PCIe 1.1 x1 (SNB/LKML 确认)', title: 'Intel WG82574L',
+          lines: ['独立 PCIe 1.1 x1 千兆控制器', '占用 ICH9R 1/6 PCIe 通道', '驱动: e1000e · 支持 WOL'],
           badge: '1× PCIe 1.1 x1 (250 MB/s)',
           meta: {
-            bdf: 'Onboard Discrete GbE Controller — Intel WG82574L (SmallNetBuilder DS411+ 拆解确认；精确 BDF 待 lspci -PPvv 核验)',
+            bdf: '03:00.0 — Intel Corporation 82574L Gigabit Network Connection (8086:10d3；SNB 拆解与 LKML 补丁确认)',
             cap: 'PCIe 1.1 x1 (2.5GT/s, 8b/10b → 250 MB/s) → 1× 1000BASE-T 全双工 (125 MB/s)',
-            sta: '占用 ICH9R 6 条 PCIe 1.1 通道中的 1 条*，250 MB/s 链路为单千兆 125 MB/s 提供 2× 余量',
-            driver: 'e1000e (待实机 lspci 核验)',
+            sta: '占用 ICH9R 6 条 PCIe 1.1 通道中的 1 条，250 MB/s 链路为单千兆 125 MB/s 提供 2× 余量',
+            driver: 'e1000e',
             detail: '采用企业级 Intel WG82574L 独立千兆控制器（非消费级 Realtek 网卡），官方 Windows RAID 5 实测顺序读 112.99 MB/s、写 103.07 MB/s，接近千兆线速极限。'
           }
         },
         dev_sata: {
-          bdf: 'ICH9R 原生 AHCI (平台规格推算*)', title: 'Intel ICH9R 原生 6× SATA II*',
-          lines: ['南桥集成 6 口 SATA II 3Gbps (DMI 1.0 x4 互联)', '4 口直连内置盘位背板* + 推算第 5 口直出 eSATA* (1 口闲置*)', '驱动: ahci* · 不支持 FIS 端口倍增（故无 DX 扩展柜）'],
-          badge: 'DMI 直连 · 5/6 口启用* (零 PCIe 争抢)',
+          bdf: 'ICH9R 原生 AHCI (00:1f.2* · 仅内置 4 盘)', title: 'Intel ICH9R 原生 6× SATA II*',
+          lines: ['南桥集成 6 口 SATA II 3Gbps (DMI 1.0 x4 互联)', '4 口直连内置 4 盘位背板* (2 口闲置*；eSATA 由独立 SiI 3531 驱动)', '驱动: ahci* · 零 PCIe 通道争抢'],
+          badge: 'DMI 直连 · 4/6 口启用* (零 PCIe 争抢)',
           meta: {
-            bdf: 'Intel ICH9R (82801IR) Native 6-Port SATA II AHCI (平台推算；精确端口映射待 lspci / syno_slot_mapping / sysfs 核验)',
-            cap: '6× SATA II 3Gbps (单口 300 MB/s；4 内置 + 1 eSATA* + 1 闲置*) · 经 DMI 1.0 x4 (1.00 GB/s) 连至 Atom D510',
-            sta: '免消耗 ICH9R 外置 PCIe 通道即可直连 4 个内置盘位与后置 eSATA*（若实机另有独立 eSATA 桥片则多占 1 条 PCIe，待 lspci 核验）',
+            bdf: 'Intel ICH9R (82801IR) Native 6-Port SATA II AHCI (精确端口与 ataX 映射待 lspci / syno_slot_mapping / sysfs 核验)',
+            cap: '6× SATA II 3Gbps (单口 300 MB/s；4 内置盘位 + 2 闲置*) · 经 DMI 1.0 x4 (1.00 GB/s) 连至 Atom D510',
+            sta: '免消耗 ICH9R 外置 PCIe 通道即可直连全部 4 个内置盘位；后置 eSATA 另由独立 PCIe 控制器 SiI 3531 (02:00.0) 承担',
             driver: 'ahci (待实机 lspci / syno_slot_mapping / sysfs 核验)',
-            detail: 'DS411+ 总计仅需 4 个内置盘位 + 1 个 eSATA（共 5 口 ≤ ICH9R 原生 6 口），且官方不支持需要 FIS Port Multiplier 的 DX510 扩展柜（同代 DS1010+/DS1511+ 因多盘或双 DX510 才外挂 Sil3132），因此推算 5 口均由 ICH9R 原生 SATA II 直接承担*。'
+            detail: '4 个内置盘位经机内 SATA 背板转接卡直连 ICH9R 原生 SATA II AHCI 端口*，共享 DMI 1.0 x4 (1.00 GB/s) 上行总线。'
+          }
+        },
+        dev_esata: {
+          bdf: '02:00.0 · PCIe 1.1 x1 (LKML 确认)', title: 'Silicon Image SiI 3531',
+          lines: ['独立单口 SATA II 3Gbps 控制器', '占用 ICH9R 1/6 PCIe 通道', '驱动: sata_sil24 · 接后置 eSATA'],
+          badge: '1× PCIe 1.1 x1 (250 MB/s)',
+          meta: {
+            bdf: '02:00.0 — Silicon Image, Inc. SiI 3531 Serial ATA Controller (1095:3531；LKML 驱动补丁确认)',
+            cap: 'PCIe 1.1 x1 (2.5GT/s, 8b/10b → 250 MB/s) → 1× SATA II 3Gbps (eSATA)',
+            sta: '占用 ICH9R 6 条 PCIe 1.1 通道中的 1 条，专责后置 eSATA 3Gbps 接口',
+            driver: 'sata_sil24',
+            detail: 'DS411+ 未复用 ICH9R 第 5 个原生 SATA 口，而是外挂单口 SiI 3531 PCIe SATA 控制器驱动后置 eSATA；官方不支持 DX510/DX513 扩展柜。'
           }
         },
         dev_usb2: {
@@ -604,14 +620,14 @@
           }
         },
         port_esata: {
-          bdf: '后置 eSATA 接口 (官方确认)', title: '1× 后置 eSATA (3Gbps)',
-          lines: ['推算接 ICH9R 第 5 口*', '仅支持外接单盘备份', '不支持 DX510 / DX513'],
+          bdf: '后置 eSATA 接口 (SiI 3531)', title: '1× 后置 eSATA (3Gbps)',
+          lines: ['由 SiI 3531 (02:00.0) 驱动', '仅支持外接单盘备份', '不支持 DX510 / DX513'],
           badge: '外置单盘专用 · 无 DX 扩展',
           meta: {
-            bdf: 'Rear 1× eSATA 3Gbps Port (官方确认；推算直连 ICH9R 原生 SATA II Port 5*, 待 lspci / sysfs 核验)',
-            cap: '1× eSATA 3Gbps (300 MB/s)',
+            bdf: 'Rear 1× eSATA 3Gbps Port (Silicon Image SiI 3531 @ 02:00.0)',
+            cap: '1× eSATA 3Gbps (受 PCIe 1.1 x1 250 MB/s 链路约束)',
             sta: '官方仅支持外接单块 eSATA 硬盘作备份/共享，不支持 Synology DX510 / DX513 / DX213 扩展柜或通用端口倍增器',
-            driver: 'ahci* (若另有独立桥片则由 lspci 确认)',
+            driver: 'sata_sil24',
             warn: '虽然提供 eSATA 接口，但 DS411+ 官方不支持任何 Synology DX 多盘位扩展柜（接通用多盘 eSATA 盒通常也仅识别首盘）。'
           }
         },
@@ -635,17 +651,18 @@
       footerHome: 'Back to Synology Hardware Topology',
       pageTitle: 'Synology DS411+ (Intel Atom D510) Hardware & 4-Bay PCIe/SATA Topology',
       toolbarTitle: 'Synology DS411+ Hardware Topology (Plus Series · Atom D510 + ICH9R + 1GB DDR2 + 1× 1GbE + eSATA)',
-      toolbarSub: 'Source: Teardown + Spec (Official D510 / 1GB DDR2 / 1× 1GbE / 2× Rear USB2 / 1× eSATA; SmallNetBuilder teardown confirms 82574L / DOM / MCU; ICH9R inferred; *pending live check)  |  Hover or tap to inspect',
+      toolbarSub: 'Source: Teardown + Kernel Patch (Official D510 / 1GB DDR2 / 1× 1GbE / 2× USB2 / 1× eSATA; SNB teardown confirms 82574L / DOM / MCU; LKML confirms ICH9R + SiI 3531; *pending live check)  |  Hover or tap to inspect',
       exportBtn: 'Export PNG',
       exportName: 'synology-ds411plus-4bay-topology-en.png',
       canvasTitle: 'SYNOLOGY DS411+ HARDWARE & 4-BAY INTERNAL TOPOLOGY (PLUS SERIES · 2010-07)',
       canvasSub: 'Intel Atom D510 (Pineview · 2C/4T · 1.66GHz) + Intel ICH9R (82801IR · 6× PCIe 1.1)  |  Non-Hot-Swap 4-Bay · ext4 Only · 1× 1GbE · No PCIe/M.2/USB3 · eSATA Single Backup Only (No DX)',
       socBanner: 'Intel Atom D510 (x86_64 · x86 Platform / Linux 3.10.105) + Intel ICH9R (82801IR Southbridge · DMI 1.0 x4 1.00 GB/s Link)',
-      socSummary: 'RAM: 1× DDR2-800 SO-DIMM (1GB std · Not officially expandable · 2/4GB* via full teardown) | GMA 3150 Unused · No AES-NI | ICH9R PCIe 1.1: 1 / 6 Lanes Allocated* (5 Unused · No Open Slot)',
+      socSummary: 'RAM: 1× DDR2-800 SO-DIMM (1GB std · Not officially expandable · 2/4GB* via full teardown) | GMA 3150 Unused · No AES-NI | ICH9R PCIe 1.1: 2 / 6 Lanes Allocated (82574L + SiI 3531 · 4 Unused · No Open Slot)',
       socMemLabel: 'DDR2 Memory',
       socSysLabel: 'USB DOM / BIOS / LPC',
-      socPcieLabel: 'PCIe 1.1 (1/6 Used*)',
-      socSataLabel: 'DMI 1.0 x4 → ICH9R Native 6× SATA II 3Gbps (4 Internal Bays + 1 Rear eSATA*, 1 Port Unused*)',
+      socPcieLabel: 'PCIe 1.1 x1 (1GbE)',
+      socSataLabel: 'DMI 1.0 x4 → ICH9R Native 6× SATA II 3Gbps (4 Internal Bays, 2 Ports Unused*)',
+      socEsataLabel: 'PCIe 1.1 x1 (eSATA)',
       socUsb2Label: 'ICH9R USB 2.0*',
       backplaneTitle: 'Internal 4-Bay Backplane (Non-Hot-Swap · Requires Power Off & Chassis Disassembly · 4× 3.5"/2.5" SATA II 3Gbps · ext4 Only)',
       limitPanelTitle: 'DS411+ Positioning & Limits',
@@ -662,6 +679,7 @@
         p_sys:  'USB DOM / SPI / LPC',
         p_nic:  'PCIe 1.1 x1 (82574L)',
         p_sata: 'ICH9R Native 6× SATA II*',
+        p_esata: 'PCIe 1.1 x1 (SiI 3531)',
         p_usb2: 'ICH9R Native EHCI 2.0*'
       },
       linkSpecs: {
@@ -672,22 +690,23 @@
         l_usb2:     { bw: '480 Mbps',     spec: 'ICH9R EHCI 2.0*' },
         l_lan:      { bw: '125 MB/s',     spec: '1GbE Full-Duplex' },
         l_hdd:      { bw: '300 MB/s*',    spec: 'ICH9R 3G*' },
-        l_esata:    { bw: '300 MB/s*',    spec: 'eSATA Backup*' },
+        l_esata_pcie: { bw: '250 MB/s',   spec: 'PCIe 1.1 x1 · 2.5GT/s' },
+        l_esata:    { bw: '300 MB/s',     spec: 'SiI 3531 3Gbps' },
         l_usb2port: { bw: '480 Mbps',     spec: '2× Rear USB 2.0' }
       },
       panel1Title: 'DS411+ Verification Boundaries & Provenance (Official Spec + Review Teardown vs Platform Inferred)',
       panel1Lines: [
         '• Confirmed Official Specs (Jul 2010): Atom D510 (2C/4T 1.66GHz), 1GB DDR2, 4× 3.5"/2.5" SATA II (non-hot-swap), 1× 1GbE, 2× rear USB 2.0, 1× rear eSATA',
-        '• Board Teardown & Community (SmallNetBuilder / Repair Logs): Intel WG82574L GbE, 1× 200-pin DDR2 SO-DIMM slot, 128MB USB DOM, PIC16F883 MCU, 686 AMIBIOS',
-        '• Chipset & Lane Inference*: D510 links via DMI 1.0 x4 to ICH9R (82801IR); 82574L uses 1/6 PCIe 1.1*; ICH9R native 6× SATA II drives 4 bays + inferred rear eSATA* (no DX)',
-        '• Mechanics & Lifecycle: Dual 80×20mm fans (22.5 dB(A)), 100W ext PSU (60W access / 20W sleep); x86 Linux 3.10.105, max DSM 6.2.4 (EOL, ext4 only — no Btrfs)',
-        '• * Pending Live Check: Exact ICH9R root-port / 82574L BDFs, whether eSATA is direct ICH9R Port 5* (or discrete IC), & bay ataX map via lspci / syno_slot_mapping / sysfs'
+        '• Teardown & Kernel Verification (SNB / LKML): Intel ICH9R (82801IR, 00:1f.0), SiI 3531 eSATA (02:00.0), WG82574L GbE (03:00.0), 1× DDR2 slot, 128MB DOM, PIC16F883 MCU',
+        '• Chipset & Lane Map: D510 links via DMI 1.0 x4 to ICH9R; WG82574L & SiI 3531 use 2/6 PCIe 1.1 lanes; ICH9R native SATA II drives 4 internal bays (2 ports unused*)',
+        '• Mechanics & Lifecycle: Dual 80×20mm fans (22.5 dB(A)), 100W ext PSU (60W access / 20W sleep); x86 Linux 3.10.105, max DSM 6.2.4 (EOL Oct 2024, ext4 only)',
+        '• * Pending Live Check: Exact ICH9R root-port LnkCap/LnkSta details & 4-bay ataX mapping via full lspci -PPvv / syno_slot_mapping / sysfs'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
       legend: [
         'PCIe 1.1 x1 · Intel WG82574L (250 MB/s)',
         'DDR2-800 Memory Bus (1× SO-DIMM)',
-        'ICH9R Native SATA II / eSATA 3Gbps*',
+        'ICH9R Native SATA II / SiI 3531 eSATA',
         'DMI 1.0 x4 / Boot DOM / BIOS / MCU (Dashed)',
         'ICH9R USB 2.0 EHCI (480 Mbps · Dashed)',
         'No PCIe Slot / No M.2 / No USB 3.0 / No DX'
@@ -695,7 +714,7 @@
       notes: [
         { title: '1. Networking & OS Cap · Single 1GbE (113.0R/103.1W MB/s), Max DSM 6.2.4', text: 'Only 1× 1GbE port (no LACP or 10GbE slot); D510 lacks AES-NI and ships with 1GB DDR2; official support ends at DSM 6.2.4 (EOL) with ext4 only.' },
         { title: '2. Serviceability & I/O Limits · Non-Hot-Swap Bays, No USB 3.0 & No DX', text: 'Drive replacement requires powering off and removing the outer cover and inner cage screws; 2× rear USB 2.0 only, and eSATA does not support DX510/DX513.' },
-        { title: '3. All-SATA II 3Gbps · 5 Native Ports Direct*, Teardown-Only RAM Swap', text: 'All 4 internal bays run on ICH9R native AHCI* (ample for HDDs; SATA SSDs cap at ~280 MB/s); full teardown exposes 1 SO-DIMM slot (2GB/4GB* community-tested).' }
+        { title: '3. All-SATA II 3Gbps · 4 Native Bays + SiI 3531 eSATA, Teardown-Only RAM Swap', text: 'All 4 internal bays run on ICH9R native AHCI* (HDDs unthrottled; SSDs ~280 MB/s), while eSATA uses a discrete SiI 3531; teardown exposes 1 SO-DIMM slot (2/4GB*).' }
       ],
       ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Bus / Driver' },
       nodes: {
@@ -704,7 +723,7 @@
           meta: {
             bdf: 'DSM Platform: x86 (x86_64 · Pineview · Linux 3.10.105 · Launch DSM 2.3/3.0 · Max Official DSM 6.2.4 EOL · ext4 only)  |  Released 2010-07-16',
             cap: '2C/4T @ 1.66GHz (1.67GHz in Synology spec) · 45nm · 1MB L2 · 13W TDP · No AES-NI | ICH9R 6× PCIe 1.1 + 6× SATA II + 12× USB 2.0',
-            sta: '1× DDR2-800 SO-DIMM (1GB std · Not officially expandable · 2/4GB* via teardown) | GMA 3150 Unused | 1 / 6 PCIe 1.1 Lanes Used*',
+            sta: '1× DDR2-800 SO-DIMM (1GB std · Not officially expandable · 2/4GB* via teardown) | GMA 3150 Unused | 2 / 6 PCIe 1.1 Lanes Used (82574L + SiI 3531)',
             detail: 'Launched July 16, 2010 as Synology\'s 4-bay Plus-series NAS (later refreshed as DS411+II with Atom D525). Atom D510 links via DMI 1.0 x4 (1.00 GB/s simplex) to Intel ICH9R (82801IR); GMA 3150 has no external display output. Omits PCIe slots, M.2, USB 3.0, and DX expansion support.'
           }
         },
@@ -733,27 +752,39 @@
           }
         },
         dev_nic: {
-          bdf: 'Onboard PCIe 1.1 x1 (SNB Teardown)', title: 'Intel WG82574L',
-          lines: ['Discrete PCIe 1.1 x1 GbE IC', 'Uses 1/6 ICH9R PCIe Lanes*', 'Driver: e1000e* · WOL Ready'],
+          bdf: '03:00.0 · PCIe 1.1 x1 (SNB/LKML)', title: 'Intel WG82574L',
+          lines: ['Discrete PCIe 1.1 x1 GbE IC', 'Uses 1/6 ICH9R PCIe Lanes', 'Driver: e1000e · WOL Ready'],
           badge: '1× PCIe 1.1 x1 (250 MB/s)',
           meta: {
-            bdf: 'Onboard Discrete GbE Controller — Intel WG82574L (SmallNetBuilder DS411+ teardown confirmed; exact BDF pending live lspci -PPvv)',
+            bdf: '03:00.0 — Intel Corporation 82574L Gigabit Network Connection (8086:10d3; SNB teardown & LKML patch confirmed)',
             cap: 'PCIe 1.1 x1 (2.5GT/s, 8b/10b → 250 MB/s) → 1× 1000BASE-T Full-Duplex (125 MB/s)',
-            sta: 'Consumes 1 of ICH9R\'s 6 PCIe 1.1 lanes*, providing 2× headroom over 1GbE line rate',
-            driver: 'e1000e (pending live lspci)',
+            sta: 'Consumes 1 of ICH9R\'s 6 PCIe 1.1 lanes, providing 2× headroom over 1GbE line rate',
+            driver: 'e1000e',
             detail: 'Uses an enterprise-grade Intel WG82574L PCIe GbE controller rather than consumer Realtek silicon; official Windows RAID 5 benchmarks reach 112.99 MB/s read and 103.07 MB/s write.'
           }
         },
         dev_sata: {
-          bdf: 'ICH9R Native AHCI (Platform Inferred*)', title: 'Intel ICH9R Native 6× SATA II*',
-          lines: ['Southbridge 6-Port SATA II 3Gbps (DMI 1.0 x4 Link)', '4 Ports to Internal Bays* + Inferred Port 5 to Rear eSATA* (1 Spare*)', 'Driver: ahci* · No FIS Port Multiplier (No DX Support)'],
-          badge: 'DMI Direct · 5/6 Ports Active* (Zero PCIe Cost)',
+          bdf: 'ICH9R Native AHCI (00:1f.2* · 4 Bays)', title: 'Intel ICH9R Native 6× SATA II*',
+          lines: ['Southbridge 6-Port SATA II 3Gbps (DMI 1.0 x4 Link)', '4 Ports to Internal Bays* (2 Spare*; Rear eSATA uses discrete SiI 3531)', 'Driver: ahci* · Zero PCIe Lane Cost'],
+          badge: 'DMI Direct · 4/6 Ports Active* (Zero PCIe Cost)',
           meta: {
-            bdf: 'Intel ICH9R (82801IR) Native 6-Port SATA II AHCI (platform inferred; exact port map pending lspci / syno_slot_mapping / sysfs)',
-            cap: '6× SATA II 3Gbps (300 MB/s ea; 4 internal + 1 eSATA* + 1 unused*) · Linked via DMI 1.0 x4 (1.00 GB/s)',
-            sta: 'Feeds all 4 internal bays and rear eSATA* with zero PCIe lane cost (if a discrete eSATA IC exists, 1 extra PCIe lane is used; pending live lspci)',
+            bdf: 'Intel ICH9R (82801IR) Native 6-Port SATA II AHCI (exact port & ataX map pending lspci / syno_slot_mapping / sysfs)',
+            cap: '6× SATA II 3Gbps (300 MB/s ea; 4 internal bays + 2 unused*) · Linked via DMI 1.0 x4 (1.00 GB/s)',
+            sta: 'Feeds all 4 internal bays with zero PCIe lane cost; rear eSATA is handled separately by discrete SiI 3531 (02:00.0)',
             driver: 'ahci (pending live lspci / syno_slot_mapping / sysfs)',
-            detail: 'DS411+ only needs 4 internal + 1 eSATA ports (5 ≤ ICH9R\'s 6 native ports) and lacks DX510 FIS Port Multiplier support (unlike DS1010+/DS1511+ which add Sil3132 for extra ports + DX510), so all 5 ports are inferred direct on ICH9R native SATA II*.'
+            detail: 'All 4 internal bays connect via the internal SATA backplane riser to ICH9R native SATA II AHCI ports*, sharing the DMI 1.0 x4 (1.00 GB/s) uplink.'
+          }
+        },
+        dev_esata: {
+          bdf: '02:00.0 · PCIe 1.1 x1 (LKML)', title: 'Silicon Image SiI 3531',
+          lines: ['Discrete 1-Port SATA II 3Gbps IC', 'Uses 1/6 ICH9R PCIe Lanes', 'Driver: sata_sil24 · Rear eSATA'],
+          badge: '1× PCIe 1.1 x1 (250 MB/s)',
+          meta: {
+            bdf: '02:00.0 — Silicon Image, Inc. SiI 3531 Serial ATA Controller (1095:3531; LKML driver patch confirmed)',
+            cap: 'PCIe 1.1 x1 (2.5GT/s, 8b/10b → 250 MB/s) → 1× SATA II 3Gbps (eSATA)',
+            sta: 'Consumes 1 of ICH9R\'s 6 PCIe 1.1 lanes, driving the rear eSATA 3Gbps port',
+            driver: 'sata_sil24',
+            detail: 'Instead of routing a 5th ICH9R SATA port to the rear panel, DS411+ uses a discrete single-port SiI 3531 PCIe SATA controller for eSATA; DX510/DX513 expansion units are not supported.'
           }
         },
         dev_usb2: {
@@ -821,14 +852,14 @@
           }
         },
         port_esata: {
-          bdf: 'Rear eSATA Port (Official Spec)', title: '1× Rear eSATA (3Gbps)',
-          lines: ['Inferred ICH9R Port 5*', 'Single Ext Drive Backup Only', 'No DX510 / DX513 Support'],
+          bdf: 'Rear eSATA Port (SiI 3531)', title: '1× Rear eSATA (3Gbps)',
+          lines: ['Driven by SiI 3531 (02:00.0)', 'Single Ext Drive Backup Only', 'No DX510 / DX513 Support'],
           badge: 'Backup Only · No DX Expansion',
           meta: {
-            bdf: 'Rear 1× eSATA 3Gbps Port (Official Spec; Inferred Direct ICH9R Native SATA II Port 5*, Pending lspci / sysfs)',
-            cap: '1× eSATA 3Gbps (300 MB/s)',
+            bdf: 'Rear 1× eSATA 3Gbps Port (Silicon Image SiI 3531 @ 02:00.0)',
+            cap: '1× eSATA 3Gbps (capped by PCIe 1.1 x1 250 MB/s uplink)',
             sta: 'Supports single external eSATA backup drives only; does NOT support Synology DX510 / DX513 / DX213 expansion units or generic port multipliers',
-            driver: 'ahci* (or discrete controller if shown by live lspci)',
+            driver: 'sata_sil24',
             warn: 'Despite having an eSATA port, DS411+ officially does not support any Synology DX multi-bay expansion unit (multi-bay eSATA boxes typically expose only the first drive).'
           }
         },
@@ -849,11 +880,12 @@
   };
 
   const socPins = {
-    p_ram:  { x: 134,  y: 192, color: COLORS.ram },
-    p_sys:  { x: 350,  y: 192, color: COLORS.internal },
-    p_nic:  { x: 564,  y: 192, color: COLORS.pcie1nic },
-    p_sata: { x: 962,  y: 192, color: COLORS.internal },
-    p_usb2: { x: 1552, y: 192, color: COLORS.usb }
+    p_ram:   { x: 134,  y: 192, color: COLORS.ram },
+    p_sys:   { x: 350,  y: 192, color: COLORS.internal },
+    p_nic:   { x: 564,  y: 192, color: COLORS.pcie1nic },
+    p_sata:  { x: 962,  y: 192, color: COLORS.internal },
+    p_esata: { x: 1358, y: 192, color: COLORS.pcie1sata },
+    p_usb2:  { x: 1552, y: 192, color: COLORS.usb }
   };
 
   const nodes = [
@@ -861,7 +893,8 @@
     { id: 'dev_ram',    x: 40,   y: 298, w: 188,  h: 148, type: 'chip', color: COLORS.ram,      badgeLevel: 'ok' },
     { id: 'dev_sys',    x: 244,  y: 298, w: 212,  h: 148, type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
     { id: 'dev_nic',    x: 472,  y: 298, w: 184,  h: 148, type: 'chip', color: COLORS.pcie1nic, badgeLevel: 'ok' },
-    { id: 'dev_sata',   x: 672,  y: 298, w: 580,  h: 148, type: 'chip', color: COLORS.internal, badgeLevel: 'ok' },
+    { id: 'dev_sata',   x: 672,  y: 298, w: 580,  h: 148, type: 'chip', color: COLORS.internal,  badgeLevel: 'ok' },
+    { id: 'dev_esata',  x: 1268, y: 298, w: 180,  h: 148, type: 'chip', color: COLORS.pcie1sata, badgeLevel: 'ok' },
     { id: 'dev_usb2',   x: 1464, y: 298, w: 176,  h: 148, type: 'chip', color: COLORS.usb,      badgeLevel: 'warn' },
     { id: 'port_lan',   x: 472,  y: 544, w: 184,  h: 120, type: 'chip', color: COLORS.pcie1nic, badgeLevel: 'warn' },
     { id: 'hdd_1',      x: 682,  y: 544, w: 132,  h: 116, type: 'hdd',  color: COLORS.sata },
@@ -876,14 +909,15 @@
     { id: 'l_ram',      specKey: 'l_ram',      from: 'soc',      pin: 'p_ram',  to: 'dev_ram',    color: COLORS.ram,      width: 3.4, dashed: true },
     { id: 'l_sys',      specKey: 'l_sys',      from: 'soc',      pin: 'p_sys',  to: 'dev_sys',    color: COLORS.internal, width: 3.4, dashed: true },
     { id: 'l_nic',      specKey: 'l_nic',      from: 'soc',      pin: 'p_nic',  to: 'dev_nic',    color: COLORS.pcie1nic, width: 3.4 },
-    { id: 'l_sata',     specKey: 'l_sata',     from: 'soc',      pin: 'p_sata', to: 'dev_sata',   color: COLORS.internal, width: 3.4, dashed: true },
-    { id: 'l_usb2',     specKey: 'l_usb2',     from: 'soc',      pin: 'p_usb2', to: 'dev_usb2',   color: COLORS.usb,      width: 3.4, dashed: true },
-    { id: 'l_lan',      specKey: 'l_lan',      from: 'dev_nic',  to: 'port_lan',   color: COLORS.pcie1nic, width: 3.0, mode: 'sata_drop', srcX: 564,  midY: 472, pillY: 501, pillW: 112 },
-    { id: 'l_hdd1',     specKey: 'l_hdd',      from: 'dev_sata', to: 'hdd_1',      color: COLORS.sata,     width: 2.6, mode: 'sata_drop', srcX: 748,  midY: 472, pillY: 501, pillW: 100 },
-    { id: 'l_hdd2',     specKey: 'l_hdd',      from: 'dev_sata', to: 'hdd_2',      color: COLORS.sata,     width: 2.6, mode: 'sata_drop', srcX: 890,  midY: 472, pillY: 501, pillW: 100 },
-    { id: 'l_hdd3',     specKey: 'l_hdd',      from: 'dev_sata', to: 'hdd_3',      color: COLORS.sata,     width: 2.6, mode: 'sata_drop', srcX: 1032, midY: 472, pillY: 501, pillW: 100 },
-    { id: 'l_hdd4',     specKey: 'l_hdd',      from: 'dev_sata', to: 'hdd_4',      color: COLORS.sata,     width: 2.6, mode: 'sata_drop', srcX: 1174, midY: 472, pillY: 501, pillW: 100 },
-    { id: 'l_esata',    specKey: 'l_esata',    from: 'dev_sata', to: 'port_esata', color: COLORS.sata,     width: 3.0, mode: 'sata_drop', srcX: 1226, midY: 472, pillY: 501, pillW: 120 },
+    { id: 'l_sata',       specKey: 'l_sata',       from: 'soc',       pin: 'p_sata',  to: 'dev_sata',   color: COLORS.internal,  width: 3.4, dashed: true },
+    { id: 'l_esata_pcie', specKey: 'l_esata_pcie', from: 'soc',       pin: 'p_esata', to: 'dev_esata',  color: COLORS.pcie1sata, width: 3.4 },
+    { id: 'l_usb2',       specKey: 'l_usb2',       from: 'soc',       pin: 'p_usb2',  to: 'dev_usb2',   color: COLORS.usb,       width: 3.4, dashed: true },
+    { id: 'l_lan',        specKey: 'l_lan',        from: 'dev_nic',   to: 'port_lan',   color: COLORS.pcie1nic, width: 3.0, mode: 'sata_drop', srcX: 564,  midY: 472, pillY: 501, pillW: 112 },
+    { id: 'l_hdd1',       specKey: 'l_hdd',        from: 'dev_sata',  to: 'hdd_1',      color: COLORS.sata,     width: 2.6, mode: 'sata_drop', srcX: 748,  midY: 472, pillY: 501, pillW: 100 },
+    { id: 'l_hdd2',       specKey: 'l_hdd',        from: 'dev_sata',  to: 'hdd_2',      color: COLORS.sata,     width: 2.6, mode: 'sata_drop', srcX: 890,  midY: 472, pillY: 501, pillW: 100 },
+    { id: 'l_hdd3',       specKey: 'l_hdd',        from: 'dev_sata',  to: 'hdd_3',      color: COLORS.sata,     width: 2.6, mode: 'sata_drop', srcX: 1032, midY: 472, pillY: 501, pillW: 100 },
+    { id: 'l_hdd4',       specKey: 'l_hdd',        from: 'dev_sata',  to: 'hdd_4',      color: COLORS.sata,     width: 2.6, mode: 'sata_drop', srcX: 1174, midY: 472, pillY: 501, pillW: 100 },
+    { id: 'l_esata',      specKey: 'l_esata',      from: 'dev_esata', to: 'port_esata', color: COLORS.sata,     width: 3.0, mode: 'sata_drop', srcX: 1358, midY: 472, pillY: 501, pillW: 120 },
     { id: 'l_usb2port', specKey: 'l_usb2port', from: 'dev_usb2', to: 'port_usb2',  color: COLORS.usb,      width: 3.0, mode: 'sata_drop', srcX: 1552, midY: 472, pillY: 501, pillW: 116 }
   ];
 
@@ -997,7 +1031,7 @@
     ctx.font = '11.4px ui-monospace, Menlo, "PingFang SC", sans-serif';
     ctx.fillText(tr.socSummary, s.x + 16, s.y + 53, s.w - 32);
 
-    const dividers = [236, 464, 664, 1456];
+    const dividers = [236, 464, 664, 1260, 1456];
     ctx.save();
     ctx.setLineDash([4, 4]);
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
@@ -1018,7 +1052,9 @@
     ctx.fillStyle = COLORS.pcie1nic;
     ctx.fillText(tr.socPcieLabel, 478, s.y + 77, 172);
     ctx.fillStyle = COLORS.internal;
-    ctx.fillText(tr.socSataLabel, 678, s.y + 77, 764);
+    ctx.fillText(tr.socSataLabel, 678, s.y + 77, 568);
+    ctx.fillStyle = COLORS.pcie1sata;
+    ctx.fillText(tr.socEsataLabel, 1274, s.y + 77, 168);
     ctx.fillStyle = COLORS.usb;
     ctx.fillText(tr.socUsb2Label, 1470, s.y + 77, 156);
 
@@ -1325,9 +1361,24 @@
         url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_NAS_models_support_the_Btrfs_file_system'
       },
       {
-        en: '[Official] Intel ARK — Atom Processor D510 Specifications (1M Cache, 1.66 GHz)',
-        zh: '[官方] Intel ARK — Atom D510 处理器规格与内存/DMI 参数',
-        url: 'https://www.intel.com/content/www/us/en/products/sku/43098/intel-atom-processor-d510-1m-cache-1-66-ghz/specifications.html'
+        en: '[Official] Synology Release Notes — DS411+ (Initial DSM 2.3-1167 on 2010-07-16 to DSM 6.2.4)',
+        zh: '[官方] 群晖官方发行说明 — DS411+ (2010-07-16 首发 DSM 2.3-1167 至 DSM 6.2.4)',
+        url: 'https://www.synology.com/releaseNote/DS411%2B'
+      },
+      {
+        en: '[Official] Synology EOL Announcement — DSM 6.2 Extended Life End (2024-10-01, Includes DS411+)',
+        zh: '[官方] 群晖官方生命周期公告 — DSM 6.2 终止支持 (2024-10-01 EOL，含 DS411+)',
+        url: 'https://www.synology.com/en-global/products/status/eol-dsm62'
+      },
+      {
+        en: '[Official] Synology Press Release — DiskStation DS411+ Official Launch (2010-07-16)',
+        zh: '[官方] 群晖官方新闻稿 — DiskStation DS411+ 正式发布 (2010-07-16)',
+        url: 'https://www.synology.com/en-global/company/news/article/Synology_Unleashes_Scalable_RackStation_RS810_and_DiskStation_DS411_High_performance_NAS_Servers_with_Extensive_Functionality_for_SMB_Users'
+      },
+      {
+        en: '[Kernel / Hardware] Linux-Kernel Archive — Synology x86 NAS Driver (DS411+ ICH9R / SiI 3531 / 82574L)',
+        zh: '[内核补丁] Linux-Kernel Archive — DS411+ 板载 PCI 设备表 (ICH9R / SiI 3531 / 82574L)',
+        url: 'https://lkml.iu.edu/2611.3/02769.html'
       },
       {
         en: '[Review / Teardown] SmallNetBuilder — Synology DS411+ (WG82574L / 128MB DOM / PIC16F883)',
