@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
 <title>Synology DS1513+ (Intel Atom D2700) Hardware &amp; 15-Bay PCIe/SATA Topology | 群晖 DS1513+ 硬件拓扑图</title>
 <meta name="description" content="Interactive hardware topology diagram for Synology DS1513+ (Intel Atom D2700 Cedarview + Intel ICH10R): 5-bay DiskStation NAS, 2x DDR3 SO-DIMM up to 4GB, 6 ICH10R PCIe 1.1 lanes (6/6 allocated, no PCIe or M.2 slots), quad 1GbE via 4x Intel WGI210AT, Etron EJ168A USB 3.0, ICH10R native 6x SATA II (5 bays active), Silicon Image SiI3132, and dual DX513 eSATA 3Gbps expansion up to 15 bays. 群晖 DS1513+ 5 盘位桌面 NAS 硬件互联与 15 盘位 PCIe/SATA 拓扑图。" />
-<meta name="keywords" content="Synology DS1513+, Intel Atom D2700, cedarview, Intel ICH10R, 82801JIR, 5-bay NAS, 15-bay NAS, PCIe topology, SATA topology, Intel WGI210AT, Silicon Image SiI3132, SiI3826, Etron EJ168A, DX513, DX213, eSATA 3Gbps, DDR3, ext4, DSM 7.1, 群晖DS1513+, 群晖硬件拓扑" />
+<meta name="keywords" content="Synology DS1513+, Intel Atom D2700, cedarview, Intel ICH10R, 82801JIR, 5-bay NAS, 15-bay NAS, PCIe topology, SATA topology, Intel WGI210AT, Silicon Image SiI3132, SiI3826, Etron EJ168A, DX513, DX213, eSATA 3Gbps, DDR3, Btrfs, ext4, DSM 7.1, 群晖DS1513+, 群晖硬件拓扑" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Synology DS1513+ Hardware &amp; 15-Bay PCIe/SATA Topology | 群晖 DS1513+ 硬件拓扑图" />
@@ -419,7 +419,7 @@
       footerHome: '返回 Synology Hardware Topology 首页',
       pageTitle: 'Synology DS1513+ (Intel Atom D2700) 硬件架构与 15 盘位 PCIe/SATA 拓扑图',
       toolbarTitle: 'Synology DS1513+ 硬件互联与 15 盘位拓扑图（5× 内置 SATA + 2× DX513 = 15 盘位）',
-      toolbarSub: '数据来源：拆解推算（官方规格确认 D2700 / 无 PCIe 与 M.2 槽 / 4× 1GbE / 2× USB3 + 4× USB2 / 双 eSATA；Diit.cz·eTeknix·iXBT 拆解确认 4× WGI210AT 直连 ICH10R / SiI3132 / EJ168A；*待实机核验）｜ 悬停或点击节点查看详情',
+      toolbarSub: '数据来源：拆解推算（官方规格确认 D2700 / 无 PCIe 与 M.2 槽 / 4× 1GbE / 2× USB3 + 4× USB2 / 双 eSATA；Diit.cz·eTeknix 拆解确认 4× WGI210AT 直连 ICH10R / SiI3132 / EJ168A；*待实机核验）｜ 悬停或点击节点查看详情',
       exportBtn: '导出高清 PNG',
       exportName: 'synology-ds1513plus-15bay-topology-zh.png',
       canvasTitle: 'SYNOLOGY DS1513+ 硬件架构与 15 盘位扩展拓扑图',
@@ -460,7 +460,7 @@
       panel1Title: 'DS1513+ 拆解核实与推算边界（拆解推算 ｜ 5 内置 + 2× DX513 = 15 盘位）',
       panel1Lines: [
         '• 官方与拆解确认：Atom D2700 + ICH10R (82801JIR)、2GB DDR3 (2× SO-DIMM 上限 4GB)、4× Intel WGI210AT 直连、Etron EJ168A、1× SiI3132 (双 eSATA)',
-        '• 平台与供电：cedarview / Linux 3.10；250W 内置电源 (Delta DPS-250AB-44)、双 80mm 风扇；官方最高 DSM 7.1.1-42962（无 DSM 7.2 与 Btrfs，内置仅 ext4）',
+        '• 平台与供电：cedarview / Linux 3.10；250W 内置电源 (Delta DPS-250AB-44)、双 80mm 风扇；官方最高 DSM 7.1.1-42962（无 DSM 7.2；DSM 6.0+ 支持 Btrfs 与 ext4）',
         '• * 待实机核验：ICH10R 6 条 PCIe 与 6 口 SATA II 的精确 BDF / 盘位端口编号*（不含 DS1813+ 的 PEX8603 桥片），待运行 lspci / syno_slot_mapping / sysfs 确认'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
@@ -475,14 +475,14 @@
       notes: [
         { title: '1. 极强瓶颈 · 双 DX513 (10盘) 共享单颗 SiI3132 (PCIe 1.1 x1 · 250 MB/s)', text: '两台 DX513 (SiI3826 PM) 各受限 eSATA 3Gbps 且共挤单路 250 MB/s 上行 (~25 MB/s/盘)；务必各自独立建池，严禁跨箱组 RAID。' },
         { title: '2. 全盘原生 SATA II 3Gbps · 5 盘直连 ICH10R，无需额外桥片争抢', text: '与 DS1813+ 不同，DS1513+ 仅 5 盘位全走 ICH10R 原生 AHCI（无 SiI3132 分摊内置盘）；全机无 6Gbps 接口，SATA SSD 峰值受限于 ~280 MB/s。' },
-        { title: '3. 无扩展槽与系统上限 · 四千兆直连封顶 (351R/202W)，无 AES-NI，止步 DSM 7.1.1', text: '6/6 PCIe 1.1 通道已满且无 PCIe/M.2 槽，无法升级 10GbE；D2700 缺乏 AES-NI，且官方系统止步 DSM 7.1.1-42962 (仅 ext4)。' }
+        { title: '3. 无扩展槽与系统上限 · 四千兆直连封顶 (351R/202W)，无 AES-NI，止步 DSM 7.1.1', text: '6/6 PCIe 1.1 通道已满且无 PCIe/M.2 槽，无法升级 10GbE；D2700 缺乏 AES-NI，且官方系统止步 DSM 7.1.1-42962（支持 Btrfs / ext4）。' }
       ],
       ttKeys: { cap: '硬件规格', sta: '链路状态', driver: '驱动 / 芯片' },
       nodes: {
         soc: {
           title: 'Intel Atom D2700 + Intel ICH10R (82801JIR)',
           meta: {
-            bdf: 'DSM Platform: cedarview (Linux 3.10 · 初始 DSM 4.2 · 官方最高 DSM 7.1.1-42962 · 仅 ext4) ｜ 2013-05-14 发布',
+            bdf: 'DSM Platform: cedarview (Linux 3.10 · 初始 DSM 4.2 · 官方最高 DSM 7.1.1-42962 · 支持 Btrfs / ext4) ｜ 2013-05-14 发布',
             cap: '2C/4T @ 2.13GHz · 32nm · 1MB L2 · 10W TDP · 无 AES-NI ｜ ICH10R 6× PCIe 1.1 + 6× SATA II + USB 2.0',
             sta: '2× DDR3 SO-DIMM (标配 2GB · 官方与 D2700 IMC 上限 4GB 非ECC) ｜ 6 / 6 PCIe 1.1 Lanes 全部分配',
             detail: '2013 年 5 月 14 日发布的 5 盘位桌面 Plus 主力机型（DS1512+ 继任者，首次升级至 4× 1GbE 与免螺丝托盘）。Atom D2700 经 DMI 1.0 x4 (1.00 GB/s) 连接 ICH10R 南桥，无核显输出、无 AES-NI、无 PCIe 或 M.2 扩展槽；ICH10R 的 6 条 PCIe 1.1 通道由 4× WGI210AT + EJ168A + SiI3132 恰好全部分配。'
@@ -608,7 +608,7 @@
           badge: '四千兆封顶 (无 10G)',
           meta: { bdf: 'Rear 1GbE LAN 4 (Intel WGI210AT; 精确 BDF 与端口归属待 lspci -PPvv 核验)', cap: '1000BASE-T 全双工 (125 MB/s)', sta: '官方 RAID 5 四口链路聚合实测读 350.94 MB/s、写 202.34 MB/s', driver: 'igb (待 lspci 核验)', warn: 'DS1513+ 无开放 PCIe 扩展槽（ICH10R 6 条通道已满），无法升级 10GbE 网卡（需至 DS1517+ 才提供 PCIe 槽）；4× 1GbE 为网络硬上限。' }
         },
-        hdd_1: { bay: '盘位 1*', title: 'SATA 盘位 1', lines: ['3.5" / 2.5" 热插拔', '原生 3Gbps*', 'ICH10R*'], meta: { bdf: 'Internal Bay 1 (推算直连 ICH10R 原生 SATA II*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '直连 Intel ICH10R 原生 SATA II (3Gbps) 端口，免经第三方桥片；支持 2.5" SATA SSD 缓存（仅 ext4）。' } },
+        hdd_1: { bay: '盘位 1*', title: 'SATA 盘位 1', lines: ['3.5" / 2.5" 热插拔', '原生 3Gbps*', 'ICH10R*'], meta: { bdf: 'Internal Bay 1 (推算直连 ICH10R 原生 SATA II*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '直连 Intel ICH10R 原生 SATA II (3Gbps) 端口，免经第三方桥片；支持 2.5" SATA SSD 缓存（支持 Btrfs / ext4）。' } },
         hdd_2: { bay: '盘位 2*', title: 'SATA 盘位 2', lines: ['3.5" / 2.5" 热插拔', '原生 3Gbps*', 'ICH10R*'], meta: { bdf: 'Internal Bay 2 (推算直连 ICH10R 原生 SATA II*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '直连 Intel ICH10R 原生 SATA II (3Gbps) 端口；支持免螺丝 3.5" SATA HDD 与 2.5" SATA SSD。' } },
         hdd_3: { bay: '盘位 3*', title: 'SATA 盘位 3', lines: ['3.5" / 2.5" 热插拔', '原生 3Gbps*', 'ICH10R*'], meta: { bdf: 'Internal Bay 3 (推算直连 ICH10R 原生 SATA II*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '直连 Intel ICH10R 原生 SATA II (3Gbps) 端口；常规机械硬盘无性能损失。' } },
         hdd_4: { bay: '盘位 4*', title: 'SATA 盘位 4', lines: ['3.5" / 2.5" 热插拔', '原生 3Gbps*', 'ICH10R*'], meta: { bdf: 'Internal Bay 4 (推算直连 ICH10R 原生 SATA II*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '直连 Intel ICH10R 原生 SATA II (3Gbps) 端口；精确 ata 端口映射待实机 sysfs 核验。' } },
@@ -653,7 +653,7 @@
       footerHome: 'Back to Synology Hardware Topology',
       pageTitle: 'Synology DS1513+ (Intel Atom D2700) Hardware & 15-Bay PCIe/SATA Topology',
       toolbarTitle: 'Synology DS1513+ Hardware Topology (5× Internal SATA + 2× DX513 = 15 Bays)',
-      toolbarSub: 'Source: Teardown + Spec (Official D2700 / No PCIe or M.2 Slot / 4× 1GbE / 2× USB3 + 4× USB2 / Dual eSATA; Diit.cz, eTeknix & iXBT confirm 4× Direct WGI210AT / SiI3132 / EJ168A; *pending live check)  |  Hover or tap to inspect',
+      toolbarSub: 'Source: Teardown + Spec (Official D2700 / No PCIe or M.2 Slot / 4× 1GbE / 2× USB3 + 4× USB2 / Dual eSATA; Diit.cz & eTeknix confirm 4× Direct WGI210AT / SiI3132 / EJ168A; *pending live check)  |  Hover or tap to inspect',
       exportBtn: 'Export PNG',
       exportName: 'synology-ds1513plus-15bay-topology-en.png',
       canvasTitle: 'SYNOLOGY DS1513+ HARDWARE & 15-BAY EXPANSION TOPOLOGY',
@@ -694,7 +694,7 @@
       panel1Title: 'DS1513+ Teardown Verification & Boundaries (Teardown + Spec | 5 Internal + 2× DX513 = 15 Bays)',
       panel1Lines: [
         '• Official & Teardown: Atom D2700 + ICH10R (82801JIR), 2GB DDR3 (2× SO-DIMM 4GB max), 4× Direct Intel WGI210AT, Etron EJ168A, 1× SiI3132 (Dual eSATA)',
-        '• Platform & Power: cedarview / Linux 3.10; 250W PSU (Delta DPS-250AB-44), dual 80mm fans; max official DSM 7.1.1-42962 (no DSM 7.2, no Btrfs — internal ext4 only)',
+        '• Platform & Power: cedarview / Linux 3.10; 250W PSU (Delta DPS-250AB-44), dual 80mm fans; max official DSM 7.1.1-42962 (no DSM 7.2; supports Btrfs & ext4 from DSM 6.0+)',
         '• * Pending Live Check: Exact ICH10R PCIe root-port BDFs & internal 5-bay ata port numbers* (no PEX8603 switch unlike DS1813+), pending lspci / syno_slot_mapping / sysfs'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
@@ -709,14 +709,14 @@
       notes: [
         { title: '1. Severe · Dual DX513 (10 Drives) Share One SiI3132 (PCIe 1.1 x1 · 250 MB/s)', text: 'Each DX513 (SiI3826 PM) is capped at eSATA 3Gbps and both share a single 250 MB/s host uplink (~25 MB/s/drive); keep each unit on its own pool.' },
         { title: '2. All-Native SATA II 3Gbps · 5 Bays Direct on ICH10R, Zero Bridge Contention', text: 'Unlike DS1813+, all 5 internal bays fit directly on ICH10R native AHCI (no internal SiI3132 sharing); no 6Gbps ports exist (SATA SSDs cap at ~280 MB/s).' },
-        { title: '3. No Expansion Slots & OS Cap · Direct Quad 1GbE (351R/202W), No AES-NI', text: '6/6 PCIe 1.1 lanes are full with no PCIe/M.2 slots (no 10GbE); D2700 lacks AES-NI and official OS ends at DSM 7.1.1-42962 (ext4 only).' }
+        { title: '3. No Expansion Slots & OS Cap · Direct Quad 1GbE (351R/202W), No AES-NI', text: '6/6 PCIe 1.1 lanes are full with no PCIe/M.2 slots (no 10GbE); D2700 lacks AES-NI and official OS ends at DSM 7.1.1-42962 (supports Btrfs / ext4).' }
       ],
       ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Driver / IC' },
       nodes: {
         soc: {
           title: 'Intel Atom D2700 + Intel ICH10R (82801JIR)',
           meta: {
-            bdf: 'DSM Platform: cedarview (Linux 3.10 · Initial DSM 4.2 · Final Official DSM 7.1.1-42962 · ext4 only)  |  Released 2013-05-14',
+            bdf: 'DSM Platform: cedarview (Linux 3.10 · Initial DSM 4.2 · Final Official DSM 7.1.1-42962 · Btrfs / ext4)  |  Released 2013-05-14',
             cap: '2C/4T @ 2.13GHz · 32nm · 1MB L2 · 10W TDP · No AES-NI | ICH10R 6× PCIe 1.1 + 6× SATA II + USB 2.0',
             sta: '2× DDR3 SO-DIMM (2GB std · 4GB official & D2700 IMC max Non-ECC) | 6 / 6 PCIe 1.1 Lanes Allocated',
             detail: 'Launched May 14, 2013 as Synology\'s 5-bay DiskStation Plus NAS (succeeding DS1512+ with quad 1GbE and screwless drive trays). Atom D2700 links via DMI 1.0 x4 (1.00 GB/s) to the Intel ICH10R southbridge, omitting iGPU output, AES-NI, PCIe slots, and M.2 slots; all 6 ICH10R PCIe 1.1 lanes are allocated directly across 4× WGI210AT + EJ168A + SiI3132.'
@@ -842,7 +842,7 @@
           badge: 'Quad 1GbE Ceiling (No 10G)',
           meta: { bdf: 'Rear 1GbE LAN 4 (Intel WGI210AT; exact BDF & port map pending live lspci -PPvv)', cap: '1000BASE-T Full-Duplex (125 MB/s)', sta: 'Official RAID 5 quad-LACP benchmark: 350.94 MB/s read, 202.34 MB/s write', driver: 'igb (pending lspci)', warn: 'DS1513+ has no open PCIe expansion slots (6/6 ICH10R lanes allocated), preventing 10GbE upgrades (added later on DS1517+); 4× 1GbE is the networking ceiling.' }
         },
-        hdd_1: { bay: 'Bay 1*', title: 'SATA Bay 1', lines: ['3.5" / 2.5" Hot-Swap', 'Native 3Gbps*', 'ICH10R*'], meta: { bdf: 'Internal Bay 1 (Inferred ICH10R Native SATA II*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Direct attachment to ICH10R native SATA II (3Gbps) with zero third-party bridge contention; supports 2.5" SATA SSD cache (ext4 only).' } },
+        hdd_1: { bay: 'Bay 1*', title: 'SATA Bay 1', lines: ['3.5" / 2.5" Hot-Swap', 'Native 3Gbps*', 'ICH10R*'], meta: { bdf: 'Internal Bay 1 (Inferred ICH10R Native SATA II*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Direct attachment to ICH10R native SATA II (3Gbps) with zero third-party bridge contention; supports 2.5" SATA SSD cache (Btrfs / ext4).' } },
         hdd_2: { bay: 'Bay 2*', title: 'SATA Bay 2', lines: ['3.5" / 2.5" Hot-Swap', 'Native 3Gbps*', 'ICH10R*'], meta: { bdf: 'Internal Bay 2 (Inferred ICH10R Native SATA II*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Direct attachment to ICH10R native SATA II (3Gbps); screwless 3.5" HDD and 2.5" SSD hot-swap tray.' } },
         hdd_3: { bay: 'Bay 3*', title: 'SATA Bay 3', lines: ['3.5" / 2.5" Hot-Swap', 'Native 3Gbps*', 'ICH10R*'], meta: { bdf: 'Internal Bay 3 (Inferred ICH10R Native SATA II*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Direct attachment to ICH10R native SATA II (3Gbps); no bottleneck for mechanical HDDs.' } },
         hdd_4: { bay: 'Bay 4*', title: 'SATA Bay 4', lines: ['3.5" / 2.5" Hot-Swap', 'Native 3Gbps*', 'ICH10R*'], meta: { bdf: 'Internal Bay 4 (Inferred ICH10R Native SATA II*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Direct attachment to ICH10R native SATA II (3Gbps); exact ata port mapping pending live sysfs.' } },
@@ -1450,13 +1450,13 @@
     zh: {
       badge: '拆解推算',
       title: '数据来源：官方规格 + 主板拆解推算',
-      desc: '依据群晖 DS1513+ 官方文档与知识库、Intel ARK Atom D2700 规格、Diit.cz / eTeknix / iXBT 硬件拆解评测（确认 4× Intel WGI210AT 直连 ICH10R / Etron EJ168A / 1× SiI3132 / ITE IT8728F / UT165 DOM / Delta 250W PSU）及社区 Wiki 推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      desc: '依据群晖 DS1513+ 官方文档与知识库、Intel ARK Atom D2700 规格、Diit.cz / eTeknix 硬件拆解评测（确认 4× Intel WGI210AT 直连 ICH10R / Etron EJ168A / 1× SiI3132 / ITE IT8728F / UT165 DOM / Delta 250W PSU）及社区 Wiki 推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
       refHeading: '参考资料（官方优先 · 区分官方与社区/第三方）'
     },
     en: {
       badge: 'Teardown + Spec',
       title: 'Data Source: Official Spec + Teardown (Inferred)',
-      desc: 'Compiled from official Synology DS1513+ docs & KB, Intel ARK Atom D2700 specs, Diit.cz / eTeknix / iXBT hardware teardowns (confirming 4× direct Intel WGI210AT / Etron EJ168A / 1× SiI3132 / ITE IT8728F / UT165 DOM / Delta 250W PSU), and community wikis (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      desc: 'Compiled from official Synology DS1513+ docs & KB, Intel ARK Atom D2700 specs, Diit.cz / eTeknix hardware teardowns (confirming 4× direct Intel WGI210AT / Etron EJ168A / 1× SiI3132 / ITE IT8728F / UT165 DOM / Delta 250W PSU), and community wikis (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
       refHeading: 'References (Official First · Official vs Community/Third-Party)'
     },
     refs: [
@@ -1489,11 +1489,6 @@
         en: '[Third-Party] eTeknix — Synology DS1513+ 5-Bay NAS Review & Board Inspection',
         zh: '[第三方拆解] eTeknix — Synology DS1513+ 拆解与主板控制器确认',
         url: 'https://www.eteknix.com/synology-ds1513-5-bay-nas-review/'
-      },
-      {
-        en: '[Third-Party] iXBT.com — Synology DS1513+ Hardware & Performance Review',
-        zh: '[第三方评测] iXBT.com — Synology DS1513+ 硬件架构与性能实测',
-        url: 'https://www.ixbt.com/storage/synology-ds1513plus.shtml'
       },
       {
         en: '[Community] 007revad Wiki — Synology CPU & Platform List',

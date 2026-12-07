@@ -448,7 +448,7 @@
       panel1Title: 'DS1010+ 核实边界与平台特征（拆解推算 ｜ 5 内置 + 1× DX510/DX513 = 10 盘位）',
       panel1Lines: [
         '• 官方与拆解确认：Atom D510 (1.66GHz)、1GB DDR2-800 (官方上限 3GB = 1+2GB)、2× Intel 82574L、1× SiI3132 (单 eSATA)、4× USB 2.0、IT8718F、USB DOM、后置 VGA',
-        '• 平台与周期：2010-01-20 发布 (x86 架构)；250W FlexATX 电源 (DPS-250AB-44*)、双 80mm 风扇 (23 dB(A))；官方最高 DSM 5.2-5967 (EOL · 无 DSM 6/7 与 Btrfs，仅 ext4)',
+        '• 平台与周期：2010-01-20 发布 (x86 架构)；250W FlexATX 电源 (DPS-250AB-44*)、双 80mm 风扇 (25.8 dB(A))；官方最高 DSM 5.2-5967 (EOL · 无 DSM 6/7 与 Btrfs，仅 ext4)',
         '• * 待实机核验：ICH9R 82801IR 6 条 PCIe 1.1 根端口精确 BDF、SiI3132* 接线及 5 盘位精确 ata 端口映射*，待运行 lspci / syno_slot_mapping / sysfs 确认'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
@@ -489,12 +489,12 @@
         },
         dev_busA: {
           bdf: '内存 · USB 2.0 / DOM · IT8718F · 调试 VGA · 电源 (官方 + SNB 拆解)', title: 'DDR2 内存 · USB 2.0 / DOM · Super I/O · 调试 VGA · 电源',
-          lines: ['• 2× DDR2-800 SO-DIMM (标配 1GB · 官方上限 3GB [1+2GB] · 拆顶盖加装)', '• 4× 后置 USB 2.0 (480Mbps · 无 USB 3.0) + 内部 USB 引导 DOM', '• ITE IT8718F Super I/O (风扇/温度/电压监控) + 后置调试 VGA (GMA 3150)', '• 250W FlexATX 内置电源 (DPS-250AB-44*) · 双 80mm 排风扇 (23 dB(A))'],
-          badge: '访问 68W / 休眠 30W · 23 dB(A) · 4.25kg',
+          lines: ['• 2× DDR2-800 SO-DIMM (标配 1GB · 官方上限 3GB [1+2GB] · 拆顶盖加装)', '• 4× 后置 USB 2.0 (480Mbps · 无 USB 3.0) + 内部 USB 引导 DOM', '• ITE IT8718F Super I/O (风扇/温度/电压监控) + 后置调试 VGA (GMA 3150)', '• 250W FlexATX 内置电源 (DPS-250AB-44*) · 双 80mm 排风扇 (25.8 dB(A))'],
+          badge: '访问 68W / 休眠 30W · 25.8 dB(A) · 4.25kg',
           meta: {
             bdf: 'D510 IMC + ICH9R USB 2.0 / LPC + ITE IT8718F + Boot USB DOM + Rear VGA + 250W FlexATX PSU (DPS-250AB-44*)',
             cap: '2× DDR2-800 (PC2-6400 Non-ECC) SO-DIMM (1GB 出厂预装 + 1 个空槽官方扩至 3GB) + 4× 后置 USB 2.0 + 内部 USB DOM + IT8718F + 调试 VGA',
-            sta: '250W 内置 FlexATX 电源 ｜ 双 80×80mm 排风扇 ｜ 噪音 23 dB(A) ｜ 访问 68W / 休眠 30W (SNB 实测 70W/27W) ｜ 157×248×233mm (4.25kg)',
+            sta: '250W 内置 FlexATX 电源 ｜ 双 80×80mm 排风扇 ｜ 噪音 25.8 dB(A) ｜ 访问 68W / 休眠 30W (SNB 实测 70W/27W) ｜ 157×248×233mm (4.25kg)',
             driver: 'ehci-pci / uhci_hcd / it87 / LPC',
             detail: '官方手册与 SmallNetBuilder 拆解确认：出厂内置 1GB DDR2-800，拆下顶盖后可在空余 SO-DIMM 槽加装 2GB 扩至官方上限 3GB（不破保修）；背部提供 4× USB 2.0（无前置 USB、无 USB 3.0）及 1 个用于工厂/BIOS 控制台调试的 VGA 接口；主板采用 ITE IT8718F Super I/O 与内部 USB 引导 DOM。'
           }
@@ -594,7 +594,7 @@
       panel1Title: 'DS1010+ Verification & Architectural Boundaries (Teardown + Spec | 5 Internal + 1× DX510/DX513 = 10 Bays)',
       panel1Lines: [
         '• Official & Teardown Confirmed: Atom D510 (1.66GHz), 1GB DDR2-800 (3GB official max = 1+2GB), 2× Intel 82574L, 1× SiI3132 (1× eSATA), 4× USB 2.0, IT8718F, USB DOM, Rear VGA',
-        '• Platform & Lifecycle: Launched Jan 20, 2010 (x86); 250W FlexATX PSU (DPS-250AB-44*), dual 80mm fans (23 dB(A)); max official DSM 5.2-5967 (EOL · no DSM 6/7, no Btrfs — ext4 only)',
+        '• Platform & Lifecycle: Launched Jan 20, 2010 (x86); 250W FlexATX PSU (DPS-250AB-44*), dual 80mm fans (25.8 dB(A)); max official DSM 5.2-5967 (EOL · no DSM 6/7, no Btrfs — ext4 only)',
         '• * Pending Live Check: Exact ICH9R (82801IR) PCIe root-port BDFs, SiI3132* BDF & internal 5-bay ata port numbers* via lspci / syno_slot_mapping / sysfs'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
@@ -635,12 +635,12 @@
         },
         dev_busA: {
           bdf: 'RAM · USB 2.0 / DOM · IT8718F · VGA · PSU (Official + SNB)', title: 'DDR2 RAM · USB 2.0 / DOM · Super I/O · VGA · PSU',
-          lines: ['• 2× DDR2-800 SO-DIMM (1GB std · 3GB official max [1+2GB] · top-cover slot)', '• 4× Rear USB 2.0 (480Mbps · No USB 3.0) + Internal Boot USB DOM', '• ITE IT8718F Super I/O (Fan/Temp/Voltage) + Rear Console/Mfg VGA (GMA 3150)', '• 250W FlexATX Internal PSU (DPS-250AB-44*) · Dual 80mm Fans (23 dB(A))'],
-          badge: '68W Access / 30W Sleep · 23 dB(A) · 4.25kg',
+          lines: ['• 2× DDR2-800 SO-DIMM (1GB std · 3GB official max [1+2GB] · top-cover slot)', '• 4× Rear USB 2.0 (480Mbps · No USB 3.0) + Internal Boot USB DOM', '• ITE IT8718F Super I/O (Fan/Temp/Voltage) + Rear Console/Mfg VGA (GMA 3150)', '• 250W FlexATX Internal PSU (DPS-250AB-44*) · Dual 80mm Fans (25.8 dB(A))'],
+          badge: '68W Access / 30W Sleep · 25.8 dB(A) · 4.25kg',
           meta: {
             bdf: 'D510 IMC + ICH9R USB 2.0 / LPC + ITE IT8718F + Boot USB DOM + Rear VGA + 250W FlexATX PSU (DPS-250AB-44*)',
             cap: '2× DDR2-800 (PC2-6400 Non-ECC) SO-DIMM (1GB factory + empty slot for 2GB = 3GB official max) + 4× Rear USB 2.0 + Internal USB DOM + IT8718F + Rear VGA',
-            sta: '250W internal FlexATX PSU | Dual 80×80mm rear fans | 23 dB(A) | 68W access / 30W sleep (SNB: 70W / 27W) | 157×248×233mm (4.25kg)',
+            sta: '250W internal FlexATX PSU | Dual 80×80mm rear fans | 25.8 dB(A) | 68W access / 30W sleep (SNB: 70W / 27W) | 157×248×233mm (4.25kg)',
             driver: 'ehci-pci / uhci_hcd / it87 / LPC',
             detail: 'Official docs and SmallNetBuilder teardown confirm 1GB DDR2-800 pre-installed with an empty user-accessible SO-DIMM slot under the top cover (warranty-safe upgrade to 3GB), 4× rear USB 2.0 ports (no front USB, no USB 3.0), a rear VGA console/manufacturing port (GMA 3150), ITE IT8718F Super I/O, and an internal boot USB DOM.'
           }
@@ -1223,13 +1223,13 @@
     zh: {
       badge: '拆解推算',
       title: '数据来源：官方规格 + 评测拆解推算',
-      desc: '依据群晖 DS1010+ 官方新闻稿、规格书与知识库、Intel ARK Atom D510 规格、SmallNetBuilder 与 F-Center 评测拆解（实机确认 2× Intel 82574L / SiI3132 / ITE IT8718F / 内部 USB DOM / 双 SO-DIMM 槽 / 后置 VGA / 70W 满载功耗）及社区 Wiki 推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      desc: '依据群晖 DS1010+ 官方新闻稿、规格书与知识库、Intel Atom D400/D500 官方数据手册、SmallNetBuilder 与 F-Center 评测拆解（实机确认 2× Intel 82574L / SiI3132 / ITE IT8718F / 内部 USB DOM / 双 SO-DIMM 槽 / 后置 VGA / 70W 满载功耗）及社区 Wiki 推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
       refHeading: '参考资料（官方优先 · 区分官方与社区/第三方）'
     },
     en: {
       badge: 'Teardown + Spec',
       title: 'Data Source: Official Spec + Teardown (Inferred)',
-      desc: 'Compiled from official Synology DS1010+ press release, docs & KB, Intel ARK Atom D510 specs, SmallNetBuilder & F-Center reviews/teardowns (confirming 2× Intel 82574L / SiI3132 / ITE IT8718F / internal USB DOM / dual SO-DIMM slots / rear VGA), and community wikis (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      desc: 'Compiled from official Synology DS1010+ press release, docs & KB, Intel Atom D400/D500 official datasheet, SmallNetBuilder & F-Center reviews/teardowns (confirming 2× Intel 82574L / SiI3132 / ITE IT8718F / internal USB DOM / dual SO-DIMM slots / rear VGA), and community wikis (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
       refHeading: 'References (Official First · Official vs Community/Third-Party)'
     },
     refs: [
@@ -1259,9 +1259,9 @@
         url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_NAS_models_support_the_Btrfs_file_system'
       },
       {
-        en: '[Official] Intel ARK — Atom Processor D510 Specifications (1M Cache, 1.66 GHz)',
-        zh: '[官方] Intel ARK — Atom D510 处理器规格与内存/DMI 参数',
-        url: 'https://www.intel.com/content/www/us/en/products/sku/43098/intel-atom-processor-d510-1m-cache-1-66-ghz/specifications.html'
+        en: '[Official] Intel Datasheet — Atom Processor D400 & D500 Series (D510 Specs, Vol. 1)',
+        zh: '[官方] Intel 官方文档 — Atom D400 / D500 系列数据手册 (D510 规格, Vol. 1)',
+        url: 'https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/atom-d400-d500-vol-1-datasheet.pdf'
       },
       {
         en: '[Review / Teardown] SmallNetBuilder — Synology DS1010+ (82574L / SiI3132 / IT8718F / DOM / VGA)',

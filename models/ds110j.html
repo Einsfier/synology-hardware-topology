@@ -425,7 +425,7 @@
       canvasTitle: 'SYNOLOGY DS110J 硬件互联与 KIRKWOOD ARMV5TE 拓扑图（J 入门系列 · 2009-12）',
       canvasSub: 'Marvell Kirkwood 88F6281 (ARMv5TE Sheeva · 1C/1T @ 800MHz · 128MB DDR2 板载) ｜ 1× 内置 SATA II · 1× 1GbE (88E1116R) · 3× USB 2.0 (1前+2后) · 无外置 PCIe 槽',
       socBanner: 'Marvell Kirkwood 88F6281 SoC — 88f628x 平台（ARMv5TE 32-bit Sheeva · Linux 2.6.32 · 最高 DSM 5.2 EOL · 片内 1× PCIe 1.1 x1 未使用*）',
-      socSummary: '1C/1T Sheeva @ 800MHz (256KB L2) ｜ 无 FPU · 配 CESA 硬件加密 ｜ 内存：128MB DDR2 板载不可扩 ｜ 无核显 ｜ 功耗：21W 存取 / 10W 休眠',
+      socSummary: '1C/1T Sheeva @ 800MHz (256KB L2) ｜ 无 FPU · 配 CESA 硬件加密 ｜ 内存：128MB DDR2 板载不可扩 ｜ 无核显 ｜ 功耗：19W 存取 / 9W 休眠',
       socZoneMem: '内存控制器域',
       socZoneLan: '片内 GbE MAC 域',
       socZoneSata: '片内原生 SATA II 域（免外置 PCIe 桥芯片）',
@@ -486,7 +486,7 @@
           title: 'Marvell Kirkwood 88F6281 SoC (ARMv5TE Sheeva)',
           meta: {
             bdf: 'DSM 平台: 88f628x (Linux 2.6.32 · 32-bit ARMv5TE · 最高 DSM 5.2) ｜ 官方规格 + 社区拆解确认',
-            cap: '1C/1T Sheeva @ 800 MHz (16KB I/D L1 + 256KB L2) · 无 FPU · CESA 硬件加密 + 4ch XOR · 21W(存取)/10W(休眠)',
+            cap: '1C/1T Sheeva @ 800 MHz (16KB I/D L1 + 256KB L2) · 无 FPU · CESA 硬件加密 + 4ch XOR · 19W(存取)/9W(休眠)',
             sta: '128MB DDR2 板载不可扩 ｜ 无核显 ｜ 片内 SATA II + 1× USB 2.0 EHCI + GbE MAC（1× PCIe 1.1 x1 未使用*）',
             detail: '88F6281 基于 ARMv5TE Sheeva 单核架构，片内原生提供 2× SATA II (3Gbps，DS110j 仅使用 1 路)、双 GbE MAC（仅启用 1 路）、1× USB 2.0 EHCI 与 1× PCIe 1.1 x1 根端口（DS110j 未挂载外置 PCIe 设备，故无外置 PCIe 分配）。'
           }
@@ -504,11 +504,11 @@
         },
         dev_phy: {
           bdf: '主板板载 PHY（社区资料确认）', title: 'Marvell 88E1116R GbE PHY',
-          lines: ['SoC 片内 mv643xx_eth 经 RGMII*', 'Marvell Alaska 88E1116R PHY', '单口 1GbE · 实测 ~64R / ~35W MB/s'],
-          badge: '⚠ 实测受 CPU 限: ~64 读 / ~35 写',
+          lines: ['SoC 片内 mv643xx_eth 经 RGMII*', 'Marvell Alaska 88E1116R PHY', '单口 1GbE · 官方 ~45R / ~23W MB/s'],
+          badge: '⚠ 受 CPU 限制: ~45 读 / ~23 写 MB/s',
           meta: {
             bdf: 'Kirkwood 88F6281 On-Die MAC → Marvell Alaska 88E1116R PHY (RGMII*)',
-            cap: 'RGMII 接口 ｜ 10/100/1000 Mbps 全双工 · 支持 Wake on LAN',
+            cap: 'RGMII 接口 ｜ 10/100/1000 Mbps 全双工 · 不支持 WOL',
             sta: '单口 1GbE 理论线速 125 MB/s（实际吞吐受单核 CPU 限制，待实机核验*）',
             driver: 'mv643xx_eth + marvell PHY (88f628x 平台*)',
             warn: '受限于 800MHz ARMv5TE 单核与 128MB 内存开销，SMB 实际吞吐明显低于千兆线速；无双网口链路聚合，亦无 PCIe 槽可扩展万兆。'
@@ -521,7 +521,7 @@
           meta: {
             bdf: 'Marvell Kirkwood 88F6281 Integrated 2-Port SATA II (待实机 syno_slot_mapping / sysfs 核验)',
             cap: '1× 原生 SATA II 3Gbps（单口 300 MB/s 理论带宽；兼容 SATA III/II 硬盘）',
-            sta: '88F6281 原生提供 2 路 SATA II 端口，直接服务 2 个内置盘位（在 lspci 中不可见）',
+            sta: '88F6281 原生提供 2 路 SATA II 端口，仅启用 1 路直连内置单盘位（在 lspci 中不可见）',
             driver: 'sata_mv (88f628x 平台*)',
             detail: '硬盘由 SoC 片内 SATA II 控制器直接驱动，不占用未使用的 PCIe 1.1 通道；支持 SATA III 硬盘向下兼容至 3Gbps，精确 ataX/hostY 映射待 /sys/block/sata* 核验。'
           }
@@ -540,11 +540,11 @@
         },
         dev_sys: {
           bdf: '板载固件与系统管理*', title: 'SPI 闪存 / 系统控制 / 供电',
-          lines: ['• 4 MiB SPI NOR 引导闪存', '• 板载 RTC / 电源控制*', '• 后置散热风扇*', '• 外置电源适配器* (21W 存取)'],
-          badge: '21W 存取 / 10W 休眠',
+          lines: ['• 4 MiB SPI NOR 引导闪存', '• 板载 RTC / 电源控制*', '• 50×50 mm 后置风扇', '• 外置 12V 电源 (19W 存取)'],
+          badge: '19W 存取 / 9W 休眠',
           meta: {
             bdf: '4 MiB SPI NOR Boot Flash + Onboard Power/RTC Control* + Rear Fan*',
-            cap: '外置电源适配器* ｜ 后置排风扇* (具体规格待实机核验)',
+            cap: '外置 12V DC 电源适配器 ｜ 1× 50×50 mm 后置风扇 (19.9 dB(A))',
             sta: '4 MiB SPI NOR 闪存存放 U-Boot 与引导内核（完整 DSM 系统安装于硬盘）；支持定时开关机与硬盘休眠（不支持 WOL）',
             driver: 'spi-orion / mv_cesa (AES 硬件加密)*',
             detail: '受限于 4 MiB SPI 容量，主板仅存放引导加载程序与初始化镜像；具体 Flash 型号、RTC 及温控芯片丝印待实机拆解或 sysfs 进一步核验。'
@@ -556,7 +556,7 @@
           badge: '单千兆（实际受 CPU 限制）',
           meta: {
             bdf: 'Rear Panel RJ-45 Port (Marvell 88E1116R RGMII PHY) — 官方规格确认',
-            cap: '1× 1GbE (10/100/1000 Mbps) · 支持 Wake on LAN/WAN',
+            cap: '1× 1GbE (10/100/1000 Mbps) · 不支持 WOL',
             sta: '实际吞吐受 800MHz 单核 CPU 与 128MB 内存限制，具体数值待实机核验*',
             warn: '单千兆接口且受 800MHz ARMv5TE 与 128MB 内存限制，适合家庭轻量文件共享、下载与冷备。'
           }
@@ -583,14 +583,14 @@
           }
         },
         port_chassis: {
-          bdf: '机身散热与供电', title: '散热风扇 & 外置电源*',
-          lines: ['1× 后置排风扇*', '外置 12V DC-in 电源*', '尺寸/重量待核验*'],
-          badge: '散热 · 待核验*',
+          bdf: '机身散热与供电（官方规格确认）', title: '散热风扇 & 外置电源',
+          lines: ['1× 50×50 mm 风扇 (19.9 dB(A))', '外置 12V DC-in 电源 (19W/9W)', '160 × 63 × 218 mm · 0.81 kg'],
+          badge: '19.9 dB(A) · 19W 存取 / 9W 休眠',
           meta: {
-            bdf: 'Rear Fan + 12V DC Jack — 推算*',
-            cap: '后置系统风扇* ｜ 外置电源* ｜ 机身尺寸待核验*',
-            sta: '支持定时开关机、Wake on LAN 与硬盘休眠 (10W)',
-            detail: '后置风扇为 88F6281 与硬盘散热；风扇与电源具体规格待实机/拆解核验。'
+            bdf: '1× 50×50 mm Rear Fan + External 12V DC Jack — 官方规格确认',
+            cap: '1× 50×50 mm 风扇 (19.9 dB(A)) ｜ 160 × 63 × 218 mm · 0.81 kg ｜ 100-240V AC',
+            sta: '支持定时开关机与硬盘休眠 (9W) · 不支持 WOL',
+            detail: '官方 Datasheet 确认配备 50×50 mm 后置排风扇（19.9 dB(A)）；电源适配器具体功率/型号待实机进一步核验。'
           }
         }
       }
@@ -607,7 +607,7 @@
       canvasTitle: 'SYNOLOGY DS110J HARDWARE & KIRKWOOD ARMV5TE TOPOLOGY (J-SERIES · 2009-12)',
       canvasSub: 'Marvell Kirkwood 88F6281 (ARMv5TE Sheeva · 1C/1T @ 800MHz · 128MB Soldered DDR2)  |  1× Internal SATA II · 1× 1GbE (88E1116R) · 3× USB 2.0 (1F+2R) · No External PCIe Slots',
       socBanner: 'Marvell Kirkwood 88F6281 SoC — 88f628x Platform (ARMv5TE 32-bit Sheeva · Linux 2.6.32 · Max DSM 5.2 EOL · 1× PCIe 1.1 x1 Unused*)',
-      socSummary: '1C/1T Sheeva @ 800MHz (256KB L2) | No FPU · CESA HW Crypto | RAM: 128MB Soldered DDR2 (Fixed) | No iGPU | Power: 21W Access / 10W Hibernation',
+      socSummary: '1C/1T Sheeva @ 800MHz (256KB L2) | No FPU · CESA HW Crypto | RAM: 128MB Soldered DDR2 (Fixed) | No iGPU | Power: 19W Access / 9W Hibernation',
       socZoneMem: 'Memory Controller',
       socZoneLan: 'On-Die GbE MAC',
       socZoneSata: 'On-Die Native SATA II (No External PCIe Bridge)',
@@ -668,7 +668,7 @@
           title: 'Marvell Kirkwood 88F6281 SoC (ARMv5TE Sheeva)',
           meta: {
             bdf: 'DSM Platform: 88f628x (Linux 2.6.32 · 32-bit ARMv5TE · Max DSM 5.2)  |  Official Spec + Teardown',
-            cap: '1C/1T Sheeva @ 800 MHz (16KB I/D L1 + 256KB L2) · No FPU · CESA Crypto + 4ch XOR · 21W Access / 10W Idle',
+            cap: '1C/1T Sheeva @ 800 MHz (16KB I/D L1 + 256KB L2) · No FPU · CESA Crypto + 4ch XOR · 19W Access / 9W Idle',
             sta: '128MB Soldered DDR2 (Fixed) | No iGPU | On-Die SATA II + 1× USB 2.0 EHCI + GbE MAC (1× PCIe 1.1 x1 Unused*)',
             detail: '88F6281 uses Marvell’s ARMv5TE Sheeva single-core CPU and integrates 2× SATA II (3Gbps; 1 used), dual GbE MACs (1 populated), 1× USB 2.0 EHCI, and 1× PCIe 1.1 x1 root port (unpopulated on DS110j, leaving zero external PCIe allocations).'
           }
@@ -686,11 +686,11 @@
         },
         dev_phy: {
           bdf: 'Onboard PHY (Community Confirmed)', title: 'Marvell 88E1116R GbE PHY',
-          lines: ['On-Die mv643xx_eth via RGMII*', 'Marvell Alaska 88E1116R PHY', '1× 1GbE · ~64R / ~35W MB/s'],
-          badge: '⚠ CPU-Bound: ~64 MB/s R / ~35 W',
+          lines: ['On-Die mv643xx_eth via RGMII*', 'Marvell Alaska 88E1116R PHY', '1× 1GbE · ~45R / ~23W MB/s'],
+          badge: '⚠ CPU-Bound: ~45 MB/s R / ~23 W',
           meta: {
             bdf: 'Kirkwood 88F6281 On-Die MAC → Marvell Alaska 88E1116R PHY (RGMII*)',
-            cap: 'RGMII Interface | 10/100/1000 Mbps Full-Duplex · Wake on LAN',
+            cap: 'RGMII Interface | 10/100/1000 Mbps Full-Duplex · No WOL',
             sta: '125 MB/s wire rate (real-world throughput CPU-bound, pending live verification*)',
             driver: 'mv643xx_eth + marvell PHY (88f628x platform*)',
             warn: 'Throughput is bounded by the 800MHz single-core ARMv5TE CPU and 128MB RAM; no link aggregation or PCIe 10GbE upgrade path.'
@@ -722,11 +722,11 @@
         },
         dev_sys: {
           bdf: 'Board Firmware & Supervision*', title: 'SPI Flash / Ctrl / Fan / Power',
-          lines: ['• 4 MiB SPI NOR Boot Flash', '• Onboard RTC / Power Ctrl*', '• Rear Cooling Fan*', '• External PSU* (21W Access)'],
-          badge: '21W Access / 10W Idle',
+          lines: ['• 4 MiB SPI NOR Boot Flash', '• Onboard RTC / Power Ctrl*', '• 50×50 mm Rear Fan', '• External 12V PSU (19W Access)'],
+          badge: '19W Access / 9W Idle',
           meta: {
             bdf: '4 MiB SPI NOR Boot Flash + Onboard Power/RTC Control* + Rear Fan*',
-            cap: 'External PSU* | Rear Exhaust Fan* (exact specs pending verification)',
+            cap: 'External 12V DC PSU | 1× 50×50 mm Rear Fan (19.9 dB(A))',
             sta: '4 MiB SPI NOR flash stores U-Boot & bootstrap kernel (full DSM resides on internal drives); scheduled power on/off & HDD hibernation (No WOL) supported',
             driver: 'spi-orion / mv_cesa (AES HW Crypto)*',
             detail: 'Compact 4 MiB SPI NOR stores only bootloader and rescue initrd; exact Flash, RTC, and fan controller IC markings await physical board inspection or sysfs verification.'
@@ -734,11 +734,11 @@
         },
         port_lan: {
           bdf: 'Rear Panel Network Port', title: '1× RJ-45 1GbE LAN',
-          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'Throughput CPU-bound*', 'WOL Ready · No LACP or Failover'],
+          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'Throughput CPU-bound*', 'No WOL · No LACP or Failover'],
           badge: 'Single 1GbE (CPU-Constrained)',
           meta: {
             bdf: 'Rear Panel RJ-45 Port (Marvell 88E1116R RGMII PHY) — Official Spec Confirmed',
-            cap: '1× 1GbE (10/100/1000 Mbps) · Wake on LAN/WAN',
+            cap: '1× 1GbE (10/100/1000 Mbps) · No WOL',
             sta: 'Real-world throughput is bounded by the 800MHz single core and 128MB RAM; exact figures pending live verification*',
             warn: 'Single 1GbE port with throughput constrained by the 800MHz ARMv5TE CPU and 128MB DDR2 RAM.'
           }
@@ -765,14 +765,14 @@
           }
         },
         port_chassis: {
-          bdf: 'Chassis Cooling & Power', title: 'Cooling Fan & External PSU*',
-          lines: ['1× Rear Exhaust Fan*', 'External 12V DC-in Brick*', 'Dimensions/weight pending*'],
-          badge: 'Cooling · Pending*',
+          bdf: 'Chassis Cooling & Power (Official Spec)', title: 'Cooling Fan & External PSU',
+          lines: ['1× 50×50 mm Fan (19.9 dB(A))', 'External 12V DC Brick (19W/9W)', '160 × 63 × 218 mm · 0.81 kg'],
+          badge: '19.9 dB(A) · 19W Access / 9W Idle',
           meta: {
-            bdf: 'Rear Fan + 12V DC Jack — Inferred*',
-            cap: 'Rear System Fan* | External PSU* | Chassis dimensions pending*',
-            sta: 'Scheduled power on/off · Wake on LAN · 10W hibernation',
-            detail: 'A rear fan and heatsink cool the 88F6281 and the drive; exact fan and PSU specs pending teardown verification.'
+            bdf: '1× 50×50 mm Rear Fan + External 12V DC Jack — Official Spec Confirmed',
+            cap: '1× 50×50 mm Fan (19.9 dB(A)) | 160 × 63 × 218 mm · 0.81 kg | 100-240V AC',
+            sta: 'Scheduled power on/off · 9W hibernation · No WOL',
+            detail: 'Official Datasheet confirms a 50×50 mm rear exhaust fan (19.9 dB(A)); exact PSU brick wattage/part number pending live inspection.'
           }
         }
       }
@@ -1251,6 +1251,11 @@
     },
     refs: [
       {
+        en: 'Official · Synology DS110j Data Sheet (PDF)',
+        zh: '官方规格书 · Synology DS110j Data Sheet (PDF)',
+        url: 'https://global.download.synology.com/download/Document/Hardware/DataSheet/DiskStation/10-year/DS110j/enu/Synology_DS110j_Data_Sheet_enu.pdf'
+      },
+      {
         en: 'Official · Synology Docs & Manuals — DS110j',
         zh: '官方文档 · 群晖支持中心与安装指南 — DS110j',
         url: 'https://www.synology.com/en-global/support/download/DS110j#docs'
@@ -1264,6 +1269,16 @@
         en: 'Official · Synology KB — NAS CPU & Platform',
         zh: '官方知识库 · Synology NAS 处理器与平台架构',
         url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        en: 'Official · Synology KB — Wake on LAN Support (DS110j Excluded)',
+        zh: '官方知识库 · 支持 WOL 的 Synology NAS 型号（DS110j 不支持）',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_DiskStation_supports_WOL_Wake_on_LAN'
+      },
+      {
+        en: 'Community Review & Teardown · SmallNetBuilder — Synology DS110j',
+        zh: '社区评测与拆解 · SmallNetBuilder — Synology DS110j',
+        url: 'https://www.smallnetbuilder.com/nas/nas-reviews/new-to-the-charts-synology-ds110j/'
       },
       {
         en: 'Community Hardware DB · WikiDevi — Synology DiskStation Devices',
