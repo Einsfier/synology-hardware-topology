@@ -421,7 +421,7 @@
       footerHome: '返回 Synology Hardware Topology 首页',
       pageTitle: 'Synology DS712+ (Intel Atom D425) 硬件架构与 7 盘位 PCIe/SATA 拓扑图',
       toolbarTitle: 'Synology DS712+ 硬件互联与 7 盘位拓扑图（2× 内置 SATA + DX510/DX513/DX213 = 最高 7 盘位）',
-      toolbarSub: '数据来源：拆解推算（官方规格 + SmallNetBuilder / iXBT / StorageReview 确认 Atom D425 / ICH9R 82801IR / 82574L / SiI3531；精确 BDF 待实机核验）｜ 悬停或点击节点查看详情',
+      toolbarSub: '数据来源：拆解推算（官方规格 + SmallNetBuilder / TechwareLabs / StorageReview 确认 Atom D425 / ICH9R 82801IR / 82574L / SiI3531；精确 BDF 待实机核验）｜ 悬停或点击节点查看详情',
       exportBtn: '导出高清 PNG',
       exportName: 'synology-ds712plus-7bay-topology-zh.png',
       canvasTitle: 'SYNOLOGY DS712+ 硬件架构与 7 盘位扩展拓扑图',
@@ -582,7 +582,7 @@
       footerHome: 'Back to Synology Hardware Topology',
       pageTitle: 'Synology DS712+ (Intel Atom D425) Hardware & 7-Bay PCIe/SATA Topology',
       toolbarTitle: 'Synology DS712+ Hardware Topology (2× Internal SATA + DX510/DX513/DX213 = Up to 7 Bays)',
-      toolbarSub: 'Source: Teardown + Spec (Official Specs + SmallNetBuilder / iXBT / StorageReview confirm Atom D425 / ICH9R 82801IR / 82574L / SiI3531; exact BDFs pending live check)  |  Hover or tap to inspect',
+      toolbarSub: 'Source: Teardown + Spec (Official Specs + SmallNetBuilder / TechwareLabs / StorageReview confirm Atom D425 / ICH9R 82801IR / 82574L / SiI3531; exact BDFs pending live check)  |  Hover or tap to inspect',
       exportBtn: 'Export PNG',
       exportName: 'synology-ds712plus-7bay-topology-en.png',
       canvasTitle: 'SYNOLOGY DS712+ HARDWARE & 7-BAY EXPANSION TOPOLOGY',
@@ -1276,13 +1276,13 @@
     zh: {
       badge: '拆解推算',
       title: '数据来源：官方规格 + 主板拆解推算',
-      desc: '依据群晖官方规格书与 KB 文档、Intel ARK Atom D425 规格及 SmallNetBuilder / iXBT / StorageReview 实物拆解评测绘制，确认南桥为 Intel ICH9R (82801IR)（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      desc: '依据群晖官方规格书与 KB 文档、Intel ARK Atom D425 规格及 SmallNetBuilder / TechwareLabs / StorageReview 实物拆解评测绘制，确认南桥为 Intel ICH9R (82801IR)（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
       refHeading: '参考资料（官方优先 · 区分官方与第三方/社区资料）'
     },
     en: {
       badge: 'Teardown + Spec',
       title: 'Data Source: Official Spec + Teardown (Inferred)',
-      desc: 'Compiled from official Synology datasheets & KB, Intel ARK Atom D425 specs, and SmallNetBuilder / iXBT / StorageReview board teardowns confirming Intel ICH9R (82801IR) southbridge (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      desc: 'Compiled from official Synology datasheets & KB, Intel ARK Atom D425 specs, and SmallNetBuilder / TechwareLabs / StorageReview board teardowns confirming Intel ICH9R (82801IR) southbridge (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
       refHeading: 'References (Official First · Official vs Third-Party/Community)'
     },
     refs: [
@@ -1307,9 +1307,19 @@
         url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_NAS_models_support_the_Btrfs_file_system'
       },
       {
-        en: '[Official] Intel ARK — Atom Processor D425 Specifications (512KB L2, 1.80 GHz)',
-        zh: '[官方] Intel ARK — Atom D425 处理器规格与内存/DMI 参数',
-        url: 'https://www.intel.com/content/www/us/en/products/sku/49489/intel-atom-processor-d425-512k-cache-1-80-ghz/specifications.html'
+        en: '[Official] Synology DS712+ Datasheet (PDF)',
+        zh: '[官方] Synology DS712+ 官方规格书 (PDF)',
+        url: 'https://global.download.synology.com/download/Document/Hardware/DataSheet/DiskStation/12-year/DS712+/enu/Synology_DS712_Plus_Data_Sheet_enu.pdf'
+      },
+      {
+        en: '[Official] Synology DSM 6.2 End-of-Life Notice (DS712+ Max DSM 6.2.4)',
+        zh: '[官方] 群晖 DSM 6.2 生命周期结束公告（确认 DS712+ 止步 DSM 6.2）',
+        url: 'https://www.synology.com/en-global/products/status/eol-dsm62'
+      },
+      {
+        en: '[Official] Intel Newsroom — Atom D425 + Intel 82801IR (ICH9R) Storage Platform',
+        zh: '[官方] Intel 新闻稿 — Atom D425 与 Intel 82801IR (ICH9R) 存储平台',
+        url: 'https://www.intel.com/pressroom/archive/releases/2010/20100816comp.htm'
       },
       {
         en: '[Third-Party] SmallNetBuilder — Synology DS712+ Review & Teardown (ICH9R 82801IR / 82574L / SiI3531)',
@@ -1317,9 +1327,9 @@
         url: 'https://www.smallnetbuilder.com/nas/nas-reviews/synology-ds712-diskstation-reviewed/'
       },
       {
-        en: '[Third-Party] iXBT — Synology DS712+ Hardware Review & Internal Analysis',
-        zh: '[第三方评测] iXBT DS712+ 硬件架构与扩展评测',
-        url: 'https://www.ixbt.com/storage/synology-ds712plus.shtml'
+        en: '[Third-Party] TechwareLabs — Synology DS712+ Review & Teardown (Atom D425 / ICH9R / 82574L)',
+        zh: '[第三方拆解] TechwareLabs DS712+ 评测与拆解 (Atom D425 / ICH9R / 82574L)',
+        url: 'https://www.techwarelabs.com/synology-diskstation-ds712-nas-review/4/'
       },
       {
         en: '[Third-Party] StorageReview — Synology DS712+ Review (LACP Throughput / Power / Acoustics)',

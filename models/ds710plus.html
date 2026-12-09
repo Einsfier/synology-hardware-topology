@@ -426,7 +426,7 @@
       exportName: 'synology-ds710plus-7bay-topology-zh.png',
       canvasTitle: 'SYNOLOGY DS710+ 硬件架构与 7 盘位扩展拓扑图',
       canvasSub: 'Intel Atom D410 (Pineview · 1C/2T · 1.66GHz) + Intel ICH9R (82801IR* · 6× PCIe 1.1) ｜ 2010-02 发布 · 无 USB 3.0 / M.2 / 扩展槽 · 1× 1GbE (WG82567LM) · 支持跨箱或独立卷',
-      socBanner: 'Intel Atom D410 (x86_64 · x86 平台 / DSM 5.2 Linux 3.10.105) + Intel ICH9R (82801IR* 南桥 · DMI 1.0 x4 1.00 GB/s 互联)',
+      socBanner: 'Intel Atom D410 (x86_64 · x86 平台 / DSM 5.2 Linux 3.2.40) + Intel ICH9R (82801IR* 南桥 · DMI 1.0 x4 1.00 GB/s 互联)',
       socSummary: '内存：1× SO-DIMM (标配 1GB DDR2-800 / 官方不可扩 / 社区实测 2GB 非ECC) ｜ GMA 3150 后置 VGA 控制台 · 无 AES-NI ｜ ICH9R PCIe 1.1：1–2 / 6 Lanes 已分配* (无开放槽)',
       socExtLabel: 'ICH9R 外置 PCIe 1.1 与集成 LAN（2.5 GT/s · 8b/10b · 共 6 Lanes，1–2/6 已分配*，4–5 通道未引出*，无用户扩展槽）',
       socIntLabel: 'CPU 内存与 ICH9R 原生 SATA II / 片内外设（免外置 PCIe：6× 原生 3Gbps AHCI [用 2 口*] / 3× USB 2.0 / DOM / VGA）',
@@ -471,14 +471,14 @@
       notes: [
         { title: '1. 强瓶颈 · DX510/513 5 盘共享 SiI3132 (PCIe 1.1 x1 · 250 MB/s*) 与 eSATA 3Gbps', text: '官方支持跨箱扩容或独立卷，但 5 盘共挤 250 MB/s* 上行 (~50 MB/s/盘) 且单线断开有风险，建议独立建池。' },
         { title: '2. 单千兆与时代接口 · 仅 1× 1GbE + 无 USB 3.0（仅 ICH9R 原生 USB 2.0）', text: '单口千兆 (113R/102W MB/s) 无 LACP 与万兆槽；外接 USB 备份受限于 USB 2.0 (~35 MB/s)，USB 3.0 至 DS713+ 才引入。' },
-        { title: '3. 平台上限 · 单核 D410、全盘 SATA II 3G、DDR2 与 DSM 5.2 EOL', text: '无 PCIe/M.2 槽、无 AES-NI、无 SSD 缓存与 Btrfs (仅 ext4/ext3)；官方止步于 DSM 5.2-5967 (Linux 3.10.105)。' }
+        { title: '3. 平台上限 · 单核 D410、全盘 SATA II 3G、DDR2 与 DSM 5.2 EOL', text: '无 PCIe/M.2 槽、无 AES-NI、无 SSD 缓存与 Btrfs (仅 ext4/ext3)；官方止步于 DSM 5.2-5967 (Linux 3.2.40)。' }
       ],
       ttKeys: { cap: '硬件规格', sta: '链路状态', driver: '驱动 / 芯片' },
       nodes: {
         soc: {
           title: 'Intel Atom D410 + Intel ICH9R (82801IR*)',
           meta: {
-            bdf: 'DSM Platform: x86 (x86_64 · Pineview · Linux 3.10.105 · 初始 DSM 2.3 · 最高官方 DSM 5.2-5967 EOL · 仅 ext4/ext3) ｜ 2010-02-11 发布',
+            bdf: 'DSM Platform: x86 (x86_64 · Pineview · Linux 3.2.40 · 初始 DSM 2.3 · 最高官方 DSM 5.2-5967 EOL · 仅 ext4/ext3) ｜ 2010-02-11 发布',
             cap: '1C/2T @ 1.66GHz (官方规格标称 1.67GHz) · 45nm · 512KB L2 · 10W TDP · 无 AES-NI ｜ ICH9R* 6× PCIe 1.1 + 6× SATA II + USB 2.0',
             sta: '1× SO-DIMM (标配 1GB DDR2-800 / 官方不可扩 / 社区实测 2GB 非ECC · 64bit 6.4GB/s) ｜ GMA 3150 接后置控制台 VGA',
             detail: '2010 年 2 月 11 日发布的初代 DS7xx+ 2 盘位桌面 Plus 机型（DS712+ 前代，采用后置热插拔盘仓与后置控制台 VGA）。Atom D410 经 DMI 1.0 x4 (1.00 GB/s 单向) 连接南桥；虽 SmallNetBuilder 简评表格曾标为 NM10，但同机拆出的 WG82567LM PHY 需 ICH9/ICH10 集成 MAC (GLCI)，且同代 DS1010+/DS411+/DS712+ 均配 ICH9R (82801IR)，故平台推算为 ICH9R*。'
@@ -587,7 +587,7 @@
       exportName: 'synology-ds710plus-7bay-topology-en.png',
       canvasTitle: 'SYNOLOGY DS710+ HARDWARE & 7-BAY EXPANSION TOPOLOGY',
       canvasSub: 'Intel Atom D410 (Pineview · 1C/2T · 1.66GHz) + Intel ICH9R (82801IR* · 6× PCIe 1.1)  |  Released 2010-02 · No USB 3.0 / M.2 / PCIe Slot · 1× 1GbE (WG82567LM) · Cross-Vol / Indep. Vol',
-      socBanner: 'Intel Atom D410 (x86_64 · x86 Platform / DSM 5.2 Linux 3.10.105) + Intel ICH9R (82801IR* Southbridge · DMI 1.0 x4 1.00 GB/s Link)',
+      socBanner: 'Intel Atom D410 (x86_64 · x86 Platform / DSM 5.2 Linux 3.2.40) + Intel ICH9R (82801IR* Southbridge · DMI 1.0 x4 1.00 GB/s Link)',
       socSummary: 'RAM: 1× SO-DIMM (1GB DDR2-800 std / non-expandable official / 2GB community Non-ECC) | GMA 3150 Rear VGA Console · No AES-NI | ICH9R PCIe 1.1: 1–2 / 6 Lanes Allocated* (No Open Slot)',
       socExtLabel: 'ICH9R PCIe 1.1 & Integrated LAN (2.5 GT/s · 8b/10b · 1–2/6 Allocated*, 4–5 Unrouted*, No User Slot)',
       socIntLabel: 'CPU Memory & ICH9R Native SATA II / Peripherals (Zero PCIe Cost: 6× Native 3Gbps AHCI* [2 active] / 3× USB 2.0 / DOM / VGA)',
@@ -632,14 +632,14 @@
       notes: [
         { title: '1. Severe · DX510/513 5 Bays Share SiI3132 (PCIe 1.1 x1 · 250 MB/s*) & eSATA 3Gbps', text: 'Cross-volume spanning is officially supported, but 5 drives share 250 MB/s* (~50 MB/s/drive) with cable risk; use separate pools.' },
         { title: '2. Single 1GbE & Legacy I/O · No LACP / No USB 3.0 (ICH9R USB 2.0 Only)', text: 'Single 1GbE port (113R/102W MB/s) with no 10GbE slot; USB backups cap at USB 2.0 (~35 MB/s). USB 3.0 arrived later on DS713+.' },
-        { title: '3. Platform Limits · Single-Core D410, SATA II 3G, DDR2 & DSM 5.2 EOL', text: 'No PCIe/M.2 slots, AES-NI, SSD Cache, or Btrfs (ext4/ext3 only); official support ends at DSM 5.2-5967 (Linux 3.10.105).' }
+        { title: '3. Platform Limits · Single-Core D410, SATA II 3G, DDR2 & DSM 5.2 EOL', text: 'No PCIe/M.2 slots, AES-NI, SSD Cache, or Btrfs (ext4/ext3 only); official support ends at DSM 5.2-5967 (Linux 3.2.40).' }
       ],
       ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Driver / IC' },
       nodes: {
         soc: {
           title: 'Intel Atom D410 + Intel ICH9R (82801IR*)',
           meta: {
-            bdf: 'DSM Platform: x86 (x86_64 · Pineview · Linux 3.10.105 · Initial DSM 2.3 · Final Official DSM 5.2-5967 EOL · ext4/ext3 only)  |  Released 2010-02-11',
+            bdf: 'DSM Platform: x86 (x86_64 · Pineview · Linux 3.2.40 · Initial DSM 2.3 · Final Official DSM 5.2-5967 EOL · ext4/ext3 only)  |  Released 2010-02-11',
             cap: '1C/2T @ 1.66GHz (1.67GHz in Synology spec) · 45nm · 512KB L2 · 10W TDP · No AES-NI | ICH9R* 6× PCIe 1.1 + 6× SATA II + USB 2.0',
             sta: '1× SO-DIMM (1GB DDR2-800 std / non-expandable official / 2GB community Non-ECC · 64-bit 6.4GB/s) | GMA 3150 Rear VGA Console',
             detail: 'First-gen 2-bay DiskStation Plus NAS announced Feb 11, 2010 (predecessor to DS712+, featuring rear-loading hot-swap bays and a rear VGA console port). Atom D410 connects over DMI 1.0 x4 (1.00 GB/s simplex) to the southbridge; although SmallNetBuilder\'s chart listed NM10, the board\'s WG82567LM PHY requires an ICH9/ICH10 integrated MAC (GLCI) and peers DS1010+/DS411+/DS712+ use ICH9R (82801IR), so ICH9R is inferred*.'
