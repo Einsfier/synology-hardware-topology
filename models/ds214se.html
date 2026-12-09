@@ -545,7 +545,7 @@
           meta: {
             bdf: 'GigaDevice GD25Q64BSIG (8 MiB SPI) + TI MSP430F2111 MCU + UART J3 (115200 8N1) + AD-7504-MA1-LF 蜂鸣器',
             cap: '72W 外置适配器 (12V 6A 4-pin DIN, EA10721A-120) ｜ 92mm Y.S. Tech FD129225LL-N 风扇',
-            sta: 'TI MSP430F2111 (16MHz) 负责电源与定时开关机控制；板载三菱纽扣电池保持 RTC；主板丝印 DDM25L1 V1.1',
+            sta: 'TI MSP430F2111 (16MHz) 负责电源按键与关机控制（不支持定时开关机）；板载三菱纽扣电池保持 RTC；主板丝印 DDM25L1 V1.1',
             driver: 'spi-orion / m25p80 / synology-poweroff*',
             detail: '8 MiB SPI NOR Flash 存放 Marvell U-Boot 2011.12 引导程序与内核镜像（完整 DSM 安装于硬盘分区）；单颗 92mm 1900 RPM 风扇配合无散热片低功耗 SoC 实现 18.4 dB(A) 静音运行。'
           }
@@ -558,7 +558,7 @@
             bdf: 'Rear Panel RJ-45 Port (Marvell 88E1318 PHY) — 官方规格确认',
             cap: '1× 1GbE (10/100/1000 Mbps)',
             sta: 'RAID 1 Windows 顺序读 >102 MB/s、顺序写 >58 MB/s',
-            warn: '单千兆接口且受 800MHz 单核与 256MB 内存限制，顺序写入标称 >58 MB/s，适合轻量家庭共享与备份。'
+            warn: '单千兆接口且不支持 WOL 网络唤醒；顺序写入受 800MHz 单核与 256MB 内存限制标称 >58 MB/s，适合轻量家庭共享与备份。'
           }
         },
         hdd_1: {
@@ -599,7 +599,7 @@
           meta: {
             bdf: 'Rear 92mm Fan (FD129225LL-N) + 12V 6A 4-Pin DIN (EA10721A-120) — 规格与拆解确认',
             cap: '92mm 系统风扇 (1900 RPM) ｜ 72W 外置电源 ｜ 165 × 100 × 225.5 mm · 0.87 kg',
-            sta: '官方标称噪音仅 18.4 dB(A)，支持定时开关机与风速模式调节；后部配备 Kensington 安全锁孔',
+            sta: '官方标称噪音仅 18.4 dB(A)，支持断电自动恢复与风速模式调节（不支持定时开关机与 WOL）；后部配备 Kensington 安全锁孔',
             detail: '88F6707 800MHz 无独立散热片，依靠后置 92mm Y.S. Tech 风扇与 19.14W 低功耗实现 18.4 dB(A) 静音长期运行。'
           }
         }
@@ -737,7 +737,7 @@
           meta: {
             bdf: 'GigaDevice GD25Q64BSIG (8 MiB SPI) + TI MSP430F2111 MCU + UART J3 (115200 8N1) + AD-7504-MA1-LF Buzzer',
             cap: '72W External Adapter (12V 6A 4-Pin DIN, EA10721A-120) | 92mm Y.S. Tech FD129225LL-N Fan',
-            sta: 'TI MSP430F2111 (16MHz) handles power/scheduled on-off; Mitsubishi coin cell keeps RTC; PCB DDM25L1 V1.1',
+            sta: 'TI MSP430F2111 (16MHz) handles power button/shutdown control (no scheduled power on/off); Mitsubishi coin cell keeps RTC; PCB DDM25L1 V1.1',
             driver: 'spi-orion / m25p80 / synology-poweroff*',
             detail: '8 MiB SPI NOR flash stores Marvell U-Boot 2011.12 & bootstrap kernel (full DSM resides on internal drives). Single 92mm 1900 RPM fan keeps noise down to 18.4 dB(A).'
           }
@@ -750,7 +750,7 @@
             bdf: 'Rear Panel RJ-45 Port (Marvell 88E1318 PHY) — Official Spec Confirmed',
             cap: '1× 1GbE (10/100/1000 Mbps)',
             sta: 'Windows RAID 1 sequential rated >102 MB/s read / >58 MB/s write',
-            warn: 'Single 1GbE port with write throughput constrained by the 800MHz single-core CPU and 256MB RAM.'
+            warn: 'Single 1GbE port without Wake-on-LAN (WOL) support; write throughput is constrained by the 800MHz single-core CPU and 256MB RAM.'
           }
         },
         hdd_1: {
@@ -791,7 +791,7 @@
           meta: {
             bdf: 'Rear 92mm Fan (FD129225LL-N) + 12V 6A 4-Pin DIN (EA10721A-120) — Spec & Teardown',
             cap: '92mm System Fan (1900 RPM) | 72W External PSU | 165 × 100 × 225.5 mm · 0.87 kg',
-            sta: '18.4 dB(A) rated acoustic output · 0.87 kg · Scheduled power on/off · Kensington slot',
+            sta: '18.4 dB(A) rated acoustic output · 0.87 kg · Power recovery (no scheduled on/off or WOL) · Kensington slot',
             detail: 'Heatsink-less 800MHz SoC cooled by a single 92mm Y.S. Tech fan at 19.14W access / 3.59W HDD hibernation draw.'
           }
         }
@@ -1296,6 +1296,11 @@
         en: 'Official · Synology KB — NAS CPU & Platform',
         zh: '官方知识库 · Synology NAS 处理器与平台架构',
         url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        en: 'Official · Synology KB — Wake on LAN (WOL) Support List (DS214se Excluded)',
+        zh: '官方知识库 · Wake on LAN (WOL) 支持机型列表（不含 DS214se）',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_DiskStation_supports_WOL_Wake_on_LAN'
       },
       {
         en: 'Third-Party Teardown · TechPowerUp — DS214se Review (88F6-BM12 / K4B2G1646E / 88E1318 / MSP430F2111)',

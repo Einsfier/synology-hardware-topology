@@ -508,7 +508,7 @@
           badge: '⚠ 实测受 CPU 限: ~55–84R / ~36–53W',
           meta: {
             bdf: 'Kirkwood 88F6281 On-Die MAC → Marvell Alaska GbE PHY (88E1116R / 88E1318-class, RGMII*)',
-            cap: 'RGMII 接口 ｜ 10/100/1000 Mbps 全双工 · 支持 Wake on LAN',
+            cap: 'RGMII 接口 ｜ 10/100/1000 Mbps 全双工 · 不支持 Wake on LAN',
             sta: '单口 1GbE 理论线速 125 MB/s（官方标称 ~84 MB/s 读 / ~49 MB/s 写；媒体实测 ~55–70+ 读 / ~36–53 写 MB/s）',
             driver: 'mv643xx_eth + marvell PHY (88f628x 平台*)',
             warn: '精确 PHY 芯片丝印待实板进一步确认；实际传输受限于 1.2GHz ARMv5TE 单核与 16-bit DDR2，无链路聚合或万兆扩展能力。'
@@ -540,11 +540,11 @@
         },
         dev_sys: {
           bdf: 'SPI / MCU / RTC（拆解 + DTS 确认）', title: '25P32 SPI / MSP430 / 散热供电',
-          lines: ['• ST 25P32V6P (4 MiB SPI NOR)', '• TI MSP430F2111 + 精工 S35390A', '• 92mm 后置风扇 (18.3 dB(A))', '• 60W 外置电源 (17.6W 存取)'],
+          lines: ['• ST 25P32V6P (4 MiB SPI NOR)', '• TI MSP430F2111 + 精工 S35390A', '• 92mm 后置风扇 (18.3 dB(A))', '• 65W 外置电源 (17.6W 存取)'],
           badge: '17.6W 存取 / 5.5W 休眠',
           meta: {
             bdf: 'STMicro 25P32V6P (4 MiB SPI Flash) + TI MSP430F2111 MCU + Seiko S35390A I2C RTC',
-            cap: '60W 外置适配器 (12V 5A) ｜ 92×92mm 3-pin 温控风扇 ｜ 17.6W 存取 / 5.5W 硬盘休眠',
+            cap: '65W 外置适配器 (12V 5.4A / 64.8W) ｜ 92×92mm 3-pin 温控风扇 ｜ 17.6W 存取 / 5.5W 硬盘休眠',
             sta: '4 MiB SPI NOR 闪存存放 U-Boot 与引导内核（完整 DSM 系统安装于硬盘）；S35390A 提供实时时钟与定时开关机支持',
             driver: 'spi-orion / rtc-s35390a / gpio-fan / mv_cesa*',
             detail: '拆解确认 ST 25P32V6P 闪存与 TI MSP430F2111 单片机，主线设备树 kirkwood-ds212j.dts 亦声明 S-35390A RTC、GPIO 风扇与硬盘供电开关。'
@@ -552,11 +552,11 @@
         },
         port_lan: {
           bdf: '机身后部网络接口', title: '1× RJ-45 1GbE LAN',
-          lines: ['1000BASE-T 全双工 (125 MB/s)', '官方标称 ~84 读 / ~49 写 MB/s', '支持 WOL · 无链路聚合/冗余'],
+          lines: ['1000BASE-T 全双工 (125 MB/s)', '官方标称 ~84 读 / ~49 写 MB/s', '不支持 WOL · 无链路聚合/冗余'],
           badge: '单千兆（实际受 CPU 限制）',
           meta: {
             bdf: 'Rear Panel RJ-45 Port — 官方规格确认',
-            cap: '1× 1GbE (10/100/1000 Mbps) · 支持 Wake on LAN/WAN',
+            cap: '1× 1GbE (10/100/1000 Mbps) · 不支持 Wake on LAN (WOL)',
             sta: '官方测试大文件约 84 MB/s 读 / 49 MB/s 写；第三方测试 ~55–70+ MB/s 读 / ~36–53 MB/s 写（小文件 ~6.2 / ~10.3 MB/s）',
             warn: '单千兆接口且受 1.2GHz ARMv5TE 与 256MB 内存限制，适合家庭轻量文件共享、Time Machine 与冷备。'
           }
@@ -593,13 +593,13 @@
           }
         },
         port_chassis: {
-          bdf: '机身散热与供电', title: '92mm 风扇 & 60W 电源',
-          lines: ['1× 92×92mm 后置排风扇', '外置 60W 12V 5A DC-in 电源', '165×100×225.5mm (0.94kg)'],
+          bdf: '机身散热与供电', title: '92mm 风扇 & 65W 电源',
+          lines: ['1× 92×92mm 后置排风扇', '外置 65W (12V 5.4A) DC-in 电源', '165×100×225.5mm (0.94kg)'],
           badge: '18.3 dB(A) · 92mm 静音散热',
           meta: {
-            bdf: 'Rear 92mm 3-Pin Fan + 12V 5A DC Jack — 官方规格确认',
-            cap: '92×92mm 系统风扇 ｜ 60W 外置电源 ｜ 165 × 100 × 225.5 mm · 0.94 kg',
-            sta: '官方标称噪音仅 18.3 dB(A)，支持定时开关机、Wake on LAN 与硬盘休眠 (5.5W)',
+            bdf: 'Rear 92mm 3-Pin Fan + 12V 5.4A DC Jack — 官方规格确认',
+            cap: '92×92mm 系统风扇 ｜ 65W 外置电源 ｜ 165 × 100 × 225.5 mm · 0.94 kg',
+            sta: '官方标称噪音仅 18.3 dB(A)，支持定时开关机与硬盘休眠 (5.5W)，不支持 WOL',
             detail: '相比 DS211j 的 70mm 风扇，DS212j 改为稍宽的白色外壳并升级 92mm 大风量低转速风扇，显著降低风噪并可免CPU散热片稳定运行。'
           }
         }
@@ -700,7 +700,7 @@
           badge: '⚠ CPU-Bound: ~55–84R / ~36–53W',
           meta: {
             bdf: 'Kirkwood 88F6281 On-Die MAC → Marvell Alaska GbE PHY (88E1116R / 88E1318-class, RGMII*)',
-            cap: 'RGMII Interface | 10/100/1000 Mbps Full-Duplex · Wake on LAN',
+            cap: 'RGMII Interface | 10/100/1000 Mbps Full-Duplex · No Wake on LAN',
             sta: '125 MB/s wire rate (Synology rated ~84 MB/s read / ~49 MB/s write; third-party reviews ~55–70+ read / ~36–53 write MB/s)',
             driver: 'mv643xx_eth + marvell PHY (88f628x platform*)',
             warn: 'Exact PHY IC silkscreen awaits PCB inspection; throughput is bounded by the 1.2GHz single-core ARMv5TE CPU and 16-bit DDR2 with no LACP or 10GbE upgrade path.'
@@ -732,11 +732,11 @@
         },
         dev_sys: {
           bdf: 'SPI / MCU / RTC (Teardown + DTS)', title: '25P32 SPI / MSP430 / Cooling',
-          lines: ['• ST 25P32V6P (4 MiB SPI NOR)', '• TI MSP430F2111 + Seiko S35390A', '• 92mm Rear Fan (18.3 dB(A))', '• 60W Ext PSU (17.6W Access)'],
+          lines: ['• ST 25P32V6P (4 MiB SPI NOR)', '• TI MSP430F2111 + Seiko S35390A', '• 92mm Rear Fan (18.3 dB(A))', '• 65W Ext PSU (17.6W Access)'],
           badge: '17.6W Access / 5.5W Idle',
           meta: {
             bdf: 'STMicro 25P32V6P (4 MiB SPI Flash) + TI MSP430F2111 MCU + Seiko S35390A I2C RTC',
-            cap: '60W External Adapter (12V 5A) | 92×92mm 3-Pin Exhaust Fan | 17.6W Access / 5.5W Idle',
+            cap: '65W External Adapter (12V 5.4A / 64.8W) | 92×92mm 3-Pin Exhaust Fan | 17.6W Access / 5.5W Idle',
             sta: '4 MiB SPI NOR flash stores U-Boot & bootstrap kernel (full DSM resides on internal drives); S35390A handles RTC & scheduled power on/off',
             driver: 'spi-orion / rtc-s35390a / gpio-fan / mv_cesa*',
             detail: 'Teardown verified ST 25P32V6P flash and TI MSP430F2111 MCU; mainline kirkwood-ds212j.dts also declares the Seiko S35390A RTC, GPIO fan, and HDD power regulators.'
@@ -744,11 +744,11 @@
         },
         port_lan: {
           bdf: 'Rear Panel Network Port', title: '1× RJ-45 1GbE LAN',
-          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'Rated ~84 MB/s R / ~49 MB/s W', 'WOL Ready · No LACP or Failover'],
+          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'Rated ~84 MB/s R / ~49 MB/s W', 'No WOL · No LACP or Failover'],
           badge: 'Single 1GbE (CPU-Constrained)',
           meta: {
             bdf: 'Rear Panel RJ-45 Port — Official Spec Confirmed',
-            cap: '1× 1GbE (10/100/1000 Mbps) · Wake on LAN/WAN',
+            cap: '1× 1GbE (10/100/1000 Mbps) · No Wake on LAN (WOL)',
             sta: 'Synology rated ~84 MB/s read / ~49 MB/s write; review benchmarks ~55–70+ MB/s read / ~36–53 MB/s write (~6.2 / ~10.3 MB/s small files)',
             warn: 'Single 1GbE port with throughput bounded by the 1.2GHz ARMv5TE CPU and 256MB DDR2 RAM.'
           }
@@ -785,12 +785,12 @@
           }
         },
         port_chassis: {
-          bdf: 'Chassis Cooling & Power', title: '92mm Fan & 60W PSU',
-          lines: ['1× 92×92mm Rear Exhaust Fan', 'External 60W 12V 5A DC-in Brick', '165×100×225.5mm (0.94 kg)'],
+          bdf: 'Chassis Cooling & Power', title: '92mm Fan & 65W PSU',
+          lines: ['1× 92×92mm Rear Exhaust Fan', 'External 65W (12V 5.4A) DC Brick', '165×100×225.5mm (0.94 kg)'],
           badge: '18.3 dB(A) · 92mm Quiet Fan',
           meta: {
-            bdf: 'Rear 92mm 3-Pin Fan + 12V 5A DC Jack — Official Spec Confirmed',
-            cap: '92×92mm System Fan | 60W External PSU | 165 × 100 × 225.5 mm · 0.94 kg',
+            bdf: 'Rear 92mm 3-Pin Fan + 12V 5.4A DC Jack — Official Spec Confirmed',
+            cap: '92×92mm System Fan | 65W External PSU | 165 × 100 × 225.5 mm · 0.94 kg',
             sta: '18.3 dB(A) rated acoustic output · 0.94 kg · Scheduled power on/off · 5.5W hibernation',
             detail: 'Upgrades DS211j’s 70mm fan to a larger, quieter 92mm rear exhaust fan in a slightly wider white chassis, allowing the 88F6281 SoC to run without a dedicated heatsink.'
           }

@@ -558,12 +558,12 @@
         },
         dev_sys: {
           bdf: '板载固件、按键与系统控制', title: 'SPI / RTC / 按键 / 电源',
-          lines: ['• 4 MiB SPI NOR 引导闪存', '• 后置 Wi-Fi/WPS 与 Reset 键', '• 92mm 风扇 + 硬件蜂鸣器', '• 60W 外置电源 (22.44W)'],
+          lines: ['• 8 MiB SPI NOR 引导闪存', '• 后置 Wi-Fi/WPS 与 Reset 键', '• 92mm 风扇 + 硬件蜂鸣器', '• 60W 外置电源 (22.44W)'],
           badge: '22.44W 存取 / 5.76W 休眠',
           meta: {
-            bdf: 'Onboard 4 MiB SPI NOR Flash + RTC* + GPIO Buttons + UART',
+            bdf: 'Onboard 8 MiB SPI NOR Flash + RTC* + GPIO Buttons + UART',
             cap: '60W 外置适配器 (12V 5.0A) ｜ 92×92×25mm 后置风扇 ｜ 后置 Wi-Fi/WPS & Reset 按键',
-            sta: '4 MiB SPI NOR 存放 U-Boot 与引导内核（完整 DSM 安装在内置硬盘系统分区）',
+            sta: '8 MiB SPI NOR 存放 U-Boot 与引导内核（完整 DSM 安装在内置硬盘系统分区）',
             driver: 'mv_cesa (AES 硬件加密) / spi-orion*',
             detail: '机身前部仅保留电源键与状态/LAN/双盘 LED；背部增设专用 Wi-Fi/WPS 物理开关与 Reset 重置孔，支持定时开关机与网络唤醒 (WOL)。'
           }
@@ -777,12 +777,12 @@
         },
         dev_sys: {
           bdf: 'Board Firmware, Buttons & Ctrl', title: 'SPI / RTC / Buttons / Power',
-          lines: ['• 4 MiB SPI NOR Boot Flash', '• Rear Wi-Fi/WPS & Reset Keys', '• 92mm Fan + HW Buzzer', '• 60W Ext PSU (22.44W)'],
+          lines: ['• 8 MiB SPI NOR Boot Flash', '• Rear Wi-Fi/WPS & Reset Keys', '• 92mm Fan + HW Buzzer', '• 60W Ext PSU (22.44W)'],
           badge: '22.44W Access / 5.76W Idle',
           meta: {
-            bdf: 'Onboard 4 MiB SPI NOR Flash + RTC* + GPIO Buttons + UART',
+            bdf: 'Onboard 8 MiB SPI NOR Flash + RTC* + GPIO Buttons + UART',
             cap: '60W External Adapter (12V 5.0A) | 92×92×25mm Rear Fan | Rear Wi-Fi/WPS & Reset Buttons',
-            sta: '4 MiB SPI NOR flash stores U-Boot and bootstrap kernel (full DSM resides on internal HDDs)',
+            sta: '8 MiB SPI NOR flash stores U-Boot and bootstrap kernel (full DSM resides on internal HDDs)',
             driver: 'mv_cesa (AES HW Crypto) / spi-orion*',
             detail: 'Front bezel only hosts the power button and Status/LAN/Disk LEDs; the rear panel adds a dedicated Wi-Fi/WPS hardware toggle and Reset pinhole, plus WOL and scheduled power.'
           }
