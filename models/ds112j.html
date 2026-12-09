@@ -508,7 +508,7 @@
           badge: '⚠ 写入受 CPU 限: >80.9R / >50.7W',
           meta: {
             bdf: 'Kirkwood 88F6702 On-Die MAC → Marvell Alaska 88E1318S GbE PHY (Digit/Hardware BBQ 主板背面拆解确认)',
-            cap: 'RGMII* 接口 ｜ 10/100/1000 Mbps 全双工 · 支持 Wake on LAN',
+            cap: 'RGMII* 接口 ｜ 10/100/1000 Mbps 全双工 · 不支持 Wake on LAN (WOL)',
             sta: '单口 1GbE 理论线速 125 MB/s（官方测得 Windows 读 >80.90 MB/s / 写 >50.74 MB/s）',
             driver: 'mv643xx_eth + marvell PHY (88f628x 平台*)',
             warn: '连续写入速度受限于 1.0GHz ARMv5TE 单核与 128MB 16-bit DDR2；无双网口链路聚合，亦无 PCIe 万兆扩展槽。'
@@ -552,11 +552,11 @@
         },
         port_lan: {
           bdf: '机身后部网络接口', title: '1× RJ-45 1GbE LAN',
-          lines: ['1000BASE-T 全双工 (125 MB/s)', '官方标称 >80.90 读 / >50.74 写 MB/s', '支持 WOL · 无链路聚合/冗余'],
+          lines: ['1000BASE-T 全双工 (125 MB/s)', '官方标称 >80.90 读 / >50.74 写 MB/s', '不支持 WOL · 无链路聚合/冗余'],
           badge: '单千兆（写入受 CPU 限制）',
           meta: {
             bdf: 'Rear Panel RJ-45 Port (Marvell 88E1318S PHY) — 官方规格确认',
-            cap: '1× 1GbE (10/100/1000 Mbps) · 支持 Wake on LAN',
+            cap: '1× 1GbE (10/100/1000 Mbps) · 不支持 Wake on LAN (WOL)',
             sta: '官方 Windows 大文件测试 >80.90 MB/s 读 / >50.74 MB/s 写；单口无链路聚合或故障转移',
             warn: '受限于 1.0GHz 单核与 128MB 内存，适合轻量文件共享、Time Machine 与家庭备份目标。'
           }
@@ -690,7 +690,7 @@
           badge: '⚠ CPU-Bound: >80.9R / >50.7W MB/s',
           meta: {
             bdf: 'Kirkwood 88F6702 On-Die MAC → Marvell Alaska 88E1318S GbE PHY (Digit/Hardware BBQ PCB Teardown Verified)',
-            cap: 'RGMII* Interface | 10/100/1000 Mbps Full-Duplex · Wake on LAN',
+            cap: 'RGMII* Interface | 10/100/1000 Mbps Full-Duplex · No Wake on LAN (WOL)',
             sta: '125 MB/s wire rate (Synology rated >80.90 MB/s read / >50.74 MB/s write on Windows)',
             driver: 'mv643xx_eth + marvell PHY (88f628x platform*)',
             warn: 'Sequential write speed is bounded by the 1.0GHz single-core ARMv5TE CPU and 128MB 16-bit DDR2 with no LACP or 10GbE upgrade path.'
@@ -734,11 +734,11 @@
         },
         port_lan: {
           bdf: 'Rear Panel Network Port', title: '1× RJ-45 1GbE LAN',
-          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'Rated >80.90 MB/s R / >50.74 MB/s W', 'WOL Ready · No LACP or Failover'],
+          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'Rated >80.90 MB/s R / >50.74 MB/s W', 'No WOL · No LACP or Failover'],
           badge: 'Single 1GbE (CPU-Constrained)',
           meta: {
             bdf: 'Rear Panel RJ-45 Port (Marvell 88E1318S PHY) — Official Spec Confirmed',
-            cap: '1× 1GbE (10/100/1000 Mbps) · Wake on LAN',
+            cap: '1× 1GbE (10/100/1000 Mbps) · No Wake on LAN (WOL)',
             sta: 'Synology rated >80.90 MB/s read / >50.74 MB/s write in Windows environment; no LACP or link failover',
             warn: 'Single 1GbE port bounded by the 1.0GHz ARMv5TE CPU and 128MB DDR2 RAM.'
           }
