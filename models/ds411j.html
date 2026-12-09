@@ -521,7 +521,7 @@
           badge: '⚠ 单千兆（实际受 CPU/内存限制）',
           meta: {
             bdf: 'Kirkwood 88F6281 On-Die GbE MAC → Marvell Alaska 88E1116R PHY (U-Boot/社区拆解确认)',
-            cap: '1× 1GbE 全双工 (理论 125 MB/s) · 支持 WOL 网络唤醒 · 不支持链路聚合',
+            cap: '1× 1GbE 全双工 (理论 125 MB/s) · 不支持 WOL 网络唤醒 · 不支持链路聚合',
             sta: '直连片内 GMAC（零 PCIe 占用）；社区实测 RAID 5 写入约 30–35 MB/s，单盘读写较高',
             driver: 'mv643xx_eth + marvell PHY (88f628x 平台*)',
             warn: '单千兆网口不支持 LACP 聚合，亦无万兆扩展槽；1.2GHz 单核 ARMv5TE 与 128MB 内存使 RAID 5 / 加密传输远低于千兆线速。'
@@ -711,7 +711,7 @@
           badge: '⚠ Single 1GbE (CPU/RAM Bound)',
           meta: {
             bdf: 'Kirkwood 88F6281 On-Die GbE MAC → Marvell Alaska 88E1116R PHY (U-Boot & Community Confirmed)',
-            cap: '1× 1GbE Full-Duplex (125 MB/s line rate) · Wake on LAN · No Link Aggregation',
+            cap: '1× 1GbE Full-Duplex (125 MB/s line rate) · No Wake on LAN · No Link Aggregation',
             sta: 'Connected directly to SoC GbE MAC (zero PCIe lanes); community RAID 5 writes average ~30–35 MB/s',
             driver: 'mv643xx_eth + marvell PHY (88f628x platform*)',
             warn: 'Single 1GbE port with no link aggregation or 10GbE slot; 1.2 GHz ARMv5TE parity overhead and 128MB RAM keep RAID 5 throughput well below 1GbE line rate.'
@@ -1258,6 +1258,11 @@
         en: '[Official] Synology KB — NAS CPU & Platform',
         zh: '[官方] 群晖知识库 — NAS 处理器与平台架构',
         url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
+      },
+      {
+        en: '[Official] Synology KB — Wake on LAN Support (DS411j Excluded)',
+        zh: '[官方] 群晖知识库 — Wake on LAN 网络唤醒支持列表（DS411j 不支持）',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_DiskStation_supports_WOL_Wake_on_LAN'
       },
       {
         en: '[Community] 007revad Wiki — CPU & Platform Information (88f628x / DSM 6.2.4)',
