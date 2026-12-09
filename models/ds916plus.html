@@ -593,11 +593,11 @@
         },
         dev_pm: {
           bdf: '扩展柜端口倍增芯片 (DX513: SiI3826 / DX517: 88SM9705)', title: '1转5 SATA Port Multiplier',
-          lines: ['将单路 eSATA 6Gbps 拆分为 5 路独立 SATA 6Gbps (兼容 DX513 / DX517)'],
+          lines: ['将单路 eSATA 拆分为 5 路独立 SATA (DX513: 3Gbps / DX517: 6Gbps)'],
           badge: '⛔ 强瓶颈: 5盘共享 eSATA 且受限 88SE9215 x1 (≤500 MB/s)',
           meta: {
             bdf: 'eSATA → DX513 (Silicon Image SiI3826CLUC) / DX517 (Marvell 88SM9705)',
-            cap: 'eSATA 6Gbps (600 MB/s) ｜ 88SE9215 上行 PCIe 2.0 x1 (500 MB/s)',
+            cap: 'eSATA (DX517: 6Gbps / DX513: 3Gbps) ｜ 88SE9215 上行 PCIe 2.0 x1 (500 MB/s)',
             sta: 'FIS-based Port Multiplier 复用（兼容 DX513 与 DSM 6.2.1+ 下的 DX517）',
             crit: '5 块扩展盘共用单条 eSATA 线缆且受限于 88SE9215 的 PCIe 2.0 x1 (500 MB/s) 上行；虽然官方允许跨机箱扩容，但强烈建议在扩展柜上建立独立存储池，避免单线故障或断线波及主阵列。'
           }
@@ -789,11 +789,11 @@
         },
         dev_pm: {
           bdf: 'Expansion Port Multiplier (DX513: SiI3826 / DX517: 88SM9705)', title: '1-to-5 SATA Port Multiplier',
-          lines: ['Splits 1× eSATA 6Gbps into 5× SATA 6Gbps (Supports DX513 / DX517)'],
+          lines: ['Splits 1× eSATA into 5× SATA (DX513: 3Gbps / DX517: 6Gbps)'],
           badge: '⛔ Severe: 5 Bays Share eSATA & 88SE9215 x1 (≤500 MB/s)',
           meta: {
             bdf: 'eSATA → DX513 (Silicon Image SiI3826CLUC) / DX517 (Marvell 88SM9705)',
-            cap: 'Cable 1× eSATA 6Gbps (600 MB/s) | Host Uplink PCIe 2.0 x1 (500 MB/s)',
+            cap: 'Cable 1× eSATA (DX517: 6Gbps / DX513: 3Gbps) | Host Uplink PCIe 2.0 x1 (500 MB/s)',
             sta: 'FIS-based Port Multiplier (compatible with DX513 & DX517 on DSM 6.2.1+)',
             crit: 'All 5 expansion bays share one eSATA cable behind 88SE9215\'s PCIe 2.0 x1 (500 MB/s) uplink. Although cross-unit RAID spanning is permitted, create an independent storage pool on DX513/DX517 to avoid single-cable failure risks.'
           }
@@ -1304,7 +1304,7 @@
       { en: 'Official Docs — Synology DS916+ Support & Datasheet', zh: '官方文档 — Synology DS916+ 下载与规格书', url: 'https://www.synology.com/en-global/support/download/DS916%2B#docs' },
       { en: 'Official KB — Synology NAS CPU & Platform', zh: '官方 KB — 群晖 NAS 处理器与平台架构', url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have' },
       { en: 'Official ARK — Intel Pentium N3710 Specs', zh: '官方 ARK — Intel Pentium N3710 处理器规格', url: 'https://www.intel.com/content/www/us/en/products/sku/91830/intel-pentium-processor-n3710-2m-cache-up-to-2-56-ghz/specifications.html' },
-      { en: '3rd-Party Teardown — TechPowerUp DS916+ Review', zh: '第三方拆解评测 — TechPowerUp DS916+ 内部解析', url: 'https://www.techpowerup.com/review/synology-ds916plus/5-a-look-inside/' },
+      { en: '3rd-Party Teardown — TechPowerUp DS916+ Review', zh: '第三方拆解评测 — TechPowerUp DS916+ 内部解析', url: 'https://www.techpowerup.com/review/synology-ds916plus/5.html' },
       { en: 'Community Wiki (007revad) — eSATA Expansion Support', zh: '社区 Wiki (007revad) — eSATA 扩展柜支持整理', url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/eSATA-Expansion-Unit-Support.md' }
     ]
   };
