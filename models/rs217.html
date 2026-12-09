@@ -643,7 +643,7 @@
       panel1Title: 'RS217 Architecture Highlights & Provenance (Official Spec + Board Teardown vs Platform Inferred)',
       panel1Lines: [
         '• Official Confirmed Specs: Armada 385 88F6820 (2C/2T @ 1.33GHz), 512MB DDR3, 2× hot-swap bays, 2× 1GbE (210.9/127.5 MB/s), 1× eSATA',
-        '• Board Teardown Confirmed: PCB GRM21L2 (08-04GRM2112); 2× Samsung K4B2G1646F (512MB), 2× Marvell 88E1514 GbE PHY, Marvell 88SE9170 级*',
+        '• Board Teardown Confirmed: PCB GRM21L2 (08-04GRM2112); 2× Samsung K4B2G1646F (512MB), 2× Marvell 88E1514 GbE PHY, Marvell 88SE9170-class*',
         '• Boot & Glue Logic: MX25L6433 (8MB SPI NOR), SP3232EC (DE-9 Console), PIC16F1829 + Altera 5M80Z CPLD, 3× 40mm fans, 100W PSU',
         '• * Inferred Split: 88F6820 native 2× SATA + 88SE9170-class* 2× SATA provide 4 ports for 2 internal bays + 1 eSATA; exact port split pending dump',
         '• Live Verification: Exact 88SE9170-class* PCI BDF, port-to-bay mapping vs native SATA, and driver bindings await lspci, syno_slot_mapping & sysfs'
@@ -684,15 +684,15 @@
           }
         },
         dev_pcie_sata: {
-          bdf: 'Onboard · PCIe 2.0 x1 (Teardown Confirmed)', title: 'Marvell 88SE9170 级* SATA Bridge',
+          bdf: 'Onboard · PCIe 2.0 x1 (Teardown Confirmed)', title: 'Marvell 88SE9170-class* SATA Bridge',
           lines: ['PCIe 2.0 x1 → 2× SATA 6Gbps AHCI', 'FIS-Based Port Multiplier Support', 'Inferred for Rear eSATA (RX418/415)*'],
           badge: '⚠ External Uplink: PCIe 2.0 x1 (500 MB/s)',
           meta: {
-            bdf: 'Marvell 88SE9170 级* (Board Teardown Confirmed; exact PCI BDF pending live lspci)',
+            bdf: 'Marvell 88SE9170-class* (Board Teardown Confirmed; exact PCI BDF pending live lspci)',
             cap: 'PCIe 2.0 x1 (5GT/s, 500 MB/s effective) | 2× SATA III 6Gbps AHCI',
             sta: 'Supports FIS-based Port Multiplier; inferred to drive rear eSATA for RX418/RX415* (2nd port spare or internal*)',
             driver: 'ahci / sata_mv (Inferred*)',
-            warn: 'Since 88F6820 natively provides only 2 SATA ports, the onboard Marvell 88SE9170 级* adds PM-capable SATA/eSATA connectivity. Under 4-bay RX418 load, aggregate bandwidth is bounded by its 500 MB/s PCIe 2.0 x1 uplink.'
+            warn: 'Since 88F6820 natively provides only 2 SATA ports, the onboard Marvell 88SE9170-class* adds PM-capable SATA/eSATA connectivity. Under 4-bay RX418 load, aggregate bandwidth is bounded by its 500 MB/s PCIe 2.0 x1 uplink.'
           }
         },
         dev_nat_sata: {
@@ -1352,7 +1352,7 @@
       {
         en: 'Third-Party Review · TweakTown — Synology RS217 Review',
         zh: '第三方评测 · TweakTown — Synology RS217 评测与测试数据',
-        url: 'https://www.tweaktown.com/reviews/8475/synology-rs217-two-bay-rackstation-review/index.html'
+        url: 'https://www.tweaktown.com/reviews/8455/synology-rs217-two-bay-rackstation-review/index.html'
       },
       {
         en: 'Community Wiki · 007revad — CPU & Platform Information',

@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
 <title>Synology RS2414+ / RS2414RP+ (Intel Atom D2700) Hardware &amp; 24-Bay PCIe/SATA Topology | 群晖 RS2414+ 硬件拓扑图</title>
 <meta name="description" content="Interactive hardware topology diagram for Synology RS2414+ and RS2414RP+ (Intel Atom D2700 Cedarview + Intel ICH10R): 2U 12-bay rackmount NAS, 2x DDR3 SO-DIMM up to 4GB, 6 ICH10R PCIe 1.1 lanes (no PCIe slot, no M.2), quad 1GbE via 2x PLX PEX8603 and 4x Intel WGI210AT, Etron EJ168A USB 3.0, Marvell 88SX7042 + ICH10R internal SATA II, Marvell 88SE9235 InfiniBand expansion via RX1214/RX1214RP up to 24 bays. 群晖 RS2414+ / RS2414RP+ 2U 12 盘位机架式 NAS 硬件互联与 24 盘位 PCIe/SATA 拓扑图。" />
-<meta name="keywords" content="Synology RS2414+, Synology RS2414RP+, Intel Atom D2700, cedarview, Intel ICH10R, 82801JIR, 2U rackmount NAS, 12-bay NAS, 24-bay NAS, PCIe topology, SATA topology, PLX PEX8603, Intel WGI210AT, Marvell 88SX7042, Marvell 88SE9235, Etron EJ168A, ITE IT8728F, RX1214, RX1214RP, InfiniBand, ext4, 群晖RS2414+, 群晖RS2414RP+, 群晖硬件拓扑, 24盘位扩展" />
+<meta name="keywords" content="Synology RS2414+, Synology RS2414RP+, Intel Atom D2700, cedarview, Intel ICH10R, 82801JIR, 2U rackmount NAS, 12-bay NAS, 24-bay NAS, PCIe topology, SATA topology, PLX PEX8603, Intel WGI210AT, Marvell 88SX7042, Marvell 88SE9235, Etron EJ168A, ITE IT8728F, RX1214, RX1214RP, InfiniBand, Btrfs, ext4, 群晖RS2414+, 群晖RS2414RP+, 群晖硬件拓扑, 24盘位扩展" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Synology RS2414+ / RS2414RP+ Hardware &amp; 24-Bay PCIe/SATA Topology | 群晖 RS2414+ 硬件拓扑图" />
@@ -425,7 +425,7 @@
       canvasTitle: 'SYNOLOGY RS2414+ / RS2414RP+ 硬件架构与 24 盘位扩展拓扑图',
       canvasSub: 'Intel Atom D2700 (Cedarview · 2C/4T · 2.13GHz) + Intel ICH10R (82801JIR · 6× PCIe 1.1) ｜ 2013-10 发布 · 2U 12 盘位 · 无 PCIe/M.2 槽 · 4× 1GbE · InfiniBand (RX1214/RP)',
       socBanner: 'Intel Atom D2700 (x86_64 · cedarview 平台 / Linux 3.10) + Intel ICH10R (82801JIR 南桥 · DMI x4 1.00 GB/s 互联)',
-      socSummary: '内存：板载 2GB + 1× 空置 DDR3 SO-DIMM (上限 4GB 非ECC) ｜ GMA 3650 无输出 · 无 AES-NI ｜ ICH10R PCIe 1.1：5–6 / 6 Lanes 已分配 (无开放扩展槽 / 无 M.2)',
+      socSummary: '内存：2× DDR3 SO-DIMM (背面预装 2GB + 正面 1× 空槽 · 上限 4GB 非ECC) ｜ GMA 3650 无输出 · 无 AES-NI ｜ ICH10R PCIe 1.1：5–6 / 6 Lanes 已分配 (无开放扩展槽 / 无 M.2)',
       socExtLabel: 'ICH10R 外置 PCIe 1.1 通道（2.5 GT/s · 8b/10b · 共 6 Lanes，无开放槽：EJ168A + 2× PEX8603 + 88SE9235 + 88SX7042）',
       socIntLabel: 'DMI x4 / ICH10R 原生 SATA II (6× 3G) & 片内外设 (USB2 / Console / DOM)',
       backplaneTitle: '2U 内置 12 盘位热插拔背板（12× 3.5"/2.5" SATA · 拆解确认 ICH10R 南桥原生 + Marvell 88SX7042 共供内部 SATA II 3G*；精确归属待 sysfs 核验）',
@@ -456,7 +456,7 @@
       panel1Title: 'RS2414+ / RS2414RP+ 拆解核实与推算边界（拆解推算 ｜ 12 内置 + 1× RX1214/RP = 24 盘位）',
       panel1Lines: [
         '• 拆解已确认：Atom D2700 (2C/4T 2.13GHz)、2× PLX PEX8603 + 4× Intel WGI210AT、Etron EJ168A (USB3)、Marvell 88SX7042 + 88SE9235、IT8728F',
-        '• 平台与系统：cedarview / Linux 3.10；板载 2GB + 1× 空置 DDR3 SO-DIMM (上限 4GB)；官方最高 DSM 7.1.1-42962 (不支持 DSM 7.2；支持 Btrfs 与 ext4)',
+        '• 平台与系统：cedarview / Linux 3.10；2× DDR3 SO-DIMM (标配 2GB/上限 4GB)；官方最高 DSM 7.1.1-42962 (不支持 DSM 7.2；支持 Btrfs 与 ext4)',
         '• * 待实机核验：88SX7042 颗数 (1 或 2 颗*)、南桥原生与 88SX7042 12 盘位映射、88SE9235 链路宽度与 BDF 待运行 lspci / syno_slot_mapping / sysfs 确认'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
@@ -471,16 +471,16 @@
       notes: [
         { title: '1. 强瓶颈 · RX1214/RP 复用 SATA 且受 ICH10R PCIe 1.1 上行限制', text: '88SE9235 本身为 PCIe 2.0 x2，但 ICH10R 仅输出 PCIe 1.1 (250–500 MB/s*)，12 扩展盘并发受限且每 4 盘共享端口倍增器，务必独立建池。' },
         { title: '2. 桥接收敛 · 4× 1GbE 经 2× PEX8603 汇聚，无 PCIe/M.2 扩展槽', text: '每 2 颗 WGI210AT 经 PEX8603 共享 1 条 PCIe 1.1 x1 (250 MB/s ≈ 2× 125 MB/s 单向满速)；无 10GbE 网卡槽与 M.2 槽，四千兆聚合封顶。' },
-        { title: '3. SATA II 与软件上限 · 88SX7042 止于 3Gbps，官方止步 DSM 7.1.1 (ext4)', text: 'HWP24 拆解确认内置盘依赖南桥与 88SX7042 (SATA II 3G)，加装 SATA SSD 缓存受限于 ~280 MB/s；无 AES-NI，不支持 DSM 7.2 及 Btrfs。' }
+        { title: '3. SATA II 与软件上限 · 88SX7042 止于 3Gbps，官方止步 DSM 7.1.1 (EOL)', text: 'HWP24 拆解确认内置盘依赖南桥与 88SX7042 (SATA II 3G)，加装 SATA SSD 缓存受限于 ~280 MB/s；无 AES-NI，支持 Btrfs/ext4，不支持 DSM 7.2。' }
       ],
       ttKeys: { cap: '硬件规格', sta: '链路状态', driver: '驱动 / 芯片' },
       nodes: {
         soc: {
           title: 'Intel Atom D2700 + Intel ICH10R (82801JIR)',
           meta: {
-            bdf: 'DSM Platform: cedarview (Linux 3.10) ｜ 2013-10 发布 · 官方最高 DSM 7.1.1-42962 (无 7.2 / 无 Btrfs)',
+            bdf: 'DSM Platform: cedarview (Linux 3.10) ｜ 2013-10 发布 · 官方最高 DSM 7.1.1-42962 (EOL · 支持 Btrfs/ext4 · 无 7.2)',
             cap: '2C/4T @ 2.13GHz · 32nm · 1MB L2 · 10W TDP · 无 AES-NI ｜ ICH10R 6× PCIe 1.1 + 6× SATA II',
-            sta: '板载 2GB + 1× 空置 DDR3 SO-DIMM (上限 4GB · 非ECC) ｜ 5–6 / 6 PCIe 1.1 Lanes 已分配',
+            sta: '2× DDR3 SO-DIMM (背面预装 2GB + 正面 1× 空槽 · 上限 4GB 非ECC) ｜ 5–6 / 6 PCIe 1.1 Lanes 已分配',
             detail: '2013 年 10 月发布的 2U 12 盘位 x86_64 机架式 Plus 机型（RS2414+ 单 500W Seasonic 80+ 铜牌 ATX 电源，12.2 kg；RS2414RP+ 双 400W 冗余电源，14.2 kg）。Atom D2700 经 DMI x4 (1.00 GB/s) 互联 ICH10R 南桥，无核显输出、无 AES-NI。'
           }
         },
@@ -594,7 +594,7 @@
         },
         hdd_1:  { bay: '盘位 1*',  title: 'SATA 1',  lines: ['3.5"/2.5"', '3Gbps*', '7042*'], meta: { bdf: 'Internal Bay 1 (推算归属 88SX7042* 或 ICH10R*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '推算经 Marvell 88SX7042* 接入，精确控制器与 ata 端口映射待实机 sysfs 核验。' } },
         hdd_2:  { bay: '盘位 2*',  title: 'SATA 2',  lines: ['3.5"/2.5"', '3Gbps*', '7042*'], meta: { bdf: 'Internal Bay 2 (推算归属 88SX7042* 或 ICH10R*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '支持 3.5" SATA HDD 与 2.5" SATA SSD（可作为 SSD 读写缓存，无 M.2 槽）。' } },
-        hdd_3:  { bay: '盘位 3*',  title: 'SATA 3',  lines: ['3.5"/2.5"', '3Gbps*', '7042*'], meta: { bdf: 'Internal Bay 3 (推算归属 88SX7042* 或 ICH10R*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '官方仅支持 ext4 文件系统（不支持 Btrfs），最高止步 DSM 7.1.1。' } },
+        hdd_3:  { bay: '盘位 3*',  title: 'SATA 3',  lines: ['3.5"/2.5"', '3Gbps*', '7042*'], meta: { bdf: 'Internal Bay 3 (推算归属 88SX7042* 或 ICH10R*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '官方支持 Btrfs 与 ext4 文件系统，最高止步 DSM 7.1.1（已 EOL）。' } },
         hdd_4:  { bay: '盘位 4*',  title: 'SATA 4',  lines: ['3.5"/2.5"', '3Gbps*', '7042*'], meta: { bdf: 'Internal Bay 4 (推算归属 88SX7042* 或 ICH10R*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '精确控制器归属待实机 syno_slot_mapping 与 sysfs 核验。' } },
         hdd_5:  { bay: '盘位 5*',  title: 'SATA 5',  lines: ['3.5"/2.5"', '3Gbps*', '7042*'], meta: { bdf: 'Internal Bay 5 (推算归属 88SX7042* 或 ICH10R*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '支持热插拔 3.5"/2.5" SATA 硬盘。' } },
         hdd_6:  { bay: '盘位 6*',  title: 'SATA 6',  lines: ['3.5"/2.5"', '3Gbps*', '7042*'], meta: { bdf: 'Internal Bay 6 (推算归属 88SX7042* 或 ICH10R*，待 syno_slot_mapping / sysfs 核验)', sta: 'SATA II 3Gbps (热插拔)', detail: '精确控制器归属待实机 syno_slot_mapping 与 sysfs 核验。' } },
@@ -663,7 +663,7 @@
       canvasTitle: 'SYNOLOGY RS2414+ / RS2414RP+ HARDWARE & 24-BAY EXPANSION TOPOLOGY',
       canvasSub: 'Intel Atom D2700 (Cedarview · 2C/4T · 2.13GHz) + Intel ICH10R (82801JIR · 6× PCIe 1.1)  |  Released 2013-10 · 2U 12-Bay Rack · No PCIe/M.2 Slot · 4× 1GbE · InfiniBand (RX1214/RP)',
       socBanner: 'Intel Atom D2700 (x86_64 · cedarview Platform / Linux 3.10) + Intel ICH10R (82801JIR Southbridge · DMI x4 1.00 GB/s Link)',
-      socSummary: 'RAM: 2× DDR3 SO-DIMM (2GB std · 4GB max Non-ECC) | GMA 3650 Unused · No AES-NI | ICH10R PCIe 1.1: 5–6 / 6 Lanes Allocated (No PCIe Slot / No M.2)',
+      socSummary: 'RAM: 2× DDR3 SO-DIMM (2GB underside std + 1× free top slot · 4GB max Non-ECC) | GMA 3650 Unused · No AES-NI | ICH10R PCIe 1.1: 5–6 / 6 Lanes Allocated (No PCIe Slot / No M.2)',
       socExtLabel: 'ICH10R External PCIe 1.1 Lanes (2.5 GT/s · 8b/10b · 6 Lanes Total, No Open Slot: EJ168A + 2× PEX8603 + 88SE9235 + 88SX7042)',
       socIntLabel: 'DMI x4 / ICH10R Native SATA II (6× 3G) & Peripherals (USB2 / Console / DOM)',
       backplaneTitle: '2U Internal 12-Bay Hot-Swap Backplane (12× 3.5"/2.5" SATA · Teardown confirms ICH10R Native + Marvell 88SX7042 for internal SATA II 3G*; exact split pending sysfs)',
@@ -709,14 +709,14 @@
       notes: [
         { title: '1. Severe · RX1214/RP Multiplexes SATA Over ICH10R PCIe 1.1 Uplink', text: '88SE9235 is PCIe 2.0 x2 silicon, but ICH10R limits it to PCIe 1.1 (250–500 MB/s*); 12 bays also share PMs. Always use an independent pool.' },
         { title: '2. Switched GbE · 4× 1GbE via 2× PEX8603; No PCIe or M.2 Slots', text: 'Each pair of WGI210AT NICs shares one PCIe 1.1 x1 (250 MB/s = 2× 125 MB/s simplex); no 10GbE or M.2 expansion, capped at quad 1GbE LACP.' },
-        { title: '3. SATA II & OS Cap · 88SX7042 Limited to 3Gbps; DSM 7.1.1 Max (ext4)', text: 'HWP24 teardown confirms internal bays rely on Southbridge + 88SX7042 (SATA II 3G, ~280 MB/s SSD cache cap); no AES-NI, no DSM 7.2 or Btrfs.' }
+        { title: '3. SATA II & OS Cap · 88SX7042 Limited to 3Gbps; DSM 7.1.1 Max (EOL)', text: 'HWP24 teardown confirms internal bays rely on Southbridge + 88SX7042 (SATA II 3G, ~280 MB/s SSD cache cap); no AES-NI, supports Btrfs & ext4, no DSM 7.2.' }
       ],
       ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Driver / IC' },
       nodes: {
         soc: {
           title: 'Intel Atom D2700 + Intel ICH10R (82801JIR)',
           meta: {
-            bdf: 'DSM Platform: cedarview (Linux 3.10)  |  Released 2013-10 · Max Official DSM 7.1.1-42962 (No 7.2 / No Btrfs)',
+            bdf: 'DSM Platform: cedarview (Linux 3.10)  |  Released 2013-10 · Max Official DSM 7.1.1-42962 (EOL · Btrfs/ext4 · No 7.2)',
             cap: '2C/4T @ 2.13GHz · 32nm · 1MB L2 · 10W TDP · No AES-NI | ICH10R 6× PCIe 1.1 + 6× SATA II',
             sta: '2× DDR3 SO-DIMM (2GB std / 4GB official & IMC max Non-ECC) | 5–6 / 6 PCIe 1.1 Lanes Allocated',
             detail: 'Launched Oct 2013 as a 2U 12-bay x86_64 RackStation Plus NAS (RS2414+: single 500W Seasonic 80+ Bronze ATX PSU, 12.2 kg; RS2414RP+: dual 400W redundant PSUs, 14.2 kg). Atom D2700 links over DMI x4 (1.00 GB/s) to Intel ICH10R with no iGPU output and no AES-NI.'
@@ -832,7 +832,7 @@
         },
         hdd_1:  { bay: 'Bay 1*',  title: 'SATA 1',  lines: ['3.5"/2.5"', '3Gbps*', '7042*'], meta: { bdf: 'Internal Bay 1 (Inferred 88SX7042* or ICH10R*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Inferred on Marvell 88SX7042*; exact controller and ata port mapping pending live sysfs.' } },
         hdd_2:  { bay: 'Bay 2*',  title: 'SATA 2',  lines: ['3.5"/2.5"', '3Gbps*', '7042*'], meta: { bdf: 'Internal Bay 2 (Inferred 88SX7042* or ICH10R*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Supports 3.5" SATA HDDs and 2.5" SATA SSDs (usable for SSD read/write cache; no M.2 slots).' } },
-        hdd_3:  { bay: 'Bay 3*',  title: 'SATA 3',  lines: ['3.5"/2.5"', '3Gbps*', '7042*'], meta: { bdf: 'Internal Bay 3 (Inferred 88SX7042* or ICH10R*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Official OS supports ext4 only (no Btrfs), capped at DSM 7.1.1.' } },
+        hdd_3:  { bay: 'Bay 3*',  title: 'SATA 3',  lines: ['3.5"/2.5"', '3Gbps*', '7042*'], meta: { bdf: 'Internal Bay 3 (Inferred 88SX7042* or ICH10R*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Official OS supports Btrfs and ext4, capped at DSM 7.1.1 (EOL).' } },
         hdd_4:  { bay: 'Bay 4*',  title: 'SATA 4',  lines: ['3.5"/2.5"', '3Gbps*', '7042*'], meta: { bdf: 'Internal Bay 4 (Inferred 88SX7042* or ICH10R*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Exact controller mapping pending live syno_slot_mapping and sysfs output.' } },
         hdd_5:  { bay: 'Bay 5*',  title: 'SATA 5',  lines: ['3.5"/2.5"', '3Gbps*', '7042*'], meta: { bdf: 'Internal Bay 5 (Inferred 88SX7042* or ICH10R*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Supports hot-swap 3.5"/2.5" SATA drives.' } },
         hdd_6:  { bay: 'Bay 6*',  title: 'SATA 6',  lines: ['3.5"/2.5"', '3Gbps*', '7042*'], meta: { bdf: 'Internal Bay 6 (Inferred 88SX7042* or ICH10R*; pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap)', detail: 'Exact controller mapping pending live syno_slot_mapping and sysfs output.' } },
@@ -1491,12 +1491,12 @@
       {
         en: '[Official] Synology Data Sheet (PDF) — RS2414+ / RS2414RP+',
         zh: '[官方] 群晖官方规格书 (PDF) — RS2414+ / RS2414RP+',
-        url: 'https://global.download.synology.com/download/Document/DataSheet/RackStation/14-series/RS2414+/Synology_RS2414_Plus_Data_Sheet_enu.pdf'
+        url: 'https://global.download.synology.com/download/Document/Hardware/DataSheet/RackStation/14-year/RS2414+/enu/Synology_RS2414_Plus_RS2414RP_Plus_Data_Sheet_enu.pdf'
       },
       {
-        en: '[Official] Synology Quick Start Guide (PDF) — RS2414+ / RS2414RP+',
+        en: '[Official] Synology Quick Installation Guide (PDF) — RS2414+ / RS2414RP+',
         zh: '[官方] 群晖官方快速安装指南 (PDF) — RS2414+ / RS2414RP+',
-        url: 'https://global.download.synology.com/download/Hardware/InstallationGuide/14-series/RS2414+/Synology_RS2414+_Plus_QSG_enu.pdf'
+        url: 'https://global.download.synology.com/download/Document/Hardware/HIG/RackStation/14-year/RS2414+/enu/Syno_QIG_RS24bay_enu.pdf'
       },
       {
         en: '[Official] Synology KB — NAS CPU & Platform Architecture (cedarview)',
@@ -1509,6 +1509,11 @@
         url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_DiskStation_RackStation_can_I_use_with_Synology_Expansion_Units'
       },
       {
+        en: '[Official] Synology KB — Btrfs File System Support (RS2414+ / RS2414RP+)',
+        zh: '[官方] 群晖官方 KB — Btrfs 文件系统支持列表 (RS2414+ / RS2414RP+)',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_NAS_models_support_the_Btrfs_file_system'
+      },
+      {
         en: '[Official] Intel ARK — Atom Processor D2700 Specifications',
         zh: '[官方] Intel ARK — Atom D2700 处理器规格与内存/DMI 参数',
         url: 'https://www.intel.com/content/www/us/en/products/sku/59683/intel-atom-processor-d2700-1m-cache-2-13-ghz/specifications.html'
@@ -1516,7 +1521,7 @@
       {
         en: '[Third-Party] HWP24 Review & Teardown — Synology RS2414+ (PEX8603 / WGI210AT / 88SX7042 / 88SE9235 / EJ168A)',
         zh: '[第三方拆解] HWP24 评测与拆解 — Synology RS2414+ (PEX8603 / WGI210AT / 88SX7042 / 88SE9235 / EJ168A)',
-        url: 'https://hwp24.com/Storage/Synology_rs2414+/'
+        url: 'https://hwp24.com/articles/synology_small_business_12_nay_nas_review_rackstation_rs2414_/'
       },
       {
         en: '[Community] 007revad Wiki — Synology CPU & Platform List',
