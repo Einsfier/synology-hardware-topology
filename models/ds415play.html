@@ -419,7 +419,7 @@
       footerHome: '返回 Synology Hardware Topology 首页',
       pageTitle: 'Synology DS415play (Intel Atom CE5335) 硬件架构与 4 盘位拓扑图',
       toolbarTitle: 'Synology DS415play 硬件互联与 4 盘位拓扑图（价值系列 · Intel Atom CE5335 + 88SX7042 + EJ168A + RTL8211E）',
-      toolbarSub: '数据来源：拆解推算（官方规格、3DNews/Chiphell 等公开拆解与 evansport 平台资料，* 为平台推算项）｜ 悬停或点击节点查看详情',
+      toolbarSub: '数据来源：拆解推算（官方规格、iThome 等公开拆解与 evansport 平台资料，* 为平台推算项）｜ 悬停或点击节点查看详情',
       exportBtn: '导出高清 PNG',
       exportName: 'synology-ds415play-4bay-topology-zh.png',
       canvasTitle: 'SYNOLOGY DS415play 硬件架构与 4 盘位 PCIe / SATA 拓扑图（VALUE 价值系列）',
@@ -459,7 +459,7 @@
       panel1Title: 'DS415play 硬件核实依据与数据溯源（官方规格 + 拆解确认 vs 平台推算*）',
       panel1Lines: [
         '• 官方规格已确认：Intel Atom CE5335 (2C/4T @ 1.6GHz · 1080p H.264 硬解 · 无 AES-NI)、1GB DDR3、4× 热插拔盘位、1× 1GbE (112.45 R / 101.21 W MB/s)',
-        '• 公开拆解确认 (3DNews/Chiphell)：4× Samsung K4B2G1646Q-BCK0 (1GB DDR3)、Marvell 88SX7042 4口 SATA II、EtronTech EJ168A (后 2× USB 3.0)、RTL8211E PHY',
+        '• 公开拆解确认 (iThome)：4× Samsung K4B2G1646Q-BCK0 (1GB DDR3)、Marvell 88SX7042 4口 SATA II、EtronTech EJ168A (后 2× USB 3.0)、RTL8211E PHY',
         '• 32 位平台与软件边界：evansport (x86_32 · Linux 3.2.101) 最高止步 DSM 7.1.1；仅支持 ext4（单卷上限 16 TB），不支持 Btrfs、SSD TRIM、Docker 或 VMM',
         '• 与同系/后继取舍：相比 DS214play 扩至 4 盘热插拔但取消 eSATA 与 SD 读卡器（不支持扩展柜）；后继 DS416play 升级 64 位 N3060 + 88SE9215 SATA III + 双千兆',
         '• * 待实机核验项：88SX7042 协商宽度 (x1 vs x4) 与 PCI BDF、4 盘位在 88SX7042 与 SoC 原生 2× SATA II 间的精确映射待 lspci / syno_slot_mapping / sysfs 核验'
@@ -494,7 +494,7 @@
           lines: ['4× Samsung K4B2G1646Q-BCK0', '总计 1GB DDR3-1600 (焊死)', '无 SO-DIMM 槽 · 不支持 Docker'],
           badge: '⛔ 1GB 不可扩 · 止步 DSM 7.1.1',
           meta: {
-            bdf: 'Onboard Soldered DDR3 (4× Samsung K4B2G1646Q-BCK0 2Gb) — 3DNews 拆解确认',
+            bdf: 'Onboard Soldered DDR3 (4× Samsung K4B2G1646Q-BCK0 2Gb) — iThome 拆解确认',
             cap: '1 GB DDR3-1600 non-ECC（主板焊接，无扩展槽）',
             sta: '直连 Intel Atom CE5335 片内 DDR3 内存控制器',
             crit: '1 GB 板载内存不可物理扩容，加上 32 位 evansport 架构限制，不支持 Btrfs、Docker 与虚拟机 (VMM)，且单 ext4 卷上限 16 TB。'
@@ -517,7 +517,7 @@
           lines: ['芯片支持 PCIe 1.0 x4 · 推算跑 x1 (250 MB/s)*', '4× SATA II 3Gbps · 热插拔背板', 'Linux sata_mv 驱动 (PCI ID 11ab:7042*)'],
           badge: '⚠ SATA II 3Gbps · 共享 PCIe 上行*',
           meta: {
-            bdf: 'Onboard Marvell 88SX7042 [11ab:7042]* (3DNews/Chiphell 拆解确认；精确 BDF & 链路宽待 lspci)',
+            bdf: 'Onboard Marvell 88SX7042 [11ab:7042]* (iThome 拆解确认；精确 BDF & 链路宽待 lspci)',
             cap: '芯片支持 PCIe 1.0 x4 (2.5GT/s)，在 CE5335 双通道预算下推算协商 x1 (250 MB/s)* ｜ 4× SATA II 3Gbps',
             sta: '推算驱动全部 4 个内置热插拔盘位（SoC 原生 2× SATA II 闲置或混接比例待 sysfs 核验*）',
             driver: 'sata_mv*',
@@ -529,7 +529,7 @@
           lines: ['后置 1× RJ-45 1000BASE-T', '片内 Intel GbE MAC + RTL8211E PHY', '官测 RAID 5 读 112.45 / 写 101.21 MB/s'],
           badge: '⚠ 单口 1GbE · 无 AES-NI 加密加速',
           meta: {
-            bdf: 'CE5335 Integrated Intel GbE MAC + Realtek RTL8211E PHY (Chiphell 拆解确认)',
+            bdf: 'CE5335 Integrated Intel GbE MAC + Realtek RTL8211E PHY (iThome 拆解确认)',
             cap: 'RGMII 总线* ｜ 1× 1GbE 全双工 (125 MB/s 线速)，支持 WOL',
             sta: '非加密 RAID 5 官测读 112.45 / 写 101.21 MB/s；不支持 LACP 链路聚合或万兆扩展',
             driver: 'e1000 / intel_ce_gbe*',
@@ -620,7 +620,7 @@
       footerHome: 'Back to Synology Hardware Topology',
       pageTitle: 'Synology DS415play (Intel Atom CE5335) Hardware & 4-Bay PCIe/SATA Topology',
       toolbarTitle: 'Synology DS415play Hardware Topology (Value Series · Intel Atom CE5335 + 88SX7042 + EJ168A + RTL8211E)',
-      toolbarSub: 'Source: Teardown + Spec (official specs, 3DNews/Chiphell teardowns & evansport architecture; * = inferred)  |  Hover or tap to inspect',
+      toolbarSub: 'Source: Teardown + Spec (official specs, iThome teardowns & evansport architecture; * = inferred)  |  Hover or tap to inspect',
       exportBtn: 'Export PNG',
       exportName: 'synology-ds415play-4bay-topology-en.png',
       canvasTitle: 'SYNOLOGY DS415play HARDWARE & 4-BAY PCIe / SATA TOPOLOGY (VALUE SERIES)',
@@ -660,7 +660,7 @@
       panel1Title: 'DS415play Hardware Provenance (Official Spec + Teardown Confirmed vs Inferred*)',
       panel1Lines: [
         '• Confirmed Official Specs: Intel Atom CE5335 (2C/4T @ 1.6GHz · 1080p H.264 VPU · No AES-NI), 1GB DDR3, 4× hot-swap bays, 1× 1GbE (112.45 R / 101.21 W MB/s)',
-        '• Confirmed Teardown ICs (3DNews/Chiphell): 4× Samsung K4B2G1646Q-BCK0 (1GB DDR3), Marvell 88SX7042 4-port SATA II, EtronTech EJ168A (rear 2× USB 3.0), RTL8211E PHY',
+        '• Confirmed Teardown ICs (iThome): 4× Samsung K4B2G1646Q-BCK0 (1GB DDR3), Marvell 88SX7042 4-port SATA II, EtronTech EJ168A (rear 2× USB 3.0), RTL8211E PHY',
         '• 32-bit Software Ceiling: evansport (x86_32 · Linux 3.2.101) tops out at DSM 7.1.1; internal volumes restricted to ext4 (16 TB max vol), no Btrfs, SSD TRIM, Docker, or VMM',
         '• Sibling & Successor Shifts: Expands DS214play to 4 hot-swap bays while dropping eSATA & SD slot (no DX unit); DS416play later upgrades to 64-bit N3060 + 88SE9215 + 2× 1GbE',
         '• * Pending Verification: Exact 88SX7042 link width (x1 vs x4) & PCI BDF, plus exact bay split across 88SX7042 vs SoC 2× native SATA II await lspci / syno_slot_mapping / sysfs'
@@ -695,7 +695,7 @@
           lines: ['4× Samsung K4B2G1646Q-BCK0', '1GB DDR3-1600 Total (Soldered)', 'No SO-DIMM Slot · No Docker'],
           badge: '⛔ Fixed 1GB · Terminal DSM 7.1.1',
           meta: {
-            bdf: 'Onboard Soldered DDR3 (4× Samsung K4B2G1646Q-BCK0 2Gb) — 3DNews Teardown Confirmed',
+            bdf: 'Onboard Soldered DDR3 (4× Samsung K4B2G1646Q-BCK0 2Gb) — iThome Teardown Confirmed',
             cap: '1 GB DDR3-1600 non-ECC (Soldered, Non-Expandable)',
             sta: 'Direct to Intel Atom CE5335 On-Die DDR3 Memory Controller',
             crit: 'Fixed 1 GB RAM cannot be upgraded. Combined with the 32-bit evansport architecture, Btrfs, Docker, and VMM are unsupported and single ext4 volumes cap at 16 TB.'
@@ -718,7 +718,7 @@
           lines: ['PCIe 1.0 x4 IC Linked at x1 (250 MB/s)*', '4× SATA II 3Gbps · Hot-Swap Backplane', 'Linux sata_mv Driver (PCI ID 11ab:7042*)'],
           badge: '⚠ SATA II 3Gbps · Shared PCIe Uplink*',
           meta: {
-            bdf: 'Onboard Marvell 88SX7042 [11ab:7042]* (3DNews/Chiphell Verified; exact BDF & link width pending lspci)',
+            bdf: 'Onboard Marvell 88SX7042 [11ab:7042]* (iThome Teardown Verified; exact BDF & link width pending lspci)',
             cap: 'PCIe 1.0 x4 silicon, inferred negotiated x1 (250 MB/s)* on CE5335 2-lane budget | 4× SATA II 3Gbps',
             sta: 'Inferred to serve all 4 internal hot-swap bays (unused SoC 2× SATA II vs split pending sysfs*)',
             driver: 'sata_mv*',
@@ -730,7 +730,7 @@
           lines: ['Rear 1× RJ-45 1000BASE-T', 'On-Die Intel GbE MAC + RTL8211E', 'Rated 112.45 MB/s R / 101.21 MB/s W'],
           badge: '⚠ Single 1GbE · No AES-NI HW Crypto',
           meta: {
-            bdf: 'CE5335 Integrated Intel GbE MAC + Realtek RTL8211E PHY (Chiphell Teardown Confirmed)',
+            bdf: 'CE5335 Integrated Intel GbE MAC + Realtek RTL8211E PHY (iThome Teardown Confirmed)',
             cap: 'RGMII Bus* | 1× 1GbE Full-Duplex (125 MB/s line rate), supports WOL',
             sta: 'Unencrypted RAID 5 rated 112.45 MB/s read / 101.21 MB/s write; no LACP or 10GbE slot',
             driver: 'e1000 / intel_ce_gbe*',
@@ -1269,13 +1269,13 @@
     zh: {
       badge: '拆解推算',
       title: '数据来源：拆解推算',
-      desc: '依据群晖官方规格书、公开媒体拆解（3DNews / Chiphell 等）与社区硬件资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      desc: '依据群晖官方规格书、公开媒体拆解（iThome 等）与社区硬件资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
       refHeading: '参考资料（官方置顶，点击在新窗口打开）'
     },
     en: {
       badge: 'Teardown + Spec',
       title: 'Data Source: Teardown + Spec (Inferred)',
-      desc: 'Compiled from official Synology specs, published PCB teardowns (3DNews / Chiphell), and community hardware wikis (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      desc: 'Compiled from official Synology specs, published PCB teardowns (iThome), and community hardware wikis (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
       refHeading: 'References (Official first, opens in new tab)'
     },
     refs: [
@@ -1287,7 +1287,7 @@
       {
         zh: '官方规格书 (PDF) — Synology DS415play Data Sheet',
         en: 'Official Datasheet (PDF) — Synology DS415play Data Sheet',
-        url: 'https://global.download.synology.com/download/Document/DataSheet/DiskStation/14-year/DS415play/Synology_DS415play_Data_Sheet_enu.pdf'
+        url: 'https://global.download.synology.com/download/Document/Hardware/DataSheet/DiskStation/15-year/DS415play/enu/Synology_DS415play_Data_Sheet_enu.pdf'
       },
       {
         zh: '官方 KB — 群晖 NAS 处理器型号与平台架构',
@@ -1310,9 +1310,9 @@
         url: 'https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices'
       },
       {
-        zh: '第三方拆解评测 (3DNews) — DS415play 主板与内存/控制器实拍',
-        en: '3rd-Party Teardown (3DNews) — DS415play PCB, DRAM & Controller Review',
-        url: 'https://3dnews.ru/901222'
+        zh: '第三方拆解评测 (iT邦幫忙) — DS415play 主板芯片与内存实拍',
+        en: '3rd-Party Teardown (iThome) — DS415play PCB, DRAM & Controller Teardown',
+        url: 'https://ithelp.ithome.com.tw/articles/10156206'
       }
     ]
   };

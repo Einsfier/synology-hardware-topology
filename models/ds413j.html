@@ -518,7 +518,7 @@
           lines: ['1× 后置 RJ-45 1000BASE-T', 'Marvell Alaska 88E1318 PHY', 'RAID 5 ~87–108 R / ~50–59 W*'],
           badge: '⚠ 单千兆（无聚合 / 无万兆槽）',
           meta: {
-            bdf: 'Kirkwood 88F6282 On-Die GbE MAC → Marvell Alaska 88E1318 PHY (SmallNetBuilder 拆解确认)',
+            bdf: 'Kirkwood 88F6282 On-Die GbE MAC → Marvell Alaska 88E1318 (SNB) / 88E1116R (3DNews) PHY*',
             cap: '1× 1GbE 全双工 (理论 125 MB/s) · 支持 WOL 网络唤醒 · 不支持链路聚合',
             sta: '直连片内 GMAC（零 PCIe 占用）；RAID 5 读约 87–108 MB/s，写约 50–59 MB/s',
             driver: 'mv643xx_eth (88f6281 平台)',
@@ -527,10 +527,10 @@
         },
         dev_sys: {
           bdf: '主板固件、控制与供电散热', title: 'SPI / PIC16F883 / 散热供电',
-          lines: ['• 板载 SPI NOR 引导闪存 (16MB*)', '• Microchip PIC16F883 MCU + CESA', '• 2× 80×80mm 后置风扇 (18.9 dB)', '• 100W 外置电源 (12V 8.33A)'],
+          lines: ['• 板载 SPI NOR 引导闪存 (4MB*)', '• Microchip PIC16F883 MCU + CESA', '• 2× 80×80mm 后置风扇 (18.9 dB)', '• 100W 外置电源 (12V 8.33A)'],
           badge: '31.56W 存取 / 7.68W 休眠',
           meta: {
-            bdf: 'SPI NOR Boot Flash (16 MB* per SNB) + Microchip PIC16F883 MCU + Dual 80mm Fans + 100W 4-pin PSU',
+            bdf: 'SPI NOR Boot Flash (4 MB* 88f6281) + Microchip PIC16F883 MCU + Dual 80mm Fans + 100W 4-pin PSU',
             cap: '100W 外置适配器 (12V 8.33A) ｜ 2× 80×80mm 后置风扇 ｜ 标称噪音 18.9 dB(A)',
             sta: '机身尺寸 184 × 168 × 230 mm (2.23 kg)；存取功耗 31.56W，硬盘休眠 7.68W',
             driver: 'spi-orion / mv_cesa / synobios*',
@@ -708,7 +708,7 @@
           lines: ['1× Rear RJ-45 1000BASE-T', 'Marvell Alaska 88E1318 PHY', 'RAID 5 ~87–108 R / ~50–59 W*'],
           badge: '⚠ Single 1GbE (No LACP / 10GbE)',
           meta: {
-            bdf: 'Kirkwood 88F6282 On-Die GbE MAC → Marvell Alaska 88E1318 PHY (SmallNetBuilder Confirmed)',
+            bdf: 'Kirkwood 88F6282 On-Die GbE MAC → Marvell Alaska 88E1318 (SNB) / 88E1116R (3DNews) PHY*',
             cap: '1× 1GbE Full-Duplex (125 MB/s line rate) · Wake on LAN · No Link Aggregation',
             sta: 'Connected directly to SoC GbE MAC (zero PCIe lanes); RAID 5 ~87–108 MB/s read / ~50–59 MB/s write',
             driver: 'mv643xx_eth (88f6281 platform)',
@@ -717,10 +717,10 @@
         },
         dev_sys: {
           bdf: 'Firmware, Control & Thermal/PSU', title: 'SPI / PIC16F883 / Cooling & PSU',
-          lines: ['• Onboard SPI NOR Boot Flash (16MB*)', '• Microchip PIC16F883 MCU + CESA', '• Dual 80×80mm Rear Fans (18.9 dB)', '• 100W Ext PSU (12V 8.33A)'],
+          lines: ['• Onboard SPI NOR Boot Flash (4MB*)', '• Microchip PIC16F883 MCU + CESA', '• Dual 80×80mm Rear Fans (18.9 dB)', '• 100W Ext PSU (12V 8.33A)'],
           badge: '31.56W Access / 7.68W Idle',
           meta: {
-            bdf: 'SPI NOR Boot Flash (16 MB* per SNB) + Microchip PIC16F883 MCU + Dual 80mm Fans + 100W 4-pin PSU',
+            bdf: 'SPI NOR Boot Flash (4 MB* 88f6281) + Microchip PIC16F883 MCU + Dual 80mm Fans + 100W 4-pin PSU',
             cap: '100W External Brick (12V 8.33A) | 2× 80×80mm Rear Fans | 18.9 dB(A) Noise',
             sta: '184 × 168 × 230 mm chassis (2.23 kg); 31.56W access / 7.68W HDD hibernation',
             driver: 'spi-orion / mv_cesa / synobios*',
@@ -1278,8 +1278,13 @@
         url: 'https://techinfodepot.shoutwiki.com/wiki/Synology_DiskStation_DS413j'
       },
       {
-        en: '[Third-Party Teardown] 3DNews.ru — Synology DS413j Review & Teardown (H5TQ2G83BFR / 88SX7042)',
-        zh: '[第三方拆解] 3DNews.ru — Synology DS413j 评测与芯片拆解 (H5TQ2G83BFR / 88SX7042)',
+        en: '[Third-Party Teardown] SmallNetBuilder — Synology DS413j Review (88SX7042 / 88E1318 / PIC16F883)',
+        zh: '[第三方拆解] SmallNetBuilder — Synology DS413j 评测与芯片表 (88SX7042 / 88E1318 / PIC16F883)',
+        url: 'https://www.smallnetbuilder.com/nas/nas-reviews/synology-ds413j-diskstation-reviewed/'
+      },
+      {
+        en: '[Third-Party Teardown] 3DNews.ru — Synology DS413j Review & Teardown (H5TQ2G83BFR / 88SX7042 / 88E1116R)',
+        zh: '[第三方拆解] 3DNews.ru — Synology DS413j 评测与芯片拆解 (H5TQ2G83BFR / 88SX7042 / 88E1116R)',
         url: 'https://3dnews.ru/636189/page-1.html'
       }
     ]

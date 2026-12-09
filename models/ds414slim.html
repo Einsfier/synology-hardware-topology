@@ -520,7 +520,7 @@
           badge: '双 1GbE LACP · 无万兆扩展槽',
           meta: {
             bdf: 'Armada 370 On-Die GbE MAC ×2 → 2× Marvell Alaska 88E1512 PHY (拆解确认)',
-            cap: '2× 1GbE 全双工 (每口 125 MB/s) · 支持 Link Aggregation 与 Failover',
+            cap: '2× 1GbE 全双工 (每口 125 MB/s) · 支持 Link Aggregation、Failover 与 Wake on LAN/WAN',
             sta: '官方标称 Windows 读 >110.91 MB/s、写 >54.53 MB/s',
             driver: 'mvneta (armada370 平台*)',
             detail: '拆解确认主板搭载两颗 Marvell Alaska 88E1512 千兆以太网 PHY，配合片内双 GMAC 实现双千兆网口及 LACP 聚合/故障转移。'
@@ -528,10 +528,10 @@
         },
         dev_sys: {
           bdf: '板载固件与系统管理', title: 'SPI 闪存 / MCU / 散热供电',
-          lines: ['• 8 MiB SPI 闪存 (MX25L6406E*)', '• PIC16F 系统管理单片机*', '• 60mm 底部风扇 (Evercool RD 检测)', '• 30W 外置电源 (15.48W 存取)'],
+          lines: ['• 8 MiB SPI 闪存 (Micron*)', '• PIC16F 系统管理单片机*', '• 60mm 底部风扇 (Evercool RD 检测)', '• 30W 外置电源 (15.48W 存取)'],
           badge: '15.48W 存取 / 11.04W 休眠',
           meta: {
-            bdf: '8 MiB SPI NOR Flash (MX25L6406E*) + PIC16F MCU* + Evercool EC6010L12ER (60×60×10mm)',
+            bdf: '8 MiB SPI NOR Flash (Micron*) + PIC16F MCU* + Evercool EC6010L12ER (60×60×10mm)',
             cap: '30W 外置适配器 ｜ 60×60×10mm 底部可拆卸风扇 ｜ 噪音 21.8 dB(A)',
             sta: '机身尺寸 120 × 105 × 142 mm (0.66 kg)；存取功耗 15.48W，硬盘休眠 11.04W',
             driver: 'spi-orion / synology-microp*',
@@ -710,7 +710,7 @@
           badge: 'Dual 1GbE LACP · No 10GbE Slot',
           meta: {
             bdf: 'Armada 370 On-Die GbE MAC ×2 → 2× Marvell Alaska 88E1512 PHY (Teardown Confirmed)',
-            cap: '2× 1GbE Full-Duplex (125 MB/s each) · Link Aggregation & Failover',
+            cap: '2× 1GbE Full-Duplex (125 MB/s each) · Link Aggregation, Failover & Wake on LAN/WAN',
             sta: 'Rated >110.91 MB/s seq read & >54.53 MB/s seq write',
             driver: 'mvneta (armada370 platform*)',
             detail: 'Teardowns confirm two Marvell Alaska 88E1512 Gigabit PHYs paired with the SoC dual GbE MACs for Link Aggregation and failover; no 2.5GbE or 10GbE upgrade path.'
@@ -718,10 +718,10 @@
         },
         dev_sys: {
           bdf: 'Firmware & Board Support', title: 'SPI Flash / MCU / Thermal & PSU',
-          lines: ['• 8 MiB SPI Flash (MX25L6406E*)', '• PIC16F System Management MCU*', '• 60mm Bottom Fan (Evercool RD)', '• 30W Ext PSU (15.48W Access)'],
+          lines: ['• 8 MiB SPI Flash (Micron*)', '• PIC16F System Management MCU*', '• 60mm Bottom Fan (Evercool RD)', '• 30W Ext PSU (15.48W Access)'],
           badge: '15.48W Access / 11.04W Idle',
           meta: {
-            bdf: '8 MiB SPI NOR Flash (MX25L6406E*) + PIC16F MCU* + Evercool EC6010L12ER (60×60×10mm)',
+            bdf: '8 MiB SPI NOR Flash (Micron*) + PIC16F MCU* + Evercool EC6010L12ER (60×60×10mm)',
             cap: '30W External PSU | 60×60×10mm Bottom Removable Fan | 21.8 dB(A) Noise',
             sta: 'Compact 120 × 105 × 142 mm chassis (0.66 kg); 15.48W access / 11.04W HDD hibernation',
             driver: 'spi-orion / synology-microp*',

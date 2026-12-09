@@ -463,7 +463,7 @@
         '• 官方规格已确认：Marvell Armada 388 88F6828 (2C/2T @ 1.3GHz)、512MB DDR3 板载不可扩、4× 3.5"/2.5" SATA 非热插拔、1× 1GbE、后置 USB 3.0+2.0',
         '• 88F6828 关键差异：相比 88F6820 (2 口 SATA)，88F6828 片内原生集成 4× SATA 3.0 (6Gbps) 控制器与 6× SerDes，4 盘直连免外挂 PCIe-SATA 桥接芯片*',
         '• 实测与加密性能：RAID 5 顺序读 >112.82 / 写 >101.2 MB/s；片内硬件加密引擎开启后顺序读 ~50.19 / 写 ~36.93 MB/s（受 32 位双核与内存制约）',
-        '• 32 位平台与存储边界：armada38x (armhf · Linux 3.10-bsp，支持至 DSM 7.2)，无核显；仅支持 ext4（单卷上限 16 TB），不支持 Btrfs、TRIM 与 Docker/VMM',
+        '• 32 位平台与存储边界：armada38x (armhf · Linux 3.10-bsp，支持至 DSM 7.3)，无核显；仅支持 ext4（单卷上限 16 TB），不支持 Btrfs、TRIM 与 Docker/VMM',
         '• * 待实机核验项：4 盘位对应的原生 ataX/hostY 与 /sys/block/sata* 映射、外置 GbE PHY 具体型号与 mvneta 绑定待 lspci / syno_slot_mapping / sysfs 核验'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
@@ -488,7 +488,7 @@
             bdf: 'DSM 平台: armada38x (Linux 3.10-bsp · armhf 32-bit) ｜ 官方规格 + 芯片手册推算',
             cap: 'ARMv7 2C/2T @ 1.3 GHz · FPU/硬件加密/XOR 引擎 · 整机 21.6W(存取)/12.75W(休眠)',
             sta: '512MB DDR3 板载不可扩 ｜ 无核显 ｜ 原生 4× SATA 6Gbps + 6× SerDes（无外置 PCIe 槽）',
-            detail: 'Armada 388 (88F6828) 在 88F6820 基础上将片内原生 SATA 控制器扩展至 4 口，配合 6 条 SerDes 通道直接满足 DS416j 的 4 盘位、1GbE 与 USB 需求，无需外置 PCIe-to-SATA 桥接芯片；相比 DS414j (1.12GHz)，主频提升至 1.3GHz。'
+            detail: 'Armada 388 (88F6828) 在 88F6820 基础上将片内原生 SATA 控制器扩展至 4 口，配合 6 条 SerDes 通道直接满足 DS416j 的 4 盘位、1GbE 与 USB 需求，无需外置 PCIe-to-SATA 桥接芯片；相比 DS414j (1.2GHz)，主频提升至 1.3GHz。'
           }
         },
         dev_ram: {
@@ -675,7 +675,7 @@
         '• Confirmed Official Specs: Marvell Armada 388 88F6828 (2C/2T @ 1.3GHz), 512MB soldered DDR3, 4× 3.5"/2.5" non-hot-swap SATA, 1× 1GbE, rear USB 3.0 + 2.0',
         '• Key 88F6828 Advantage: Unlike 88F6820 (2× SATA), 88F6828 natively integrates 4× SATA 3.0 (6Gbps) ports & 6× SerDes—no external PCIe-to-SATA bridge IC needed*',
         '• Rated & Encrypted Speed: >112.82 MB/s seq read & >101.2 MB/s seq write (RAID 5); hardware crypto engine achieves ~50.19 MB/s read / ~36.93 MB/s write',
-        '• 32-bit Platform Bounds: armada38x (armhf · Linux 3.10-bsp, up to DSM 7.2), no iGPU; internal volumes limited to ext4 (16 TB max vol, no Btrfs/TRIM/Docker/VMM)',
+        '• 32-bit Platform Bounds: armada38x (armhf · Linux 3.10-bsp, up to DSM 7.3), no iGPU; internal volumes limited to ext4 (16 TB max vol, no Btrfs/TRIM/Docker/VMM)',
         '• * Pending Verification: Exact bay-to-native-SATA mapping (ataX/hostY via syno_slot_mapping & /sys/block/sata*), external GbE PHY IC & mvneta binding'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
@@ -700,7 +700,7 @@
             bdf: 'DSM Platform: armada38x (Linux 3.10-bsp · 32-bit armhf)  |  Official Spec + SoC Architecture',
             cap: 'ARMv7 2C/2T @ 1.3 GHz · FPU/HW Crypto/XOR Engine · 21.6W Access / 12.75W Hibernation',
             sta: '512MB Soldered DDR3 (Fixed) | No iGPU | Native 4× SATA 6Gbps + 6× SerDes (No External PCIe Slots)',
-            detail: 'Armada 388 (88F6828) expands native on-die SATA support to 4 ports compared to 88F6820 (2 ports), directly serving all 4 bays, 1GbE, and USB on DS416j without an external PCIe-to-SATA bridge chip. Clocked at 1.3 GHz (vs 1.12 GHz on DS414j).'
+            detail: 'Armada 388 (88F6828) expands native on-die SATA support to 4 ports compared to 88F6820 (2 ports), directly serving all 4 bays, 1GbE, and USB on DS416j without an external PCIe-to-SATA bridge chip. Clocked at 1.3 GHz (vs 1.2 GHz on DS414j).'
           }
         },
         dev_ram: {

@@ -550,12 +550,12 @@
         },
         dev_on_die: {
           bdf: 'SoC 片内与板载辅助', title: '核显 / 前置USB / 引导DOM',
-          lines: ['• Intel HD 400 (4K 硬解)', '• 1× 前置 USB 3.0 (SoC xHCI)', '• 子卡 DSM 引导 DOM 闪存', '• 双 92mm 滚珠风扇 · 90W 电源'],
-          badge: '29.01W 读写 / 12.5W 休眠 · 2×92mm',
+          lines: ['• Intel HD 400 (4K 硬解)', '• 1× 前置 USB 3.0 (SoC xHCI)', '• 子卡 DSM 引导 DOM 闪存', '• 双 92mm 滚珠风扇 · 100W 电源'],
+          badge: '29W 读写 / 12.5W 休眠 · 2×92mm',
           meta: {
             bdf: 'HD 400 + On-Die xHCI + Boot DOM + Dual 92mm Fans',
             cap: '片内核显 (1路 4K 或 3路 1080p) + 前置 USB 3.0 (5Gbps) + 子卡 DOM',
-            sta: '官测功耗 29.01W 访问 / 12.5W 休眠 ｜ 双 92×92mm 风扇 ｜ 90W 外置电源',
+            sta: '官测功耗 29W 访问 / 12.5W 休眠 ｜ 双 92×92mm 风扇 ｜ 100W 外置电源',
             driver: 'i915 / xhci_hcd / synobios',
             detail: 'Intel HD Graphics 400 支持 H.264/HEVC/MPEG-2/VC-1 硬件转码；前置 1× USB 3.0 由 SoC 原生 xHCI 直出；Chiphell 拆解确认 DSM 引导 DOM 位于接口子卡上，配合背部双 92mm 双滚珠风扇散热。'
           }
@@ -736,12 +736,12 @@
         },
         dev_on_die: {
           bdf: 'On-Die & Board Support', title: 'iGPU / Front USB / DOM',
-          lines: ['• Intel HD 400 (QSV 4K)', '• 1× Front USB 3.0 (SoC xHCI)', '• Daughterboard Boot DOM', '• Dual 92mm Fans · 90W PSU'],
-          badge: '29.01W Access / 12.5W Idle · 2×92mm',
+          lines: ['• Intel HD 400 (QSV 4K)', '• 1× Front USB 3.0 (SoC xHCI)', '• Daughterboard Boot DOM', '• Dual 92mm Fans · 100W PSU'],
+          badge: '29W Access / 12.5W Idle · 2×92mm',
           meta: {
             bdf: 'HD 400 + On-Die xHCI + Boot DOM + Dual 92mm Fans',
             cap: 'Integrated iGPU (1-ch 4K or 3-ch 1080p) + Front USB 3.0 (5Gbps) + Boot DOM',
-            sta: 'Rated 29.01W access / 12.5W hibernation | Dual 92×92mm fans | 90W PSU',
+            sta: 'Rated 29W access / 12.5W hibernation | Dual 92×92mm fans | 100W PSU',
             driver: 'i915 / xhci_hcd / synobios',
             detail: 'Intel HD Graphics 400 accelerates H.264/HEVC/MPEG-2/VC-1 transcoding; the single front USB 3.0 port runs on N3060\'s native xHCI; Chiphell teardown confirms the DSM boot DOM sits on the I/O daughterboard cooled by dual rear 92mm ball-bearing fans.'
           }
