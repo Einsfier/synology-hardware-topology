@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
 <title>Synology RS814+ / RS814RP+ (Intel Atom D2700) Hardware &amp; 8-Bay PCIe/SATA Topology | 群晖 RS814+ 硬件拓扑图</title>
-<meta name="description" content="Interactive hardware topology diagram for Synology RS814+ and RS814RP+ (Intel Atom D2700 Cedarview + Intel ICH10R): 1U 4-bay rackmount NAS, 1x DDR3 SO-DIMM up to 4GB, 6 ICH10R PCIe 1.1 lanes (no PCIe slot, no M.2), quad 1GbE via 2x PLX PEX8603 and 4x Intel WGI210AT, Etron EJ168A USB 3.0, ICH10R native SATA II 3Gbps, Silicon Image SiI3132 eSATA 3Gbps, and RX415/RX410 expansion up to 8 bays. 群晖 RS814+ / RS814RP+ 1U 4 盘位机架式 NAS 硬件互联与 8 盘位 PCIe/SATA 拓扑图。" />
-<meta name="keywords" content="Synology RS814+, Synology RS814RP+, Intel Atom D2700, cedarview, Intel ICH10R, 82801JIR, 1U rackmount NAS, 4-bay NAS, 8-bay NAS, PCIe topology, SATA topology, PLX PEX8603, Intel WGI210AT, Silicon Image SiI3132, SiI3826, Etron EJ168A, RX415, RX410, eSATA 3Gbps, ext4, 群晖RS814+, 群晖RS814RP+, 群晖硬件拓扑, 8盘位扩展" />
+<meta name="description" content="Interactive hardware topology diagram for Synology RS814+ and RS814RP+ (Intel Atom D2700 Cedarview + Intel ICH10R): 1U 4-bay rackmount NAS, 2x DDR3 SO-DIMM (2GB std, up to 4GB), 6 ICH10R PCIe 1.1 lanes (no PCIe slot, no M.2), quad 1GbE via 2x PLX PEX8603 and 4x Intel WGI210AT, Etron EJ168A USB 3.0, ICH10R native SATA II 3Gbps, Silicon Image SiI3132 eSATA 3Gbps, and RX415/RX410 expansion up to 8 bays. 群晖 RS814+ / RS814RP+ 1U 4 盘位机架式 NAS 硬件互联与 8 盘位 PCIe/SATA 拓扑图。" />
+<meta name="keywords" content="Synology RS814+, Synology RS814RP+, Intel Atom D2700, cedarview, Intel ICH10R, 82801JIR, 1U rackmount NAS, 4-bay NAS, 8-bay NAS, PCIe topology, SATA topology, PLX PEX8603, Intel WGI210AT, Silicon Image SiI3132, SiI3826, Etron EJ168A, RX415, RX410, eSATA 3Gbps, Btrfs, ext4, 群晖RS814+, 群晖RS814RP+, 群晖硬件拓扑, 8盘位扩展" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Synology RS814+ / RS814RP+ Hardware &amp; 8-Bay PCIe/SATA Topology | 群晖 RS814+ 硬件拓扑图" />
@@ -425,7 +425,7 @@
       canvasTitle: 'SYNOLOGY RS814+ / RS814RP+ 硬件架构与 8 盘位扩展拓扑图',
       canvasSub: 'Intel Atom D2700 (Cedarview · 2C/4T · 2.13GHz) + Intel ICH10R (82801JIR · 6× PCIe 1.1) ｜ 2014-01 发布 · 1U 4 盘位 (RP+ 双冗余电源) · 无 PCIe/M.2 槽 · 4× 1GbE · eSATA (RX415/RX410)',
       socBanner: 'Intel Atom D2700 (x86_64 · cedarview 平台 / Linux 3.10) + Intel ICH10R (82801JIR 南桥 · DMI x4 1.00 GB/s 互联)',
-      socSummary: '内存：1× DDR3 SO-DIMM (标配 2GB · 官方与 D2700 上限 4GB 非ECC) ｜ GMA 3650 无输出 · 无 AES-NI ｜ ICH10R PCIe 1.1：4–6 / 6 Lanes 已分配* (无开放槽 / 无 M.2)',
+      socSummary: '内存：2× DDR3 SO-DIMM (标配 1×2GB · 空余 1 槽扩至 4GB 非ECC) ｜ GMA 3650 无输出 · 无 AES-NI ｜ ICH10R PCIe 1.1：4–6 / 6 Lanes 已分配* (无开放槽 / 无 M.2)',
       socExtLabel: 'ICH10R 外置 PCIe 1.1 通道（2.5 GT/s · 8b/10b · 共 6 Lanes，4–6/6 已分配*，无开放槽）',
       socIntLabel: 'DMI x4 / ICH10R 原生 SATA II (6× 3G) & 内存 / 片内外设',
       backplaneTitle: '1U 内置 4 盘位热插拔背板（4× 3.5"/2.5" SATA II 3Gbps · 推算直连 ICH10R 原生 AHCI*，2 口原生 SATA II 闲置*；精确映射待 sysfs 核验）',
@@ -453,9 +453,9 @@
       },
       panel1Title: 'RS814+ / RS814RP+ 架构核实与推算边界（拆解推算 ｜ 4 内置 + 1× RX415/RX410 = 8 盘位）',
       panel1Lines: [
-        '• 官方规格确认 (2014-01)：Atom D2700 (2C/4T 2.13GHz)、2GB DDR3 (1× SO-DIMM 上限 4GB)、4× 1GbE、2× USB 3.0、1× eSATA、DE-9 Console',
+        '• 官方规格确认 (2014-01)：Atom D2700 (2C/4T 2.13GHz)、2GB DDR3 (2× SO-DIMM 上限 4GB)、4× 1GbE、2× USB 3.0、1× eSATA、DE-9 Console',
         '• 同代 cedarview 推算*：2× PEX8603* + 4× WGI210AT* (4–6/6 通道)、EJ168A* (USB3)、SiI3132* (eSATA)、ICH10R 原生 SATA II 3G 直连内置 4 盘*',
-        '• 版本与软件边界：814+ (200W/25.1dBA) vs 814RP+ (2×250W/52.6dBA)；最高 DSM 7.1.1-42962 (仅 ext4)；BDF 与盘位映射*待 lspci / syno_slot_mapping / sysfs 核验'
+        '• 版本与软件边界：814+ (200W/25.1dBA) vs 814RP+ (2×250W/52.6dBA)；最高 DSM 7.1.1-42962 (支持 Btrfs / ext4)；BDF 与盘位映射*待 lspci / syno_slot_mapping / sysfs 核验'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
       legend: [
@@ -469,16 +469,16 @@
       notes: [
         { title: '1. 强瓶颈 · RX415/RX410 四盘共享单路 eSATA（RX410 仅 1.5Gbps）及 SiI3132* x1*', text: '主机端 SiI3132* 受限于 PCIe 1.0 x1* (250 MB/s*)；接 RX415 跑 3Gbps (~62.5 MB/s/盘)，接老款 RX410 降为 1.5Gbps (~37 MB/s/盘)；独立建池。' },
         { title: '2. 桥接收敛 · 4× 1GbE 经 2× PEX8603* 汇聚，无 PCIe 与 M.2 扩展槽', text: '每对千兆口共享 1 条 PCIe 1.1 x1 (250 MB/s ≈ 2×125 MB/s 单向)；官方 RAID 5 聚合实测读 >330 / 写 >196 MB/s；无 10GbE 网卡槽或 M.2 槽。' },
-        { title: '3. 全盘 SATA II 3Gbps 与系统上限 · 无 AES-NI，官方止步 DSM 7.1.1 (仅 ext4)', text: 'ICH10R 原生接口上限 SATA II 3Gbps (加装 2.5" SATA SSD 缓存受限于 ~280 MB/s)；D2700 无 AES-NI；官方不支持 DSM 7.2 与 Btrfs 快照。' }
+        { title: '3. 全盘 SATA II 3Gbps 与系统上限 · 无 AES-NI，官方止步 DSM 7.1.1', text: 'ICH10R 原生接口上限 SATA II 3Gbps (加装 2.5" SATA SSD 缓存受限于 ~280 MB/s)；D2700 无 AES-NI；支持 Btrfs/ext4，官方止步 DSM 7.1.1（无 7.2）。' }
       ],
       ttKeys: { cap: '硬件规格', sta: '链路状态', driver: '驱动 / 芯片' },
       nodes: {
         soc: {
           title: 'Intel Atom D2700 + Intel ICH10R (82801JIR)',
           meta: {
-            bdf: 'DSM Platform: cedarview (Linux 3.10 · 初始 DSM 4.3 · 官方止步 DSM 7.1.1-42962 · 仅 ext4) ｜ 2014-01 发布',
+            bdf: 'DSM Platform: cedarview (Linux 3.10 · 初始 DSM 4.3 · 官方止步 DSM 7.1.1-42962 · Btrfs/ext4) ｜ 2014-01 发布',
             cap: '2C/4T @ 2.13GHz · 32nm · 1MB L2 · 10W TDP · 无 AES-NI ｜ ICH10R 6× PCIe 1.1 + 6× SATA II',
-            sta: '1× DDR3 SO-DIMM (标配 2GB / 官方与 D2700 IMC 上限 4GB 非ECC) ｜ 4–6 / 6 PCIe 1.1 Lanes 已分配*',
+            sta: '2× DDR3 SO-DIMM (标配 1×2GB + 1 空槽 / 官方与 D2700 IMC 上限 4GB 非ECC) ｜ 4–6 / 6 PCIe 1.1 Lanes 已分配*',
             detail: '2014 年 1 月 14 日发布的 1U 4 盘位 x86_64 机架式 Plus 机型，提供单电源 RS814+（200W）与双冗余电源 RS814RP+（2× 250W）。Atom D2700 经 DMI x4 (1.00 GB/s) 互联 ICH10R 南桥，无核显输出、无 AES-NI，亦无 PCIe 或 M.2 扩展槽。'
           }
         },
@@ -544,14 +544,14 @@
         },
         dev_busA: {
           bdf: '内存 · 串口 · 双型号电源对比 (官方)', title: '内存 · Console · 电源对比',
-          lines: ['• 1× DDR3 SO-DIMM (2G/上限4G)', '• 后置 DE-9 RS-232 维护 Console', '• RS814+: 200W 单电 (457.5mm)', '• RS814RP+: 2×250W 冗余 (591.8mm)'],
+          lines: ['• 2× DDR3 SO-DIMM (2G+空槽/4G)', '• 后置 DE-9 RS-232 维护 Console', '• RS814+: 200W 单电 (457.5mm)', '• RS814RP+: 2×250W 冗余 (591.8mm)'],
           badge: '3× 40mm 风扇 · 无外部 USB2',
           meta: {
-            bdf: 'D2700 IMC (1× SO-DIMM) + ICH10R UART/USB2(DOM)/LPC + 3× 40mm Fans + 200W / 2×250W RPSU',
-            cap: '1× DDR3 SO-DIMM (标配 2GB，升级 4GB 需拆换原条 · 官方与 CPU 上限 4GB 非ECC) · 1× DE-9 RS-232 Console (仅限生产/维护) · 3× 40×40×20mm 风扇',
+            bdf: 'D2700 IMC (2× SO-DIMM) + ICH10R UART/USB2(DOM)/LPC + 3× 40mm Fans + 200W / 2×250W RPSU',
+            cap: '2× DDR3 SO-DIMM (标配 1×2GB，可加装第 2 条 2GB 达 4GB · 官方与 CPU 上限 4GB 非ECC) · 1× DE-9 RS-232 Console (仅限生产/维护) · 3× 40×40×20mm 风扇',
             sta: 'RS814+: 单 200W PSU (44×430.5×457.5mm · 7.11kg · 49.8W/33.6W · 25.1dBA)；RS814RP+: 双 250W 冗余 RPSU (591.8mm 深 · 9.43kg · 57.5W/34.7W · 52.6dBA)',
             driver: 'UART / ehci-pci (内部 DOM*) / LPC (IT8728F*)',
-            detail: '快速安装指南确认需拧开背部双旋钮拉出主板托盘更换 4GB DDR3 SO-DIMM。机箱无外部 USB 2.0 接口，ICH10R 原生 USB 2.0 仅内部用于引导 DOM*；RS814RP+ 配备双电源蜂鸣器静音按键。'
+            detail: '快速安装指南确认需拧开背部双旋钮拉出主板托盘，在空余 SO-DIMM 槽加装 2GB DDR3 内存至 4GB。机箱无外部 USB 2.0 接口，ICH10R 原生 USB 2.0 仅内部用于引导 DOM*；RS814RP+ 配备双电源蜂鸣器静音按键。'
           }
         },
         dev_lan1: {
@@ -578,10 +578,10 @@
           badge: '四千兆封顶 (无 10G)',
           meta: { bdf: 'Rear 1GbE LAN 4 (推算 Intel WGI210AT* via PEX8603* #2，BDF 待 lspci 核验)', cap: '1000BASE-T 全双工 (125 MB/s)', sta: '官方 RAID 5 链路聚合实测读 >330 MB/s、写 >196 MB/s', driver: 'igb* / e1000e* (待 lspci 核验)', warn: 'RS814+ / RS814RP+ 无 PCIe 扩展槽，无法加装 10GbE 网卡，4× 1GbE 链路聚合为网络硬上限。' }
         },
-        hdd_1: { bay: '内置盘位 1*', title: 'SATA 盘位 1', lines: ['3.5" / 2.5" 热插拔', 'ICH10R SATA II*', '3Gbps · 仅 ext4'], meta: { bdf: 'Internal Bay 1 (推算直连 ICH10R 原生 SATA II*，精确 ataX/hostY 待 syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (热插拔 · 支持 HDD / 2.5" SATA SSD 缓存 · 仅 ext4)', detail: '支持 3.5" SATA HDD 与 2.5" SATA SSD（官方支持 2.5" SATA SSD 读写缓存，无 M.2 槽）；全盘均为 SATA II 3Gbps。' } },
-        hdd_2: { bay: '内置盘位 2*', title: 'SATA 盘位 2', lines: ['3.5" / 2.5" 热插拔', 'ICH10R SATA II*', '3Gbps · 仅 ext4'], meta: { bdf: 'Internal Bay 2 (推算直连 ICH10R 原生 SATA II*，精确 ataX/hostY 待 syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (热插拔 · 兼容 SATA III 盘降速至 3G)', detail: '推算直连 ICH10R 原生 AHCI 控制器，精确端口映射待实机 sysfs 核验。' } },
-        hdd_3: { bay: '内置盘位 3*', title: 'SATA 盘位 3', lines: ['3.5" / 2.5" 热插拔', 'ICH10R SATA II*', '3Gbps · 仅 ext4'], meta: { bdf: 'Internal Bay 3 (推算直连 ICH10R 原生 SATA II*，精确 ataX/hostY 待 syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (热插拔 · 仅 ext4 · 不支持 Btrfs)', detail: '受 cedarview 平台与 DSM 7.1.1 限制，官方仅支持 ext4 文件系统。' } },
-        hdd_4: { bay: '内置盘位 4*', title: 'SATA 盘位 4', lines: ['3.5" / 2.5" 热插拔', 'ICH10R SATA II*', '3Gbps · 仅 ext4'], meta: { bdf: 'Internal Bay 4 (推算直连 ICH10R 原生 SATA II*，精确 ataX/hostY 待 syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (热插拔 · 最高支持 DSM 7.1.1-42962)', detail: '4 个内置盘位与南桥经 DMI x4 (1.00 GB/s) 连至 Atom D2700。' } },
+        hdd_1: { bay: '内置盘位 1*', title: 'SATA 盘位 1', lines: ['3.5" / 2.5" 热插拔', 'ICH10R SATA II*', '3Gbps · Btrfs/ext4'], meta: { bdf: 'Internal Bay 1 (推算直连 ICH10R 原生 SATA II*，精确 ataX/hostY 待 syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (热插拔 · 支持 HDD / 2.5" SATA SSD 缓存 · Btrfs/ext4)', detail: '支持 3.5" SATA HDD 与 2.5" SATA SSD（官方支持 2.5" SATA SSD 读写缓存，无 M.2 槽）；全盘均为 SATA II 3Gbps。' } },
+        hdd_2: { bay: '内置盘位 2*', title: 'SATA 盘位 2', lines: ['3.5" / 2.5" 热插拔', 'ICH10R SATA II*', '3Gbps · Btrfs/ext4'], meta: { bdf: 'Internal Bay 2 (推算直连 ICH10R 原生 SATA II*，精确 ataX/hostY 待 syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (热插拔 · 兼容 SATA III 盘降速至 3G)', detail: '推算直连 ICH10R 原生 AHCI 控制器，精确端口映射待实机 sysfs 核验。' } },
+        hdd_3: { bay: '内置盘位 3*', title: 'SATA 盘位 3', lines: ['3.5" / 2.5" 热插拔', 'ICH10R SATA II*', '3Gbps · Btrfs/ext4'], meta: { bdf: 'Internal Bay 3 (推算直连 ICH10R 原生 SATA II*，精确 ataX/hostY 待 syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (热插拔 · 支持 Btrfs 与 ext4)', detail: 'DSM 6.0 及以上版本已官方支持 Btrfs 文件系统与快照复制，同时兼容 ext4。' } },
+        hdd_4: { bay: '内置盘位 4*', title: 'SATA 盘位 4', lines: ['3.5" / 2.5" 热插拔', 'ICH10R SATA II*', '3Gbps · Btrfs/ext4'], meta: { bdf: 'Internal Bay 4 (推算直连 ICH10R 原生 SATA II*，精确 ataX/hostY 待 syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (热插拔 · 最高支持 DSM 7.1.1-42962)', detail: '4 个内置盘位与南桥经 DMI x4 (1.00 GB/s) 连至 Atom D2700。' } },
         dev_pm: {
           bdf: 'RX415 (3G) / RX410 (1.5G) 端口倍增器 (推算)', title: 'Silicon Image SiI3826* / PM* (1转4路 SATA)',
           lines: ['将后置带锁 eSATA 拆分为 4 路 SATA 供 1U 4 盘位扩展柜（兼容 RX415 3Gbps / RX410 1.5Gbps）'],
@@ -611,7 +611,7 @@
       canvasTitle: 'SYNOLOGY RS814+ / RS814RP+ HARDWARE & 8-BAY EXPANSION TOPOLOGY',
       canvasSub: 'Intel Atom D2700 (Cedarview · 2C/4T · 2.13GHz) + Intel ICH10R (82801JIR · 6× PCIe 1.1)  |  Released 2014-01 · 1U 4-Bay (RP+ Redundant PSU) · No PCIe/M.2 Slot · 4× 1GbE · eSATA (RX415/RX410)',
       socBanner: 'Intel Atom D2700 (x86_64 · cedarview Platform / Linux 3.10) + Intel ICH10R (82801JIR Southbridge · DMI x4 1.00 GB/s Link)',
-      socSummary: 'RAM: 1× DDR3 SO-DIMM (2GB std · 4GB official & D2700 max Non-ECC) | GMA 3650 Unused · No AES-NI | ICH10R PCIe 1.1: 4–6 / 6 Lanes Allocated* (No Open Slot / No M.2)',
+      socSummary: 'RAM: 2× DDR3 SO-DIMM (1×2GB std + 1 free slot · 4GB max Non-ECC) | GMA 3650 Unused · No AES-NI | ICH10R PCIe 1.1: 4–6 / 6 Lanes Allocated* (No Open Slot / No M.2)',
       socExtLabel: 'ICH10R External PCIe 1.1 Lanes (2.5 GT/s · 8b/10b · 6 Lanes Total, 4–6/6 Allocated*, No Open Slot)',
       socIntLabel: 'DMI x4 / ICH10R Native SATA II (6× 3G) & Peripherals',
       backplaneTitle: '1U Internal 4-Bay Hot-Swap Backplane (4× 3.5"/2.5" SATA II 3Gbps · Inferred Direct to ICH10R Native AHCI*, 2 Native Ports Unused*; Bay Map Pending sysfs)',
@@ -639,9 +639,9 @@
       },
       panel1Title: 'RS814+ / RS814RP+ Spec & Platform Inference Boundaries (Teardown + Spec | 4 Internal + 1× RX415/RX410 = 8 Bays)',
       panel1Lines: [
-        '• Official Specs (2014-01): Atom D2700 (2C/4T 2.13GHz), 2GB DDR3 (1× SO-DIMM, 4GB max), 4× 1GbE, 2× USB 3.0, 1× eSATA, DE-9 Console',
+        '• Official Specs (2014-01): Atom D2700 (2C/4T 2.13GHz), 2GB DDR3 (2× SO-DIMM, 4GB max), 4× 1GbE, 2× USB 3.0, 1× eSATA, DE-9 Console',
         '• Cedarview-Inferred ICs*: 2× PEX8603* + 4× WGI210AT* (4–6/6 lanes), EJ168A* (USB3), SiI3132* (eSATA), ICH10R Native SATA II 3G for 4 bays*',
-        '• SKUs & OS Cap: 814+ (200W/25.1dBA) vs 814RP+ (2×250W/52.6dBA); max DSM 7.1.1-42962 (ext4 only); BDFs & bay map* pending lspci / syno_slot_mapping / sysfs'
+        '• SKUs & OS Cap: 814+ (200W/25.1dBA) vs 814RP+ (2×250W/52.6dBA); max DSM 7.1.1-42962 (Btrfs / ext4); BDFs & bay map* pending lspci / syno_slot_mapping / sysfs'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
       legend: [
@@ -655,16 +655,16 @@
       notes: [
         { title: '1. Severe · RX415/RX410 Shares One eSATA Link (RX410 1.5Gbps) & SiI3132* x1*', text: 'Host SiI3132* is capped at PCIe 1.0 x1* (250 MB/s*); RX415 runs at 3Gbps (~62.5 MB/s/drive), legacy RX410 at 1.5Gbps (~37 MB/s/drive). Use separate pool.' },
         { title: '2. Switched GbE · 4× 1GbE via 2× PEX8603*; No PCIe or M.2 Slots', text: 'Each GbE pair shares one PCIe 1.1 x1 (250 MB/s = 2× 125 MB/s simplex); official RAID 5 rated >330 MB/s read / >196 MB/s write; no 10GbE or M.2 upgrade.' },
-        { title: '3. All-SATA II 3Gbps & OS Cap · No AES-NI; DSM 7.1.1 Max (ext4 Only)', text: 'ICH10R native ports max out at SATA II 3Gbps (~280 MB/s cap for 2.5" SATA SSD cache); Atom D2700 lacks AES-NI; no DSM 7.2 or Btrfs support.' }
+        { title: '3. All-SATA II 3Gbps & OS Cap · No AES-NI; DSM 7.1.1 Max', text: 'ICH10R native ports max out at SATA II 3Gbps (~280 MB/s cap for 2.5" SATA SSD cache); Atom D2700 lacks AES-NI; supports Btrfs/ext4, max DSM 7.1.1 (no 7.2).' }
       ],
       ttKeys: { cap: 'Spec', sta: 'Link / Role', driver: 'Driver / IC' },
       nodes: {
         soc: {
           title: 'Intel Atom D2700 + Intel ICH10R (82801JIR)',
           meta: {
-            bdf: 'DSM Platform: cedarview (Linux 3.10 · Initial DSM 4.3 · Max Official DSM 7.1.1-42962 · ext4 Only)  |  Released 2014-01',
+            bdf: 'DSM Platform: cedarview (Linux 3.10 · Initial DSM 4.3 · Max Official DSM 7.1.1-42962 · Btrfs/ext4)  |  Released 2014-01',
             cap: '2C/4T @ 2.13GHz · 32nm · 1MB L2 · 10W TDP · No AES-NI  |  ICH10R 6× PCIe 1.1 + 6× SATA II',
-            sta: '1× DDR3 SO-DIMM (2GB std · 4GB official & D2700 IMC max Non-ECC)  |  4–6 / 6 PCIe 1.1 Lanes Allocated*',
+            sta: '2× DDR3 SO-DIMM (1×2GB std + 1 free slot · 4GB official & D2700 IMC max Non-ECC)  |  4–6 / 6 PCIe 1.1 Lanes Allocated*',
             detail: 'Launched Jan 14, 2014 in single-PSU RS814+ (200W) and redundant-PSU RS814RP+ (2× 250W) variants. Atom D2700 links via DMI x4 (1.00 GB/s) to the Intel ICH10R southbridge; headless iGPU, no AES-NI, and no PCIe or M.2 expansion slots.'
           }
         },
@@ -730,14 +730,14 @@
         },
         dev_busA: {
           bdf: 'RAM · Console · SKU Variants (Official)', title: 'RAM · Console · PSU SKUs',
-          lines: ['• 1× DDR3 SO-DIMM (2G / 4G max)', '• Rear DE-9 RS-232 Mfg Console', '• RS814+: 200W PSU (457.5mm)', '• RS814RP+: 2×250W RPS (591.8mm)'],
+          lines: ['• 2× DDR3 SO-DIMM (2G+slot/4G)', '• Rear DE-9 RS-232 Mfg Console', '• RS814+: 200W PSU (457.5mm)', '• RS814RP+: 2×250W RPS (591.8mm)'],
           badge: '3× 40mm Fans · No Ext USB2',
           meta: {
-            bdf: 'D2700 IMC (1× SO-DIMM) + ICH10R UART/USB2(DOM)/LPC + 3× 40mm Fans + 200W / 2×250W RPSU',
-            cap: '1× DDR3 SO-DIMM (2GB std; swap to 4GB module · 4GB official & CPU max Non-ECC) · 1× DE-9 RS-232 Console (mfg/service) · 3× 40×40×20mm fans',
+            bdf: 'D2700 IMC (2× SO-DIMM) + ICH10R UART/USB2(DOM)/LPC + 3× 40mm Fans + 200W / 2×250W RPSU',
+            cap: '2× DDR3 SO-DIMM (1×2GB std; add 2nd 2GB module for 4GB · 4GB official & CPU max Non-ECC) · 1× DE-9 RS-232 Console (mfg/service) · 3× 40×40×20mm fans',
             sta: 'RS814+: 1× 200W PSU (44×430.5×457.5mm · 7.11kg · 49.8W/33.6W · 25.1dBA); RS814RP+: 2× 250W RPSU (591.8mm deep · 9.43kg · 57.5W/34.7W · 52.6dBA)',
             driver: 'UART / ehci-pci (Internal DOM*) / LPC (IT8728F*)',
-            detail: 'Synology QSG specifies loosening 2 rear knobs to slide out the motherboard tray and swap the single 2GB SO-DIMM for a 4GB module. No external USB 2.0 ports (ICH10R USB 2.0 serves internal boot DOM* only); RS814RP+ adds dual RPS beep-off button.'
+            detail: 'Synology QSG specifies loosening 2 rear knobs to slide out the motherboard tray and add a second 2GB DDR3 SO-DIMM into the empty slot for 4GB total. No external USB 2.0 ports (ICH10R USB 2.0 serves internal boot DOM* only); RS814RP+ adds dual RPS beep-off button.'
           }
         },
         dev_lan1: {
@@ -764,10 +764,10 @@
           badge: 'Quad 1GbE Ceiling (No 10G)',
           meta: { bdf: 'Rear 1GbE LAN 4 (Inferred Intel WGI210AT* via PEX8603* #2; BDF pending lspci)', cap: '1000BASE-T Full-Duplex (125 MB/s)', sta: 'Official RAID 5 Link Aggregation >330 MB/s read, >196 MB/s write', driver: 'igb* / e1000e* (pending lspci)', warn: 'RS814+ / RS814RP+ has no PCIe expansion slot for 10GbE NICs; 4× 1GbE LACP is the hard network ceiling.' }
         },
-        hdd_1: { bay: 'Internal Bay 1*', title: 'SATA Bay 1', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R SATA II*', '3Gbps · ext4 Only'], meta: { bdf: 'Internal Bay 1 (Inferred ICH10R Native SATA II*; exact ataX/hostY pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap · HDD / 2.5" SATA SSD Cache · ext4 Only)', detail: 'Supports 3.5" SATA HDDs and 2.5" SATA SSDs (official 2.5" SATA SSD read/write cache; no M.2 slot); capped at SATA II 3Gbps.' } },
-        hdd_2: { bay: 'Internal Bay 2*', title: 'SATA Bay 2', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R SATA II*', '3Gbps · ext4 Only'], meta: { bdf: 'Internal Bay 2 (Inferred ICH10R Native SATA II*; exact ataX/hostY pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap · SATA III Drives Downshift to 3G)', detail: 'Inferred direct connection to ICH10R native AHCI; exact port map pending live sysfs.' } },
-        hdd_3: { bay: 'Internal Bay 3*', title: 'SATA Bay 3', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R SATA II*', '3Gbps · ext4 Only'], meta: { bdf: 'Internal Bay 3 (Inferred ICH10R Native SATA II*; exact ataX/hostY pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap · ext4 Only · No Btrfs)', detail: 'Capped at ext4 file system on cedarview / DSM 7.1.1 (no Btrfs).' } },
-        hdd_4: { bay: 'Internal Bay 4*', title: 'SATA Bay 4', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R SATA II*', '3Gbps · ext4 Only'], meta: { bdf: 'Internal Bay 4 (Inferred ICH10R Native SATA II*; exact ataX/hostY pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap · Max Official DSM 7.1.1-42962)', detail: 'All 4 internal bays share the DMI x4 (1.00 GB/s) link from ICH10R to Atom D2700.' } },
+        hdd_1: { bay: 'Internal Bay 1*', title: 'SATA Bay 1', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R SATA II*', '3Gbps · Btrfs/ext4'], meta: { bdf: 'Internal Bay 1 (Inferred ICH10R Native SATA II*; exact ataX/hostY pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap · HDD / 2.5" SATA SSD Cache · Btrfs/ext4)', detail: 'Supports 3.5" SATA HDDs and 2.5" SATA SSDs (official 2.5" SATA SSD read/write cache; no M.2 slot); capped at SATA II 3Gbps.' } },
+        hdd_2: { bay: 'Internal Bay 2*', title: 'SATA Bay 2', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R SATA II*', '3Gbps · Btrfs/ext4'], meta: { bdf: 'Internal Bay 2 (Inferred ICH10R Native SATA II*; exact ataX/hostY pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap · SATA III Drives Downshift to 3G)', detail: 'Inferred direct connection to ICH10R native AHCI; exact port map pending live sysfs.' } },
+        hdd_3: { bay: 'Internal Bay 3*', title: 'SATA Bay 3', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R SATA II*', '3Gbps · Btrfs/ext4'], meta: { bdf: 'Internal Bay 3 (Inferred ICH10R Native SATA II*; exact ataX/hostY pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap · Btrfs & ext4)', detail: 'Supports Btrfs file system and Snapshot Replication since DSM 6.0+, alongside ext4.' } },
+        hdd_4: { bay: 'Internal Bay 4*', title: 'SATA Bay 4', lines: ['3.5" / 2.5" Hot-Swap', 'ICH10R SATA II*', '3Gbps · Btrfs/ext4'], meta: { bdf: 'Internal Bay 4 (Inferred ICH10R Native SATA II*; exact ataX/hostY pending syno_slot_mapping / sysfs)', sta: 'SATA II 3Gbps (Hot-Swap · Max Official DSM 7.1.1-42962)', detail: 'All 4 internal bays share the DMI x4 (1.00 GB/s) link from ICH10R to Atom D2700.' } },
         dev_pm: {
           bdf: 'RX415 (3G) / RX410 (1.5G) Port Multiplier (Inferred)', title: 'Silicon Image SiI3826* / PM* (1-to-4 SATA)',
           lines: ['Splits Rear Locking eSATA into 4× SATA for 1U 4-Bay Expansion (Fits RX415 3Gbps / RX410 1.5Gbps)'],
@@ -1340,12 +1340,12 @@
       {
         en: '[Official] Synology Data Sheet (PDF) — RS814+ / RS814RP+',
         zh: '[官方] 群晖官方规格书 (PDF) — RS814+ / RS814RP+',
-        url: 'https://global.download.synology.com/download/Document/DataSheet/RackStation/14-year/RS814+/Synology_RS814+_Data_Sheet_enu.pdf'
+        url: 'https://global.download.synology.com/download/Document/Hardware/DataSheet/RackStation/14-year/RS814+/enu/Synology_RS814_Plus_RS814RP_Plus_Data_Sheet_enu.pdf'
       },
       {
         en: '[Official] Synology Quick Installation Guide (PDF) — RS814+ / RS814RP+',
         zh: '[官方] 群晖官方快速安装指南 (PDF) — RS814+ / RS814RP+',
-        url: 'https://global.download.synology.com/download/Document/HIG/RackStation/14-year/RS814+/Synology_RS814+_Plus_QI_enu.pdf'
+        url: 'https://global.download.synology.com/download/Document/Hardware/HIG/RackStation/14-year/RS814+/enu/Syno_QIG_RS814_Plus_RS814RP_Plus_enu.pdf'
       },
       {
         en: '[Official] Synology KB — NAS CPU & Platform Architecture (cedarview)',

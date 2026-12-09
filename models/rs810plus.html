@@ -422,7 +422,7 @@
   "toolbarSub": "数据来源：拆解推算（官方规格确认 D510 / 1GB DDR2 / 2× 1GbE / 2× USB2 / 1× eSATA / 热插拔 4 盘位；同平台 DS1010+ 拆解推算 82574L / SiI3132；*待实机核验）｜ 悬停或点击节点查看详情",
   "exportBtn": "导出高清 PNG",
   "exportName": "synology-rs810plus-1u-4bay-topology-zh.png",
-  "canvasTitle": "SYNOLOGY RS810+ 硬件架构与 1U 4 盘位内部互联拓扑图（PLUS 机架 · 2010-07*；RS810RP+ 为冗余电源版）",
+  "canvasTitle": "SYNOLOGY RS810+ 硬件架构与 1U 4 盘位内部互联拓扑图（PLUS 机架 · 2010-07；RS810RP+ 为冗余电源版）",
   "canvasSub": "Intel Atom D510 (Pineview · 2C/4T · 1.66GHz) + Intel ICH9R (82801IR · 6× PCIe 1.1) ｜ 热插拔 4 盘位 · 2× 1GbE · 后置 eSATA 接 RX410 扩展至 8 盘 · 无 PCIe 槽/M.2/USB3",
   "socBanner": "Intel Atom D510 (x86_64 · x86 平台) + Intel ICH9R (82801IR 南桥 · DMI 1.0 x4 1.00 GB/s 互联)",
   "socSummary": "内存：DDR2-800 SO-DIMM (标配 1GB · 官方上限 3GB · D510 IMC 上限 4GB 非ECC) ｜ 无 AES-NI ｜ ICH9R PCIe 1.1：3 / 6 Lanes 已分配* (2× 82574L + SiI3132 · 无开放槽)",
@@ -497,8 +497,8 @@
     "• 官方规格已确认：Atom D510 (2C/4T 1.66GHz)、1GB DDR2 (上限 3GB)、4× SATA II 热插拔、2× 1GbE、2× USB 2.0、1× eSATA；RS810RP+ 为冗余电源变体",
     "• 同平台推算*：RS810+ 与 DS1010+ 同为 D510 + ICH9R；网口按 2× Intel 82574L、eSATA 按 SiI3132 (PCIe 1.1 x1) 推算，未见 RS810+ 专属拆解",
     "• 通道推算*：D510 经 DMI 1.0 x4 连 ICH9R；2× 82574L + SiI3132 共占 3/6 PCIe 1.1；4 内置盘走 ICH9R 原生 SATA II；eSATA 经 SiI3132 以支持 RX410 端口倍增",
-    "• 扩展：官方文档列 RX410 (4 盘) 经 eSATA 扩展，总计 8 盘；DX510 是否兼容待核实",
-    "• * 待实机核验项：82574L / SiI3132 精确 BDF、eSATA 控制器归属、4 盘位 ataX 映射，以及 DSM 上限，待 lspci / syno_slot_mapping / sysfs 确认"
+    "• 扩展：官方兼容列表仅列 RX410 (4 盘) 经 eSATA 3Gbps 扩展至 8 盘（未列 DX510）；最高支持 DSM 5.2 (已 EOL)",
+    "• * 待实机核验项：82574L / SiI3132 精确 BDF、eSATA 控制器归属与 4 盘位 ataX 映射，待 lspci / syno_slot_mapping / sysfs 确认"
   ],
   "panel2Title": "链路图例与关键瓶颈分析",
   "legend": [
@@ -532,7 +532,7 @@
     "soc": {
       "title": "Intel Atom D510 + Intel ICH9R (82801IR)",
       "meta": {
-        "bdf": "DSM Platform: x86 (x86_64 · Pineview) ｜ RS810+ / RS810RP+ ｜ 发布 2010-07*",
+        "bdf": "DSM Platform: x86 (x86_64 · Pineview) ｜ RS810+ / RS810RP+ ｜ 发布 2010-07 ｜ 最高 DSM 5.2 (EOL)",
         "cap": "2C/4T @ 1.66GHz · 45nm · 1MB L2 · 13W TDP · 无 AES-NI ｜ ICH9R 6× PCIe 1.1 + 6× SATA II + 12× USB 2.0",
         "sta": "DDR2-800 SO-DIMM (标配 1GB · 官方上限 3GB) ｜ 3 / 6 PCIe 1.1 Lanes 已分配*",
         "detail": "1U 4 盘位机架式 Plus 机型，另有冗余电源版 RS810RP+。Atom D510 经 DMI 1.0 x4 (1.00 GB/s 单向) 连接 Intel ICH9R (82801IR) 南桥；无 PCIe 槽、M.2、USB 3.0。"
@@ -561,16 +561,16 @@
       "lines": [
         "• 内部引导 DOM*",
         "• BIOS 闪存 + 前面板 MCU*",
-        "• 机架风扇 + 电源 (推算)",
+        "• 3× 40mm 风扇 · 68W 满载",
         "• RS810RP+ 为冗余电源"
       ],
       "badge": "1U 机架 · 单电源 / 冗余 RP",
       "meta": {
         "bdf": "Internal boot DOM / BIOS Flash / front-panel MCU (同平台 DS1010+/DS411+ 推算)",
-        "cap": "1U 机箱 44 × 430.5 × 457.5 mm (RS810RP+ 深 570.5 mm)",
+        "cap": "1U 机箱 44 × 430.5 × 457.5 mm (RP+ 深 570.5 mm) · 3× 40mm 风扇 · 68W 访问 / 28W 休眠",
         "sta": "RS810+ 单电源；RS810RP+ 冗余电源 (Redundant Power)",
         "driver": "usb-storage (DOM) / LPC / synobios*",
-        "detail": "引导介质、风扇与电源规格未见 RS810+ 专属拆解，按同 D510 平台推算，待实机核验。"
+        "detail": "风扇 (3× 40mm) 与功耗 (68W) 来自官方规格书；引导 DOM 与固件细节未见 RS810+ 专属拆解，按同 D510 平台推算，待实机核验。"
       }
     },
     "dev_nic": {
@@ -587,7 +587,7 @@
         "cap": "2× PCIe 1.1 x1 (2.5GT/s, 8b/10b → 250 MB/s) → 2× 1000BASE-T (125 MB/s)",
         "sta": "占用 ICH9R 6 条 PCIe 1.1 通道中的 2 条*，每口 2× 余量",
         "driver": "e1000e (待实机 lspci 核验)",
-        "detail": "官方规格确认 2× Gigabit LAN 并支持故障转移与链路聚合；控制器型号按同平台 DS1010+ 推算为 82574L。"
+        "detail": "官方规格确认 2× Gigabit LAN、故障转移、链路聚合与 Wake on LAN/WAN；控制器型号按同平台 DS1010+ 推算为 82574L。"
       }
     },
     "dev_sata": {
@@ -762,7 +762,7 @@
   "toolbarSub": "Source: Teardown + Spec (Official D510 / 1GB DDR2 / 2× 1GbE / 2× USB2 / 1× eSATA / hot-swap 4-bay; 82574L / SiI3132 inferred from sibling DS1010+; *pending live check)  |  Hover or tap to inspect",
   "exportBtn": "Export PNG",
   "exportName": "synology-rs810plus-1u-4bay-topology-en.png",
-  "canvasTitle": "SYNOLOGY RS810+ HARDWARE & 1U 4-BAY INTERNAL TOPOLOGY (PLUS RACK · 2010-07*; RS810RP+ = REDUNDANT PSU)",
+  "canvasTitle": "SYNOLOGY RS810+ HARDWARE & 1U 4-BAY INTERNAL TOPOLOGY (PLUS RACK · 2010-07; RS810RP+ = REDUNDANT PSU)",
   "canvasSub": "Intel Atom D510 (Pineview · 2C/4T · 1.66GHz) + Intel ICH9R (82801IR · 6× PCIe 1.1)  |  Hot-Swap 4-Bay · 2× 1GbE · Rear eSATA to RX410 (8 Bays) · No PCIe Slot/M.2/USB3",
   "socBanner": "Intel Atom D510 (x86_64 · x86 Platform) + Intel ICH9R (82801IR Southbridge · DMI 1.0 x4 1.00 GB/s Link)",
   "socSummary": "RAM: DDR2-800 SO-DIMM (1GB std · 3GB official max · 4GB D510 IMC max Non-ECC) | No AES-NI | ICH9R PCIe 1.1: 3 / 6 Lanes Allocated* (2× 82574L + SiI3132 · No Open Slot)",
@@ -837,8 +837,8 @@
     "• Confirmed Official Specs: Atom D510 (2C/4T 1.66GHz), 1GB DDR2 (3GB max), 4× hot-swap SATA II, 2× 1GbE, 2× USB 2.0, 1× eSATA; RS810RP+ is the redundant-PSU variant",
     "• Sibling Inference*: RS810+ shares D510 + ICH9R with DS1010+; 2× Intel 82574L and a SiI3132 (PCIe 1.1 x1) for eSATA are inferred; no RS810+-specific teardown found",
     "• Lane Inference*: D510 links via DMI 1.0 x4 to ICH9R; 2× 82574L + SiI3132 use 3/6 PCIe 1.1; 4 bays on ICH9R native SATA II; eSATA via SiI3132 for RX410 port multiplication",
-    "• Expansion: official docs list RX410 (4 bays) over eSATA for 8 bays total; DX510 compatibility unverified",
-    "• * Pending Live Check: exact 82574L / SiI3132 BDFs, eSATA controller ownership, bay ataX map and max DSM via lspci / syno_slot_mapping / sysfs"
+    "• Expansion: official compatibility lists RX410 (4 bays) over eSATA 3Gbps for 8 bays total (DX510 not listed); max DSM 5.2 (EOL)",
+    "• * Pending Live Check: exact 82574L / SiI3132 BDFs, eSATA controller ownership and bay ataX map via lspci / syno_slot_mapping / sysfs"
   ],
   "panel2Title": "Link Legend & Key Bottlenecks",
   "legend": [
@@ -872,7 +872,7 @@
     "soc": {
       "title": "Intel Atom D510 + Intel ICH9R (82801IR)",
       "meta": {
-        "bdf": "DSM Platform: x86 (x86_64 · Pineview)  |  RS810+ / RS810RP+  |  Released 2010-07*",
+        "bdf": "DSM Platform: x86 (x86_64 · Pineview)  |  RS810+ / RS810RP+  |  Released 2010-07  |  Max DSM 5.2 (EOL)",
         "cap": "2C/4T @ 1.66GHz · 45nm · 1MB L2 · 13W TDP · No AES-NI | ICH9R 6× PCIe 1.1 + 6× SATA II + 12× USB 2.0",
         "sta": "DDR2-800 SO-DIMM (1GB std · 3GB official max) | 3 / 6 PCIe 1.1 Lanes Allocated*",
         "detail": "1U 4-bay Plus-series RackStation with a redundant-PSU variant (RS810RP+). Atom D510 links via DMI 1.0 x4 (1.00 GB/s simplex) to Intel ICH9R (82801IR); no PCIe slot, M.2 or USB 3.0."
@@ -901,16 +901,16 @@
       "lines": [
         "• Internal Boot DOM*",
         "• BIOS Flash + Front-Panel MCU*",
-        "• Rack Fans + PSU (inferred)",
+        "• 3× 40mm Fans · 68W Access",
         "• RS810RP+ Redundant PSU"
       ],
       "badge": "1U Rack · Single PSU / RP Redundant",
       "meta": {
         "bdf": "Internal boot DOM / BIOS Flash / front-panel MCU (inferred from sibling DS1010+/DS411+)",
-        "cap": "1U chassis 44 × 430.5 × 457.5 mm (RS810RP+ 570.5 mm deep)",
+        "cap": "1U chassis 44 × 430.5 × 457.5 mm (RP+ 570.5 mm deep) · 3× 40mm fans · 68W access / 28W hibernation",
         "sta": "RS810+ single PSU; RS810RP+ Redundant Power",
         "driver": "usb-storage (DOM) / LPC / synobios*",
-        "detail": "Boot media, fan and PSU details have no RS810+-specific teardown and are inferred from the same D510 platform; pending live verification."
+        "detail": "Fan (3× 40mm) and power (68W) are from the official datasheet; boot DOM and firmware details are inferred from the same D510 platform, pending live verification."
       }
     },
     "dev_nic": {
@@ -927,7 +927,7 @@
         "cap": "2× PCIe 1.1 x1 (2.5GT/s, 8b/10b → 250 MB/s) → 2× 1000BASE-T (125 MB/s)",
         "sta": "Consumes 2 of ICH9R's 6 PCIe 1.1 lanes*, 2× headroom per port",
         "driver": "e1000e (pending live lspci)",
-        "detail": "Official specs confirm 2× Gigabit LAN with failover and link aggregation; the 82574L part is inferred from the sibling DS1010+."
+        "detail": "Official specs confirm 2× Gigabit LAN with failover, link aggregation and Wake on LAN/WAN; the 82574L part is inferred from the sibling DS1010+."
       }
     },
     "dev_sata": {
@@ -1547,13 +1547,13 @@
     zh: {
       badge: '拆解推算',
       title: '数据来源：官方规格 + 评测拆解推算',
-      desc: '依据群晖 RS810+ / RS810RP+ 官方规格与文档、Intel Atom D510 规格，并参照同 D510 + ICH9R 平台 DS1010+ 的拆解评测推算（82574L / SiI3132 / 3/6 PCIe 分配为推算；发布年月 2010-07 待进一步核实；带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      desc: '依据群晖 RS810+ / RS810RP+ 官方规格书与支持文档、Intel Atom D400/D500 系列官方数据手册，并参照同 D510 + ICH9R 平台 DS1010+ 的拆解评测推算（82574L / SiI3132 / 3/6 PCIe 分配为推算；带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
       refHeading: '参考资料（官方优先 · 区分官方与社区/第三方）'
     },
     en: {
       badge: 'Teardown + Spec',
       title: 'Data Source: Official Spec + Teardown (Inferred)',
-      desc: 'Compiled from official Synology RS810+ / RS810RP+ specs & docs and Intel Atom D510 specs, with the sibling DS1010+ (same D510 + ICH9R platform) review/teardown used for inference (82574L / SiI3132 / 3-of-6 PCIe allocation are inferred; 2010-07 release month needs further confirmation; * marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      desc: 'Compiled from official Synology RS810+ / RS810RP+ datasheets & docs and Intel Atom D400/D500 Series datasheet, with the sibling DS1010+ (same D510 + ICH9R platform) review/teardown used for inference (82574L / SiI3132 / 3-of-6 PCIe allocation are inferred; * marks items pending live lspci, syno_slot_mapping & sysfs verification).',
       refHeading: 'References (Official First · Official vs Community/Third-Party)'
     },
     refs: [
@@ -1578,19 +1578,24 @@
         url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_DiskStation_RackStation_can_I_use_with_Synology_Expansion_Units'
       },
       {
-        en: "[Official] Intel ARK — Atom Processor D510 Specifications (1M Cache, 1.66 GHz)",
-        zh: "[官方] Intel ARK — Atom D510 处理器规格与内存/DMI 参数",
-        url: 'https://www.intel.com/content/www/us/en/products/sku/43098/intel-atom-processor-d510-1m-cache-1-66-ghz/specifications.html'
+        en: "[Official] Synology RS810+ / RS810RP+ Official Datasheet (PDF)",
+        zh: "[官方] 群晖 RS810+ / RS810RP+ 官方规格书 (PDF)",
+        url: 'https://global.download.synology.com/download/Document/Hardware/DataSheet/RackStation/10-year/RS810+/enu/Synology_RS810_Plus_Data_Sheet_enu.pdf'
+      },
+      {
+        en: "[Official] Synology KB — Last Upgradable DSM Version (RS810+: DSM 5.2, EOL)",
+        zh: "[官方] 群晖官方 KB — 最高可升级 DSM 版本 (RS810+ 止步 DSM 5.2，已 EOL)",
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/What_is_the_last_upgradable_software_version_for_my_Synology_product'
+      },
+      {
+        en: "[Official] Intel — Atom Processor D400 & D500 Series Datasheet Vol. 1 (D510)",
+        zh: "[官方] Intel 官方数据手册 — Atom D400 / D500 系列 (含 D510 规格)",
+        url: 'https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/atom-d400-d500-vol-1-datasheet.pdf'
       },
       {
         en: "[Review / Teardown] SmallNetBuilder — Synology DS1010+ (sibling D510 + ICH9R platform: 82574L / SiI3132)",
         zh: "[第三方拆解] SmallNetBuilder — DS1010+ 评测与拆解 (同 D510 + ICH9R 平台: 82574L / SiI3132)",
         url: 'https://www.smallnetbuilder.com/nas/nas-reviews/new-to-the-charts-synology-ds1010/'
-      },
-      {
-        en: "[Community] 007revad Wiki — Synology CPU & Platform List (RS810+ / D510)",
-        zh: "[社区资料] 007revad Wiki — Synology 处理器与平台汇总 (RS810+ / D510)",
-        url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/CPU-information.md'
       },
       {
         en: "[Community] 007revad Wiki — eSATA Expansion Unit Support",

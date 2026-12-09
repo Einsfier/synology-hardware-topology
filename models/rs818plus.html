@@ -476,7 +476,7 @@
         soc: {
           title: 'Intel Atom C2538 SoC (Avoton / Rangeley)',
           meta: {
-            bdf: 'DSM Platform: avoton (Linux 3.10 · 支持至 DSM 7.2.x) ｜ 2018-01 发布',
+            bdf: 'DSM Platform: avoton (Linux 3.10 · 支持至 DSM 7.4 末代) ｜ 2018-01 发布',
             cap: '4C/4T @ 2.4GHz · 22nm · 2MB L2 · 15W TDP · 16× PCIe 2.0 · 无核显 · AES-NI',
             sta: '2× DDR3L-1600 SO-DIMM (标配 2GB / 官方上限 16GB · 2× 8GB 非 ECC) ｜ 已分配 8 / 16 PCIe Lanes',
             detail: '2018 年 1 月与 RX418 同步发布的 1U 4 盘位企业级机架款，提供单电源 RS818+ 与双冗余电源 RS818RP+ 两个版本；主板未直接用原生 2×6G+4×3G SATA 引出盘位，而是全数通过 Marvell 88SE9235 提供 4× SATA III 6Gbps。'
@@ -641,7 +641,7 @@
       panel1Lines: [
         '• Official & Wiki: Atom C2538, 2× DDR3L SO-DIMM (2GB/16GB max), PCIe 2.0 x8(x4) slot (10GbE or M2D18/M2D17 SATA M.2 cache only), 2× USB 3.0',
         '• Board Controllers (3DNews Teardown): Marvell 88E1543 (4× 1GbE PHY), 88SE9235 (x2→4× SATA III), 88SE9170 (x1→eSATA), Etron EJ168A (x1→USB3)',
-        '• SKU Diff & Live Check: RS818+ (1× 100W / 3×40mm fans); RS818RP+ (2×150W RPS / 2×40mm fans); BDFs & bay order* pending lspci / syno_slot_mapping / sysfs'
+        '• SKU Diff & Live Check: RS818+ (1× 100W / 3×40mm fans); RS818RP+ (2×100W RPS / 2×40mm fans); BDFs & bay order* pending lspci / syno_slot_mapping / sysfs'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
       legend: [
@@ -662,7 +662,7 @@
         soc: {
           title: 'Intel Atom C2538 SoC (Avoton / Rangeley)',
           meta: {
-            bdf: 'DSM Platform: avoton (Linux 3.10 · Supported up to DSM 7.2.x)  |  Released 2018-01',
+            bdf: 'DSM Platform: avoton (Linux 3.10 · Supported up to DSM 7.4 Final)  |  Released 2018-01',
             cap: '4C/4T @ 2.4GHz · 22nm · 2MB L2 · 15W TDP · 16× PCIe 2.0 Lanes · Headless · AES-NI',
             sta: '2× DDR3L-1600 SO-DIMM (2GB std / 16GB max · 2× 8GB Non-ECC) | 8 / 16 PCIe Lanes Allocated',
             detail: 'Launched in Jan 2018 alongside RX418 in single-PSU (RS818+) and redundant-PSU (RS818RP+) variants. Rather than using C2538\'s mixed native SATA ports (only 2× 6G + 4× 3G), the board wires all 4 internal bays to a discrete Marvell 88SE9235.'
@@ -730,7 +730,7 @@
         },
         dev_busA: {
           bdf: 'On-Die Reserve & SKU Specs (Official)', title: 'On-Die Reserve · SKU Diff',
-          lines: ['• Native 6× SATA Unused* (2×6G+4×3G)', '• Mfg Console Port / Boot Flash', '• RS818+: 1×150W · 3×40mm Fans', '• RS818RP+: 2×150W RPS · 2×40mm'],
+          lines: ['• Native 6× SATA Unused* (2×6G+4×3G)', '• Mfg Console Port / Boot Flash', '• RS818+: 1×100W · 3×40mm Fans', '• RS818RP+: 2×100W RPS · 2×40mm'],
           badge: 'RS818+ / RS818RP+ Shared PCB',
           meta: {
             bdf: 'On-Die Native SATA (Reserved*) + Manufacturing Console + Chassis Variants (Official Specs)',
