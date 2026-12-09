@@ -511,7 +511,7 @@
           badge: '双 1GbE LACP · 加密读 >205 MB/s',
           meta: {
             bdf: 'AL-314 On-Die Ethernet MAC ×2 + 2× Realtek RTL8211DN GbE PHY (TechPowerUp 拆解确认)',
-            cap: '2× 1GbE RJ-45 (每口 125 MB/s · 支持 802.3ad 链路聚合、故障转移与 SHA 高可用)',
+            cap: '2× 1GbE RJ-45 (每口 125 MB/s · 支持 802.3ad 链路聚合、故障转移、WOL/WOW 与 SHA 高可用)',
             sta: '官方 Windows RAID 1 LACP：读 >216.1 MB/s、写 >142.5 MB/s（加密读 >205 / 写 >77 MB/s）',
             driver: 'al_eth + RTL8211DN PHY',
             detail: 'TechPowerUp 拆解确认采用两颗 Realtek RTL8211DN 千兆 PHY 芯片配合 AL-314 片内千兆 MAC；支持链路聚合、故障转移及 Synology High Availability (SHA)，无 2.5G/10GbE 扩展槽。'
@@ -592,7 +592,7 @@
           meta: {
             bdf: 'Rear eSATA Port → Synology DX513 (5-Bay) / DX213 (2-Bay) Silicon Image SiI3826/SiI3726 PMP',
             cap: 'DX513 / DX213 上行 1× eSATA 3Gbps (~300 MB/s) ｜ 下行 5× (DX513) 或 2× (DX213) SATA',
-            sta: '官方 KB 支持 DX513 / DX213 跨机箱扩卷与独立卷（官方兼容表不含 DX517；社区 Wiki 标注 DX517 可识别*）',
+            sta: '官方 KB 与社区 Wiki 均仅列 DX513 / DX213（支持跨机箱扩卷与独立卷，不含 DX517）',
             crit: '尽管 DS715 在官方兼容表中支持跨机箱扩容，但 Synology 最佳实践明确建议将存储池限定在单一机箱内：DX513 满载 5 盘共享单路 eSATA 3Gbps (~60 MB/s/盘)，一旦 eSATA 线松脱或扩展柜断电将导致跨机箱阵列离线损坏，务必在 DX513 上建立独立存储池。'
           }
         },
@@ -698,7 +698,7 @@
           badge: 'Dual 1GbE LACP · >205 MB/s Enc. R',
           meta: {
             bdf: 'AL-314 On-Die Ethernet MAC ×2 + 2× Realtek RTL8211DN GbE PHY (TechPowerUp Teardown Confirmed)',
-            cap: '2× 1GbE RJ-45 (125 MB/s per port · 802.3ad Link Aggregation, Failover & SHA)',
+            cap: '2× 1GbE RJ-45 (125 MB/s per port · 802.3ad Link Aggregation, Failover, WOL/WOW & SHA)',
             sta: 'Official RAID 1 LACP: >216.1 MB/s read, >142.5 MB/s write (encrypted >205 / >77 MB/s)',
             driver: 'al_eth + RTL8211DN PHY',
             detail: 'TechPowerUp teardown identifies dual Realtek RTL8211DN GbE PHY transceivers wired to AL-314 on-die GbE MACs; supports Link Aggregation, failover, and Synology High Availability (SHA) with no 2.5GbE/10GbE upgrade slot.'
@@ -779,7 +779,7 @@
           meta: {
             bdf: 'Rear eSATA Port → Synology DX513 (5-Bay) / DX213 (2-Bay) Silicon Image SiI3826/SiI3726 PMP',
             cap: 'DX513 / DX213 Uplink 1× eSATA 3Gbps (~300 MB/s) | Downstream 5× (DX513) or 2× (DX213) SATA',
-            sta: 'Official KB: Supports DX513 / DX213 cross-unit expansion & independent pools (DX517 not in official KB; listed in 007revad Wiki*)',
+            sta: 'Official KB & 007revad Wiki list only DX513 / DX213 (cross-unit expansion & independent pools; excludes DX517)',
             crit: 'Although Synology permits cross-unit expansion on DS715, Synology best practices advise keeping storage pools within a single chassis: 5 drives in DX513 share one ~300 MB/s eSATA 3Gbps cable (~60 MB/s/bay) and any cable disconnect takes a spanned array offline. Always create an independent pool on DX513.'
           }
         },
@@ -1357,7 +1357,7 @@
       {
         zh: '[官方] 群晖官方知识库 — 扩充设备兼容性（DX513 / DX213 支持）',
         en: '[Official] Synology KB — Expansion Unit Compatibility (DX513 / DX213)',
-        url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_storage_system_models_can_I_use_with_Synology_Expansion_Units'
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_DiskStation_RackStation_can_I_use_with_Synology_Expansion_Units'
       },
       {
         zh: '[官方] 群晖官方知识库 — 单一存储空间容量上限 (108 TB)',
