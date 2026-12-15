@@ -466,7 +466,7 @@
       panel1Title: 'DS411 硬件架构特征与数据溯源（官方规格 + 主板拆解 vs 平台推算）',
       panel1Lines: [
         '• 官方规格已确认 (2011-08)：Marvell 88F6282 (1C/1T @ 1.6GHz)、512MB DDR3、4× 3.5"/2.5" 盘位 (非热插拔)、1× 1GbE、2× 后置 USB 2.0、1× eSATA (仅外置单盘)',
-        '• 拆解 IC 确认 (F-Center 拆解评测)：512MB DDR3 颗粒、4MB SPI NOR 闪存、Marvell 88SX7042 (4 口 SATA II)、88E1318 GbE PHY、Genesys GL850G (USB 2.0 Hub)',
+        '• 拆解 IC 确认 (F-Center 拆解评测)：512MB DDR3 颗粒、4MB SPI NOR 闪存、Marvell 88SX7042 (4 口 SATA II)、独立 GbE PHY (推算 88E1318*)、Genesys GL850G (USB 2.0 Hub)',
         '• 控制器分工与端口推算*：88F6282 仅 2 口原生 SATA II，主板用 1/2 条 PCIe 1.1 x1 接 88SX7042 驱动内置 4 盘，片内原生 SATA II 直出后置 eSATA 3Gbps*',
         '• 平台与软件周期：88f628x (Linux 2.6.32 · 主线 kirkwood-ds411.dts)，无 FPU/核显；仅 ext4 (单卷 16TB 上限)，止步 DSM 6.2.4 (EOL)；不支持 DX510/DX213',
         '• * 待实机核验项：88SX7042 精确 PCI BDF 与 LnkSta (2.5GT/s x1)、内置 4 盘与 eSATA 的 ataX/hostY 映射待实机 lspci / syno_slot_mapping / sysfs 核验'
@@ -520,11 +520,11 @@
           }
         },
         dev_lan: {
-          bdf: '片内 GMAC + Marvell 88E1318', title: '1× 1GbE (Marvell 88E1318)',
-          lines: ['1× 后置 RJ-45 1000BASE-T', 'Marvell Alaska 88E1318 PHY', 'RAID 5: 105.3 读 / 47.8 写 MB/s'],
+          bdf: '片内 GMAC + GbE PHY*', title: '1× 1GbE (88E1318*)',
+          lines: ['1× 后置 RJ-45 1000BASE-T', 'Marvell Alaska 88E1318* PHY', 'RAID 5: 105.3 读 / 47.8 写 MB/s'],
           badge: '单千兆（无冗余 / 无万兆槽）',
           meta: {
-            bdf: 'Kirkwood 88F6282 On-Die GbE MAC → Marvell Alaska 88E1318 PHY (F-Center 拆解确认)',
+            bdf: 'Kirkwood 88F6282 On-Die GbE MAC → 独立 GbE PHY (F-Center 确认存在；型号推算 88E1318*)',
             cap: '1× 1GbE 全双工 (理论 125 MB/s) · 支持 WOL 网络唤醒 · 不支持链路聚合',
             sta: '直连片内 GMAC（零 PCIe 占用）；官方 Windows RAID 5 实测 105.3 MB/s 读取 / 47.8 MB/s 写入',
             driver: 'mv643xx_eth (88f628x 平台)',
@@ -533,11 +533,11 @@
         },
         dev_sys: {
           bdf: '主板固件与散热供电', title: '4MB SPI / 风扇 / 100W 电源',
-          lines: ['• 4 MiB SPI NOR 闪存 (U-Boot)', '• MCU* + CESA 硬件加密', '• 2× 80mm 后置风扇 (22.5 dB)', '• 100W 电源 (29.7W 存取)'],
+          lines: ['• 4 MiB SPI NOR 闪存 (U-Boot)', '• MCU* + CESA 硬件加密', '• 2× 80mm 后置风扇 (21.6 dB)', '• 100W 电源 (29.7W 存取)'],
           badge: '29.7W 存取 / 11.0W 休眠',
           meta: {
             bdf: '4 MiB SPI NOR Flash (F-Center & kirkwood-ds411.dts) + MCU* + 2× 80mm Rear Fans + 100W 12V PSU',
-            cap: '100W 外置适配器 (12V DC 4-pin) ｜ 2× 80×80×20mm 后置风扇 ｜ 满载噪音 22.5 dB(A)',
+            cap: '100W 外置适配器 (12V DC 4-pin) ｜ 2× 80×80×20mm 后置风扇 ｜ 满载噪音 21.6 dB(A)',
             sta: '机身尺寸 184 × 168 × 230 mm (2.23 kg)；存取功耗 29.7W，硬盘休眠 11.0W',
             driver: 'spi-orion / mv_cesa / synobios*',
             detail: '4 MiB SPI NOR 闪存存放 U-Boot 与引导内核；主线 Linux 内核自带 kirkwood-ds411.dts。支持定时开关机、WOL 网络唤醒与来电自动恢复。'
@@ -684,7 +684,7 @@
       panel1Title: 'DS411 Architecture Highlights & Provenance (Official Spec + Teardown vs Platform Inferred)',
       panel1Lines: [
         '• Confirmed Official Specs (Aug 2011): Marvell 88F6282 (1C/1T @ 1.6GHz), 512MB DDR3, 4× 3.5"/2.5" bays (non-hot-swap), 1× 1GbE, 2× rear USB 2.0, 1× eSATA (backup only)',
-        '• Confirmed Teardown ICs (F-Center): 512MB DDR3 SDRAM, 4MB SPI NOR Flash, Marvell 88SX7042 (4-port SATA II), Marvell 88E1318 GbE PHY, Genesys GL850G USB 2.0 Hub',
+        '• Confirmed Teardown ICs (F-Center): 512MB DDR3 SDRAM, 4MB SPI NOR Flash, Marvell 88SX7042 (4-port SATA II), discrete GbE PHY (inferred 88E1318*), Genesys GL850G USB 2.0 Hub',
         '• Controller Split (Inferred*): 88F6282 has only 2 native SATA II ports; 1/2 PCIe 1.1 x1 drives 88SX7042 for all 4 internal bays while native SATA II drives rear eSATA*',
         '• Platform & Lifecycle: 88f628x (Linux 2.6.32 · mainline kirkwood-ds411.dts), no FPU/iGPU; ext4 only (16TB vol cap), max DSM 6.2.4 (EOL); no DX510/DX213 support',
         '• * Pending Verification: Exact 88SX7042 PCI BDF & LnkSta (2.5GT/s x1), plus internal bay & eSATA ataX/hostY mappings via live lspci / syno_slot_mapping / sysfs'
@@ -738,11 +738,11 @@
           }
         },
         dev_lan: {
-          bdf: 'On-Die GMAC + Marvell 88E1318', title: '1× 1GbE (Marvell 88E1318)',
-          lines: ['1× Rear RJ-45 1000BASE-T', 'Marvell Alaska 88E1318 PHY', 'RAID 5: 105.3 R / 47.8 W MB/s'],
+          bdf: 'On-Die GMAC + GbE PHY*', title: '1× 1GbE (88E1318*)',
+          lines: ['1× Rear RJ-45 1000BASE-T', 'Marvell Alaska 88E1318* PHY', 'RAID 5: 105.3 R / 47.8 W MB/s'],
           badge: 'Single 1GbE (No LACP / 10GbE)',
           meta: {
-            bdf: 'Kirkwood 88F6282 On-Die GbE MAC → Marvell Alaska 88E1318 PHY (F-Center Teardown Confirmed)',
+            bdf: 'Kirkwood 88F6282 On-Die GbE MAC → Discrete GbE PHY (Teardown confirmed; 88E1318* inferred)',
             cap: '1× 1GbE Full-Duplex (125 MB/s line rate) · Wake on LAN · No Link Aggregation',
             sta: 'Connected directly to SoC GbE MAC (zero PCIe lanes); official Windows RAID 5: 105.3 MB/s read / 47.8 MB/s write',
             driver: 'mv643xx_eth (88f628x platform)',
@@ -751,11 +751,11 @@
         },
         dev_sys: {
           bdf: 'Firmware & Board Support', title: '4MB SPI / Fans / 100W PSU',
-          lines: ['• 4 MiB SPI NOR Flash (U-Boot)', '• MCU* + CESA HW Crypto', '• 2× 80mm Rear Fans (22.5 dB)', '• 100W Ext PSU (29.7W Access)'],
+          lines: ['• 4 MiB SPI NOR Flash (U-Boot)', '• MCU* + CESA HW Crypto', '• 2× 80mm Rear Fans (21.6 dB)', '• 100W Ext PSU (29.7W Access)'],
           badge: '29.7W Access / 11.0W Idle',
           meta: {
             bdf: '4 MiB SPI NOR Flash (F-Center & kirkwood-ds411.dts) + MCU* + 2× 80mm Rear Fans + 100W 12V PSU',
-            cap: '100W External Adapter (12V DC 4-pin) | 2× 80×80×20mm Rear Fans | 22.5 dB(A) Noise',
+            cap: '100W External Adapter (12V DC 4-pin) | 2× 80×80×20mm Rear Fans | 21.6 dB(A) Noise',
             sta: '184 × 168 × 230 mm chassis (2.23 kg); 29.7W access / 11.0W HDD hibernation',
             driver: 'spi-orion / mv_cesa / synobios*',
             detail: '4 MiB SPI NOR flash stores U-Boot and bootstrap kernel; supported by mainline Linux kirkwood-ds411.dts. Features scheduled power, WOL, and auto power recovery.'
@@ -1345,7 +1345,7 @@
       {
         en: '[Third-Party Teardown] F-Center (fcenter.ru) — Synology DS411 Review & PCB ICs',
         zh: '[第三方拆解] F-Center (fcenter.ru) — Synology DS411 评测与主板芯片确认',
-        url: 'https://fcenter.ru/online/hardsoft/servers/32881'
+        url: 'https://fcenter.ru/online/hardarticles/hdd/33182-Setevoj_nakopitel_Synology_DS411_i_obnovlennoe_programmnoe_obespechenie_DSM_4_0'
       }
     ]
   };

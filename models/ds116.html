@@ -383,7 +383,7 @@
     nodeBorder: '#293b5c',
     nodeHover: '#38bdf8',
     ram: '#a78bfa',       // Violet (On-Die DDR3 Memory Bus)
-    lan: '#22d3ee',       // Cyan (RGMII / SGMII · 1GbE)
+    lan: '#22d3ee',       // Cyan (SGMII · 1GbE)
     internal: '#34d399',  // Emerald (On-Die SoC SerDes / Platform Bus)
     sata: '#38bdf8',      // Sky (SATA III 6Gbps)
     usb: '#f59e0b',       // Amber (USB 3.0 5Gbps)
@@ -439,21 +439,21 @@
       ],
       pins: {
         p_ram:  'DDR3 内存总线',
-        p_lan:  'RGMII 接口 (DTS/推算*)',
+        p_lan:  'SGMII 接口 (DTS)',
         p_sata: '片内原生 AHCI SATA*',
         p_usb:  '片内双 xHCI 总线*',
-        p_sys:  'SPI / PWM / GPIO*'
+        p_sys:  'SPI / GPIO / UART*'
       },
       linkSpecs: {
         l_ram:     { bw: '板载直连',    spec: '1GB DDR3' },
-        l_lan:     { bw: '1 Gbps',      spec: 'RGMII · mvneta*' },
+        l_lan:     { bw: '1 Gbps',      spec: 'SGMII · mvneta*' },
         l_sata:    { bw: '片内直连',    spec: '1× SATA 6Gbps*' },
         l_usb:     { bw: '片内直连',    spec: '2× USB 5Gbps*' },
-        l_sys:     { bw: '板载总线',    spec: 'SPI / PWM / I2C*' },
+        l_sys:     { bw: '板载总线',    spec: 'SPI / GPIO / I2C*' },
         l_rj45:    { bw: '125 MB/s',    spec: '1000BASE-T' },
         l_hdd:     { bw: '600 MB/s',    spec: 'SATA III 6Gbps' },
         l_usbport: { bw: '5 Gbps',      spec: '后置 2× USB-A' },
-        l_chassis: { bw: '温控 / 供电', spec: 'PWM + 12V DC' }
+        l_chassis: { bw: '温控 / 供电', spec: 'GPIO + 12V DC' }
       },
       panel1Title: 'DS116 硬件架构特征与数据溯源（官方规格 + 拆解 + 主线 DTS vs 平台推算）',
       panel1Lines: [
@@ -467,10 +467,10 @@
       legend: [
         'SoC 片内集成总线（虚线）',
         'SATA III 6Gbps (600 MB/s)',
-        'RGMII · 1GbE (125 MB/s)',
+        'SGMII · 1GbE (125 MB/s)',
         'DDR3 内存总线 (1GB 封顶)',
         'USB 3.0 (5Gbps · 后置×2)',
-        'SPI / PWM 系统管理总线'
+        'SPI / GPIO 系统管理总线'
       ],
       notes: [
         { title: '1. 核心限制 · 32 位 ext4 16 TB 单卷上限 + 1 GB 固定 DDR3', text: '32 位 ARMv7 仅支持 ext4（无 Btrfs 快照、无 SSD TRIM、无 Docker/VMM）；1 GB 内存焊死不可升级。' },
@@ -505,7 +505,7 @@
           badge: '⚠ 网络上限: 单口 1GbE (~113MB/s)',
           meta: {
             bdf: 'Armada 385 On-Die MAC → Marvell 88E1514 Alaska PHY (eTeknix 拆解确认)',
-            cap: 'RGMII 接口 ｜ 10/100/1000 Mbps 全双工',
+            cap: 'SGMII 接口 ｜ 10/100/1000 Mbps 全双工',
             sta: '单口 1GbE 理论线速 125 MB/s（官方测得 >112.67 MB/s 读 / >111.82 MB/s 写）',
             driver: 'mvneta (armada38x 平台 / DTS: ethernet@70000*)',
             warn: '无双网口链路聚合，亦无 PCIe 扩展槽；得益于 1.8GHz 主频与硬件加密引擎，AES 加密传输仍可达 >112.97 MB/s 读 / >93.73 MB/s 写。'
@@ -540,7 +540,7 @@
           lines: ['• 8 MiB SPI (MX25L6405D)', '• 全固态电容供电设计', '• 60mm 后置温控风扇', '• 36W 电源 (10.68W 存取)'],
           badge: '10.68W 存取 / 6.28W 休眠',
           meta: {
-            bdf: 'Macronix MX25L6405D (8 MiB SPI Flash) + PWM Fan + 36W PSU',
+            bdf: 'Macronix MX25L6405D (8 MiB SPI Flash) + GPIO Fan + 36W PSU',
             cap: '36W 外置适配器 (100–240V AC) ｜ 60×60×15mm 后置排风扇 (Y.S. Tech)',
             sta: '主线设备树记录 8 MiB SPI NOR 闪存；eTeknix 拆解确认主板全固态电容用料',
             driver: 'mv_cesa (硬件加密) / spi-orion*',
@@ -620,21 +620,21 @@
       ],
       pins: {
         p_ram:  'DDR3 Memory Bus',
-        p_lan:  'RGMII Link (DTS/Inferred*)',
+        p_lan:  'SGMII Link (DTS)',
         p_sata: 'On-Die AHCI SATA*',
         p_usb:  'On-Die Dual xHCI*',
-        p_sys:  'SPI / PWM / GPIO*'
+        p_sys:  'SPI / GPIO / UART*'
       },
       linkSpecs: {
         l_ram:     { bw: 'Soldered',   spec: '1GB DDR3' },
-        l_lan:     { bw: '1 Gbps',     spec: 'RGMII · mvneta*' },
+        l_lan:     { bw: '1 Gbps',     spec: 'SGMII · mvneta*' },
         l_sata:    { bw: 'On-Die Bus', spec: '1× SATA 6Gbps*' },
         l_usb:     { bw: 'On-Die Bus', spec: '2× USB 5Gbps*' },
-        l_sys:     { bw: 'Board Bus',  spec: 'SPI / PWM / I2C*' },
+        l_sys:     { bw: 'Board Bus',  spec: 'SPI / GPIO / I2C*' },
         l_rj45:    { bw: '125 MB/s',   spec: '1000BASE-T' },
         l_hdd:     { bw: '600 MB/s',   spec: 'SATA III 6Gbps' },
         l_usbport: { bw: '5 Gbps',     spec: '2× Rear USB-A' },
-        l_chassis: { bw: 'Fan / PSU',  spec: 'PWM + 12V DC' }
+        l_chassis: { bw: 'Fan / PSU',  spec: 'GPIO + 12V DC' }
       },
       panel1Title: 'DS116 Architecture Highlights & Provenance (Official Spec + Teardown + Mainline DTS vs Inferred)',
       panel1Lines: [
@@ -648,10 +648,10 @@
       legend: [
         'On-Die Integrated SoC Bus (Dashed)',
         'SATA III 6Gbps (600 MB/s)',
-        'RGMII · 1GbE (125 MB/s)',
+        'SGMII · 1GbE (125 MB/s)',
         'DDR3 Memory Bus (1GB Fixed)',
         'USB 3.0 (5Gbps · 2× Rear)',
-        'SPI / PWM System Control Bus'
+        'SPI / GPIO System Control Bus'
       ],
       notes: [
         { title: '1. Core Bounds · 32-bit ext4 16 TB Volume Cap + 1 GB Fixed DDR3', text: '32-bit ARMv7 is limited to ext4 (no Btrfs snapshots, no SSD TRIM, no Docker/VMM); 1 GB DDR3 cannot be upgraded.' },
@@ -686,7 +686,7 @@
           badge: '⚠ Network Cap: 1× 1GbE (~113 MB/s)',
           meta: {
             bdf: 'Armada 385 On-Die MAC → Marvell 88E1514 Alaska PHY (eTeknix Teardown)',
-            cap: 'RGMII Interface | 10/100/1000 Mbps Full-Duplex',
+            cap: 'SGMII Interface | 10/100/1000 Mbps Full-Duplex',
             sta: '125 MB/s line rate (>112.67 MB/s read, >111.82 MB/s write rated)',
             driver: 'mvneta (armada38x platform / DTS: ethernet@70000*)',
             warn: 'Single Gigabit Ethernet port with no link aggregation or PCIe 10GbE upgrade slot; with 1.8 GHz HW crypto, encrypted transfers still reach >112.97 MB/s read and >93.73 MB/s write.'
@@ -718,10 +718,10 @@
         },
         dev_sys: {
           bdf: 'Board Firmware & Supervision', title: 'SPI Flash / Fan / Power',
-          lines: ['• 8 MiB SPI (MX25L6405D)', '• All-Solid Capacitor VRM', '• 60mm Rear PWM Fan', '• 36W Ext PSU (10.68W Access)'],
+          lines: ['• 8 MiB SPI (MX25L6405D)', '• All-Solid Capacitor VRM', '• 60mm Rear Fan (GPIO)', '• 36W Ext PSU (10.68W Access)'],
           badge: '10.68W Access / 6.28W Idle',
           meta: {
-            bdf: 'Macronix MX25L6405D (8 MiB SPI Flash) + PWM Fan + 36W PSU',
+            bdf: 'Macronix MX25L6405D (8 MiB SPI Flash) + GPIO Fan + 36W PSU',
             cap: '36W External Adapter (100–240V AC) | 60×60×15mm Rear Fan (Y.S. Tech)',
             sta: 'Mainline DTS specifies 8 MiB SPI NOR flash; eTeknix teardown notes durable solid capacitors',
             driver: 'mv_cesa (HW Crypto) / spi-orion*',
@@ -1242,7 +1242,7 @@
       {
         en: 'Official · Synology DS116 Data Sheet (PDF)',
         zh: '官方规格书 · Synology DS116 Data Sheet (PDF)',
-        url: 'https://global.download.synology.com/download/Document/DataSheet/DiskStation/16-year/DS116/enu/Synology_DS116_Data_Sheet_enu.pdf'
+        url: 'https://global.download.synology.com/download/Document/Hardware/DataSheet/DiskStation/16-year/DS116/enu/Synology_DS116_Data_Sheet_enu.pdf'
       },
       {
         en: 'Official · Synology KB — NAS CPU & Platform',

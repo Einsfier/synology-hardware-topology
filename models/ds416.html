@@ -422,8 +422,8 @@
       exportBtn: '导出高清 PNG',
       exportName: 'synology-ds416-4bay-topology-zh.png',
       canvasTitle: 'SYNOLOGY DS416 硬件架构与 4 盘位内部互联拓扑图（DS VALUE 系列）',
-      canvasSub: 'Annapurna Labs Alpine AL-212 (ARMv7 Cortex-A15 · 2C/2T @ 1.4GHz · alpine / Linux 3.10-bsp) ｜ 2015-10 发布 · 1GB DDR3 · 仅 ext4 (16TB 上限) · 无 M.2 / 无扩展柜',
-      socBanner: 'Annapurna Labs Alpine AL-212 SoC — alpine 平台（ARMv7 32-bit Cortex-A15 2C/2T @ 1.4GHz · Linux 3.10-bsp · 集成 AHCI / 千兆 MAC / AXI-PCIe 织网）',
+      canvasSub: 'Annapurna Labs Alpine AL-212 (ARMv7 Cortex-A15 · 2C/2T @ 1.4GHz · alpine4k / Linux 3.10-bsp) ｜ 2015-10 发布 (已停产 · 最高 DSM 7.3) · 1GB DDR3 · 仅 ext4 (16TB 上限) · 无 M.2',
+      socBanner: 'Annapurna Labs Alpine AL-212 SoC — alpine4k 平台（ARMv7 32-bit Cortex-A15 2C/2T @ 1.4GHz · Linux 3.10-bsp · 集成 AHCI / 千兆 MAC / AXI-PCIe 织网）',
       socSummary: '内存：1GB DDR3 板载 (Samsung K4B2G0846Q-BCK0 不可扩) ｜ FPU + 硬件加密引擎 ｜ 无核显 ｜ 功耗：31.96W 存取 / 10.14W 休眠 ｜ 无 M.2 / 无开放槽',
       socLeftLabel: 'SoC 内存域、内置千兆以太网与内部 SATA 存储控制子系统（全板载固定分配 · 无开放 PCIe 槽）',
       socRightLabel: '外置 USB 3.0 桥接与片内/板载辅助外设',
@@ -458,7 +458,7 @@
         '• 官方规格 (2015-10)：AL-212 (ARMv7 2C/2T @ 1.4GHz, alpine / alpine4k)、1GB DDR3 不可扩、4× 热插拔 SATA III、2× 1GbE LACP (读 >221 / 写 >139 MB/s)',
         '• 拆解 IC 确认：Samsung K4B2G0846Q-BCK0 (1GB DDR3)、Realtek RTL8211DN (2× GbE PHY)、EtronTech EJ168A (后置 2× USB 3.0)、Altera 5M80Z CPLD',
         '• 供电散热确认：3× USB 3.0 (前 1 + 后 2)、双 92mm Y.S. Tech FD129225LL-N 风扇 (20.2 dB(A))、CWT 2AAL090F 90W 外置电源 (31.96W 存取 / 10.14W 休眠)',
-        '• 平台与隐藏口：32 位 alpine 平台仅支持 ext4（单卷上限 16 TB，不支持 Btrfs / SSD TRIM / Docker）；拆解发现主板焊有隐藏 eSATA 口但机壳无开孔',
+        '• 平台与隐藏口：32 位 alpine4k 平台仅支持 ext4（单卷上限 16 TB，不支持 Btrfs / Docker / VMM；已停产，DSM 7.3 为最终大版本）；主板焊有隐藏 eSATA 口但机壳无开孔',
         '• * 待核验边界：AL-212 内部 SATA 控制器 BDF、4 盘位 /sys/block/sata* 映射及前置 USB 3.0 控制器归属，待实机 lspci / syno_slot_mapping / sysfs 核验'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
@@ -470,7 +470,7 @@
         '片内/板载外设 (前置 USB3 / 加密 / CPLD)'
       ],
       notes: [
-        { title: '1. 核心限制 · 1GB DDR3 不可扩 + 32 位仅 ext4 / 单卷 16 TB 上限', text: '受限于 32 位 ARMv7 架构与 1GB 内存，不支持 Btrfs、Docker 与 VMM；单卷封顶 16 TB（大容量须拆多卷），且不支持原生 SSD TRIM。' },
+        { title: '1. 核心限制 · 1GB DDR3 不可扩 + 32 位仅 ext4 / 单卷 16 TB 上限', text: '受限于 32 位 ARMv7 (alpine4k) 架构与 1GB 内存，不支持 Btrfs、Docker 与 VMM；单卷封顶 16 TB（大容量须拆多卷）。' },
         { title: '2. 加密与单客户端瓶颈 · 加密写 ~66 MB/s + 仅双 1GbE', text: '官方 RAID 5 常规读 >221 MB/s，但加密写仅 >65.85 MB/s；无 10GbE 与 PCIe 扩展槽，单客户端 SMB 仍受限于单口 1GbE (~115 MB/s)。' },
         { title: '3. 固定 4 盘位上限 · 无 M.2 NVMe 与外部扩展柜支持', text: '虽主板内部焊有隐藏 eSATA 接口，但外壳封堵且官方不支持任何 DX 扩展柜；启用 SSD 缓存需占用内置 2.5" SATA 盘位。' }
       ],
@@ -493,7 +493,7 @@
             bdf: 'Onboard Soldered 1GB DDR3 SDRAM (TechPowerUp 拆解确认 Samsung K4B2G0846Q-BCK0)',
             cap: '1 GB DDR3 SDRAM (焊死不可升级，无扩展插槽)',
             sta: '直连 AL-212 片内内存控制器',
-            crit: '1GB 固定内存与 32 位 ARMv7 (alpine4k) 架构共同限制了系统上限：仅支持 ext4（无 Btrfs）、单卷上限 16 TB（超出需多卷），且不支持 Docker、VMM 与原生 SSD TRIM。'
+            crit: '1GB 固定内存与 32 位 ARMv7 (alpine4k) 架构共同限制了系统上限：仅支持 ext4（无 Btrfs）、单卷上限 16 TB（超出需多卷），且不支持 Docker 与 VMM。'
           }
         },
         dev_nic: {
@@ -550,7 +550,7 @@
           meta: {
             bdf: 'Internal Hot-Swap Bay 1 (具体控制器与 ataX 映射待实机 syno_slot_mapping / sysfs 核验)',
             cap: '3.5" / 2.5" SATA HDD 或 SSD（热插拔托架）',
-            sta: 'SATA III 6Gbps · 仅支持 ext4（无 Btrfs · 无原生 SSD TRIM）',
+            sta: 'SATA III 6Gbps · 仅支持 ext4（无 Btrfs · 支持 SSD TRIM）',
             detail: '官方确认支持热插拔与免工具 3.5" 硬盘托架（无防震垫）；精确 ataX/hostY 编号待实机 /sys/block/sata* 核验。'
           }
         },
@@ -608,8 +608,8 @@
       exportBtn: 'Export PNG',
       exportName: 'synology-ds416-4bay-topology-en.png',
       canvasTitle: 'SYNOLOGY DS416 HARDWARE & 4-BAY INTERNAL TOPOLOGY (DS VALUE SERIES)',
-      canvasSub: 'Annapurna Labs Alpine AL-212 (ARMv7 Cortex-A15 · 2C/2T @ 1.4GHz · alpine / Linux 3.10-bsp)  |  Released 2015-10 · 1GB DDR3 · ext4 Only (16TB Max Vol) · No M.2 / No Expansion',
-      socBanner: 'Annapurna Labs Alpine AL-212 SoC — alpine Platform (ARMv7 32-bit Cortex-A15 2C/2T @ 1.4GHz · Linux 3.10-bsp · Integrated AHCI, GbE MACs & AXI/PCIe Fabric)',
+      canvasSub: 'Annapurna Labs Alpine AL-212 (ARMv7 Cortex-A15 · 2C/2T @ 1.4GHz · alpine4k / Linux 3.10-bsp)  |  Released 2015-10 (Discontinued · Max DSM 7.3) · 1GB DDR3 · ext4 Only (16TB Max Vol) · No M.2',
+      socBanner: 'Annapurna Labs Alpine AL-212 SoC — alpine4k Platform (ARMv7 32-bit Cortex-A15 2C/2T @ 1.4GHz · Linux 3.10-bsp · Integrated AHCI, GbE MACs & AXI/PCIe Fabric)',
       socSummary: 'RAM: 1GB Soldered DDR3 (Samsung K4B2G0846Q-BCK0, Non-Expandable) | FPU + HW Crypto | Headless | 31.96W Access / 10.14W Idle | No M.2 / No Open Slots',
       socLeftLabel: 'SoC Memory Domain, Dual GbE & Internal SATA Storage Subsystem (Fixed Onboard Allocation · No Open PCIe Slots)',
       socRightLabel: 'USB 3.0 Bridge & On-Die / Board Peripherals',
@@ -644,7 +644,7 @@
         '• Official Specs (2015-10): AL-212 (ARMv7 2C/2T @ 1.4GHz, alpine / alpine4k), 1GB fixed DDR3, 4× hot-swap SATA III bays, 2× 1GbE LACP (>221 / >139 MB/s)',
         '• Teardown-Confirmed ICs: Samsung K4B2G0846Q-BCK0 (1GB DDR3), Realtek RTL8211DN (2× GbE PHY), EtronTech EJ168A (rear 2× USB 3.0), Altera 5M80Z CPLD',
         '• Chassis & Power: 3× USB 3.0 (1 front + 2 rear), dual 92mm Y.S. Tech FD129225LL-N fans (20.2 dB(A)), CWT 2AAL090F 90W PSU (31.96W access / 10.14W idle)',
-        '• Platform & Hidden Port: 32-bit alpine supports ext4 only (16 TB max single volume; no Btrfs / SSD TRIM / Docker); hidden onboard eSATA lacks chassis cutout',
+        '• Platform & Lifecycle: 32-bit alpine4k supports ext4 only (16 TB max vol; no Btrfs / Docker / VMM; Discontinued, DSM 7.3 final); hidden onboard eSATA lacks cutout',
         '• * Pending Verification: AL-212 internal SATA BDF, per-bay /sys/block/sata* mapping & front USB 3.0 host assignment await live lspci / syno_slot_mapping / sysfs'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
@@ -656,7 +656,7 @@
         'On-Die / Board I/O (Front USB3 / Crypto / CPLD)'
       ],
       notes: [
-        { title: '1. Core Ceiling · 1GB Fixed DDR3 + 32-bit ext4 / 16 TB Max Volume', text: '32-bit ARMv7 and 1GB soldered RAM exclude Btrfs, Docker, and VMM; single volumes cap at 16 TB (split multiple volumes if larger), with no native SSD TRIM.' },
+        { title: '1. Core Ceiling · 1GB Fixed DDR3 + 32-bit ext4 / 16 TB Max Volume', text: '32-bit ARMv7 (alpine4k) and 1GB soldered RAM exclude Btrfs, Docker, and VMM; single volumes cap at 16 TB (split multiple volumes if larger).' },
         { title: '2. Crypto & Link Limits · ~66 MB/s Encrypted Write + Dual 1GbE Only', text: 'Rated >221 MB/s RAID 5 read drops to >65.85 MB/s encrypted write; no 10GbE/PCIe slots exist, and single-client SMB remains 1GbE-bound (~115 MB/s).' },
         { title: '3. Fixed 4-Bay Chassis · No M.2 NVMe & No Expansion Unit Support', text: 'Despite a hidden internal eSATA header on the PCB, the chassis blocks it and no DX units are supported; SSD cache consumes 2.5" SATA drive bays.' }
       ],
@@ -679,7 +679,7 @@
             bdf: 'Onboard Soldered 1GB DDR3 SDRAM (TechPowerUp teardown confirmed Samsung K4B2G0846Q-BCK0)',
             cap: '1 GB DDR3 SDRAM (soldered, non-upgradeable)',
             sta: 'Direct to AL-212 integrated DDR3 memory controller',
-            crit: 'Fixed 1GB RAM and 32-bit ARMv7 (alpine4k) limit DS416 to ext4 only (no Btrfs), a 16 TB max single volume size, and no official Docker, VMM, or native SSD TRIM.'
+            crit: 'Fixed 1GB RAM and 32-bit ARMv7 (alpine4k) limit DS416 to ext4 only (no Btrfs), a 16 TB max single volume size, and no official Docker or VMM support.'
           }
         },
         dev_nic: {
@@ -736,7 +736,7 @@
           meta: {
             bdf: 'Internal Hot-Swap Bay 1 (Exact controller & ataX mapping pending syno_slot_mapping / sysfs)',
             cap: '3.5" / 2.5" SATA HDD or SSD (Hot-swappable tray)',
-            sta: 'SATA III 6Gbps · ext4 only (no Btrfs · no native SSD TRIM)',
+            sta: 'SATA III 6Gbps · ext4 only (no Btrfs · supports SSD TRIM)',
             detail: 'Confirmed tool-less 3.5" hot-swap plastic tray (without rubber anti-vibration pads); exact ataX/hostY assignment awaits live /sys/block/sata* dump.'
           }
         },

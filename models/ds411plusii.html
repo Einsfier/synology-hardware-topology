@@ -463,7 +463,7 @@
         '• 官方规格已确认 (2011-04)：Atom D525 (2C/4T 1.8GHz)、1GB DDR2、4× 3.5"/2.5" SATA II (非热插拔)、1× 1GbE、2× 后置 USB 2.0、1× 后置 eSATA',
         '• 同代拆解与板载确认 (SmallNetBuilder / 维修拆解)：Intel WG82574L 千兆、1× 200-pin DDR2 SO-DIMM 槽、128MB USB DOM、PIC16F883 MCU、686 AMIBIOS',
         '• 南桥与通道推算*：D525 经 DMI 1.0 x4 连 ICH9R (82801IR)；82574L 占 1/6 PCIe 1.1*；ICH9R 原生 6× SATA II 驱动 4 内置盘 + 推算直出 1× eSATA* (无 DX)',
-        '• 物理与系统周期：双 80×20mm 排风扇 (22.5 dB(A))、100W 外置电源 (41.8W 访问/11W 休眠)；x86 平台 Linux 3.10.105，止步 DSM 6.2.4 (EOL · 仅 ext4)',
+        '• 物理与系统周期：双 80×20mm 排风扇 (22.5 dB(A))、100W 外置电源 (41.8W 访问/19.8W 休眠)；x86 平台 Linux 3.10.105，止步 DSM 6.2.4 (EOL · 仅 ext4)',
         '• * 待实机核验项：ICH9R 根端口与 82574L 精确 BDF、eSATA 是否直连 ICH9R 第 5 口*（或独立控制器）及 4 盘位 ataX 映射待 lspci / syno_slot_mapping / sysfs 确认'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
@@ -505,12 +505,12 @@
         },
         dev_sys: {
           bdf: '引导 · 监控 · 供电散热 (官方 + 拆解)', title: 'USB DOM · BIOS · 供电风扇',
-          lines: ['• 128MB 内部 USB 引导 DOM', '• 686 AMIBIOS + PIC16F883 MCU', '• 双 80×20mm 风扇 (22.5 dB(A))', '• 100W 外置电源 (41.8W/11W)'],
-          badge: '41.8W 访问 / 11W 休眠 · 2.23kg',
+          lines: ['• 128MB 内部 USB 引导 DOM', '• 686 AMIBIOS + PIC16F883 MCU', '• 双 80×20mm 风扇 (22.5 dB(A))', '• 100W 外置电源 (41.8W/19.8W)'],
+          badge: '41.8W 访问 / 19.8W 休眠 · 2.23kg',
           meta: {
             bdf: 'Internal 128MB USB DOM + 686 AMIBIOS Flash + PIC16F883 MCU + Dual 80mm Fans + 100W External Adapter',
             cap: '100W 外置电源适配器 ｜ 双 80×80×20mm 排风扇 ｜ 噪音 22.5 dB(A) ｜ 尺寸 184×168×230mm (2.23kg)',
-            sta: '访问功耗 41.8W（部分评测满载 ~60W）/ 硬盘休眠 11W；支持定时开关机、WOL 网络唤醒与来电自启',
+            sta: '访问功耗 41.8W（部分评测满载 ~60W）/ 硬盘休眠 19.8W；支持定时开关机、WOL 网络唤醒与来电自启',
             driver: 'usb-storage (DOM) / LPC / synobios*',
             detail: 'DS411+ 系列拆解确认采用 128MB 内部 USB DOM 存放 DSM 引导镜像、686 AMIBIOS 芯片及 Microchip PIC16F883 单片机控制面板按键/风扇状态（风扇含 Locked Rotor Sensor 检测线，改用普通风扇易触发故障报警）。'
           }
@@ -680,7 +680,7 @@
         '• Confirmed Official Specs (Apr 2011): Atom D525 (2C/4T 1.8GHz), 1GB DDR2, 4× 3.5"/2.5" SATA II (non-hot-swap), 1× 1GbE, 2× rear USB 2.0, 1× rear eSATA',
         '• Sibling Board & Repair Teardowns (SmallNetBuilder / Repair Logs): Intel WG82574L GbE, 1× 200-pin DDR2 SO-DIMM slot, 128MB USB DOM, PIC16F883 MCU, 686 AMIBIOS',
         '• Chipset & Lane Inference*: D525 links via DMI 1.0 x4 to ICH9R (82801IR); 82574L uses 1/6 PCIe 1.1*; ICH9R native 6× SATA II drives 4 bays + inferred rear eSATA* (no DX)',
-        '• Mechanics & Lifecycle: Dual 80×20mm fans (22.5 dB(A)), 100W ext PSU (41.8W access / 11W sleep); x86 Linux 3.10.105, max DSM 6.2.4 (EOL, ext4 only — no Btrfs)',
+        '• Mechanics & Lifecycle: Dual 80×20mm fans (22.5 dB(A)), 100W ext PSU (41.8W access / 19.8W sleep); x86 Linux 3.10.105, max DSM 6.2.4 (EOL, ext4 only — no Btrfs)',
         '• * Pending Live Check: Exact ICH9R root-port / 82574L BDFs, whether eSATA is direct ICH9R Port 5* (or discrete IC), & bay ataX map via lspci / syno_slot_mapping / sysfs'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
@@ -722,12 +722,12 @@
         },
         dev_sys: {
           bdf: 'Boot · Monitoring · Cooling & PSU', title: 'USB DOM · BIOS · Fans & PSU',
-          lines: ['• 128MB Internal Boot USB DOM', '• 686 AMIBIOS + PIC16F883 MCU', '• Dual 80×20mm Fans (22.5 dB(A))', '• 100W Ext PSU (41.8W / 11W)'],
-          badge: '41.8W Access / 11W Sleep · 2.23kg',
+          lines: ['• 128MB Internal Boot USB DOM', '• 686 AMIBIOS + PIC16F883 MCU', '• Dual 80×20mm Fans (22.5 dB(A))', '• 100W Ext PSU (41.8W / 19.8W)'],
+          badge: '41.8W Access / 19.8W Sleep · 2.23kg',
           meta: {
             bdf: 'Internal 128MB USB DOM + 686 AMIBIOS Flash + PIC16F883 MCU + Dual 80mm Fans + 100W External Adapter',
             cap: '100W External Power Brick | Dual 80×80×20mm Rear Fans | 22.5 dB(A) Noise | 184×168×230mm (2.23kg)',
-            sta: '41.8W access (~60W peak in some reviews) / 11W HDD hibernation; supports scheduled power, WOL, and auto power recovery',
+            sta: '41.8W access (~60W peak in some reviews) / 19.8W HDD hibernation; supports scheduled power, WOL, and auto power recovery',
             driver: 'usb-storage (DOM) / LPC / synobios*',
             detail: 'DS411+ series teardowns confirm a 128MB internal USB DOM holding the DSM bootstrap, a 686 AMIBIOS flash chip, and a Microchip PIC16F883 MCU for front buttons and Locked Rotor Sensor (LRS) fan monitoring.'
           }
@@ -1305,9 +1305,14 @@
     },
     refs: [
       {
-        en: '[Official] Synology Support & Docs — DS411+II Datasheet & Hardware Installation Guide',
-        zh: '[官方] 群晖官方下载中心与文档 — DS411+II 规格书与硬件安装指南',
+        en: '[Official] Synology Support & Docs — DS411+II Download Center & Docs',
+        zh: '[官方] 群晖官方下载中心与文档 — DS411+II 文档与软件下载',
         url: 'https://www.synology.com/en-global/support/download/DS411+II#docs'
+      },
+      {
+        en: '[Official] Synology Datasheet PDF — DiskStation DS411+II Technical Specifications',
+        zh: '[官方] 群晖官方规格书 PDF — DiskStation DS411+II 技术规格',
+        url: 'https://global.download.synology.com/download/Document/Hardware/DataSheet/DiskStation/11-year/DS411+II/enu/Synology_DS411_PlusII_Data_Sheet_enu.pdf'
       },
       {
         en: '[Official] Synology KB — NAS CPU & Platform Architecture (x86 / x86_64)',
@@ -1325,9 +1330,9 @@
         url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_NAS_models_support_the_Btrfs_file_system'
       },
       {
-        en: '[Official] Intel ARK — Atom Processor D525 Specifications (1M Cache, 1.80 GHz)',
-        zh: '[官方] Intel ARK — Atom D525 处理器规格与内存/DMI 参数',
-        url: 'https://www.intel.com/content/www/us/en/products/sku/49490/intel-atom-processor-d525-1m-cache-1-80-ghz/specifications.html'
+        en: '[Official] Intel Platform Brief — Atom Processors 400/500 Series (D525 1.80 GHz, 13W TDP)',
+        zh: '[官方] Intel 官方平台简报 — Atom 400/500 系列规格（D525 1.80 GHz / 13W TDP）',
+        url: 'https://www.intel.com/content/dam/www/public/us/en/documents/platform-briefs/atom-82801hm-controller-hub-platform-brief.pdf'
       },
       {
         en: '[Community] 007revad Wiki — Synology CPU & Platform List (x86 / DSM 6.2.4)',

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
 <title>Synology DS716+II (Intel Celeron N3160) Hardware &amp; 7-Bay PCIe/SATA Topology | 群晖 DS716+II 硬件拓扑图</title>
-<meta name="description" content="Interactive hardware topology diagram for Synology DS716+II (Intel Celeron N3160 Braswell): 4 PCIe 2.0 lanes (4/4 allocated), dual 1GbE Intel WGI211AT, EtronTech EJ168A USB 3.0, 2-bay native SATA, Marvell 88SE9170 eSATA 6Gbps, and DX513/DX517 7-bay expansion. 群晖 DS716+II 硬件互联与 7 盘位 PCIe/SATA 拓扑图。" />
-<meta name="keywords" content="Synology DS716+II, Intel Celeron N3160, Braswell, braswell, PCIe topology, SATA topology, Intel I211-AT, WGI211AT, Marvell 88SE9170, EtronTech EJ168A, DX513, DX517, HD 400, 群晖DS716+II, 群晖硬件拓扑, N3160通道分配, 扩展柜瓶颈" />
+<meta name="description" content="Interactive hardware topology diagram for Synology DS716+II (Intel Celeron N3160 Braswell): 4 PCIe 2.0 lanes (4/4 allocated), dual 1GbE Intel WGI211AT, EtronTech EJ168A USB 3.0, 2-bay native SATA, Marvell 88SE9215 eSATA 6Gbps, and DX513/DX517 7-bay expansion. 群晖 DS716+II 硬件互联与 7 盘位 PCIe/SATA 拓扑图。" />
+<meta name="keywords" content="Synology DS716+II, Intel Celeron N3160, Braswell, braswell, PCIe topology, SATA topology, Intel I211-AT, WGI211AT, Marvell 88SE9215, EtronTech EJ168A, DX513, DX517, HD 400, 群晖DS716+II, 群晖硬件拓扑, N3160通道分配, 扩展柜瓶颈" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Synology DS716+II Hardware &amp; 7-Bay PCIe/SATA Topology | 群晖 DS716+II 硬件拓扑图" />
@@ -386,7 +386,7 @@
     nodeHover: '#38bdf8',
     pcie1x1: '#a78bfa',      // Violet (Intel WGI211AT PCIe 2.1 x1)
     pcie2x1_usb: '#f59e0b',  // Amber (EtronTech EJ168A PCIe 2.0 x1)
-    pcie2x1_sata: '#22d3ee', // Cyan (Marvell 88SE9170 PCIe 2.0 x1)
+    pcie2x1_sata: '#22d3ee', // Cyan (Marvell 88SE9215 PCIe 2.0 x1)
     internal: '#34d399',     // Emerald (On-Die SoC Bus)
     sata: '#38bdf8',         // Sky (SATA III)
     esata: '#fb7185',        // Rose (eSATA / DX513 / DX517)
@@ -418,14 +418,14 @@
       navHome: '← 全部机型',
       footerHome: '返回 Synology Hardware Topology 首页',
       pageTitle: 'Synology DS716+II (Intel Celeron N3160) 硬件架构与 7 盘位拓扑图',
-      toolbarTitle: 'Synology DS716+II 硬件互联与 7 盘位拓扑图（Intel N3160 + 双 1GbE + EJ168A + 88SE9170 + DX513/DX517）',
-      toolbarSub: '数据来源：拆解推算（官方规格、同系列主板拆解与 braswell 平台架构，* 为平台推算项）｜ 悬停或点击节点查看详情',
+      toolbarTitle: 'Synology DS716+II 硬件互联与 7 盘位拓扑图（Intel N3160 + 双 1GbE + EJ168A + 88SE9215 + DX513/DX517）',
+      toolbarSub: '数据来源：拆解推算（官方规格、DS716+II 公开拆解与 braswell 平台架构，* 为平台推算项）｜ 悬停或点击节点查看详情',
       exportBtn: '导出高清 PNG',
       exportName: 'synology-ds716plusii-7bay-topology-zh.png',
       canvasTitle: 'SYNOLOGY DS716+II 硬件架构与 7 盘位扩展拓扑图',
       canvasSub: 'Intel Celeron N3160 (Braswell · 4C/4T · 4× PCIe 2.0 Lanes · HD 400 核显) ｜ 2016-05 发布 · 无 M.2 槽 ｜ 有效带宽按 PCIe 1.x/2.x (8b/10b) 计算',
       socBanner: 'Intel Celeron N3160 SoC — braswell 平台（4× 外置 PCIe 2.0 通道 + 片内原生 2口 SATA / HD 400 核显 / 前置 USB 3.0）',
-      socSummary: '内存：1× DDR3L-1600 SO-DIMM（标配 2GB · 芯片上限 8GB）｜ 6W TDP ｜ PCIe 预算：x1×2 (LAN) + x1 (EJ168A) + x1 (88SE9170) = 4 / 4 Lanes 已占满',
+      socSummary: '内存：1× DDR3L-1600 SO-DIMM（标配 2GB · 芯片上限 8GB）｜ 6W TDP ｜ PCIe 预算：x1×2 (LAN) + x1 (EJ168A) + x1 (88SE9215) = 4 / 4 Lanes 已占满',
       socExtLabel: '外置 PCIe 2.0 直出通道（4 / 4 Lanes 全部分配，无空闲通道；无 M.2 NVMe 与万兆扩展槽）',
       socIntLabel: 'SoC 片内集成总线（免外置 PCIe · 直连双盘与核显）',
       backplaneTitle: '内置 2 盘位硬盘背板（2× 3.5"/2.5" SATA III · 热插拔 · Btrfs · 推算走 SoC 原生 SATA 直连*）',
@@ -452,10 +452,10 @@
       },
       panel1Title: 'DS716+II 硬件架构特征与数据溯源（官方规格 + 同系拆解 vs 平台推算）',
       panel1Lines: [
-        '• 公开拆解对照芯片：Intel N3160 (HD 400 核显，N3150→N3160 小改款)、双 Intel WGI211AT 1GbE、Marvell 88SE9170、EtronTech EJ168A (后 2×USB 3.0)',
+        '• 公开拆解实拍芯片：Intel N3160 (HD 400 核显，N3150→N3160 小改款)、双 Intel WGI211AT 1GbE、Marvell 88SE9215、EtronTech EJ168A (后 2×USB 3.0)',
         '• 内存与转码：1× DDR3L-1600 SO-DIMM 槽（标配 2GB，官方标称不可扩，芯片组与社区实测最高 8GB）；HD 400 支持 4K H.264/HEVC 硬解与 Btrfs',
-        '• 4/4 PCIe 2.0 满配：双千兆 (2× x1) + 后置 USB 3.0 EJ168A (x1) + Marvell 88SE9170 (x1) 占满全部 4 条通道，无 M.2 NVMe 与 10GbE 扩展槽',
-        '• * 待核验项说明：确切 PCIe Root Port BDF、88SE9170 与 N3160 原生 SATA 在双内置盘及 eSATA 间的精确映射待实机 lspci、syno_slot_mapping 与 sysfs 核验'
+        '• 4/4 PCIe 2.0 满配：双千兆 (2× x1) + 后置 USB 3.0 EJ168A (x1) + Marvell 88SE9215 (x1) 占满全部 4 条通道，无 M.2 NVMe 与 10GbE 扩展槽',
+        '• * 待核验项说明：确切 PCIe Root Port BDF、88SE9215 与 N3160 原生 SATA 在双内置盘及 eSATA 间的精确映射待实机 lspci、syno_slot_mapping 与 sysfs 核验'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
       legend: [
@@ -467,7 +467,7 @@
         'SoC 片内集成总线'
       ],
       notes: [
-        { title: '1. 强瓶颈 · DX513/DX517 共享单路 eSATA 与 88SE9170 x1', text: '5 盘共用单条 eSATA 6Gbps 且受限于 88SE9170 PCIe 2.0 x1 (500 MB/s)；强烈建议扩展柜独立建池。' },
+        { title: '1. 强瓶颈 · DX513/DX517 共享单路 eSATA 与 88SE9215 x1', text: '5 盘共用单条 eSATA 6Gbps 且受限于 88SE9215 PCIe 2.0 x1 (500 MB/s)；强烈建议扩展柜独立建池。' },
         { title: '2. 网络上限瓶颈 · 仅双 1GbE（无 10GbE 扩展槽）', text: '双千兆链路聚合上限 ~2 Gbps (官测读 226.1 / 写 141.19 MB/s)；提速通常需经 USB 3.0 外接 2.5GbE 网卡。' },
         { title: '3. 无 M.2 槽 & 单内存槽 · 4/4 PCIe 通道已全部分配', text: 'Braswell 仅 4 条 PCIe 2.0 通道并已占满，无 M.2 缓存槽（缓存需占 2.5" SATA 位）；内存仅单槽需拆壳更换。' }
       ],
@@ -479,7 +479,7 @@
             bdf: 'DSM 平台: braswell (x86_64) ｜ 14nm Airmont ｜ 4C/4T (1.60–2.24 GHz) ｜ 6W TDP',
             cap: '4× 外置 PCIe 2.0 Lanes + 2× 原生 SATA 6Gbps + Intel HD 400 核显 + AES-NI',
             sta: '内存 1× DDR3L-1600 non-ECC SO-DIMM (标配 2GB · 芯片/社区上限 8GB) ｜ PCIe 4 / 4 Lanes 已占满',
-            detail: '2016-05 发布（DS716+ 的 N3150→N3160 处理器小改款）。单 SO-DIMM 插槽位于主板内部，官方标注 2GB 不可扩展，Intel ARK 与社区实测支持单条 8GB DDR3L-1600。全部 4 条 PCIe 2.0 通道分别连接双 1GbE、EJ168A 与 88SE9170。'
+            detail: '2016-05 发布（DS716+ 的 N3150→N3160 处理器小改款）。单 SO-DIMM 插槽位于主板内部，官方标注 2GB 不可扩展，Intel ARK 与社区实测支持单条 8GB DDR3L-1600。全部 4 条 PCIe 2.0 通道分别连接双 1GbE、EJ168A 与 88SE9215。'
           }
         },
         dev_lan1: {
@@ -487,7 +487,7 @@
           lines: ['板载千兆网卡 LAN 1 (RJ-45)', '接口: PCIe 2.1 x1 (2.5GT/s)', '驱动: igb (拆解对照)'],
           badge: '2.5GT/s x1 (250MB/s · 充足)',
           meta: {
-            bdf: 'Onboard NIC #1 (同系拆解确认 Intel WGI211AT；BDF 待 lspci 核验)',
+            bdf: 'Onboard NIC #1 (拆解实拍确认 Intel WGI211AT；BDF 待 lspci 核验)',
             cap: 'Root Port PCIe 2.0 x1 ｜ 网卡 PCIe 2.1 x1 (2.5GT/s)',
             sta: '250 MB/s 有效带宽 (1GbE 线速 125 MB/s)',
             driver: 'igb',
@@ -499,7 +499,7 @@
           lines: ['板载千兆网卡 LAN 2 (RJ-45)', '接口: PCIe 2.1 x1 (2.5GT/s)', '支持 LACP / 故障转移'],
           badge: '⚠ 2.5GT/s x1 (无 10G 槽)',
           meta: {
-            bdf: 'Onboard NIC #2 (同系拆解确认 Intel WGI211AT；BDF 待 lspci 核验)',
+            bdf: 'Onboard NIC #2 (拆解实拍确认 Intel WGI211AT；BDF 待 lspci 核验)',
             cap: 'Root Port PCIe 2.0 x1 ｜ 网卡 PCIe 2.1 x1 (2.5GT/s)',
             sta: '官方 LACP RAID 1 实测读 226.1 / 写 141.19 MB/s (加密读 226.09 / 写 138.04 MB/s)',
             driver: 'igb',
@@ -511,7 +511,7 @@
           lines: ['2口 USB 3.0 xHCI 控制器', 'PCIe 2.0 x1 (500 MB/s)', '驱动背部 2× USB 3.0 口'],
           badge: 'PCIe 2.0 x1 · 后置双 USB 3.0',
           meta: {
-            bdf: 'Onboard USB 3.0 Host Controller (同系拆解确认 EtronTech EJ168A)',
+            bdf: 'Onboard USB 3.0 Host Controller (拆解实拍确认 EtronTech EJ168A)',
             cap: 'PCIe 2.0 x1 (5GT/s, 500 MB/s) ｜ 2× USB 3.0 (5Gbps)',
             sta: '负责背部 2 个 USB 3.0 接口（前置 1 口由 SoC 原生 xHCI 提供）',
             driver: 'xhci_hcd',
@@ -519,15 +519,15 @@
           }
         },
         dev_esata: {
-          bdf: '主板板载 (拆解对照)', title: 'Marvell 88SE9170',
-          lines: ['2口 AHCI SATA III 控制器', '支持 FIS Port Multiplier', '推算专供背部 eSATA 口*'],
+          bdf: '主板板载 (拆解对照)', title: 'Marvell 88SE9215',
+          lines: ['4口 AHCI SATA III 控制器', '支持 FIS Port Multiplier', '推算专供背部 eSATA 口*'],
           badge: '⚠ PCIe 2.0 x1 (500 MB/s 上行)',
           meta: {
-            bdf: 'Onboard SATA Controller (同系拆解确认 Marvell 88SE9170；BDF 待 lspci 核验)',
-            cap: 'PCIe 2.0 x1 (5GT/s, 500 MB/s) ｜ 2× SATA 6Gbps',
-            sta: '推算引出 1 口至背部 eSATA 接 DX513/DX517（另 1 口空闲；具体映射待 syno_slot_mapping 与 sysfs 核验）',
+            bdf: 'Onboard SATA Controller (拆解实拍确认 Marvell 88SE9215；BDF 待 lspci 核验)',
+            cap: 'PCIe 2.0 x1 (5GT/s, 500 MB/s) ｜ 4× SATA 6Gbps',
+            sta: '推算引出 1 口至背部 eSATA 接 DX513/DX517（其余 3 口空闲；具体映射待 syno_slot_mapping 与 sysfs 核验）',
             driver: 'ahci',
-            warn: 'N3160 原生 2 口 SATA 刚好对应内置 2 盘位，而 Marvell 88SE9170 支持 FIS Port Multiplier，推算专供背部 eSATA 接 DX513/DX517（若 88SE9170 与原生 SATA 存在交叉分配待 sysfs 确认）；其 PCIe 2.0 x1 (500 MB/s) 上行略低于 eSATA 6Gbps 线速。'
+            warn: 'N3160 原生 2 口 SATA 刚好对应内置 2 盘位，而 Marvell 88SE9215 支持 FIS Port Multiplier，推算专供背部 eSATA 接 DX513/DX517（若 88SE9215 与原生 SATA 存在交叉分配待 sysfs 确认）；其 PCIe 2.0 x1 (500 MB/s) 上行略低于 eSATA 6Gbps 线速。'
           }
         },
         dev_pch_sata: {
@@ -575,18 +575,18 @@
         dev_pm: {
           bdf: '扩展柜端口倍增芯片 (DX513: SiI3826 / DX517: 88SM9705)', title: '1转5 SATA Port Multiplier',
           lines: ['将单路 eSATA 6Gbps 拆分为 5 路独立 SATA 6Gbps (兼容 DX513 / DX517)'],
-          badge: '⛔ 强瓶颈: 5盘共享 eSATA 且受限 88SE9170 x1 (≤500 MB/s)',
+          badge: '⛔ 强瓶颈: 5盘共享 eSATA 且受限 88SE9215 x1 (≤500 MB/s)',
           meta: {
-            bdf: 'Marvell 88SE9170 eSATA → DX513 (Silicon Image SiI3826CLUC) / DX517 (Marvell 88SM9705)',
+            bdf: 'Marvell 88SE9215 eSATA → DX513 (Silicon Image SiI3826CLUC) / DX517 (Marvell 88SM9705)',
             cap: '线缆 1× eSATA 6Gbps (600 MB/s) ｜ 上行 PCIe 2.0 x1 (500 MB/s)',
             sta: 'FIS-based Port Multiplier 复用（兼容 DX513 与 DX517；5 盘并发均分 ~100 MB/s）',
-            crit: '5 块扩展盘共用单条 eSATA 线缆且受限于 88SE9170 的 PCIe 2.0 x1 (500 MB/s) 上行；虽然官方允许跨机箱扩展现有存储池，仍强烈建议在扩展柜上建立独立存储池，避免单线故障波及主阵列。'
+            crit: '5 块扩展盘共用单条 eSATA 线缆且受限于 88SE9215 的 PCIe 2.0 x1 (500 MB/s) 上行；虽然官方允许跨机箱扩展现有存储池，仍强烈建议在扩展柜上建立独立存储池，避免单线故障波及主阵列。'
           }
         },
-        ext_1: { bay: '外置盘位 E1 (总第3盘)', title: 'DX513/517 扩展盘位 1', lines: ['SATA III 6Gbps (PM Link 0)'], meta: { bdf: 'DX513 / DX517 pmp_slot@1', sta: 'SATA 6Gbps (5盘共享 ≤500 MB/s)', detail: '通过扩展柜 Port Multiplier 接入，与 E2–E5 共享 eSATA 6Gbps 及 88SE9170 x1 上行。' } },
-        ext_2: { bay: '外置盘位 E2 (总第4盘)', title: 'DX513/517 扩展盘位 2', lines: ['SATA III 6Gbps (PM Link 1)'], meta: { bdf: 'DX513 / DX517 pmp_slot@2', sta: 'SATA 6Gbps (5盘共享 ≤500 MB/s)', detail: '通过扩展柜 Port Multiplier 接入，与 E1/E3–E5 共享 eSATA 6Gbps 及 88SE9170 x1 上行。' } },
-        ext_3: { bay: '外置盘位 E3 (总第5盘)', title: 'DX513/517 扩展盘位 3', lines: ['SATA III 6Gbps (PM Link 2)'], meta: { bdf: 'DX513 / DX517 pmp_slot@3', sta: 'SATA 6Gbps (5盘共享 ≤500 MB/s)', detail: '通过扩展柜 Port Multiplier 接入，与 E1–E2/E4–E5 共享 eSATA 6Gbps 及 88SE9170 x1 上行。' } },
-        ext_4: { bay: '外置盘位 E4 (总第6盘)', title: 'DX513/517 扩展盘位 4', lines: ['SATA III 6Gbps (PM Link 3)'], meta: { bdf: 'DX513 / DX517 pmp_slot@4', sta: 'SATA 6Gbps (5盘共享 ≤500 MB/s)', detail: '通过扩展柜 Port Multiplier 接入，与 E1–E3/E5 共享 eSATA 6Gbps 及 88SE9170 x1 上行。' } },
+        ext_1: { bay: '外置盘位 E1 (总第3盘)', title: 'DX513/517 扩展盘位 1', lines: ['SATA III 6Gbps (PM Link 0)'], meta: { bdf: 'DX513 / DX517 pmp_slot@1', sta: 'SATA 6Gbps (5盘共享 ≤500 MB/s)', detail: '通过扩展柜 Port Multiplier 接入，与 E2–E5 共享 eSATA 6Gbps 及 88SE9215 x1 上行。' } },
+        ext_2: { bay: '外置盘位 E2 (总第4盘)', title: 'DX513/517 扩展盘位 2', lines: ['SATA III 6Gbps (PM Link 1)'], meta: { bdf: 'DX513 / DX517 pmp_slot@2', sta: 'SATA 6Gbps (5盘共享 ≤500 MB/s)', detail: '通过扩展柜 Port Multiplier 接入，与 E1/E3–E5 共享 eSATA 6Gbps 及 88SE9215 x1 上行。' } },
+        ext_3: { bay: '外置盘位 E3 (总第5盘)', title: 'DX513/517 扩展盘位 3', lines: ['SATA III 6Gbps (PM Link 2)'], meta: { bdf: 'DX513 / DX517 pmp_slot@3', sta: 'SATA 6Gbps (5盘共享 ≤500 MB/s)', detail: '通过扩展柜 Port Multiplier 接入，与 E1–E2/E4–E5 共享 eSATA 6Gbps 及 88SE9215 x1 上行。' } },
+        ext_4: { bay: '外置盘位 E4 (总第6盘)', title: 'DX513/517 扩展盘位 4', lines: ['SATA III 6Gbps (PM Link 3)'], meta: { bdf: 'DX513 / DX517 pmp_slot@4', sta: 'SATA 6Gbps (5盘共享 ≤500 MB/s)', detail: '通过扩展柜 Port Multiplier 接入，与 E1–E3/E5 共享 eSATA 6Gbps 及 88SE9215 x1 上行。' } },
         ext_5: { bay: '外置盘位 E5 (总第7盘)', title: 'DX513/517 扩展盘位 5', lines: ['SATA III 6Gbps (PM Link 4)'], meta: { bdf: 'DX513 / DX517 pmp_slot@5', sta: 'SATA 6Gbps (5盘共享 ≤500 MB/s)', detail: '通过扩展柜 Port Multiplier 接入，整机总盘位达到 2 + 5 = 7 盘。' } }
       }
     },
@@ -595,14 +595,14 @@
       navHome: '← All Models',
       footerHome: 'Back to Synology Hardware Topology',
       pageTitle: 'Synology DS716+II (Intel Celeron N3160) Hardware & 7-Bay PCIe/SATA Topology',
-      toolbarTitle: 'Synology DS716+II Hardware Topology (Intel N3160 + Dual 1GbE + EJ168A + 88SE9170 + DX513/DX517 = 7 Bays)',
-      toolbarSub: 'Source: Teardown + Spec (official specs, DS716+ sibling teardown & braswell architecture; * denotes inferred items)  |  Hover or tap to inspect',
+      toolbarTitle: 'Synology DS716+II Hardware Topology (Intel N3160 + Dual 1GbE + EJ168A + 88SE9215 + DX513/DX517 = 7 Bays)',
+      toolbarSub: 'Source: Teardown + Spec (official specs, DS716+II teardown & braswell architecture; * denotes inferred items)  |  Hover or tap to inspect',
       exportBtn: 'Export PNG',
       exportName: 'synology-ds716plusii-7bay-topology-en.png',
       canvasTitle: 'SYNOLOGY DS716+II HARDWARE & 7-BAY EXPANSION TOPOLOGY',
       canvasSub: 'Intel Celeron N3160 (Braswell · 4C/4T · 4× PCIe 2.0 Lanes · HD 400 iGPU)  |  Released 2016-05 · No M.2 Slots  |  Effective BW (8b/10b for Gen1/2)',
       socBanner: 'Intel Celeron N3160 SoC — braswell Platform (4× External PCIe 2.0 Lanes + On-Die 2-Port SATA / HD 400 iGPU / Front USB 3.0)',
-      socSummary: 'RAM: 1× DDR3L-1600 SO-DIMM (2GB std · 8GB SoC/community max) | 6W TDP | PCIe Budget: x1×2 (LAN) + x1 (EJ168A) + x1 (88SE9170) = 4 / 4 Lanes Saturated',
+      socSummary: 'RAM: 1× DDR3L-1600 SO-DIMM (2GB std · 8GB SoC/community max) | 6W TDP | PCIe Budget: x1×2 (LAN) + x1 (EJ168A) + x1 (88SE9215) = 4 / 4 Lanes Saturated',
       socExtLabel: 'External PCIe 2.0 Direct Lanes (4 / 4 Lanes Allocated, 0 Free; No M.2 NVMe or 10GbE Slot)',
       socIntLabel: 'On-Die Integrated Bus (No External PCIe · Direct SATA & iGPU)',
       backplaneTitle: 'Internal 2-Bay Backplane (2× 3.5"/2.5" SATA III · Hot-Swap · Btrfs · Inferred Direct to SoC Native SATA*)',
@@ -629,10 +629,10 @@
       },
       panel1Title: 'DS716+II Architecture Highlights & Provenance (Official Spec + Sibling Teardown vs Inferred)',
       panel1Lines: [
-        '• Teardown-Referenced ICs: Intel N3160 (HD 400 iGPU, N3150→N3160 refresh), dual Intel WGI211AT 1GbE, Marvell 88SE9170, EtronTech EJ168A (rear 2× USB 3.0)',
+        '• Teardown-Verified ICs: Intel N3160 (HD 400 iGPU, N3150→N3160 refresh), dual Intel WGI211AT 1GbE, Marvell 88SE9215, EtronTech EJ168A (rear 2× USB 3.0)',
         '• Single-DIMM & Transcoding: 1× DDR3L-1600 SO-DIMM slot (2GB stock, listed non-expandable by Synology, 8GB max per Intel ARK/community); HD 400 4K QSV & Btrfs',
-        '• 4/4 PCIe 2.0 Saturated: Dual 1GbE (2× x1) + EtronTech EJ168A (x1) + Marvell 88SE9170 (x1) consume all 4 lanes; no M.2 NVMe or 10GbE slot',
-        '• * Pending Verification: Exact PCIe Root Port BDFs and port mapping between 88SE9170 & native SATA across 2 bays + eSATA await lspci, syno_slot_mapping & sysfs'
+        '• 4/4 PCIe 2.0 Saturated: Dual 1GbE (2× x1) + EtronTech EJ168A (x1) + Marvell 88SE9215 (x1) consume all 4 lanes; no M.2 NVMe or 10GbE slot',
+        '• * Pending Verification: Exact PCIe Root Port BDFs and port mapping between 88SE9215 & native SATA across 2 bays + eSATA await lspci, syno_slot_mapping & sysfs'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
       legend: [
@@ -644,7 +644,7 @@
         'On-Die Integrated SoC Bus'
       ],
       notes: [
-        { title: '1. Severe · DX513/DX517 Shared eSATA + 88SE9170 x1 Cap', text: '5 bays share one eSATA 6Gbps cable under 88SE9170\'s PCIe 2.0 x1 (500 MB/s) uplink; use a separate pool.' },
+        { title: '1. Severe · DX513/DX517 Shared eSATA + 88SE9215 x1 Cap', text: '5 bays share one eSATA 6Gbps cable under 88SE9215\'s PCIe 2.0 x1 (500 MB/s) uplink; use a separate pool.' },
         { title: '2. Network Ceiling · Dual 1GbE Only (No 10GbE Slot)', text: 'Dual GbE LACP rates 226.1 MB/s read / 141.19 MB/s write; USB 3.0 2.5GbE dongles are a common upgrade.' },
         { title: '3. No M.2 Slots & Single DIMM · All 4 PCIe Lanes Used', text: 'Braswell\'s 4 PCIe 2.0 lanes are fully allocated; SSD cache needs a 2.5" SATA bay; single internal SO-DIMM.' }
       ],
@@ -656,15 +656,15 @@
             bdf: 'DSM Platform: braswell (x86_64)  |  14nm Airmont  |  4C/4T (1.60–2.24 GHz)  |  6W TDP',
             cap: '4× External PCIe 2.0 Lanes + 2× Native SATA 6Gbps + Intel HD 400 iGPU + AES-NI',
             sta: 'RAM: 1× DDR3L-1600 non-ECC SO-DIMM (2GB std · 8GB SoC/community max)  |  4 / 4 PCIe Lanes Allocated',
-            detail: 'Released May 2016 as an N3150→N3160 refresh of DS716+. Single internal SO-DIMM slot ships with 2GB (Synology marks it non-upgradeable, while Intel ARK and community tests support 8GB DDR3L-1600). All 4 PCIe 2.0 lanes feed dual 1GbE, EJ168A, and 88SE9170.'
+            detail: 'Released May 2016 as an N3150→N3160 refresh of DS716+. Single internal SO-DIMM slot ships with 2GB (Synology marks it non-upgradeable, while Intel ARK and community tests support 8GB DDR3L-1600). All 4 PCIe 2.0 lanes feed dual 1GbE, EJ168A, and 88SE9215.'
           }
         },
         dev_lan1: {
           bdf: 'Onboard (Direct to SoC)', title: 'Intel I211-AT',
-          lines: ['Onboard GbE LAN 1 (RJ-45)', 'Interface: PCIe 2.1 x1 (2.5G)', 'Driver: igb (Teardown Ref)'],
+          lines: ['Onboard GbE LAN 1 (RJ-45)', 'Interface: PCIe 2.1 x1 (2.5G)', 'Driver: igb (Teardown)'],
           badge: '2.5GT/s x1 (250 MB/s · OK)',
           meta: {
-            bdf: 'Onboard NIC #1 (Sibling teardown: Intel WGI211AT; BDF pending lspci)',
+            bdf: 'Onboard NIC #1 (Teardown: Intel WGI211AT; BDF pending lspci)',
             cap: 'Root Port PCIe 2.0 x1 | NIC PCIe 2.1 x1 (2.5GT/s)',
             sta: '250 MB/s effective BW (1GbE line rate 125 MB/s)',
             driver: 'igb',
@@ -676,7 +676,7 @@
           lines: ['Onboard GbE LAN 2 (RJ-45)', 'Interface: PCIe 2.1 x1 (2.5G)', 'LACP / Failover Support'],
           badge: '⚠ 2.5GT/s x1 (No 10G Slot)',
           meta: {
-            bdf: 'Onboard NIC #2 (Sibling teardown: Intel WGI211AT; BDF pending lspci)',
+            bdf: 'Onboard NIC #2 (Teardown: Intel WGI211AT; BDF pending lspci)',
             cap: 'Root Port PCIe 2.0 x1 | NIC PCIe 2.1 x1 (2.5GT/s)',
             sta: 'Rated LACP RAID 1: 226.1 MB/s read / 141.19 MB/s write (226.09 / 138.04 MB/s encrypted)',
             driver: 'igb',
@@ -684,11 +684,11 @@
           }
         },
         dev_usb_ctrl: {
-          bdf: 'Onboard (Teardown Ref)', title: 'EtronTech EJ168A',
+          bdf: 'Onboard (Teardown)', title: 'EtronTech EJ168A',
           lines: ['2-Port USB 3.0 xHCI Ctrl', 'PCIe 2.0 x1 (500 MB/s)', 'Drives 2× Rear USB 3.0 Ports'],
           badge: 'PCIe 2.0 x1 · Rear 2× USB 3.0',
           meta: {
-            bdf: 'Onboard USB 3.0 Host Controller (Sibling teardown: EtronTech EJ168A)',
+            bdf: 'Onboard USB 3.0 Host Controller (Teardown: EtronTech EJ168A)',
             cap: 'PCIe 2.0 x1 (5GT/s, 500 MB/s) | 2× USB 3.0 (5Gbps)',
             sta: 'Drives 2 rear USB 3.0 ports (front port runs on SoC xHCI)',
             driver: 'xhci_hcd',
@@ -696,15 +696,15 @@
           }
         },
         dev_esata: {
-          bdf: 'Onboard (Teardown Ref)', title: 'Marvell 88SE9170',
-          lines: ['2-Port AHCI SATA III Ctrl', 'FIS Port Multiplier Capable', 'Inferred Rear eSATA Ctrl*'],
+          bdf: 'Onboard (Teardown)', title: 'Marvell 88SE9215',
+          lines: ['4-Port AHCI SATA III Ctrl', 'FIS Port Multiplier Capable', 'Inferred Rear eSATA Ctrl*'],
           badge: '⚠ PCIe 2.0 x1 (500 MB/s Uplink)',
           meta: {
-            bdf: 'Onboard SATA Controller (Sibling teardown: Marvell 88SE9170; BDF pending lspci)',
-            cap: 'PCIe 2.0 x1 (5GT/s, 500 MB/s) | 2× SATA 6Gbps',
-            sta: 'Inferred to drive rear eSATA for DX513/DX517 (1 port unused; pending syno_slot_mapping & sysfs)',
+            bdf: 'Onboard SATA Controller (Teardown: Marvell 88SE9215; BDF pending lspci)',
+            cap: 'PCIe 2.0 x1 (5GT/s, 500 MB/s) | 4× SATA 6Gbps',
+            sta: 'Inferred to drive rear eSATA for DX513/DX517 (3 ports unused; pending syno_slot_mapping & sysfs)',
             driver: 'ahci',
-            warn: 'N3160\'s 2 native SATA ports align 1:1 with the 2 internal bays while Marvell 88SE9170 provides FIS Port Multiplier support for eSATA (any cross-assignment awaits live sysfs); its PCIe 2.0 x1 (500 MB/s) uplink caps aggregate DX513/DX517 bandwidth.'
+            warn: 'N3160\'s 2 native SATA ports align 1:1 with the 2 internal bays while Marvell 88SE9215 provides FIS Port Multiplier support for eSATA (any cross-assignment awaits live sysfs); its PCIe 2.0 x1 (500 MB/s) uplink caps aggregate DX513/DX517 bandwidth.'
           }
         },
         dev_pch_sata: {
@@ -716,7 +716,7 @@
             cap: 'On-Die Bus | 2× Native SATA III 6Gbps',
             sta: 'Inferred direct to Internal Bay 1 & Bay 2 (exact ata/host pending syno_slot_mapping & sysfs)',
             driver: 'ahci',
-            detail: 'N3160\'s 2 native SATA 6Gbps ports match DS716+II\'s 2 internal bays 1-to-1; exact port assignment between native AHCI and 88SE9170 awaits raw lspci, syno_slot_mapping, and sysfs verification.'
+            detail: 'N3160\'s 2 native SATA 6Gbps ports match DS716+II\'s 2 internal bays 1-to-1; exact port assignment between native AHCI and 88SE9215 awaits raw lspci, syno_slot_mapping, and sysfs verification.'
           }
         },
         dev_on_die: {
@@ -752,18 +752,18 @@
         dev_pm: {
           bdf: 'Expansion Port Multiplier (DX513: SiI3826 / DX517: 88SM9705)', title: '1-to-5 SATA Port Multiplier',
           lines: ['Splits 1× eSATA 6Gbps into 5× SATA 6Gbps (Supports DX513 / DX517)'],
-          badge: '⛔ Severe: 5 Bays Share eSATA & 88SE9170 x1 (≤500 MB/s)',
+          badge: '⛔ Severe: 5 Bays Share eSATA & 88SE9215 x1 (≤500 MB/s)',
           meta: {
-            bdf: 'Marvell 88SE9170 eSATA → DX513 (Silicon Image SiI3826CLUC) / DX517 (Marvell 88SM9705)',
+            bdf: 'Marvell 88SE9215 eSATA → DX513 (Silicon Image SiI3826CLUC) / DX517 (Marvell 88SM9705)',
             cap: 'Cable 1× eSATA 6Gbps (600 MB/s) | Host Uplink PCIe 2.0 x1 (500 MB/s)',
             sta: 'FIS-based Port Multiplier (compatible with DX513 & DX517; ~100 MB/s per bay under load)',
-            crit: 'All 5 expansion bays share one eSATA cable behind 88SE9170\'s PCIe 2.0 x1 (500 MB/s) uplink. Although cross-unit volume expansion is supported, create an independent storage pool on DX513/DX517 to avoid single-cable failure risks.'
+            crit: 'All 5 expansion bays share one eSATA cable behind 88SE9215\'s PCIe 2.0 x1 (500 MB/s) uplink. Although cross-unit volume expansion is supported, create an independent storage pool on DX513/DX517 to avoid single-cable failure risks.'
           }
         },
-        ext_1: { bay: 'Ext Bay E1 (Drive #3)', title: 'DX513/517 Exp Bay 1', lines: ['SATA III 6Gbps (PM Link 0)'], meta: { bdf: 'DX513 / DX517 pmp_slot@1', sta: 'SATA 6Gbps (≤500 MB/s Shared)', detail: 'Attached via expansion unit port multiplier; shares eSATA 6Gbps & 88SE9170 x1 uplink with E2–E5.' } },
-        ext_2: { bay: 'Ext Bay E2 (Drive #4)', title: 'DX513/517 Exp Bay 2', lines: ['SATA III 6Gbps (PM Link 1)'], meta: { bdf: 'DX513 / DX517 pmp_slot@2', sta: 'SATA 6Gbps (≤500 MB/s Shared)', detail: 'Attached via expansion unit port multiplier; shares eSATA 6Gbps & 88SE9170 x1 uplink with E1, E3–E5.' } },
-        ext_3: { bay: 'Ext Bay E3 (Drive #5)', title: 'DX513/517 Exp Bay 3', lines: ['SATA III 6Gbps (PM Link 2)'], meta: { bdf: 'DX513 / DX517 pmp_slot@3', sta: 'SATA 6Gbps (≤500 MB/s Shared)', detail: 'Attached via expansion unit port multiplier; shares eSATA 6Gbps & 88SE9170 x1 uplink with E1–E2, E4–E5.' } },
-        ext_4: { bay: 'Ext Bay E4 (Drive #6)', title: 'DX513/517 Exp Bay 4', lines: ['SATA III 6Gbps (PM Link 3)'], meta: { bdf: 'DX513 / DX517 pmp_slot@4', sta: 'SATA 6Gbps (≤500 MB/s Shared)', detail: 'Attached via expansion unit port multiplier; shares eSATA 6Gbps & 88SE9170 x1 uplink with E1–E3, E5.' } },
+        ext_1: { bay: 'Ext Bay E1 (Drive #3)', title: 'DX513/517 Exp Bay 1', lines: ['SATA III 6Gbps (PM Link 0)'], meta: { bdf: 'DX513 / DX517 pmp_slot@1', sta: 'SATA 6Gbps (≤500 MB/s Shared)', detail: 'Attached via expansion unit port multiplier; shares eSATA 6Gbps & 88SE9215 x1 uplink with E2–E5.' } },
+        ext_2: { bay: 'Ext Bay E2 (Drive #4)', title: 'DX513/517 Exp Bay 2', lines: ['SATA III 6Gbps (PM Link 1)'], meta: { bdf: 'DX513 / DX517 pmp_slot@2', sta: 'SATA 6Gbps (≤500 MB/s Shared)', detail: 'Attached via expansion unit port multiplier; shares eSATA 6Gbps & 88SE9215 x1 uplink with E1, E3–E5.' } },
+        ext_3: { bay: 'Ext Bay E3 (Drive #5)', title: 'DX513/517 Exp Bay 3', lines: ['SATA III 6Gbps (PM Link 2)'], meta: { bdf: 'DX513 / DX517 pmp_slot@3', sta: 'SATA 6Gbps (≤500 MB/s Shared)', detail: 'Attached via expansion unit port multiplier; shares eSATA 6Gbps & 88SE9215 x1 uplink with E1–E2, E4–E5.' } },
+        ext_4: { bay: 'Ext Bay E4 (Drive #6)', title: 'DX513/517 Exp Bay 4', lines: ['SATA III 6Gbps (PM Link 3)'], meta: { bdf: 'DX513 / DX517 pmp_slot@4', sta: 'SATA 6Gbps (≤500 MB/s Shared)', detail: 'Attached via expansion unit port multiplier; shares eSATA 6Gbps & 88SE9215 x1 uplink with E1–E3, E5.' } },
         ext_5: { bay: 'Ext Bay E5 (Drive #7)', title: 'DX513/517 Exp Bay 5', lines: ['SATA III 6Gbps (PM Link 4)'], meta: { bdf: 'DX513 / DX517 pmp_slot@5', sta: 'SATA 6Gbps (≤500 MB/s Shared)', detail: 'Attached via expansion unit port multiplier, bringing total system capacity to 2 + 5 = 7 bays.' } }
       }
     }
@@ -1249,13 +1249,13 @@
     zh: {
       badge: '拆解推算',
       title: '数据来源：拆解推算',
-      desc: '依据群晖官方文档、Intel 处理器规格、同系列主板公开拆解对照与社区资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
+      desc: '依据群晖官方文档、Intel 处理器规格、DS716+II 公开拆解实拍与社区资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。',
       refHeading: '参考资料（点击在新窗口打开）'
     },
     en: {
       badge: 'Teardown + Spec',
       title: 'Data Source: Teardown + Spec (Inferred)',
-      desc: 'Compiled from official Synology docs, Intel processor specs, sibling DS716+ teardown references, and community hardware docs (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
+      desc: 'Compiled from official Synology docs, Intel processor specs, DS716+II teardown references, and community hardware docs (* marks items pending live lspci, syno_slot_mapping & sysfs verification).',
       refHeading: 'References (opens in new tab)'
     },
     refs: [
@@ -1265,7 +1265,8 @@
       { en: 'Official ARK — Intel Celeron N3160 Specs', zh: '官方 ARK — Intel Celeron N3160 处理器规格', url: 'https://ark.intel.com/content/www/us/en/ark/products/91831/intel-celeron-processor-n3160-2m-cache-up-to-2-24-ghz.html' },
       { en: 'Community Wiki (007revad) — CPU & Platform List', zh: '社区 Wiki (007revad) — 群晖机型平台与架构汇总', url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/CPU-information.md' },
       { en: 'Community Wiki (007revad) — eSATA Expansion Support', zh: '社区 Wiki (007revad) — eSATA 扩展柜支持整理', url: 'https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/eSATA-Expansion-Unit-Support.md' },
-      { en: 'Community Wiki (WikiDevi) — Synology Hardware & SoC List', zh: '社区 Wiki (WikiDevi) — Synology 硬件与芯片汇总', url: 'https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices' }
+      { en: 'Community Wiki (WikiDevi) — Synology Hardware & SoC List', zh: '社区 Wiki (WikiDevi) — Synology 硬件与芯片汇总', url: 'https://wikidevi.wi-cat.ru/Synology_DiskStation_Devices' },
+      { en: 'Community/Media Teardown (3DNews) — Synology DS716+II Review & PCB Chips', zh: '媒体拆解 (3DNews) — Synology DS716+II 评测与主板芯片', url: 'https://3dnews.ru/942703' }
     ]
   };
 

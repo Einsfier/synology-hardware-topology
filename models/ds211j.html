@@ -508,7 +508,7 @@
           badge: '⚠ 实测受 CPU 限: ~64 读 / ~35 写',
           meta: {
             bdf: 'Kirkwood 88F6281 On-Die MAC → Marvell Alaska 88E1116R PHY (RGMII*)',
-            cap: 'RGMII 接口 ｜ 10/100/1000 Mbps 全双工 · 支持 Wake on LAN',
+            cap: 'RGMII 接口 ｜ 10/100/1000 Mbps 全双工 · 不支持 Wake on LAN (WOL)',
             sta: '单口 1GbE 理论线速 125 MB/s（第三方实测大文件约 64.1 MB/s 读 / 35.1 MB/s 写）',
             driver: 'mv643xx_eth + marvell PHY (88f628x 平台*)',
             warn: '受限于 1.2GHz ARMv5TE 单核与 128MB 内存开销，SMB 实际吞吐明显低于千兆线速；无双网口链路聚合，亦无 PCIe 槽可扩展万兆。'
@@ -545,18 +545,18 @@
           meta: {
             bdf: '4 MiB SPI NOR Boot Flash + Onboard Power/RTC Control* + 70mm Fan',
             cap: '60W 外置适配器 (12V 5A；早期/备件亦兼容 65W/72W) ｜ 70×70mm 后置排风扇',
-            sta: '4 MiB SPI NOR 闪存存放 U-Boot 与引导内核（完整 DSM 系统安装于硬盘）；支持定时开关机、WOL 与硬盘休眠',
+            sta: '4 MiB SPI NOR 闪存存放 U-Boot 与引导内核（完整 DSM 系统安装于硬盘）；支持定时开关机与硬盘休眠（不支持 WOL）',
             driver: 'spi-orion / mv_cesa (AES 硬件加密)*',
             detail: '受限于 4 MiB SPI 容量，主板仅存放引导加载程序与初始化镜像；具体 Flash 型号、RTC 及温控芯片丝印待实机拆解或 sysfs 进一步核验。'
           }
         },
         port_lan: {
           bdf: '机身后部网络接口', title: '1× RJ-45 1GbE LAN',
-          lines: ['1000BASE-T 全双工 (125 MB/s)', '媒体实测 ~64.1 读 / ~35.1 写', '支持 WOL · 无链路聚合/冗余'],
+          lines: ['1000BASE-T 全双工 (125 MB/s)', '媒体实测 ~64.1 读 / ~35.1 写', '不支持 WOL · 无链路聚合/冗余'],
           badge: '单千兆（实际受 CPU 限制）',
           meta: {
             bdf: 'Rear Panel RJ-45 Port (Marvell 88E1116R RGMII PHY) — 官方规格确认',
-            cap: '1× 1GbE (10/100/1000 Mbps) · 支持 Wake on LAN/WAN',
+            cap: '1× 1GbE (10/100/1000 Mbps) · 不支持 Wake on LAN (WOL)',
             sta: '第三方实测大文件传输约 64.1 MB/s 读 / 35.1 MB/s 写（小文件约 24.2 / 19.9 MB/s）',
             warn: '单千兆接口且受 1.2GHz ARMv5TE 与 128MB 内存限制，适合家庭轻量文件共享、下载与冷备。'
           }
@@ -599,7 +599,7 @@
           meta: {
             bdf: 'Rear 70mm Fan + 12V 5A DC Jack — 官方规格确认',
             cap: '70×70mm 系统风扇 ｜ 60W 外置电源 (兼容 65W/72W 备件) ｜ 161 × 88 × 218 mm · 0.98 kg',
-            sta: '官方标称噪音 20.8 dB(A)（待机双盘测得），支持定时开关机、Wake on LAN 与硬盘休眠 (10W)',
+            sta: '官方标称噪音 20.8 dB(A)（待机双盘测得），支持定时开关机与硬盘休眠 (10W)，不支持 WOL',
             detail: '机身较后续 92mm 风扇的 DS212j/DS213j 更紧凑，采用 70mm 后置风扇配合铝合金散热片为 88F6281 与双硬盘散热。'
           }
         }
@@ -700,7 +700,7 @@
           badge: '⚠ CPU-Bound: ~64 MB/s R / ~35 W',
           meta: {
             bdf: 'Kirkwood 88F6281 On-Die MAC → Marvell Alaska 88E1116R PHY (RGMII*)',
-            cap: 'RGMII Interface | 10/100/1000 Mbps Full-Duplex · Wake on LAN',
+            cap: 'RGMII Interface | 10/100/1000 Mbps Full-Duplex · No Wake on LAN (WOL)',
             sta: '125 MB/s wire rate (review benchmarks ~64.1 MB/s large-file read / ~35.1 MB/s write)',
             driver: 'mv643xx_eth + marvell PHY (88f628x platform*)',
             warn: 'Throughput is bounded by the 1.2GHz single-core ARMv5TE CPU and 128MB RAM; no link aggregation or PCIe 10GbE upgrade path.'
@@ -737,18 +737,18 @@
           meta: {
             bdf: '4 MiB SPI NOR Boot Flash + Onboard Power/RTC Control* + 70mm Fan',
             cap: '60W External Adapter (12V 5A; 65W/72W spares compatible) | 70×70mm Exhaust Fan',
-            sta: '4 MiB SPI NOR flash stores U-Boot & bootstrap kernel (full DSM resides on internal drives); scheduled power on/off, WOL & HDD hibernation supported',
+            sta: '4 MiB SPI NOR flash stores U-Boot & bootstrap kernel (full DSM resides on internal drives); scheduled power on/off & HDD hibernation supported (no WOL)',
             driver: 'spi-orion / mv_cesa (AES HW Crypto)*',
             detail: 'Compact 4 MiB SPI NOR stores only bootloader and rescue initrd; exact Flash, RTC, and fan controller IC markings await physical board inspection or sysfs verification.'
           }
         },
         port_lan: {
           bdf: 'Rear Panel Network Port', title: '1× RJ-45 1GbE LAN',
-          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'Tested ~64.1 MB/s R / ~35.1 W', 'WOL Ready · No LACP or Failover'],
+          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'Tested ~64.1 MB/s R / ~35.1 W', 'No WOL · No LACP or Failover'],
           badge: 'Single 1GbE (CPU-Constrained)',
           meta: {
             bdf: 'Rear Panel RJ-45 Port (Marvell 88E1116R RGMII PHY) — Official Spec Confirmed',
-            cap: '1× 1GbE (10/100/1000 Mbps) · Wake on LAN/WAN',
+            cap: '1× 1GbE (10/100/1000 Mbps) · No Wake on LAN (WOL)',
             sta: 'Third-party large-file benchmarks ~64.1 MB/s read / ~35.1 MB/s write (~24.2 / ~19.9 MB/s small files)',
             warn: 'Single 1GbE port with throughput constrained by the 1.2GHz ARMv5TE CPU and 128MB DDR2 RAM.'
           }
@@ -1273,6 +1273,11 @@
     },
     refs: [
       {
+        en: 'Official · Synology DS211j Hardware Datasheet (PDF)',
+        zh: '官方规格表 · Synology DS211j Data Sheet (PDF)',
+        url: 'https://global.download.synology.com/download/Document/Hardware/DataSheet/DiskStation/11-year/DS211j/enu/Synology_DS211j_Data_Sheet_enu.pdf'
+      },
+      {
         en: 'Official · Synology Docs & Manuals — DS211j',
         zh: '官方文档 · 群晖支持中心与安装指南 — DS211j',
         url: 'https://www.synology.com/en-global/support/download/DS211j#docs'
@@ -1288,9 +1293,19 @@
         url: 'https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have'
       },
       {
-        en: 'Third-Party Review · bit-tech — Synology DS211j Review & Benchmarks',
-        zh: '第三方评测 · bit-tech — DS211j 硬件评测与吞吐实测',
-        url: 'https://bit-tech.net/reviews/tech/storage/synology-ds211j-review/1/'
+        en: 'Official · Synology KB — Wake on LAN Support List (DS211j Unsupported)',
+        zh: '官方知识库 · Wake on LAN 支持清单（确认 DS211j 不支持）',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_DiskStation_supports_WOL_Wake_on_LAN'
+      },
+      {
+        en: 'Official · Synology Press Release — DS211j Launch (2010-11-09)',
+        zh: '官方新闻稿 · Synology DS211j 发布公告 (2010-11-09)',
+        url: 'https://www.synology.com/en-global/company/news/article/Newly_Launched_Synology_DiskStation_DS211j_NAS_Server_and_Remote_Enrich_Multimedia_Enjoyments_for_Home_Users'
+      },
+      {
+        en: 'Third-Party Teardown · element14 — DS211j Board & 88E1116R Inspection',
+        zh: '第三方拆解 · element14 — DS211j 主板与 88E1116R 芯片确认',
+        url: 'https://community.element14.com/technologies/connector/f/forum/14810/ipad-ds211j-nas'
       },
       {
         en: 'Community Hardware DB · WikiDevi — Synology DiskStation Devices',

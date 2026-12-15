@@ -508,7 +508,7 @@
           badge: '⚠ 网络上限: 1× 1GbE (写 ~53MB/s)',
           meta: {
             bdf: 'Kirkwood 88F6282 On-Die MAC → Marvell Alaska 88E1116R PHY (SmallNetBuilder 硬件列表确认)',
-            cap: 'RGMII 接口* ｜ 10/100/1000 Mbps 全双工 · 支持 9KB Jumbo Frames 与 Wake on LAN',
+            cap: 'RGMII 接口* ｜ 10/100/1000 Mbps 全双工 · 支持 9KB Jumbo Frames（不支持 WOL）',
             sta: '单口 1GbE 线速 125 MB/s（官方 Windows RAID 1 标称 104.37 读 / 53.29 写 MB/s；SmallNetBuilder 实测 RAID 1 ~80 读 / ~47 写 MB/s）',
             driver: 'mv643xx_eth + marvell PHY (88f628x 平台*)',
             warn: '受限于 1.6GHz ARMv5TE 单核与 16-bit DDR3，写入速度约 47–53 MB/s；无双网口链路聚合，亦无 PCIe 万兆扩展槽。'
@@ -544,19 +544,19 @@
           badge: '22W 存取 / 10.8W 休眠',
           meta: {
             bdf: '4 MiB SPI NOR Boot Flash* + Onboard RTC/MCU* + 70×70×25mm Rear Fan',
-            cap: '外置 12V DC 适配器 (60W/72W) ｜ 70×70×25mm 后置风扇 ｜ 22W 存取 / 10.8W 休眠 (官方)',
-            sta: 'SPI NOR 闪存存放 U-Boot 与引导内核（完整 DSM 系统安装于硬盘）；支持定时开关机、Power Recovery、WOL 与硬盘休眠',
+            cap: '外置 12V DC 适配器 (65W/72W) ｜ 70×70×25mm 后置风扇 ｜ 22W 存取 / 10.8W 休眠 (官方)',
+            sta: 'SPI NOR 闪存存放 U-Boot 与引导内核（完整 DSM 系统安装于硬盘）；支持定时开关机、Power Recovery 与硬盘休眠（不支持 WOL）',
             driver: 'spi-orion / mv_cesa (AES 硬件加密)*',
             detail: '官方文档确认 22W 存取 / 10.8W 休眠（配双盘 750GB 测试；SmallNetBuilder 实测约 19W 存取 / 7W 休眠）；具体 Flash、RTC 及温控芯片丝印待实机拆解或 sysfs 进一步核验。'
           }
         },
         port_lan: {
           bdf: '机身后部网络接口', title: '1× RJ-45 1GbE LAN',
-          lines: ['1000BASE-T 全双工 (125 MB/s)', '官方 RAID 1: 104.4R / 53.3W MB/s', '支持 WOL / 9KB Jumbo Frame'],
+          lines: ['1000BASE-T 全双工 (125 MB/s)', '官方 RAID 1: 104.4R / 53.3W MB/s', '9KB Jumbo Frame · 不支持 WOL'],
           badge: '单千兆（无冗余网口）',
           meta: {
             bdf: 'Rear Panel RJ-45 Port (Marvell 88E1116R RGMII PHY) — 官方规格确认',
-            cap: '1× 1GbE (10/100/1000 Mbps) · 支持 9KB 巨型帧与 Wake on LAN',
+            cap: '1× 1GbE (10/100/1000 Mbps) · 支持 9KB 巨型帧（不支持 WOL）',
             sta: '官方 Windows RAID 1 标称 104.37 MB/s 读 / 53.29 MB/s 写；SmallNetBuilder 实测 RAID 0 85R/52W、RAID 1 80R/47W MB/s',
             warn: '单千兆接口且无万兆或双网口冗余扩展，适合中小工作组文件共享、Time Machine 与轻量办公应用。'
           }
@@ -700,7 +700,7 @@
           badge: '⚠ Net Cap: 1× 1GbE (~53MB/s W)',
           meta: {
             bdf: 'Kirkwood 88F6282 On-Die MAC → Marvell Alaska 88E1116R PHY (SmallNetBuilder Hardware Table Confirmed)',
-            cap: 'RGMII Interface* | 10/100/1000 Mbps Full-Duplex · 9KB Jumbo Frames · Wake on LAN',
+            cap: 'RGMII Interface* | 10/100/1000 Mbps Full-Duplex · 9KB Jumbo Frames (No WOL)',
             sta: '125 MB/s wire rate (Synology Windows RAID 1 rated 104.37 MB/s read / 53.29 MB/s write; SmallNetBuilder ~80R / ~47W MB/s)',
             driver: 'mv643xx_eth + marvell PHY (88f628x platform*)',
             warn: 'Write throughput is bounded around ~47–53 MB/s by the 1.6GHz single-core ARMv5TE CPU and 16-bit DDR3; no link aggregation or PCIe 10GbE upgrade path.'
@@ -736,19 +736,19 @@
           badge: '22W Access / 10.8W Idle',
           meta: {
             bdf: '4 MiB SPI NOR Boot Flash* + Onboard RTC/MCU* + 70×70×25mm Rear Fan',
-            cap: 'External 12V DC Adapter (60W/72W) | 70×70×25mm Exhaust Fan | 22W Access / 10.8W Hibernation (Official)',
-            sta: 'SPI NOR flash stores U-Boot & bootstrap kernel (full DSM resides on internal drives); scheduled power on/off, Power Recovery, WOL & HDD hibernation supported',
+            cap: 'External 12V DC Adapter (65W/72W) | 70×70×25mm Exhaust Fan | 22W Access / 10.8W Hibernation (Official)',
+            sta: 'SPI NOR flash stores U-Boot & bootstrap kernel (full DSM resides on internal drives); scheduled power on/off, Power Recovery & HDD hibernation supported (no WOL)',
             driver: 'spi-orion / mv_cesa (AES HW Crypto)*',
             detail: 'Official datasheet lists 22W access / 10.8W hibernation (2× 750GB ST3750640NS; SmallNetBuilder measured 19W active / 7W idle); exact Flash, RTC, and MCU IC markings await physical board inspection or sysfs verification.'
           }
         },
         port_lan: {
           bdf: 'Rear Panel Network Port', title: '1× RJ-45 1GbE LAN',
-          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'Rated 104.4 MB/s R / 53.3 W', 'WOL & 9KB Jumbo Frames'],
+          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'Rated 104.4 MB/s R / 53.3 W', '9KB Jumbo Frames · No WOL'],
           badge: 'Single 1GbE (No Redundancy)',
           meta: {
             bdf: 'Rear Panel RJ-45 Port (Marvell 88E1116R RGMII PHY) — Official Spec Confirmed',
-            cap: '1× 1GbE (10/100/1000 Mbps) · 9KB Jumbo Frames · Wake on LAN',
+            cap: '1× 1GbE (10/100/1000 Mbps) · 9KB Jumbo Frames (No WOL)',
             sta: 'Official Windows RAID 1 rated 104.37 MB/s read / 53.29 MB/s write (SmallNetBuilder ~85R / ~52W RAID 0, ~80R / ~47W RAID 1)',
             warn: 'Single 1GbE port with no link aggregation or 10GbE upgrade slot; suited for workgroup SMB/AFP file sharing, Time Machine, and office backups.'
           }
@@ -1300,7 +1300,7 @@
       {
         en: 'Third-Party Review · SmallNetBuilder — Synology DS211 Reviewed (88F6282 / 88E1116R / Benchmarks)',
         zh: '第三方评测 · SmallNetBuilder — DS211 硬件识别与吞吐功耗实测',
-        url: 'https://www.smallnetbuilder.com/nas/nas-reviews/synology-ds211-reviewed/'
+        url: 'https://www.smallnetbuilder.com/nas/nas-reviews/new-to-the-charts-synology-ds211/'
       },
       {
         en: 'Community Hardware DB · WikiDevi — Synology DiskStation Devices',

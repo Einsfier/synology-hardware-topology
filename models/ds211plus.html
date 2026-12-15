@@ -516,7 +516,7 @@
           badge: '⚠ 单千兆 (无 LACP / 无万兆槽)',
           meta: {
             bdf: '88F6282 On-Die GbE MAC (mv643xx_eth*) → Marvell Alaska 88E1116R PHY — SmallNetBuilder 确认',
-            cap: '1× 1GbE (10/100/1000 Mbps) · RGMII* · 支持 9KB Jumbo Frames 与 Wake on LAN/WAN',
+            cap: '1× 1GbE (10/100/1000 Mbps) · RGMII* · 支持 9KB Jumbo Frames（不支持 WOL）',
             sta: '官方 Windows RAID 1 实测 108 MB/s 读 / 55 MB/s 写（SNB 实测 ~89 读 / ~49 写 MB/s）',
             driver: 'mv643xx_eth (88f628x 平台)',
             warn: '单千兆网口不支持 LACP 链路聚合，亦无 PCIe 万兆扩展槽；顺序写入主要受 1.6 GHz 单核 ARMv5TE 处理开销制约。'
@@ -565,18 +565,18 @@
           meta: {
             bdf: 'Onboard SPI NOR Boot Flash* + MCU/RTC* + 92mm Rear Fan + Official 65W/72W 12V Adapter',
             cap: '65W/72W 外置电源适配器 (12V DC) ｜ 92×92×25mm 后置风扇 (~1,800 RPM) ｜ 陶瓷CPU被动散热片',
-            sta: 'SPI NOR 存放 U-Boot 与引导镜像（完整 DSM 位于内置硬盘）；支持定时开关机、WOL 与 CESA 硬件加密',
+            sta: 'SPI NOR 存放 U-Boot 与引导镜像（完整 DSM 位于内置硬盘）；支持定时开关机、断电恢复与 CESA 硬件加密（不支持 WOL）',
             driver: 'spi-orion / mv_cesa / synobios*',
             detail: '采用与 DS710+ 相近的哑光黑静音机箱，官方标称噪音仅 19.4 dB(A)、存取功耗 24W / 硬盘休眠 13W（SNB 实测约 22W/10W）；具体 SPI Flash 与 MCU 芯片丝印待拆解确认。'
           }
         },
         port_lan: {
           bdf: '机身后部网络接口（官方确认）', title: '1× RJ-45 1GbE LAN',
-          lines: ['1000BASE-T 全双工 (125 MB/s)', 'RAID 1: 108 读 / 55 写 MB/s', '9KB 巨帧 · WOL · 无 LACP'],
+          lines: ['1000BASE-T 全双工 (125 MB/s)', 'RAID 1: 108 读 / 55 写 MB/s', '9KB 巨帧 · 无 WOL · 无 LACP'],
           badge: '单千兆（无冗余网口）',
           meta: {
             bdf: 'Rear Panel 1× RJ-45 1GbE Port (Marvell 88E1116R PHY) — 官方规格 & SNB 确认',
-            cap: '1× 1GbE (10/100/1000 Mbps) · 支持 9KB Jumbo Frames 与 Wake on LAN/WAN',
+            cap: '1× 1GbE (10/100/1000 Mbps) · 支持 9KB Jumbo Frames（不支持 Wake on LAN）',
             sta: '官方 Windows RAID 1 平均 108 MB/s 读取 / 55 MB/s 写入（开启 256-bit AES 加密读写亦有硬件加速）',
             warn: '无第二网口与万兆扩展槽；适合 SMB/AFP 文件共享、iSCSI 与集中备份目标。'
           }
@@ -735,7 +735,7 @@
           badge: '⚠ Single 1GbE (No LACP / 10GbE)',
           meta: {
             bdf: '88F6282 On-Die GbE MAC (mv643xx_eth*) → Marvell Alaska 88E1116R PHY — SmallNetBuilder Confirmed',
-            cap: '1× 1GbE (10/100/1000 Mbps) · RGMII* · 9KB Jumbo Frames & Wake on LAN/WAN Supported',
+            cap: '1× 1GbE (10/100/1000 Mbps) · RGMII* · 9KB Jumbo Frames (No WOL)',
             sta: 'Official Windows RAID 1 rated 108 MB/s read / 55 MB/s write (SNB measured ~89 R / ~49 W MB/s)',
             driver: 'mv643xx_eth (88f628x platform)',
             warn: 'Single 1GbE port with no link aggregation or PCIe 10GbE upgrade slot; sequential writes are CPU-bound by the 1.6 GHz ARMv5TE core.'
@@ -784,18 +784,18 @@
           meta: {
             bdf: 'Onboard SPI NOR Boot Flash* + MCU/RTC* + 92mm Rear Fan + Official 65W/72W 12V Adapter',
             cap: '65W/72W External Power Adapter (12V DC) | 92×92×25mm Rear Fan (~1,800 RPM) | Ceramic Passive SoC Heatsink',
-            sta: 'SPI NOR stores U-Boot & rescue loader (full DSM resides on internal HDDs); scheduled power, WOL & CESA HW crypto supported',
+            sta: 'SPI NOR stores U-Boot & rescue loader (full DSM resides on internal HDDs); scheduled power, power recovery & CESA HW crypto (No WOL)',
             driver: 'spi-orion / mv_cesa / synobios*',
             detail: 'Housed in a DS710+-style matte-black quiet enclosure rated at 19.4 dB(A) and 24W access / 13W HDD hibernation (SNB measured ~22W/10W); exact SPI Flash & MCU markings await teardown.'
           }
         },
         port_lan: {
           bdf: 'Rear Panel Network Port (Official)', title: '1× RJ-45 1GbE LAN',
-          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'RAID 1: 108 R / 55 W MB/s', '9KB Jumbo · WOL · No LACP'],
+          lines: ['1000BASE-T Full-Duplex (125 MB/s)', 'RAID 1: 108 R / 55 W MB/s', '9KB Jumbo · No WOL · No LACP'],
           badge: 'Single 1GbE (No Redundancy)',
           meta: {
             bdf: 'Rear Panel 1× RJ-45 1GbE Port (Marvell 88E1116R PHY) — Official Spec & SNB Confirmed',
-            cap: '1× 1GbE (10/100/1000 Mbps) · 9KB Jumbo Frames & Wake on LAN/WAN Supported',
+            cap: '1× 1GbE (10/100/1000 Mbps) · 9KB Jumbo Frames (Wake on LAN Not Supported)',
             sta: 'Official Windows RAID 1 rated 108 MB/s read / 55 MB/s write (hardware AES encryption accelerates encrypted SMB shares)',
             warn: 'No second NIC or 10GbE slot; suited for SMB/AFP file sharing, iSCSI, and local backup targets.'
           }
@@ -1349,7 +1349,7 @@
       {
         en: 'Official · Synology Datasheet (PDF) — Synology DS211+',
         zh: '官方规格书 (PDF) — Synology DS211+ Data Sheet',
-        url: 'https://global.download.synology.com/download/Document/DataSheet/DiskStation/11-year/DS211+/Synology_DS211+_Data_Sheet_enu.pdf'
+        url: 'https://global.download.synology.com/download/Document/Hardware/DataSheet/DiskStation/11-year/DS211+/enu/Synology_DS211_Plus_Data_Sheet_enu.pdf'
       },
       {
         en: 'Official · Synology KB — NAS CPU & Platform (88f628x)',
@@ -1367,9 +1367,19 @@
         url: 'https://kb.synology.com/en-global/DSM/tutorial/Why_does_my_Synology_NAS_have_a_single_volume_size_limitation'
       },
       {
+        en: 'Official · Synology KB — Wake on LAN Support (DS211+ Excluded)',
+        zh: '官方知识库 · Wake on LAN 支持列表（明确排除 DS211+）',
+        url: 'https://kb.synology.com/en-global/DSM/tutorial/Which_Synology_DiskStation_supports_WOL_Wake_on_LAN'
+      },
+      {
+        en: 'Third-Party Review · SmallNetBuilder — Synology DS211+ (88F6282A0C160 / 88E1116R / Power & Throughput)',
+        zh: '第三方评测 · SmallNetBuilder — Synology DS211+ 硬件拆解与性能实测',
+        url: 'https://www.smallnetbuilder.com/nas/nas-reviews/new-to-the-charts-synology-ds211plus/'
+      },
+      {
         en: 'Third-Party Review · bit-tech — Synology DiskStation DS211+ Review (88F6282 / 512MB DDR3 / 92mm Fan)',
         zh: '第三方评测 · bit-tech — Synology DS211+ 硬件与散热噪音评测',
-        url: 'https://www.bit-tech.net/reviews/tech/storage/synology-diskstation-ds211-plus-review/'
+        url: 'https://bit-tech.net/reviews/tech/storage/synology-diskstation-ds211-review/1/'
       },
       {
         en: 'Community Wiki · 007revad — CPU & Platform Information (88f6282 / armv5)',

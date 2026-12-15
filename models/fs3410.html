@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiMwYTBmMWEiIHN0cm9rZT0iIzI0MzI0ZCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iMjgiIGhlaWdodD0iMTIiIHJ4PSIzIiBmaWxsPSIjMTMxZTMzIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0zMiAyNHYxME0xNiAzNGgzMk0xNiAzNHY4TTMyIDM0djhNNDggMzR2OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwIiB5PSI0MiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSIjNjBhNWZhIi8+PHJlY3QgeD0iMjYiIHk9IjQyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9IiMzOGJkZjgiLz48cmVjdCB4PSI0MiIgeT0iNDIiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuNSIgZmlsbD0iIzM0ZDM5OSIvPjwvc3ZnPg==" />
+<title>Synology FS3410 (Intel Xeon D-1541) Hardware Topology | 群晖 FS3410 硬件拓扑图</title>
+<meta name="description" content="Interactive hardware interconnect topology for Synology FS3410 (Intel Xeon D-1541, 2022-08). 群晖 FS3410 交互式硬件互联拓扑图。" />
+<meta name="keywords" content="Synology FS3410, Intel Xeon D-1541, broadwellnkv2, hardware topology, 群晖FS3410, 群晖硬件拓扑" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Synology FS3410 (Intel Xeon D-1541) Hardware Topology | 群晖 FS3410 硬件拓扑图" />
+<meta property="og:description" content="Interactive hardware interconnect topology for Synology FS3410 (Intel Xeon D-1541, 2022-08). 群晖 FS3410 交互式硬件互联拓扑图。" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Synology FS3410 (Intel Xeon D-1541) Hardware Topology | 群晖 FS3410 硬件拓扑图" />
+<meta name="twitter:description" content="Interactive hardware interconnect topology for Synology FS3410 (Intel Xeon D-1541, 2022-08). 群晖 FS3410 交互式硬件互联拓扑图。" />
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --panel: #111827;
+    --border: #24324d;
+    --text: #e6edf7;
+    --muted: #8fa3c4;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .nav-bar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .nav-left, .nav-models {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover {
+    color: #fff;
+    border-color: var(--accent);
+    background: #1b2840;
+  }
+  .nav-link.active {
+    color: #fff;
+    background: #1d4ed8;
+    border-color: #3b82f6;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 1680px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-group h1 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #f8fafc;
+  }
+  .title-group p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: #0d1526;
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-switch button.active {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .lang-switch button:not(.active):hover {
+    background: #1b2840;
+    color: #f8fafc;
+  }
+  button.action-btn {
+    background: #1b2840;
+    color: var(--text);
+    border: 1px solid #32476b;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button.action-btn:hover {
+    background: #253859;
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1680px;
+    background: #0b111e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.5);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: default;
+    touch-action: manipulation;
+  }
+  #tooltip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    max-width: min(380px, calc(100% - 20px));
+    background: rgba(11, 17, 30, 0.97);
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    z-index: 20;
+  }
+  #tooltip .tt-title {
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+  #tooltip .tt-bdf {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #tooltip .tt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  #tooltip .tt-key { color: #94a3b8; white-space: nowrap; }
+  #tooltip .tt-val { color: #f8fafc; font-weight: 600; text-align: right; }
+  #tooltip .tt-warn { color: #fbbf24; margin-top: 6px; font-size: 11.5px; }
+  #tooltip .tt-crit { color: #f87171; margin-top: 6px; font-size: 11.5px; font-weight: 600; }
+  .seo-footer {
+    width: 100%;
+    max-width: 1680px;
+    margin-top: 14px;
+    padding: 12px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .seo-footer a { color: var(--accent); text-decoration: none; }
+  .seo-footer a:hover { text-decoration: underline; }
+  .source-badge-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .source-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .source-badge:hover,
+  .source-badge-wrap.open .source-badge {
+    filter: brightness(1.12);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+  }
+  .source-badge.badge-verified {
+    background: rgba(52, 211, 153, 0.14);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .source-badge.badge-inferred {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .source-popover {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    width: min(400px, calc(100vw - 32px));
+    z-index: 40;
+  }
+  .source-badge-wrap.open .source-popover {
+    display: block;
+  }
+  .source-popover-card {
+    background: rgba(10, 16, 30, 0.98);
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+    color: #e2e8f0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .source-popover-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f8fafc;
+    margin-bottom: 4px;
+  }
+  .source-popover-desc {
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+  .source-ref-heading {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 6px;
+  }
+  .source-ref-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .source-ref-list a {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 11.5px;
+    display: block;
+    line-height: 1.35;
+  }
+  .source-ref-list a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-bar" aria-label="Breadcrumb">
+  <div class="nav-left">
+    <a class="nav-link" id="navHome" href="../index.html">← All Models</a>
+  </div>
+  <div class="nav-models">
+    <span class="nav-link active" aria-current="page">Synology FS3410</span>
+    <div class="source-badge-wrap" id="sourceBadgeWrap">
+      <button type="button" class="source-badge badge-inferred" id="sourceBadgeBtn" aria-expanded="false" aria-describedby="sourcePopover"></button>
+      <div class="source-popover" id="sourcePopover" role="dialog" aria-label="Data Source"></div>
+    </div>
+  </div>
+</nav>
+
+<div class="toolbar">
+  <div class="title-group">
+    <h1 id="uiTitle"></h1>
+    <p id="uiSubtitle"></p>
+  </div>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language Switcher">
+      <button id="btnZh" type="button">中文</button>
+      <button id="btnEn" type="button">EN</button>
+    </div>
+    <button id="btnExport" class="action-btn" type="button"></button>
+  </div>
+</div>
+
+<div class="canvas-wrap" id="wrap">
+  <canvas id="topoCanvas" role="img" aria-label="Synology FS3410 Hardware Topology Diagram"></canvas>
+  <div id="tooltip" role="tooltip"></div>
+</div>
+
+<noscript>
+  <div class="seo-footer">JavaScript is required to render the interactive Synology FS3410 (Intel Xeon D-1541) hardware topology diagram.</div>
+</noscript>
+
+<footer class="seo-footer">
+  <span id="uiFooter"></span>
+  <a id="footerHome" href="../index.html">Synology Hardware Topology</a>
+</footer>
+
+<script>
+(() => {
+  const LOGICAL_W = 1680;
+  const LOGICAL_H = 1025;
+
+  const canvas = document.getElementById('topoCanvas');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  const wrap = document.getElementById('wrap');
+  const uiTitle = document.getElementById('uiTitle');
+  const uiSubtitle = document.getElementById('uiSubtitle');
+  const btnExport = document.getElementById('btnExport');
+  const btnZh = document.getElementById('btnZh');
+  const btnEn = document.getElementById('btnEn');
+  const navHome = document.getElementById('navHome');
+  const uiFooter = document.getElementById('uiFooter');
+  const footerHome = document.getElementById('footerHome');
+
+  const COLORS = {
+    bg: '#0b111e',
+    grid: 'rgba(148, 163, 184, 0.045)',
+    socBg: '#101a2e',
+    nodeBg: '#131e33',
+    nodeBorder: '#293b5c',
+    nodeHover: '#38bdf8',
+    ram: '#a78bfa',
+    lan: '#22d3ee',
+    internal: '#34d399',
+    sata: '#38bdf8',
+    usb: '#f59e0b',
+    sys: '#60a5fa',
+    warnBg: 'rgba(245, 158, 11, 0.16)',
+    warnText: '#fbbf24',
+    critBg: 'rgba(239, 68, 68, 0.18)',
+    critText: '#f87171',
+    okBg: 'rgba(52, 211, 153, 0.14)',
+    okText: '#34d399',
+    textMain: '#f1f5f9',
+    textSub: '#94a3b8'
+  };
+
+  function detectInitialLang() {
+    try {
+      const saved = localStorage.getItem('syno_topo_lang');
+      if (saved === 'zh' || saved === 'en') return saved;
+    } catch (_) {}
+    const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'en').toLowerCase();
+    return navLang.startsWith('zh') ? 'zh' : 'en';
+  }
+
+  let currentLang = detectInitialLang();
+  let hoveredNode = null;
+  let pinnedNode = null;
+
+  const I18N = {"zh": {"navHome": "← 全部机型", "footerHome": "返回 Synology Hardware Topology 首页", "pageTitle": "Synology FS3410 (Intel Xeon D-1541) 硬件架构与拓扑图", "toolbarTitle": "Synology FS3410 硬件互联拓扑图（FS 全闪存系列 · Intel Xeon D-1541 + 16GB–128GB DDR4 ECC）", "toolbarSub": "依据官方规格文档、broadwellnkv2 平台架构与公开拆解资料推算绘制（* 为平台推算项，待实机 lspci / syno_slot_mapping / sysfs 核验）｜ 悬停或点击查看详情", "exportBtn": "导出高清 PNG", "exportName": "synology-fs3410-topology-zh.png", "canvasTitle": "SYNOLOGY FS3410 硬件互联拓扑图（FS 全闪存系列 · 2022-08）", "canvasSub": "Intel Xeon D-1541 (x86_64 · 8C/16T @ 2.1–2.7GHz · 16GB–128GB DDR4 ECC) ｜ 24 内置 · 2× 10GbE + 4× 1GbE + 1× OOB", "socBanner": "Intel Xeon D-1541 — broadwellnkv2 平台（x86_64 · 8C/16T · 最高 DSM 7.4.1 · 24× PCIe 3.0 + 8× 2.0 (2× x8 满速槽)）", "socSummary": "主频：2.1–2.7GHz ｜ 内存：16GB–128GB DDR4 ECC (4× RDIMM 槽) ｜ 扩展槽：2× PCIe 3.0 x8", "socZoneMem": "内存控制器域", "socZoneLan": "板载网络域", "socZoneSata": "存储主控与背板域 (SAS/SATA HBA (SATA 模式)*)", "socZoneCol4": "PCIe 扩展槽域", "socZoneSys": "引导与系统管理域", "backplaneTitle": "内置存储背板（24× 2.5\" SATA SSD (2U) · 驱动 mpt3sas / ahci*）", "absentTitle": "FS3410 规格边界与扩展摘要", "absentLines": ["• 内存配置：16GB–128GB DDR4 ECC", "• PCIe 扩展：2× PCIe 3.0 x8", "• 外置扩展柜：—", "• 板载 M.2/NVMe：—", "• 系统版本：最高 DSM 7.4.1"], "pins": {"p_ram": "ECC Memory", "p_lan": "板载网络*", "p_sata": "存储总线*", "p_col4": "PCIe 扩展*", "p_sys": "USB / OOB*"}, "linkSpecs": {"l_ram": {"bw": "内存通道", "spec": "16GB–128GB DDR4 ECC"}, "l_lan": {"bw": "2× 10GbE + 4× 1GbE", "spec": "ixgbe / igb*"}, "l_sata": {"bw": "SATA III 6Gb/s", "spec": "mpt3sas / ahci*"}, "l_col4": {"bw": "2× PCIe 3.0 x8 (x8)", "spec": "PCIe Root*"}, "l_sys": {"bw": "板载外设", "spec": "2× USB 3.2 Gen 1"}, "l_rj45": {"bw": "2× 10GbE + 4× 1GbE", "spec": "RJ-45 / LACP"}, "l_hdd": {"bw": "SATA III 6Gb/s", "spec": "24 内置"}, "l_col4port": {"bw": "PCIe 卡位", "spec": "网卡 / 缓存"}, "l_chassis": {"bw": "2× USB 3.2 Gen 1", "spec": "DSM 7.4.1"}}, "panel1Title": "FS3410 硬件架构特征与数据溯源（官方规格 + 拆解推算）", "panel1Lines": ["• FS3400 高性价比迭代，砍去 SAS 与扩展柜以换取双 PCIe 3.0 x8 满速槽。", "• 新增独立 OOB 带外管理网口，便于数据中心远程排障。", "• 纯 24× 2.5\" SATA SSD，broadwellnkv2 平台支持 DSM 7.4+。", "• 平台与周期：Intel Xeon D-1541 (2.1–2.7GHz)，16GB–128GB DDR4 ECC，平台 broadwellnkv2，最高 DSM 7.4.1", "• * 待实机核验项：精确 PCI BDF、链路速率与盘位映射待实机 lspci / syno_slot_mapping / sysfs 核验"], "panel2Title": "链路图例与关键瓶颈分析", "legend": ["内存与管理总线（虚线）", "存储链路 (SATA III 6Gb/s)", "板载网络 (2× 10GbE + 4× 1GbE)", "ECC/DDR 内存通道", "PCIe 扩展 / 扩展柜", "USB 与带外管理"], "notes": [{"title": "1. 核心性能与架构瓶颈", "text": "取消 Mini-SAS HD 扩展口与 SAS 兼容，容量锁定 24 盘。"}, {"title": "2. 总线与扩展链路约束", "text": "2022 年仍沿用 2015 年 Xeon D-1541 与 PCIe 3.0。"}, {"title": "3. 平台规格与校准说明", "text": "1GbE 端口 MTU 上限 1500，严格绑定认证 SSD。"}], "ttKeys": {"cap": "硬件规格", "sta": "链路 / 角色", "driver": "总线 / 驱动", "note": "架构说明"}, "nodes": {"soc": {"title": "Intel Xeon D-1541", "meta": {"bdf": "DSM 平台: broadwellnkv2 (最高 DSM 7.4.1)", "cap": "x86_64 · 8C/16T @ 2.1–2.7GHz", "sta": "16GB–128GB DDR4 ECC ｜ 24× PCIe 3.0 + 8× 2.0 (2× x8 满速槽)", "detail": "FS3400 高性价比迭代，砍去 SAS 与扩展柜以换取双 PCIe 3.0 x8 满速槽。"}}, "dev_ram": {"bdf": "系统内存配置", "title": "16GB–128GB DDR4 ECC", "lines": ["16GB–128GB DDR4 ECC", "4× RDIMM 槽", "平台: broadwellnkv2"], "badge": "ECC 内存", "meta": {"bdf": "16GB–128GB DDR4 ECC", "cap": "4× RDIMM 槽", "sta": "直连 CPU 内存控制器"}}, "dev_phy": {"bdf": "板载网络主控*", "title": "SoC X552 + 4× 1GbE + OOB*", "lines": ["2× 10GbE, 4× 1GbE + OOB", "驱动: ixgbe / igb", "链路聚合/故障转移"], "badge": "含 10GbE", "meta": {"bdf": "SoC X552 + 4× 1GbE + OOB* (ixgbe / igb*)", "cap": "2× 10GbE + 4× 1GbE + 1× OOB", "sta": "支持链路聚合与故障转移", "driver": "ixgbe / igb"}}, "dev_sata": {"bdf": "板载存储主控/HBA*", "title": "SAS/SATA HBA (SATA 模式)*", "lines": ["24× 2.5\" SATA SSD (2U)", "驱动: mpt3sas / ahci", "热插拔背板"], "badge": "存储直连", "meta": {"bdf": "SAS/SATA HBA (SATA 模式)* (mpt3sas / ahci*)", "cap": "24× 2.5\" SATA SSD (2U)", "sta": "SATA III 6Gb/s", "driver": "mpt3sas / ahci", "detail": "SAS/SATA HBA (SATA 模式)* 承载 24× 2.5\" SATA SSD (2U)。"}}, "dev_col4": {"bdf": "外置 PCIe 扩展槽", "title": "2× PCIe 3.0 x8", "lines": ["2× PCIe 3.0 x8 (x8)", "10/25/40GbE 网卡或 FC HBA", "PCIe Root Port"], "badge": "满速扩展", "meta": {"bdf": "2× PCIe 3.0 x8", "cap": "2× PCIe 3.0 x8 (x8)", "sta": "外置扩展槽：2× PCIe 3.0 x8 (2× PCIe 3.0 x8 (x8))。"}}, "dev_sys": {"bdf": "USB 与机箱管理", "title": "USB / OOB / 供电", "lines": ["2× USB 3.2 Gen 1", "2U 24 盘纯 SATA 全闪 · 带 OOB", "最高 DSM 7.4.1"], "badge": "DSM 7.4.1", "meta": {"bdf": "PCH / SoC 外设", "cap": "2× USB 3.2 Gen 1", "sta": "2× USB 3.2 Gen 1；2U 24 盘纯 SATA 全闪 · 带 OOB。"}}, "port_lan": {"bdf": "后置网络接口", "title": "2× 10GbE + 4× 1GbE + 1× OOB", "lines": ["2× 10GbE + 4× 1GbE, 1× OOB", "链路聚合 / 故障转移", "驱动: ixgbe / igb*"], "badge": "2× 10GbE + 4× 1GbE", "meta": {"bdf": "Rear LAN", "cap": "2× 10GbE + 4× 1GbE + 1× OOB", "sta": "板载 2× 10GbE + 4× 1GbE + OOB (SoC X552 + 4× 1GbE + OOB*)。"}}, "port_col4": {"bdf": "扩展柜 / PCIe 位", "title": "2× PCIe 3.0 x8", "lines": ["不支持扩展柜", "2× PCIe 3.0 x8", "PCIe: 2× PCIe 3.0 x8"], "badge": "PCIe 扩展", "meta": {"bdf": "Expansion / Add-in", "cap": "—", "sta": "外置扩展槽：2× PCIe 3.0 x8 (2× PCIe 3.0 x8 (x8))。"}}, "port_chassis": {"bdf": "机身外设与发布", "title": "USB & 机箱规格", "lines": ["2× USB 3.2 Gen 1", "2U 24 盘纯 SATA 全闪 · 带 OOB", "发布: 2022-08"], "badge": "2022-08", "meta": {"bdf": "Chassis", "cap": "2× USB 3.2 Gen 1", "sta": "2× USB 3.2 Gen 1；2U 24 盘纯 SATA 全闪 · 带 OOB。"}}, "hdd_1": {"bay": "盘位组 1 (Bay 1–12)*", "title": "12× SATA 盘位", "lines": ["SATA III / SSD", "SATA III 6Gb/s", "驱动: mpt3sas / ahci*"], "meta": {"bdf": "Internal Bays 1–12 (待 sysfs 核验*)", "cap": "12× SATA III / SSD", "sta": "SATA III 6Gb/s", "detail": "第 1 至 12 盘位，精确背板通道映射待 syno_slot_mapping 与 /sys/block/ 核验。"}}, "hdd_2": {"bay": "盘位组 2 (Bay 13–24)*", "title": "12× SATA 盘位", "lines": ["SATA III / SSD", "SATA III 6Gb/s", "驱动: mpt3sas / ahci*"], "meta": {"bdf": "Internal Bays 13–24 (待 sysfs 核验*)", "cap": "12× SATA III / SSD", "sta": "SATA III 6Gb/s", "detail": "第 13 至 24 盘位，精确背板通道映射待 syno_slot_mapping 与 /sys/block/ 核验。"}}}}, "en": {"navHome": "← All Models", "footerHome": "Back to Synology Hardware Topology", "pageTitle": "Synology FS3410 (Intel Xeon D-1541) Hardware Topology", "toolbarTitle": "Synology FS3410 Hardware Interconnect Topology (FlashStation · Intel Xeon D-1541 + 16GB–128GB DDR4 ECC)", "toolbarSub": "Compiled from official specs, broadwellnkv2 architecture & teardowns (* inferred, pending live lspci / syno_slot_mapping / sysfs) | Hover or tap to inspect", "exportBtn": "Export PNG", "exportName": "synology-fs3410-topology-en.png", "canvasTitle": "SYNOLOGY FS3410 HARDWARE TOPOLOGY (FlashStation · 2022-08)", "canvasSub": "Intel Xeon D-1541 (x86_64 · 8C/16T @ 2.1–2.7GHz · 16GB–128GB DDR4 ECC) | 24 Internal · 2× 10GbE + 4× 1GbE + 1× OOB", "socBanner": "Intel Xeon D-1541 — broadwellnkv2 Platform (x86_64 · 8C/16T · Max DSM 7.4.1 · 24x PCIe 3.0 + 8x 2.0 (2x x8 Slots))", "socSummary": "Clock: 2.1–2.7GHz | Memory: 16GB–128GB DDR4 ECC (4× RDIMM Slots) | Slots: 2x PCIe 3.0 x8", "socZoneMem": "Memory Controller", "socZoneLan": "Onboard Network", "socZoneSata": "Storage HBA / Backplane (SAS/SATA HBA (SATA Mode)*)", "socZoneCol4": "PCIe Expansion", "socZoneSys": "Boot & System Control", "backplaneTitle": "Internal Backplane (24x 2.5\" SATA SSD (2U) · Driver mpt3sas / ahci*)", "absentTitle": "FS3410 Platform Summary", "absentLines": ["• Memory: 16GB–128GB DDR4 ECC", "• PCIe Slots: 2x PCIe 3.0 x8", "• Expansion: —", "• Built-in NVMe: —", "• OS Support: Max DSM 7.4.1"], "pins": {"p_ram": "ECC Memory", "p_lan": "Onboard NIC*", "p_sata": "Storage Bus*", "p_col4": "PCIe Slot*", "p_sys": "USB / OOB*"}, "linkSpecs": {"l_ram": {"bw": "Mem Bus", "spec": "16GB–128GB DDR4 ECC"}, "l_lan": {"bw": "2× 10GbE + 4× 1GbE", "spec": "ixgbe / igb*"}, "l_sata": {"bw": "SATA III 6Gb/s", "spec": "mpt3sas / ahci*"}, "l_col4": {"bw": "2× PCIe 3.0 x8 (x8)", "spec": "PCIe Root*"}, "l_sys": {"bw": "Board I/O", "spec": "2× USB 3.2 Gen 1"}, "l_rj45": {"bw": "2× 10GbE + 4× 1GbE", "spec": "RJ-45 / LACP"}, "l_hdd": {"bw": "SATA III 6Gb/s", "spec": "24 Internal"}, "l_col4port": {"bw": "PCIe Slot", "spec": "NIC / Cache"}, "l_chassis": {"bw": "2× USB 3.2 Gen 1", "spec": "DSM 7.4.1"}}, "panel1Title": "FS3410 Architecture Highlights & Provenance (Spec + Teardown)", "panel1Lines": ["• Cost-optimized FS3400 refresh trading SAS/expansion for two full PCIe 3.0 x8 slots.", "• Adds a dedicated OOB management LAN port for remote troubleshooting.", "• 24x 2.5\" SATA SSD only on broadwellnkv2.", "• Platform & Lifecycle: Intel Xeon D-1541 (2.1–2.7GHz), 16GB–128GB DDR4 ECC, broadwellnkv2, max DSM 7.4.1", "• * Pending Calibration: exact PCI BDF and bay sysfs paths await live lspci / syno_slot_mapping / sysfs"], "panel2Title": "Link Legend & Bottleneck Guide", "legend": ["Memory & Mgmt (Dashed)", "Storage (SATA III 6Gb/s)", "Network (2× 10GbE + 4× 1GbE)", "ECC / DDR Memory", "PCIe / Expansion", "USB & OOB Mgmt"], "notes": [{"title": "1. Primary Compute & Memory Ceiling", "text": "Drops Mini-SAS HD expansion and SAS support, capping at 24 bays."}, {"title": "2. Bus & Expansion Link Constraints", "text": "Reuses 2015-era Xeon D-1541 and PCIe 3.0."}, {"title": "3. Platform Limits & Calibration", "text": "1GbE MTU capped at 1,500 bytes; validated SSDs required."}], "ttKeys": {"cap": "Hardware Spec", "sta": "Link / Role", "driver": "Bus / Driver", "note": "Details"}, "nodes": {"soc": {"title": "Intel Xeon D-1541", "meta": {"bdf": "DSM Platform: broadwellnkv2 (Max DSM 7.4.1)", "cap": "x86_64 · 8C/16T @ 2.1–2.7GHz", "sta": "16GB–128GB DDR4 ECC | 24x PCIe 3.0 + 8x 2.0 (2x x8 Slots)", "detail": "Cost-optimized FS3400 refresh trading SAS/expansion for two full PCIe 3.0 x8 slots."}}, "dev_ram": {"bdf": "System Memory", "title": "16GB–128GB DDR4 ECC", "lines": ["16GB–128GB DDR4 ECC", "4× RDIMM Slots", "Platform: broadwellnkv2"], "badge": "ECC RAM", "meta": {"bdf": "16GB–128GB DDR4 ECC", "cap": "4× RDIMM Slots", "sta": "Direct CPU Memory Controller"}}, "dev_phy": {"bdf": "Onboard NIC*", "title": "SoC X552 + 4× 1GbE + OOB*", "lines": ["2× 10GbE, 4× 1GbE + OOB", "Driver: ixgbe / igb", "LACP / Failover"], "badge": "10GbE Built-in", "meta": {"bdf": "SoC X552 + 4× 1GbE + OOB* (ixgbe / igb*)", "cap": "2× 10GbE + 4× 1GbE + 1× OOB", "sta": "LACP & Failover supported", "driver": "ixgbe / igb"}}, "dev_sata": {"bdf": "Storage Controller*", "title": "SAS/SATA HBA (SATA Mode)*", "lines": ["24x 2.5\" SATA SSD (2U)", "Driver: mpt3sas / ahci", "Hot-Swap Backplane"], "badge": "Direct Storage", "meta": {"bdf": "SAS/SATA HBA (SATA Mode)* (mpt3sas / ahci*)", "cap": "24x 2.5\" SATA SSD (2U)", "sta": "SATA III 6Gb/s", "driver": "mpt3sas / ahci", "detail": "SAS/SATA HBA (SATA Mode)* drives 24x 2.5\" SATA SSD (2U)."}}, "dev_col4": {"bdf": "PCIe Expansion Slot", "title": "2x PCIe 3.0 x8", "lines": ["2× PCIe 3.0 x8 (x8)", "10/25/40GbE NIC or FC HBA", "PCIe Root Port"], "badge": "Full Link", "meta": {"bdf": "2x PCIe 3.0 x8", "cap": "2× PCIe 3.0 x8 (x8)", "sta": "External slot: 2x PCIe 3.0 x8 (2× PCIe 3.0 x8 (x8))."}}, "dev_sys": {"bdf": "USB & Management", "title": "USB / OOB / PSU", "lines": ["2× USB 3.2 Gen 1", "2U 24-Bay SATA All-Flash · With OOB", "Max DSM 7.4.1"], "badge": "DSM 7.4.1", "meta": {"bdf": "PCH / SoC I/O", "cap": "2× USB 3.2 Gen 1", "sta": "2× USB 3.2 Gen 1; 2U 24-Bay SATA All-Flash · With OOB."}}, "port_lan": {"bdf": "Rear Network Ports", "title": "2× 10GbE + 4× 1GbE + 1× OOB", "lines": ["2× 10GbE + 4× 1GbE, 1× OOB", "LACP / Failover", "Driver: ixgbe / igb*"], "badge": "2× 10GbE + 4× 1GbE", "meta": {"bdf": "Rear LAN", "cap": "2× 10GbE + 4× 1GbE + 1× OOB", "sta": "Onboard 2× 10GbE + 4× 1GbE + OOB (SoC X552 + 4× 1GbE + OOB*)."}}, "port_col4": {"bdf": "Expansion / PCIe", "title": "2x PCIe 3.0 x8", "lines": ["No expansion unit", "2x PCIe 3.0 x8", "PCIe: 2x PCIe 3.0 x8"], "badge": "PCIe Add-in", "meta": {"bdf": "Expansion / Add-in", "cap": "—", "sta": "External slot: 2x PCIe 3.0 x8 (2× PCIe 3.0 x8 (x8))."}}, "port_chassis": {"bdf": "Chassis & Release", "title": "USB & Chassis", "lines": ["2× USB 3.2 Gen 1", "2U 24-Bay SATA All-Flash · With OOB", "Released: 2022-08"], "badge": "2022-08", "meta": {"bdf": "Chassis", "cap": "2× USB 3.2 Gen 1", "sta": "2× USB 3.2 Gen 1; 2U 24-Bay SATA All-Flash · With OOB."}}, "hdd_1": {"bay": "Bank 1 (Bays 1–12)*", "title": "12x SATA Bays", "lines": ["SATA III / SSD", "SATA III 6Gb/s", "Driver: mpt3sas / ahci*"], "meta": {"bdf": "Internal Bays 1–12 (Pending sysfs*)", "cap": "12x SATA III / SSD", "sta": "SATA III 6Gb/s", "detail": "Internal bays 1–12; exact backplane port mapping pending syno_slot_mapping & /sys/block/."}}, "hdd_2": {"bay": "Bank 2 (Bays 13–24)*", "title": "12x SATA Bays", "lines": ["SATA III / SSD", "SATA III 6Gb/s", "Driver: mpt3sas / ahci*"], "meta": {"bdf": "Internal Bays 13–24 (Pending sysfs*)", "cap": "12x SATA III / SSD", "sta": "SATA III 6Gb/s", "detail": "Internal bays 13–24; exact backplane port mapping pending syno_slot_mapping & /sys/block/."}}}}};
+  const socPins = {"p_ram": {"x": 188, "y": 194, "color": "#a78bfa"}, "p_lan": {"x": 504, "y": 194, "color": "#22d3ee"}, "p_sata": {"x": 910, "y": 194, "color": "#38bdf8"}, "p_col4": {"x": 1279, "y": 194, "color": "#22d3ee"}, "p_sys": {"x": 1525, "y": 194, "color": "#60a5fa"}};
+  const nodes = [{"id": "soc", "x": 40, "y": 74, "w": 1600, "h": 120, "type": "soc"}, {"id": "dev_ram", "x": 40, "y": 308, "w": 296, "h": 154, "type": "chip", "color": "#a78bfa", "badgeLevel": "ok"}, {"id": "dev_phy", "x": 364, "y": 308, "w": 280, "h": 154, "type": "chip", "color": "#22d3ee", "badgeLevel": "ok"}, {"id": "dev_sata", "x": 672, "y": 308, "w": 476, "h": 154, "type": "chip", "color": "#38bdf8", "badgeLevel": "ok"}, {"id": "dev_col4", "x": 1176, "y": 308, "w": 206, "h": 154, "type": "chip", "color": "#22d3ee", "badgeLevel": "ok"}, {"id": "dev_sys", "x": 1410, "y": 308, "w": 230, "h": 154, "type": "chip", "color": "#60a5fa", "badgeLevel": "ok"}, {"id": "port_lan", "x": 364, "y": 556, "w": 280, "h": 128, "type": "chip", "color": "#22d3ee", "badgeLevel": "ok"}, {"id": "hdd_1", "x": 686, "y": 556, "w": 214, "h": 114, "type": "hdd", "color": "#38bdf8"}, {"id": "hdd_2", "x": 920, "y": 556, "w": 214, "h": 114, "type": "hdd", "color": "#38bdf8"}, {"id": "port_col4", "x": 1176, "y": 556, "w": 206, "h": 128, "type": "chip", "color": "#22d3ee", "badgeLevel": "ok"}, {"id": "port_chassis", "x": 1410, "y": 556, "w": 230, "h": 128, "type": "chip", "color": "#60a5fa", "badgeLevel": "ok"}];
+  const links = [{"id": "l_ram", "specKey": "l_ram", "from": "soc", "pin": "p_ram", "to": "dev_ram", "color": "#a78bfa", "width": 4, "dashed": true}, {"id": "l_lan", "specKey": "l_lan", "from": "soc", "pin": "p_lan", "to": "dev_phy", "color": "#22d3ee", "width": 3.5, "dashed": false}, {"id": "l_sata", "specKey": "l_sata", "from": "soc", "pin": "p_sata", "to": "dev_sata", "color": "#38bdf8", "width": 4.5, "dashed": false}, {"id": "l_col4", "specKey": "l_col4", "from": "soc", "pin": "p_col4", "to": "dev_col4", "color": "#22d3ee", "width": 3.5, "dashed": false}, {"id": "l_sys", "specKey": "l_sys", "from": "soc", "pin": "p_sys", "to": "dev_sys", "color": "#60a5fa", "width": 3, "dashed": true}, {"id": "l_rj45", "specKey": "l_rj45", "from": "dev_phy", "to": "port_lan", "color": "#22d3ee", "width": 3, "mode": "straight", "pillY": 506}, {"id": "l_hdd_1", "specKey": "l_hdd", "from": "dev_sata", "to": "hdd_1", "color": "#38bdf8", "width": 3, "mode": "sata_drop", "srcX": 793, "pillY": 504, "showPill": true}, {"id": "l_hdd_2", "specKey": "l_hdd", "from": "dev_sata", "to": "hdd_2", "color": "#38bdf8", "width": 3, "mode": "sata_drop", "srcX": 1027, "pillY": 504, "showPill": true}, {"id": "l_col4port", "specKey": "l_col4port", "from": "dev_col4", "to": "port_col4", "color": "#22d3ee", "width": 2.8, "mode": "straight", "pillY": 506}, {"id": "l_chassis", "specKey": "l_chassis", "from": "dev_sys", "to": "port_chassis", "color": "#60a5fa", "width": 2.5, "mode": "straight", "pillY": 506, "dashed": true}];
+  const SOURCE_INFO = {"zh": {"badge": "拆解推算", "title": "数据来源：拆解推算", "desc": "依据群晖官方规格文档、broadwellnkv2 平台架构与公开社区硬件资料推算绘制（带 * 项待实机 lspci、syno_slot_mapping 与 sysfs 输出核验）。", "refHeading": "参考资料（官方优先 · 点击在新窗口打开）"}, "en": {"badge": "Teardown + Spec", "title": "Data Source: Teardown + Spec (Inferred)", "desc": "Compiled from official Synology specs, broadwellnkv2 platform architecture, and community hardware databases (* marks items pending live lspci, syno_slot_mapping & sysfs verification).", "refHeading": "References (Official First · opens in new tab)"}, "refs": [{"en": "Official · Synology Docs & Manuals — FS3410", "zh": "官方文档 · 群晖支持中心与规格书 — FS3410", "url": "https://www.synology.com/en-global/support/download/FS3410#docs"}, {"en": "Official · Synology Product Support Status — FS3410", "zh": "官方产品支持状态 · Synology FS3410", "url": "https://www.synology.com/en-global/products/status?model=FS3410"}, {"en": "Official · Synology KB — What kind of CPU does my Synology NAS have", "zh": "官方知识库 · Synology NAS 处理器与平台架构对照表", "url": "https://kb.synology.com/en-global/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have"}, {"en": "Official · Synology KB — Last Upgradable Software Version by Model", "zh": "官方知识库 · Synology 各机型最高可升级系统版本对照表", "url": "https://kb.synology.com/en-global/DSM/tutorial/What_is_the_last_upgradable_software_version_for_my_Synology_product"}, {"en": "Community Wiki · 007revad — CPU & Platform Information", "zh": "社区 Wiki · 007revad — CPU 与平台架构整理", "url": "https://github.com/007revad/Synology_Information_Wiki/blob/main/pages/CPU-information.md"}, {"en": "Community Wiki · SynoCommunity spksrc — Package Architectures", "zh": "社区架构对照 · SynoCommunity spksrc — 平台代号与架构表", "url": "https://github.com/SynoCommunity/spksrc/wiki/Synology-and-SynoCommunity-Package-Architectures"}]};
+
+  function t() { return I18N[currentLang]; }
+  function getNode(id) { return nodes.find(n => n.id === id); }
+
+  function getRelatedIds(nodeId) {
+    if (!nodeId || nodeId === 'soc') return null;
+    const set = new Set([nodeId]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (set.has(l.to) && !set.has(l.from)) { set.add(l.from); changed = true; }
+      }
+    }
+    const down = new Set([nodeId]);
+    changed = true;
+    while (changed) {
+      changed = false;
+      for (const l of links) {
+        if (down.has(l.from) && !down.has(l.to)) { down.add(l.to); set.add(l.to); changed = true; }
+      }
+    }
+    return set;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawArrow(x, y, dir, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    if (dir === 'down') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 5, y - 9); ctx.lineTo(x + 5, y - 9);
+    } else if (dir === 'right') {
+      ctx.moveTo(x, y); ctx.lineTo(x - 9, y - 5); ctx.lineTo(x - 9, y + 5);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawGrid() {
+    ctx.fillStyle = COLORS.bg;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    ctx.strokeStyle = COLORS.grid;
+    ctx.lineWidth = 1;
+    for (let x = 0; x <= LOGICAL_W; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGICAL_H); ctx.stroke();
+    }
+    for (let y = 0; y <= LOGICAL_H; y += 28) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGICAL_W, y); ctx.stroke();
+    }
+  }
+
+  function drawHeader() {
+    const tr = t();
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 20px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasTitle, 40, 36, 1600);
+
+    ctx.fillStyle = COLORS.textSub;
+    ctx.font = '12.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.canvasSub, 40, 56, 1600);
+  }
+
+  function drawEnclosures() {
+    const tr = t();
+
+    // Left Hardware Boundaries / Platform Notes Card
+    roundRect(40, 540, 296, 160, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(245, 158, 11, 0.04)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = '700 12px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.absentTitle, 54, 563, 268);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '10.6px "Segoe UI", "PingFang SC", sans-serif';
+    tr.absentLines.forEach((line, idx) => {
+      ctx.fillText(line, 54, 586 + idx * 21.5, 268);
+    });
+
+    // Internal Drive Backplane / Cage Enclosure
+    roundRect(668, 540, 484, 160, 12);
+    ctx.save();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.035)';
+    ctx.fill();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 11.2px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.backplaneTitle, 684, 688, 452);
+  }
+
+  function drawSoCNode(isHover) {
+    const tr = t();
+    const s = getNode('soc');
+    roundRect(s.x, s.y, s.w, s.h, 14);
+    ctx.fillStyle = COLORS.socBg;
+    ctx.fill();
+    ctx.lineWidth = isHover ? 2.2 : 1.7;
+    ctx.strokeStyle = isHover ? COLORS.nodeHover : 'rgba(59, 130, 246, 0.65)';
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(59, 130, 246, 0.16)';
+    roundRect(s.x + 1, s.y + 1, s.w - 2, 30, 12);
+    ctx.fill();
+
+    ctx.fillStyle = '#93c5fd';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.socBanner, s.x + 16, s.y + 21, s.w - 32);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.5px ui-monospace, Menlo, "PingFang SC", sans-serif';
+    ctx.fillText(tr.socSummary, s.x + 16, s.y + 52, s.w - 32);
+
+    const dividers = [350, 658, 1162, 1396];
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+    ctx.lineWidth = 1.2;
+    dividers.forEach(dx => {
+      ctx.beginPath();
+      ctx.moveTo(dx, s.y + 66);
+      ctx.lineTo(dx, s.y + s.h - 4);
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    ctx.font = '600 10.5px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillStyle = COLORS.ram;
+    ctx.fillText(tr.socZoneMem, 56, s.y + 78, 280);
+    ctx.fillStyle = COLORS.lan;
+    ctx.fillText(tr.socZoneLan, 366, s.y + 78, 276);
+    ctx.fillStyle = socPins.p_sata.color;
+    ctx.fillText(tr.socZoneSata, 674, s.y + 78, 472);
+    ctx.fillStyle = socPins.p_col4.color;
+    ctx.fillText(tr.socZoneCol4, 1178, s.y + 78, 202);
+    ctx.fillStyle = COLORS.sys;
+    ctx.fillText(tr.socZoneSys, 1412, s.y + 78, 212);
+
+    ctx.textAlign = 'center';
+    for (const key in socPins) {
+      const p = socPins[key];
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 10.5px ui-monospace, Menlo, "PingFang SC", sans-serif';
+      ctx.fillText(tr.pins[key], p.x, p.y - 11, 210);
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#0b111e';
+      ctx.stroke();
+    }
+    ctx.textAlign = 'left';
+  }
+
+  function drawSpeedPill(cx, cy, bw, spec, color, compact = false, customW = null) {
+    const w = customW || (compact ? 112 : 148);
+    const h = compact ? 30 : 34;
+    roundRect(cx - w / 2, cy - h / 2, w, h, 5);
+    ctx.fillStyle = '#0d1526';
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = compact ? '700 10.2px ui-monospace, Menlo, sans-serif' : '700 11px ui-monospace, Menlo, sans-serif';
+    ctx.fillText(bw, cx, cy - 1.5, w - 8);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = compact ? '9.6px "Segoe UI", "PingFang SC", sans-serif' : '10px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(spec, cx, cy + 10.5, w - 8);
+    ctx.textAlign = 'left';
+  }
+
+  function drawLinks(activeSet) {
+    const specs = t().linkSpecs;
+    const pills = [];
+    for (const l of links) {
+      const sp = specs[l.specKey];
+      const isActive = !activeSet || (activeSet.has(l.from) && activeSet.has(l.to));
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.16;
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = (isActive && activeSet) ? l.width + 1.2 : l.width;
+      if (l.dashed) ctx.setLineDash([6, 4]);
+
+      const dst = getNode(l.to);
+
+      if (l.pin) {
+        const p = socPins[l.pin];
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y + 4);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        pills.push({ cx: (p.x + x2) / 2, cy: (p.y + y2) / 2, bw: sp.bw, spec: sp.spec, color: l.color, compact: false, customW: null, alpha: isActive ? 1 : 0.16 });
+      } else if (l.mode === 'straight') {
+        const src = getNode(l.from);
+        const x1 = src.x + src.w / 2;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        pills.push({ cx: x2, cy: l.pillY || (y1 + y2) / 2, bw: sp.bw, spec: sp.spec, color: l.color, compact: false, customW: 134, alpha: isActive ? 1 : 0.16 });
+      } else if (l.mode === 'sata_drop') {
+        const src = getNode(l.from);
+        const x1 = l.srcX;
+        const y1 = src.y + src.h;
+        const x2 = dst.x + dst.w / 2;
+        const y2 = dst.y;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawArrow(x2, y2, 'down', l.color);
+        if (l.showPill !== false) {
+          pills.push({ cx: x2, cy: l.pillY, bw: sp.bw, spec: sp.spec, color: l.color, compact: true, customW: 126, alpha: isActive ? 1 : 0.16 });
+        }
+      }
+      ctx.restore();
+    }
+    // Draw port/speed badges AFTER all links per CONTRIBUTING.md
+    for (const p of pills) {
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      drawSpeedPill(p.cx, p.cy, p.bw, p.spec, p.color, p.compact, p.customW);
+      ctx.restore();
+    }
+  }
+
+  function drawNodes(activeSet) {
+    const trNodes = t().nodes;
+    drawSoCNode(hoveredNode && hoveredNode.id === 'soc');
+
+    for (const n of nodes) {
+      if (n.type === 'soc') continue;
+      const nt = trNodes[n.id];
+      const isHover = hoveredNode && hoveredNode.id === n.id;
+      const isActive = !activeSet || activeSet.has(n.id);
+      const innerMaxW = n.w - 20;
+
+      ctx.save();
+      ctx.globalAlpha = isActive ? 1 : 0.25;
+
+      roundRect(n.x, n.y, n.w, n.h, 8);
+      ctx.fillStyle = (n.type === 'hdd') ? '#111b2e' : COLORS.nodeBg;
+      ctx.fill();
+
+      ctx.lineWidth = isHover ? 2.2 : 1.3;
+      ctx.strokeStyle = isHover ? COLORS.nodeHover : (n.color || COLORS.nodeBorder);
+      ctx.stroke();
+
+      ctx.fillStyle = n.color;
+      roundRect(n.x + 1, n.y + 1, n.w - 2, 4, 2);
+      ctx.fill();
+
+      if (n.type === 'chip') {
+        ctx.fillStyle = n.color;
+        ctx.font = '700 10.5px ui-monospace, Menlo, sans-serif';
+        ctx.fillText(nt.bdf, n.x + 10, n.y + 20, innerMaxW);
+
+        ctx.fillStyle = COLORS.textMain;
+        ctx.font = '700 13.5px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + 10, n.y + 39, innerMaxW);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '11px "Segoe UI", "PingFang SC", sans-serif';
+        const lineStep = nt.lines.length >= 4 ? 15.5 : 17.5;
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + 10, n.y + 59 + idx * lineStep, innerMaxW);
+        });
+
+        if (nt.badge) {
+          const by = n.y + n.h - 26;
+          roundRect(n.x + 8, by, n.w - 16, 20, 4);
+          if (n.badgeLevel === 'crit') {
+            ctx.fillStyle = COLORS.critBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.critText;
+          } else if (n.badgeLevel === 'warn') {
+            ctx.fillStyle = COLORS.warnBg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = COLORS.warnText;
+          } else {
+            ctx.fillStyle = COLORS.okBg;
+            ctx.fill();
+            ctx.fillStyle = COLORS.okText;
+          }
+          ctx.font = '700 10.2px "Segoe UI", "PingFang SC", sans-serif';
+          ctx.fillText(nt.badge, n.x + 13, by + 13.5, n.w - 26);
+        }
+      } else if (n.type === 'hdd') {
+        const pad = n.w < 120 ? 8 : 12;
+        const maxW = n.w - pad * 2;
+        ctx.fillStyle = n.color;
+        ctx.font = '700 10.2px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.bay, n.x + pad, n.y + 21, maxW);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = n.w < 120 ? '700 12.5px "Segoe UI", "PingFang SC", sans-serif' : '700 14px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(nt.title, n.x + pad, n.y + 42, maxW);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = n.w < 120 ? '10.2px "Segoe UI", "PingFang SC", sans-serif' : '11px "Segoe UI", "PingFang SC", sans-serif';
+        nt.lines.forEach((line, idx) => {
+          ctx.fillText(line, n.x + pad, n.y + 62 + idx * 17, maxW);
+        });
+      }
+
+      ctx.restore();
+    }
+  }
+
+  function drawInfoPanels() {
+    const tr = t();
+
+    // Panel 1 (Left): Architecture Highlights & Provenance
+    roundRect(40, 730, 786, 262, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel1Title, 58, 758, 750);
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(58, 770);
+    ctx.lineTo(808, 770);
+    ctx.stroke();
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '11.5px "Segoe UI", "PingFang SC", sans-serif';
+    tr.panel1Lines.forEach((txt, i) => {
+      ctx.fillText(txt, 58, 798 + i * 38, 750);
+    });
+
+    // Panel 2 (Right): Link Legend & Bottleneck Guide
+    roundRect(854, 730, 786, 262, 12);
+    ctx.fillStyle = '#101829';
+    ctx.fill();
+    ctx.strokeStyle = '#24324d';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px "Segoe UI", "PingFang SC", sans-serif';
+    ctx.fillText(tr.panel2Title, 872, 758, 750);
+
+    const legendMeta = [
+      { color: COLORS.internal, x: 872,  y: 786, maxW: 210, dashed: true },
+      { color: COLORS.sata,     x: 1126, y: 786, maxW: 210 },
+      { color: COLORS.lan,      x: 1380, y: 786, maxW: 210 },
+      { color: COLORS.ram,      x: 872,  y: 810, maxW: 210, dashed: true },
+      { color: COLORS.usb,      x: 1126, y: 810, maxW: 210 },
+      { color: COLORS.sys,      x: 1380, y: 810, maxW: 210, dashed: true }
+    ];
+
+    ctx.font = '600 11px "Segoe UI", "PingFang SC", sans-serif';
+    legendMeta.forEach((it, idx) => {
+      if (!tr.legend[idx]) return;
+      ctx.save();
+      ctx.strokeStyle = it.color;
+      ctx.lineWidth = 3.2;
+      if (it.dashed) ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(it.x, it.y - 4);
+      ctx.lineTo(it.x + 24, it.y - 4);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText(tr.legend[idx], it.x + 32, it.y, it.maxW);
+    });
+
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(872, 826);
+    ctx.lineTo(1622, 826);
+    ctx.stroke();
+
+    const noteColors = [COLORS.critText, COLORS.warnText, COLORS.warnText];
+    let ny = 852;
+    tr.notes.forEach((nt, idx) => {
+      ctx.fillStyle = noteColors[idx] || COLORS.warnText;
+      ctx.font = '700 11.5px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.title, 872, ny, 750);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '11.2px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText(nt.text, 872, ny + 18, 750);
+      ny += 47;
+    });
+  }
+
+  const sourceBadgeWrap = document.getElementById('sourceBadgeWrap');
+  const sourceBadgeBtn = document.getElementById('sourceBadgeBtn');
+  const sourcePopover = document.getElementById('sourcePopover');
+  let sourceHideTimer = null;
+
+  function renderSourceBadge() {
+    if (!sourceBadgeBtn || !sourcePopover) return;
+    const s = SOURCE_INFO[currentLang];
+    sourceBadgeBtn.textContent = s.badge;
+    let html = `<div class="source-popover-card"><div class="source-popover-title">${s.title}</div><div class="source-popover-desc">${s.desc}</div>`;
+    if (SOURCE_INFO.refs && SOURCE_INFO.refs.length) {
+      html += `<div class="source-ref-heading">${s.refHeading}</div><ul class="source-ref-list">`;
+      for (const r of SOURCE_INFO.refs) {
+        const lbl = r[currentLang] || r.en;
+        html += `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${lbl} ↗</a></li>`;
+      }
+      html += '</ul>';
+    }
+    html += '</div>';
+    sourcePopover.innerHTML = html;
+  }
+
+  function setSourcePopoverOpen(open) {
+    if (!sourceBadgeWrap || !sourceBadgeBtn) return;
+    sourceBadgeWrap.classList.toggle('open', open);
+    sourceBadgeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (sourceBadgeWrap && sourceBadgeBtn) {
+    sourceBadgeWrap.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(true);
+    });
+    sourceBadgeWrap.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(sourceHideTimer);
+      sourceHideTimer = setTimeout(() => setSourcePopoverOpen(false), 180);
+    });
+    sourceBadgeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      clearTimeout(sourceHideTimer);
+      setSourcePopoverOpen(!sourceBadgeWrap.classList.contains('open'));
+    });
+    document.addEventListener('click', e => {
+      if (!sourceBadgeWrap.contains(e.target)) setSourcePopoverOpen(false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setSourcePopoverOpen(false);
+    });
+  }
+
+  function syncToolbarUI() {
+    renderSourceBadge();
+    const tr = t();
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = tr.pageTitle;
+    navHome.textContent = tr.navHome;
+    uiTitle.textContent = tr.toolbarTitle;
+    uiSubtitle.textContent = tr.toolbarSub;
+    btnExport.textContent = tr.exportBtn;
+    uiFooter.innerHTML = '<a href="https://github.com/Einsfier/synology-hardware-topology" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Einsfier/synology-hardware-topology</a>';
+    footerHome.textContent = tr.footerHome;
+    btnZh.classList.toggle('active', currentLang === 'zh');
+    btnEn.classList.toggle('active', currentLang === 'en');
+  }
+
+  function render() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    drawGrid();
+    drawHeader();
+    drawEnclosures();
+    drawInfoPanels();
+
+    const activeNode = pinnedNode || hoveredNode;
+    const activeSet = activeNode ? getRelatedIds(activeNode.id) : null;
+    drawLinks(activeSet);
+    drawNodes(activeSet);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '11px ui-monospace, Menlo, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('github.com/Einsfier/synology-hardware-topology', LOGICAL_W - 40, LOGICAL_H - 13);
+    ctx.textAlign = 'left';
+  }
+
+  function setLang(lang) {
+    if (lang !== 'zh' && lang !== 'en') return;
+    currentLang = lang;
+    try { localStorage.setItem('syno_topo_lang', lang); } catch (_) {}
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    syncToolbarUI();
+    render();
+  }
+
+  function hitTest(mx, my) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (mx >= n.x && mx <= n.x + n.w && my >= n.y && my <= n.y + n.h) return n;
+    }
+    return null;
+  }
+
+  function updateTooltip(node, clientX, clientY) {
+    if (!node) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const tr = t();
+    const nt = tr.nodes[node.id];
+    if (!nt || !nt.meta) {
+      tooltip.style.display = 'none';
+      return;
+    }
+    const m = nt.meta;
+    const k = tr.ttKeys;
+    let html = `<div class="tt-title">${nt.title}</div>`;
+    if (m.bdf) html += `<div class="tt-bdf">${m.bdf}</div>`;
+    if (m.cap) html += `<div class="tt-row"><span class="tt-key">${k.cap}</span><span class="tt-val">${m.cap}</span></div>`;
+    if (m.sta) html += `<div class="tt-row"><span class="tt-key">${k.sta}</span><span class="tt-val">${m.sta}</span></div>`;
+    if (m.driver) html += `<div class="tt-row"><span class="tt-key">${k.driver}</span><span class="tt-val">${m.driver}</span></div>`;
+    if (m.detail) html += `<div style="margin-top:6px;color:#cbd5e1;font-size:11.5px;">${m.detail}</div>`;
+    if (m.warn) html += `<div class="tt-warn">${m.warn}</div>`;
+    if (m.crit) html += `<div class="tt-crit">${m.crit}</div>`;
+
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+
+    const rect = wrap.getBoundingClientRect();
+    const ttW = tooltip.offsetWidth || 350;
+    const ttH = tooltip.offsetHeight || 180;
+    let left = clientX - rect.left + 16;
+    let top = clientY - rect.top + 16;
+    if (left + ttW + 10 > rect.width) left = clientX - rect.left - ttW - 16;
+    if (top + ttH + 10 > rect.height) top = clientY - rect.top - ttH - 16;
+    left = Math.max(8, Math.min(left, Math.max(8, rect.width - ttW - 8)));
+    top = Math.max(8, Math.min(top, Math.max(8, rect.height - ttH - 8)));
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+
+  function getLogicalCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      mx: (e.clientX - rect.left) * (LOGICAL_W / rect.width),
+      my: (e.clientY - rect.top) * (LOGICAL_H / rect.height)
+    };
+  }
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    canvas.style.cursor = hit ? 'pointer' : 'default';
+    if (hit !== hoveredNode) {
+      hoveredNode = hit;
+      render();
+    }
+    updateTooltip(hit, e.clientX, e.clientY);
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const { mx, my } = getLogicalCoords(e);
+    const hit = hitTest(mx, my);
+    if (!hit) {
+      if (pinnedNode || hoveredNode) {
+        pinnedNode = null;
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+        render();
+      }
+      return;
+    }
+    if (pinnedNode && pinnedNode.id === hit.id) {
+      pinnedNode = null;
+      if (e.pointerType !== 'mouse') {
+        hoveredNode = null;
+        tooltip.style.display = 'none';
+      }
+    } else {
+      pinnedNode = hit;
+      hoveredNode = hit;
+      updateTooltip(hit, e.clientX, e.clientY);
+    }
+    render();
+  });
+
+  canvas.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse' || pinnedNode) return;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (pinnedNode && !wrap.contains(e.target)) {
+      pinnedNode = null;
+      hoveredNode = null;
+      tooltip.style.display = 'none';
+      render();
+    }
+  });
+
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+
+  btnExport.addEventListener('click', () => {
+    pinnedNode = null;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    render();
+    const link = document.createElement('a');
+    link.download = t().exportName;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+
+  window.addEventListener('resize', render);
+  syncToolbarUI();
+  render();
+})();
+</script>
+</body>
+</html>

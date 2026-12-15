@@ -489,7 +489,7 @@
             bdf: 'DSM 平台: rtd1296 (Linux 4.4 · 64-bit ARMv8) ｜ 官方规格 + 平台推算',
             cap: 'ARM64 4C/4T @ 1.4 GHz · 硬件加密引擎 · 整机 9.4W(存取)/4.22W(休眠)',
             sta: '1GB DDR4 板载不可扩 ｜ Mali-T820 MP3 / VPU (Video Station 4K H.265 10-bit；DSM 7.2.2+ 已移除)',
-            detail: '64 位低功耗 ARM64 多媒体 SoC；在单盘位单网口的 DS118 上，片内原生 SATA、GMAC 与 xHCI 即可覆盖全部存储与外设需求，无需外置 PCIe 桥芯片或扩展槽。'
+            detail: '64 位低功耗 ARM64 多媒体 SoC（2017-10 发布，现已停产，最高支持至 DSM 7.3）；在单盘位单网口的 DS118 上，片内原生 SATA、GMAC 与 xHCI 即可覆盖全部存储与外设需求，无需外置 PCIe 桥芯片或扩展槽。'
           }
         },
         dev_ram: {
@@ -558,7 +558,7 @@
           meta: {
             bdf: 'Rear Panel RJ-45 1GbE Port — 官方规格确认',
             cap: '1× 1GbE (10/100/1000 Mbps)',
-            sta: 'SMB 顺序读 >113 MB/s、写 >112 MB/s；AES 加密读 >112 MB/s、写 >113 MB/s',
+            sta: '支持 Wake on LAN/WAN；SMB 顺序读 >113 MB/s、写 >112 MB/s；AES 加密读 >112 MB/s、写 >113 MB/s',
             warn: '全机仅 1 个千兆网口，无双网口链路聚合（LACP），也无 PCIe 槽升级 2.5GbE/10GbE 网卡。'
           }
         },
@@ -672,7 +672,7 @@
             bdf: 'DSM Platform: rtd1296 (Linux 4.4 · 64-bit ARMv8)  |  Official Spec + Platform Inferred',
             cap: 'ARM64 4C/4T @ 1.4 GHz · HW Crypto Engine · 9.4W Access / 4.22W Hibernation',
             sta: '1GB Soldered DDR4 (Fixed) | Mali-T820 MP3 / VPU (Video Station 4K H.265 10-bit; dropped DSM 7.2.2+)',
-            detail: '64-bit low-power multimedia ARM64 SoC. On the 1-bay, single-NIC DS118, RTD1296 native SATA, on-die GMAC, and xHCI cover all I/O without external PCIe bridge chips or slots.'
+            detail: '64-bit low-power multimedia ARM64 SoC (released 2017-10, now discontinued; DSM 7.3 is the final supported major version). On the 1-bay, single-NIC DS118, RTD1296 native SATA, on-die GMAC, and xHCI cover all I/O without external PCIe bridge chips or slots.'
           }
         },
         dev_ram: {
@@ -741,7 +741,7 @@
           meta: {
             bdf: 'Rear Panel RJ-45 1GbE Port — Official Spec Confirmed',
             cap: '1× 1GbE (10/100/1000 Mbps)',
-            sta: 'Sequential >113 MB/s read, >112 MB/s write; encrypted >112 MB/s read, >113 MB/s write',
+            sta: 'Supports Wake on LAN/WAN; sequential >113 MB/s read, >112 MB/s write; encrypted >112 MB/s read, >113 MB/s write',
             warn: 'Single 1GbE interface caps LAN transfers at ~113 MB/s with no link aggregation or PCIe multi-gig upgrade slot.'
           }
         },

@@ -422,10 +422,10 @@
       toolbarSub: '依据官方规格文档、88f628x 平台架构与社区拆解资料推算绘制（* 为平台推算项，待实机 lspci / syno_slot_mapping / sysfs 核验）｜ 悬停或点击查看详情',
       exportBtn: '导出高清 PNG',
       exportName: 'synology-ds210j-2bay-topology-zh.png',
-      canvasTitle: 'SYNOLOGY DS210J 硬件互联与 KIRKWOOD ARMV5TE 拓扑图（J 入门系列 · 2010-03）',
+      canvasTitle: 'SYNOLOGY DS210J 硬件互联与 KIRKWOOD ARMV5TE 拓扑图（J 入门系列 · 2009-11）',
       canvasSub: 'Marvell Kirkwood 88F6281 (ARMv5TE Sheeva · 1C/1T @ 800MHz · 128MB DDR2 板载) ｜ 2× 内置 SATA II · 1× 1GbE (88E1116R) · 3× USB 2.0 (1前+2后) · 无外置 PCIe 槽',
       socBanner: 'Marvell Kirkwood 88F6281 SoC — 88f628x 平台（ARMv5TE 32-bit Sheeva · Linux 2.6.32 · 最高 DSM 5.2 EOL · 片内 1× PCIe 1.1 x1 未使用*）',
-      socSummary: '1C/1T Sheeva @ 800MHz (256KB L2) ｜ 无 FPU · 配 CESA 硬件加密 ｜ 内存：128MB DDR2 板载不可扩 ｜ 无核显 ｜ 功耗：21W 存取 / 10W 休眠',
+      socSummary: '1C/1T Sheeva @ 800MHz (256KB L2) ｜ 无 FPU · 配 CESA 硬件加密 ｜ 内存：128MB DDR2 板载不可扩 ｜ 无核显 ｜ 功耗：25W 存取 / 10W 休眠',
       socZoneMem: '内存控制器域',
       socZoneLan: '片内 GbE MAC 域',
       socZoneSata: '片内原生 2× SATA II 域（免外置 PCIe 桥芯片）',
@@ -460,11 +460,11 @@
       },
       panel1Title: 'DS210j 硬件架构特征与数据溯源（官方规格 + 社区拆解 vs 平台推算）',
       panel1Lines: [
-        '• 官方规格已确认：2010-03 发布 (初始 DSM 2.2)，800MHz 处理器、128MB DDR2、2× 3.5"/2.5" SATA II、1× 1GbE、3× USB 2.0 (前1带Copy键+后2)',
+        '• 官方规格已确认：2009-11 发布 (初始 DSM 2.2)，800MHz 处理器、128MB DDR2、2× 3.5"/2.5" SATA II、1× 1GbE、3× USB 2.0 (前1带Copy键+后2)',
         '• 平台与网络芯片：Marvell Kirkwood 88F6281 (ARMv5TE Sheeva · 256KB L2 · 无 FPU · 配 CESA 加密) + Marvell Alaska 88E1116R 千兆 PHY (RGMII*)',
-        '• 片内原生与 USB 扩展：88F6281 原生集成 2× SATA II (3Gbps) 无需 PCIe 桥；仅 1 路原生 USB 2.0 EHCI，通过板载 USB 2.0 Hub 扩展 3 口*',
+        '• 片内原生与 USB 扩展：88F6281 原生集成 2× SATA II (3Gbps) 无需 PCIe 桥；仅 1 路原生 USB 2.0 EHCI，经板载 GL850G USB 2.0 Hub 扩展 3 口*',
         '• 32 位平台与软件周期：88f628x (Linux 2.6.32)，1× PCIe 1.1 x1 未使用；仅支持 ext4 (单卷 16TB 上限)，官方支持止步 DSM 5.2 (已停产 / EOL)',
-        '• * 待实机核验项：板载 USB Hub / SPI / MCU 具体丝印、盘位 1/2 对应 ataX/hostY 及 /sys/block/sata* 映射待实机 lspci / syno_slot_mapping / sysfs 核验'
+        '• * 待实机核验项：SPI 型号丝印、盘位 1/2 对应 ataX/hostY 及 /sys/block/sata* 映射与链路实测待实机 lspci / syno_slot_mapping / sysfs 核验'
       ],
       panel2Title: '链路图例与关键瓶颈分析',
       legend: [
@@ -486,7 +486,7 @@
           title: 'Marvell Kirkwood 88F6281 SoC (ARMv5TE Sheeva)',
           meta: {
             bdf: 'DSM 平台: 88f628x (Linux 2.6.32 · 32-bit ARMv5TE · 最高 DSM 5.2) ｜ 官方规格 + 社区拆解确认',
-            cap: '1C/1T Sheeva @ 800 MHz (16KB I/D L1 + 256KB L2) · 无 FPU · CESA 硬件加密 + 4ch XOR · 21W(存取)/10W(休眠)',
+            cap: '1C/1T Sheeva @ 800 MHz (16KB I/D L1 + 256KB L2) · 无 FPU · CESA 硬件加密 + 4ch XOR · 25W(存取)/10W(休眠)',
             sta: '128MB DDR2 板载不可扩 ｜ 无核显 ｜ 片内 2× SATA II + 1× USB 2.0 EHCI + GbE MAC（1× PCIe 1.1 x1 未使用*）',
             detail: '88F6281 基于 ARMv5TE Sheeva 单核架构，片内原生提供 2× SATA II (3Gbps)、双 GbE MAC（仅启用 1 路）、1× USB 2.0 EHCI 与 1× PCIe 1.1 x1 根端口（DS210j 未挂载外置 PCIe 设备，故无外置 PCIe 分配）。'
           }
@@ -531,23 +531,23 @@
           lines: ['片内 1× EHCI 上行 (480Mbps*)', '经板载 USB 2.0 Hub 分出 3 口*', '1× 前置 (Copy) + 2× 后置'],
           badge: '⚠ 3 口共享 480Mbps 上行',
           meta: {
-            bdf: '88F6281 On-Die Single EHCI → Onboard 4-Port USB 2.0 Hub IC (e.g. GL850G 家族推算*)',
+            bdf: '88F6281 On-Die Single EHCI → Genesys Logic GL850G 4-Port USB 2.0 Hub (社区拆解确认)',
             cap: '1× 上行 480 Mbps → 扩展出 3× USB 2.0 Type-A（前 1 + 后 2），无 USB 3.x',
             sta: '因 88F6281 仅内置 1 路 USB 2.0 EHCI，主板需经 Hub 芯片扩展为 3 个外置口*',
             driver: 'orion-ehci / ehci_hcd + usb hub*',
-            warn: '3 个 USB 2.0 接口共享单路 480 Mbps 上行（单口实测约 25–35 MB/s），无 USB 3.0 且不支持群晖 DX 扩展柜；具体 Hub 芯片丝印待实板进一步核验。'
+            warn: '3 个 USB 2.0 接口共享单路 480 Mbps 上行（单口实测约 25–35 MB/s），无 USB 3.0 且不支持群晖 DX 扩展柜；路由细节待 sysfs 进一步核验。'
           }
         },
         dev_sys: {
           bdf: '板载固件与系统管理*', title: 'SPI 闪存 / 系统控制 / 供电',
-          lines: ['• 4 MiB SPI NOR 引导闪存', '• 板载 RTC / 电源控制*', '• 后置散热风扇*', '• 外置电源适配器* (21W 存取)'],
-          badge: '21W 存取 / 10W 休眠',
+          lines: ['• 4 MiB SPI NOR 引导闪存', '• Microchip PIC16F627 MCU', '• 70×70×25mm 后置风扇', '• 65W/72W 外置电源 (25W 存取)'],
+          badge: '25W 存取 / 10W 休眠',
           meta: {
-            bdf: '4 MiB SPI NOR Boot Flash + Onboard Power/RTC Control* + Rear Fan*',
-            cap: '外置电源适配器* ｜ 后置排风扇* (具体规格待实机核验)',
+            bdf: '4 MiB SPI NOR + Microchip PIC16F627 MCU + 70mm Fan',
+            cap: '65W/72W 外置 12V 电源适配器 ｜ 1× 70×70×25mm 后置排风扇（官方备件确认）',
             sta: '4 MiB SPI NOR 闪存存放 U-Boot 与引导内核（完整 DSM 系统安装于硬盘）；支持定时开关机、WOL 与硬盘休眠',
             driver: 'spi-orion / mv_cesa (AES 硬件加密)*',
-            detail: '受限于 4 MiB SPI 容量，主板仅存放引导加载程序与初始化镜像；具体 Flash 型号、RTC 及温控芯片丝印待实机拆解或 sysfs 进一步核验。'
+            detail: '受限于 4 MiB SPI 容量，主板仅存放引导加载程序与初始化镜像；板载 Microchip PIC16F627 负责系统与电源控制，具体 SPI Flash 丝印待进一步核验。'
           }
         },
         port_lan: {
@@ -593,14 +593,14 @@
           }
         },
         port_chassis: {
-          bdf: '机身散热与供电', title: '散热风扇 & 外置电源*',
-          lines: ['1× 后置排风扇*', '外置 12V DC-in 电源*', '尺寸/重量待核验*'],
-          badge: '散热 · 待核验*',
+          bdf: '机身散热与供电', title: '70mm 风扇 & 65W/72W 电源',
+          lines: ['1× 70×70×25mm 后置风扇', '外置 65W/72W 12V DC 电源', '161×88×218mm · 0.98kg'],
+          badge: '20.8 dB(A) · 25W/10W',
           meta: {
-            bdf: 'Rear Fan + 12V DC Jack — 推算*',
-            cap: '后置系统风扇* ｜ 外置电源* ｜ 机身尺寸待核验*',
-            sta: '支持定时开关机、Wake on LAN 与硬盘休眠 (10W)',
-            detail: '后置风扇配合散热片为 88F6281 与双硬盘散热；风扇与电源具体规格待实机/拆解核验。'
+            bdf: 'Rear 70×70×25mm Fan + External 65W/72W PSU — 官方规格与备件确认',
+            cap: '70×70×25mm 3-pin 系统风扇 ｜ 65W/72W Level V 外置电源 ｜ 161×88×218 mm · 0.98 kg',
+            sta: '官方噪音 20.8 dB(A) · 25W 存取 / 10W 休眠（社区实测 ~21W）；支持定时开关机与 WOL',
+            detail: '后置 70mm 风扇配合被动散热片为 88F6281 与双硬盘散热，底部设有进气孔；电源与风扇规格来自群晖官方 Data Sheet 与备件清单。'
           }
         }
       }
@@ -614,10 +614,10 @@
       toolbarSub: 'Compiled from official specs, 88f628x platform architecture & teardowns (* = platform-inferred; awaiting lspci / syno_slot_mapping / sysfs)  |  Hover or tap to inspect',
       exportBtn: 'Export PNG',
       exportName: 'synology-ds210j-2bay-topology-en.png',
-      canvasTitle: 'SYNOLOGY DS210J HARDWARE & KIRKWOOD ARMV5TE TOPOLOGY (J-SERIES · 2010-03)',
+      canvasTitle: 'SYNOLOGY DS210J HARDWARE & KIRKWOOD ARMV5TE TOPOLOGY (J-SERIES · 2009-11)',
       canvasSub: 'Marvell Kirkwood 88F6281 (ARMv5TE Sheeva · 1C/1T @ 800MHz · 128MB Soldered DDR2)  |  2× Internal SATA II · 1× 1GbE (88E1116R) · 3× USB 2.0 (1F+2R) · No External PCIe Slots',
       socBanner: 'Marvell Kirkwood 88F6281 SoC — 88f628x Platform (ARMv5TE 32-bit Sheeva · Linux 2.6.32 · Max DSM 5.2 EOL · 1× PCIe 1.1 x1 Unused*)',
-      socSummary: '1C/1T Sheeva @ 800MHz (256KB L2) | No FPU · CESA HW Crypto | RAM: 128MB Soldered DDR2 (Fixed) | No iGPU | Power: 21W Access / 10W Hibernation',
+      socSummary: '1C/1T Sheeva @ 800MHz (256KB L2) | No FPU · CESA HW Crypto | RAM: 128MB Soldered DDR2 (Fixed) | No iGPU | Power: 25W Access / 10W Hibernation',
       socZoneMem: 'Memory Controller',
       socZoneLan: 'On-Die GbE MAC',
       socZoneSata: 'On-Die Native 2× SATA II (No External PCIe Bridge)',
@@ -652,11 +652,11 @@
       },
       panel1Title: 'DS210j Architecture Highlights & Provenance (Official Spec + Community Teardowns vs Inferred)',
       panel1Lines: [
-        '• Official Confirmed Specs (Mar 2010): Shipped w/ DSM 2.2, 800MHz CPU, 128MB DDR2, 2× 3.5"/2.5" SATA II, 1× 1GbE, 3× USB 2.0 (1 front w/ Copy + 2 rear)',
+        '• Official Confirmed Specs (Nov 2009): Shipped w/ DSM 2.2, 800MHz CPU, 128MB DDR2, 2× 3.5"/2.5" SATA II, 1× 1GbE, 3× USB 2.0 (1 front w/ Copy + 2 rear)',
         '• SoC & Network IC: Marvell Kirkwood 88F6281 (ARMv5TE Sheeva · 256KB L2 · no FPU · CESA crypto) paired with Marvell Alaska 88E1116R GbE PHY (RGMII*)',
-        '• On-Die I/O & USB Fan-Out: 88F6281 natively integrates 2× SATA II (3Gbps) without PCIe bridges; single native USB 2.0 EHCI feeds an onboard USB 2.0 Hub for 3 ports*',
+        '• On-Die I/O & USB Fan-Out: 88F6281 natively integrates 2× SATA II (3Gbps) without PCIe bridges; single native USB 2.0 EHCI feeds an onboard GL850G USB 2.0 Hub for 3 ports*',
         '• 32-bit Platform & Lifecycle: 88f628x (Linux 2.6.32), 1× PCIe 1.1 x1 unused; internal ext4 only (16 TB max volume, no Btrfs/Docker/VMM); max OS is DSM 5.2 (EOL)',
-        '• * Pending Verification: Exact onboard USB Hub / SPI / MCU IC markings and Bay 1/2 to ataX/hostY (/sys/block/sata*) mapping via lspci / syno_slot_mapping / sysfs'
+        '• * Pending Verification: Exact SPI IC markings, Bay 1/2 to ataX/hostY (/sys/block/sata*) mapping & live throughput via lspci / syno_slot_mapping / sysfs'
       ],
       panel2Title: 'Link Legend & Key Bottlenecks',
       legend: [
@@ -678,7 +678,7 @@
           title: 'Marvell Kirkwood 88F6281 SoC (ARMv5TE Sheeva)',
           meta: {
             bdf: 'DSM Platform: 88f628x (Linux 2.6.32 · 32-bit ARMv5TE · Max DSM 5.2)  |  Official Spec + Teardown',
-            cap: '1C/1T Sheeva @ 800 MHz (16KB I/D L1 + 256KB L2) · No FPU · CESA Crypto + 4ch XOR · 21W Access / 10W Idle',
+            cap: '1C/1T Sheeva @ 800 MHz (16KB I/D L1 + 256KB L2) · No FPU · CESA Crypto + 4ch XOR · 25W Access / 10W Idle',
             sta: '128MB Soldered DDR2 (Fixed) | No iGPU | On-Die 2× SATA II + 1× USB 2.0 EHCI + GbE MAC (1× PCIe 1.1 x1 Unused*)',
             detail: '88F6281 uses Marvell’s ARMv5TE Sheeva single-core CPU and integrates 2× SATA II (3Gbps), dual GbE MACs (1 populated), 1× USB 2.0 EHCI, and 1× PCIe 1.1 x1 root port (unpopulated on DS210j, leaving zero external PCIe allocations).'
           }
@@ -723,23 +723,23 @@
           lines: ['On-Die 1× EHCI (480Mbps*)', 'Onboard USB 2.0 Hub Splits 3×*', '1× Front (Copy) + 2× Rear'],
           badge: '⚠ 3 Ports Share 480Mbps Uplink',
           meta: {
-            bdf: '88F6281 On-Die Single EHCI → Onboard 4-Port USB 2.0 Hub IC (e.g. GL850G-class inferred*)',
+            bdf: '88F6281 On-Die Single EHCI → Genesys Logic GL850G 4-Port USB 2.0 Hub (Teardown Confirmed)',
             cap: 'Single 480 Mbps upstream → 3× USB 2.0 Type-A (1 front + 2 rear); no USB 3.x',
             sta: 'Because 88F6281 integrates only 1 USB 2.0 EHCI host, an onboard hub fans out the 3 external ports*',
             driver: 'orion-ehci / ehci_hcd + usb hub*',
-            warn: 'All 3 USB 2.0 ports share one 480 Mbps uplink (~25–35 MB/s real-world); no USB 3.0 and no Synology DX expansion unit support. Exact Hub IC marking pending PCB verification.'
+            warn: 'All 3 USB 2.0 ports share one 480 Mbps uplink (~25–35 MB/s real-world); no USB 3.0 and no Synology DX expansion unit support. Exact bus routing pending sysfs verification.'
           }
         },
         dev_sys: {
           bdf: 'Board Firmware & Supervision*', title: 'SPI Flash / Ctrl / Fan / Power',
-          lines: ['• 4 MiB SPI NOR Boot Flash', '• Onboard RTC / Power Ctrl*', '• Rear Cooling Fan*', '• External PSU* (21W Access)'],
-          badge: '21W Access / 10W Idle',
+          lines: ['• 4 MiB SPI NOR Boot Flash', '• Microchip PIC16F627 MCU', '• 70×70×25mm Rear Fan', '• 65W/72W PSU (25W Access)'],
+          badge: '25W Access / 10W Idle',
           meta: {
-            bdf: '4 MiB SPI NOR Boot Flash + Onboard Power/RTC Control* + Rear Fan*',
-            cap: 'External PSU* | Rear Exhaust Fan* (exact specs pending verification)',
+            bdf: '4 MiB SPI NOR + Microchip PIC16F627 MCU + 70mm Fan',
+            cap: '65W/72W External 12V PSU | 1× 70×70×25mm Rear Fan (Official Spare Parts Confirmed)',
             sta: '4 MiB SPI NOR flash stores U-Boot & bootstrap kernel (full DSM resides on internal drives); scheduled power on/off, WOL & HDD hibernation supported',
             driver: 'spi-orion / mv_cesa (AES HW Crypto)*',
-            detail: 'Compact 4 MiB SPI NOR stores only bootloader and rescue initrd; exact Flash, RTC, and fan controller IC markings await physical board inspection or sysfs verification.'
+            detail: 'Compact 4 MiB SPI NOR stores only bootloader and rescue initrd; Microchip PIC16F627 handles board power/system supervision, while exact SPI Flash markings await verification.'
           }
         },
         port_lan: {
@@ -785,14 +785,14 @@
           }
         },
         port_chassis: {
-          bdf: 'Chassis Cooling & Power', title: 'Cooling Fan & External PSU*',
-          lines: ['1× Rear Exhaust Fan*', 'External 12V DC-in Brick*', 'Dimensions/weight pending*'],
-          badge: 'Cooling · Pending*',
+          bdf: 'Chassis Cooling & Power', title: '70mm Fan & 65W/72W PSU',
+          lines: ['1× 70×70×25mm Rear Fan', 'External 65W/72W 12V DC Brick', '161×88×218mm · 0.98kg'],
+          badge: '20.8 dB(A) · 25W/10W',
           meta: {
-            bdf: 'Rear Fan + 12V DC Jack — Inferred*',
-            cap: 'Rear System Fan* | External PSU* | Chassis dimensions pending*',
-            sta: 'Scheduled power on/off · Wake on LAN · 10W hibernation',
-            detail: 'A rear fan and heatsink cool the 88F6281 and both drives; exact fan and PSU specs pending teardown verification.'
+            bdf: 'Rear 70×70×25mm Fan + External 65W/72W PSU — Official Spec & Spare Parts',
+            cap: '70×70×25mm 3-pin System Fan | 65W/72W Level V External PSU | 161×88×218 mm · 0.98 kg',
+            sta: 'Rated 20.8 dB(A) · 25W Access / 10W Hibernation (~21W measured); scheduled power & WOL',
+            detail: 'A rear 70mm fan and passive CPU heatsink cool the 88F6281 and both drives; specs confirmed by Synology Data Sheet & Spare Parts list.'
           }
         }
       }
@@ -1272,6 +1272,21 @@
       refHeading: 'References (Official First · opens in new tab)'
     },
     refs: [
+      {
+        en: 'Official · Synology DS210j Data Sheet (PDF)',
+        zh: '官方文档 · Synology DS210j 规格表 (PDF)',
+        url: 'https://global.download.synology.com/download/Document/Hardware/DataSheet/DiskStation/10-year/DS210j/enu/Synology_DS210j_Data_Sheet_enu.pdf'
+      },
+      {
+        en: 'Official · Synology Launch Announcement (Nov 23, 2009)',
+        zh: '官方新闻稿 · Synology DS210j 发布公告 (2009-11-23)',
+        url: 'https://www.synology.com/en-global/company/news/article/Synology_Launches_Budget_Friendly_Disk_Station_DS210j_and_DS410j_for_Home_and_Small_Office'
+      },
+      {
+        en: 'Official · Synology Spare Parts — DS210j (70mm Fan & 65W/72W PSU)',
+        zh: '官方备件清单 · DS210j（70mm 风扇与 65W/72W 电源）',
+        url: 'https://www.synology.com/en-global/products/spare_parts?search_by=product&model=DS210j'
+      },
       {
         en: 'Official · Synology Docs & Manuals — DS210j',
         zh: '官方文档 · 群晖支持中心与安装指南 — DS210j',
